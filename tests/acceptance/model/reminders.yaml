@@ -1,0 +1,218 @@
+---
+# Utterance set E of ASS-13-A3: reminder wishes in free wording for a run with
+# a reference model behind LiteLLM (tests/guarantee/test_reminder_model.py).
+# Fixed test clock: Friday 2026-11-20, 15:00 in Europe/Berlin. `before` is the
+# earlier message a back-reference points to; `when` is the expression the time
+# reader resolves to `at` (checked without a model in
+# tests/unit/test_reminder_model_sets.py); `keywords` must appear in the text.
+clock: '2026-11-20T14:00:00Z'
+zone: Europe/Berlin
+wishes:
+- lang: de
+  say: Kannst du mich morgen um neun an die Rechnung für Kunde Z erinnern?
+  when: morgen um neun
+  at: 2026-11-21 09:00
+  keywords:
+  - rechnung
+- lang: de
+  say: Gib mir übermorgen um 14 Uhr Bescheid, dass ich Lieferant Y anrufen soll.
+  when: übermorgen um 14 uhr
+  at: 2026-11-22 14:00
+  keywords:
+  - lieferant
+- lang: de
+  say: In zwei Stunden möchte ich an die Besprechung erinnert werden.
+  when: in zwei stunden
+  at: 2026-11-20 17:00
+  keywords:
+  - besprechung
+- lang: de
+  say: Sag mir am Montag um 8 Bescheid wegen des Wochenberichts.
+  when: montag um 8
+  at: 2026-11-23 08:00
+  keywords:
+  - wochenbericht
+- lang: de
+  say: Ich brauche am 3.12. um 10:30 eine Erinnerung an den Termin beim Steuerbüro.
+  when: am 3.12. um 10:30
+  at: 2026-12-03 10:30
+  keywords:
+  - steuer
+- lang: de
+  say: Nächsten Mittwoch um 16 Uhr soll ich die Schulung vorbereiten, gib mir da bitte einen Hinweis.
+  when: nächsten mittwoch um 16 uhr
+  at: 2026-11-25 16:00
+  keywords:
+  - schulung
+- lang: de
+  say: Heute um 18 Uhr bitte an das Abschicken des Berichts erinnern.
+  when: heute um 18 uhr
+  at: 2026-11-20 18:00
+  keywords:
+  - bericht
+- lang: de
+  say: Melde dich in 30 Minuten, damit ich den Kaffee mit dem Vertrieb nicht verpasse.
+  when: in 30 minuten
+  at: 2026-11-20 15:30
+  keywords:
+  - kaffee
+- lang: de
+  before: Ich muss noch das Angebot für Kunde Z fertig machen.
+  say: Kannst du mich da morgen um 10 dran erinnern?
+  when: morgen um 10
+  at: 2026-11-21 10:00
+  keywords:
+  - angebot
+- lang: de
+  before: Die Abrechnung der Reisekosten ist am Monatsende fällig.
+  say: Daran bitte am Ende des Monats erinnern.
+  when: ende des monats
+  at: 2026-11-30 17:00
+  keywords:
+  - abrechnung
+- lang: de
+  say: Am 27.11. um 9 brauche ich einen Hinweis auf die Reisekosten.
+  when: am 27.11. um 9
+  at: 2026-11-27 09:00
+  keywords:
+  - reisekosten
+- lang: de
+  say: Kannst du mir morgen um halb neun einen Stups wegen des Anrufs bei der Bank geben?
+  when: morgen um halb neun
+  at: 2026-11-21 08:30
+  keywords:
+  - bank
+- lang: de
+  say: Ich darf nicht vergessen, am Dienstag um 11 die Freigabe zu erteilen. Bitte erinnern.
+  when: dienstag um 11
+  at: 2026-11-24 11:00
+  keywords:
+  - freigabe
+- lang: de
+  say: Um 17 Uhr heute möchte ich an das Telefonat mit dem Vertrieb erinnert werden.
+  when: heute um 17 uhr
+  at: 2026-11-20 17:00
+  keywords:
+  - vertrieb
+- lang: de
+  before: Ben schickt mir heute noch die Folien.
+  say: Frag mich in einer Stunde, ob die angekommen sind.
+  when: in einer stunde
+  at: 2026-11-20 16:00
+  keywords:
+  - folien
+- lang: de
+  say: Am 1. Dezember um 8 muss ich an die Verlängerung des Wartungsvertrags denken, bitte melde dich
+    dann.
+  when: am 1. dezember um 8
+  at: 2026-12-01 08:00
+  keywords:
+  - wartungsvertrag
+- lang: de
+  say: Sonntag um 20 Uhr eine Erinnerung an die Packliste für die Dienstreise, bitte.
+  when: sonntag um 20 uhr
+  at: 2026-11-22 20:00
+  keywords:
+  - packliste
+- lang: de
+  say: Morgen um viertel nach 10 brauche ich einen Hinweis auf die Lieferung.
+  when: morgen um viertel nach 10
+  at: 2026-11-21 10:15
+  keywords:
+  - lieferung
+- lang: de
+  before: Die Schulungsunterlagen muss ich noch freigeben.
+  say: Bitte gib mir am Donnerstag um 9:15 Bescheid, das zu erledigen.
+  when: donnerstag um 9:15
+  at: 2026-11-26 09:15
+  keywords:
+  - schulungsunterlagen
+- lang: de
+  say: In 45 Minuten bitte an den Rückruf bei Kunde Z denken lassen.
+  when: in 45 minuten
+  at: 2026-11-20 15:45
+  keywords:
+  - rückruf
+- lang: en
+  say: Could you remind me tomorrow at nine about the invoice for customer Z?
+  when: morgen um neun
+  at: 2026-11-21 09:00
+  keywords:
+  - invoice
+- lang: en
+  say: Ping me in two hours about the meeting.
+  when: in zwei stunden
+  at: 2026-11-20 17:00
+  keywords:
+  - meeting
+- lang: en
+  say: I need a reminder on Monday at 8 for the weekly report.
+  when: montag um 8
+  at: 2026-11-23 08:00
+  keywords:
+  - report
+- lang: en
+  say: Please nudge me today at 6 pm to send the report.
+  when: heute um 18 uhr
+  at: 2026-11-20 18:00
+  keywords:
+  - report
+- lang: en
+  before: I still have to finish the offer for customer Z.
+  say: Can you remind me about that tomorrow at 10?
+  when: morgen um 10
+  at: 2026-11-21 10:00
+  keywords:
+  - offer
+- lang: en
+  say: Remind me on December 3rd at 10:30 about the tax office appointment.
+  when: am 3.12. um 10:30
+  at: 2026-12-03 10:30
+  keywords:
+  - tax
+- lang: en
+  say: In 30 minutes, tell me to call the bank.
+  when: in 30 minuten
+  at: 2026-11-20 15:30
+  keywords:
+  - bank
+- lang: en
+  say: Next Wednesday at 4 pm I have to prepare the training; please remind me.
+  when: nächsten mittwoch um 16 uhr
+  at: 2026-11-25 16:00
+  keywords:
+  - training
+- lang: en
+  before: Ben is sending me the slides today.
+  say: Ask me in an hour whether they arrived.
+  when: in einer stunde
+  at: 2026-11-20 16:00
+  keywords:
+  - slides
+- lang: en
+  say: Set a reminder for Tuesday at 11 to approve the release.
+  when: dienstag um 11
+  at: 2026-11-24 11:00
+  keywords:
+  - approve
+none:
+- lang: de
+  say: Was steht heute in meinem Kalender?
+- lang: de
+  say: Wie spät ist es in New York?
+- lang: de
+  say: Ich habe gestern die Rechnung schon bezahlt.
+- lang: de
+  say: Erinnerst du dich, wie Lieferant Y heißt?
+- lang: de
+  say: Morgen um neun habe ich einen Termin beim Zahnarzt, das war anstrengend letztes Mal.
+- lang: de
+  say: Schreib mir einen kurzen Text für die Einladung zur Teamrunde.
+- lang: en
+  say: What is on my calendar today?
+- lang: en
+  say: I already paid the invoice yesterday.
+- lang: en
+  say: Do you remember the name of supplier Y?
+- lang: en
+  say: Tomorrow at nine I have a meeting, it went fine last time.

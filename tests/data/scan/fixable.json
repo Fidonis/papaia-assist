@@ -1,0 +1,66 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "/out/papaia-assist.amd64",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "debian",
+      "Name": "13.7"
+    },
+    "ImageConfig": {
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  },
+  "Results": [
+    {
+      "Target": "seeded (debian 13.7)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-990001",
+          "PkgID": "libseeded-critical1@1-1",
+          "PkgName": "libseeded-critical1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libseeded-critical1@1-1?arch=amd64&distro=debian-13.7"
+          },
+          "InstalledVersion": "1-1",
+          "Status": "fixed",
+          "Severity": "CRITICAL",
+          "Title": "SEEDED-TITLE-NOT-PRINTED",
+          "Description": "SEEDED-DESCRIPTION-NOT-PRINTED",
+          "FixedVersion": "1-1+deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-990002",
+          "PkgID": "libseeded-high1@2-1",
+          "PkgName": "libseeded-high1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libseeded-high1@2-1?arch=amd64&distro=debian-13.7"
+          },
+          "InstalledVersion": "2-1",
+          "Status": "fixed",
+          "Severity": "HIGH",
+          "Title": "SEEDED-TITLE-NOT-PRINTED",
+          "Description": "SEEDED-DESCRIPTION-NOT-PRINTED",
+          "FixedVersion": "2-1+deb13u1"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-990005",
+          "PkgID": "libseeded-medium1@3-1",
+          "PkgName": "libseeded-medium1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libseeded-medium1@3-1?arch=amd64&distro=debian-13.7"
+          },
+          "InstalledVersion": "3-1",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "SEEDED-TITLE-NOT-PRINTED",
+          "Description": "SEEDED-DESCRIPTION-NOT-PRINTED",
+          "FixedVersion": "3-1+deb13u1"
+        }
+      ]
+    }
+  ]
+}

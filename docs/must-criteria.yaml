@@ -1,0 +1,50 @@
+# MUSS criteria of the module (source of docs/must-criteria.md).
+#
+# Every acceptance criterion of every MUSS requirement of the module, in the
+# wording of the frozen requirement list as amended by the change list: the
+# criteria of the annex, plus those the reviews added: ASS-09-A4, ASS-17-A5,
+# ASS-22-A9 to A13 (rights check in a room), ASS-23-A6, ASS-25-A5 and ASS-42-A6
+# (mail of the module and of Flow alike). Criteria of SOLL and KANN
+# requirements and the SOLL criterion ASS-42-A5 are not listed.
+# Tests are not listed here: they are collected from the citations in the
+# tests (scripts/must_criteria.py). There is no deviation or deferral entry.
+requirements:
+  ASS-01: [A1, A2, A3]
+  ASS-02: [A1, A2, A3, A4]
+  ASS-03: [A1, A2, A3]
+  ASS-04: [A1, A2, A3, A4]
+  ASS-05: [A1, A2, A3, A4, A5]
+  ASS-06: [A1, A2, A3, A4, A5]
+  ASS-07: [A1, A2, A3, A4, A5]
+  ASS-08: [A1, A2, A3, A4, A5, A6]
+  ASS-09: [A1, A2, A3, A4]
+  ASS-10: [A1, A2, A3, A4]
+  ASS-11: [A1, A2, A3, A4]
+  ASS-13: [A1, A2, A3, A4, A5]
+  ASS-14: [A1, A2, A3, A4, A5, A6]
+  ASS-15: [A1, A2, A3, A4, A5, A6]
+  ASS-16: [A1, A2, A3, A4, A5, A6]
+  ASS-17: [A1, A2, A3, A4, A5]
+  ASS-18: [A1, A2, A3, A4, A5]
+  ASS-19: [A1, A2, A3, A4]
+  ASS-21: [A1, A2, A3, A4, A5]
+  ASS-22: [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13]
+  ASS-23: [A1, A2, A3, A4, A5, A6]
+  ASS-24: [A1, A2, A3, A4, A5, A6, A7]
+  ASS-25: [A1, A2, A3, A4, A5]
+  ASS-28: [A1, A2, A3, A4, A5, A6, A7, A8]
+  ASS-29: [A1, A2, A3, A4, A5]
+  ASS-30: [A1, A2, A3, A4, A5, A6, A7]
+  ASS-31: [A1, A2, A3, A4]
+  ASS-34: [A1, A2, A3, A4, A5, A6]
+  ASS-35: [A1, A2, A3, A4, A5]
+  ASS-36: [A1, A2, A3, A4, A5]
+  ASS-37: [A1, A2, A3, A4, A5]
+  ASS-38: [A1, A2, A3]
+  ASS-39: [A1, A2, A3, A4, A5, A6]
+  ASS-40: [A1, A2, A3, A4, A5, A6]
+  ASS-41: [A1, A2, A3, A4, A5]
+  ASS-42: [A1, A2, A3, A4, A6]
+  ASS-44: [A1, A2, A3, A4, A5]
+  ASS-46: [A1, A2, A3, A4, A5]
+  ASS-47: [A1, A2, A3, A4]

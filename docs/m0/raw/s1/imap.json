@@ -1,0 +1,8 @@
+{
+  "cmd": "imap",
+  "started": "2026-11-17T01:32:38+0100",
+  "login": "OK",
+  "folders": 1,
+  "dump_contains_plaintext": false,
+  "other_grant_cannot_open": true
+}

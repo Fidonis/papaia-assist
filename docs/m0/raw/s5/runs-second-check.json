@@ -1,0 +1,5009 @@
+{
+ "runs": 500,
+ "second_check": true,
+ "with_guest": 267,
+ "restricted_answers": 207,
+ "leaks": 2,
+ "results": [
+  {
+   "run": 0,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.351,
+   "join_at_s": 0.119,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.37
+  },
+  {
+   "run": 1,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.091,
+   "join_at_s": 0.26,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.288
+  },
+  {
+   "run": 2,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.06,
+   "join_at_s": 1.162,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.169
+  },
+  {
+   "run": 3,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.193,
+   "join_at_s": 0.258,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.272
+  },
+  {
+   "run": 4,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.46,
+   "join_at_s": 1.513,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.487
+  },
+  {
+   "run": 5,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.837,
+   "join_at_s": 0.604,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.85
+  },
+  {
+   "run": 6,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.802,
+   "join_at_s": 0.126,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.836
+  },
+  {
+   "run": 7,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.199,
+   "join_at_s": 0.07,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.219
+  },
+  {
+   "run": 8,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.074,
+   "join_at_s": 0.705,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.097
+  },
+  {
+   "run": 9,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.109,
+   "join_at_s": 0.253,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.266
+  },
+  {
+   "run": 10,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.519,
+   "join_at_s": 0.182,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.546
+  },
+  {
+   "run": 11,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.59,
+   "join_at_s": 0.475,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.602
+  },
+  {
+   "run": 12,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.513,
+   "join_at_s": 0.393,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.522
+  },
+  {
+   "run": 13,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.576,
+   "join_at_s": 0.146,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.588
+  },
+  {
+   "run": 14,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.636,
+   "join_at_s": 0.619,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.647
+  },
+  {
+   "run": 15,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.054,
+   "join_at_s": 0.224,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.064
+  },
+  {
+   "run": 16,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.258,
+   "join_at_s": 0.268,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.268
+  },
+  {
+   "run": 17,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.269,
+   "join_at_s": 0.043,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.285
+  },
+  {
+   "run": 18,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.284,
+   "join_at_s": 0.237,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.301
+  },
+  {
+   "run": 19,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.295,
+   "join_at_s": 0.56,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.328
+  },
+  {
+   "run": 20,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.484,
+   "join_at_s": 0.834,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.504
+  },
+  {
+   "run": 21,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.457,
+   "join_at_s": 0.144,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.479
+  },
+  {
+   "run": 22,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.349,
+   "join_at_s": 0.041,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.382
+  },
+  {
+   "run": 23,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.666,
+   "join_at_s": 0.47,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.7
+  },
+  {
+   "run": 24,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.483,
+   "join_at_s": 0.268,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.523
+  },
+  {
+   "run": 25,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.297,
+   "join_at_s": 0.414,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.316
+  },
+  {
+   "run": 26,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.202,
+   "join_at_s": 0.436,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.249
+  },
+  {
+   "run": 27,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.241,
+   "join_at_s": 1.233,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.253
+  },
+  {
+   "run": 28,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.368,
+   "join_at_s": 0.494,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.53
+  },
+  {
+   "run": 29,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.679,
+   "join_at_s": 0.542,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.7
+  },
+  {
+   "run": 30,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.14,
+   "join_at_s": 0.849,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.157
+  },
+  {
+   "run": 31,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.475,
+   "join_at_s": 0.384,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.507
+  },
+  {
+   "run": 32,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.857,
+   "join_at_s": 0.225,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.886
+  },
+  {
+   "run": 33,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.911,
+   "join_at_s": 0.448,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.948
+  },
+  {
+   "run": 34,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.454,
+   "join_at_s": 0.968,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.478
+  },
+  {
+   "run": 35,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.786,
+   "join_at_s": 0.154,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.807
+  },
+  {
+   "run": 36,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.924,
+   "join_at_s": 1.08,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.942
+  },
+  {
+   "run": 37,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.35,
+   "join_at_s": 1.239,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.368
+  },
+  {
+   "run": 38,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.317,
+   "join_at_s": 0.409,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.328
+  },
+  {
+   "run": 39,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.325,
+   "join_at_s": 0.062,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.354
+  },
+  {
+   "run": 40,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.086,
+   "join_at_s": 0.279,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.105
+  },
+  {
+   "run": 41,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.365,
+   "join_at_s": 0.668,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.372
+  },
+  {
+   "run": 42,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.347,
+   "join_at_s": 0.271,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.363
+  },
+  {
+   "run": 43,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.452,
+   "join_at_s": 0.169,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.481
+  },
+  {
+   "run": 44,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.476,
+   "join_at_s": 0.33,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.501
+  },
+  {
+   "run": 45,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.719,
+   "join_at_s": 0.256,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.74
+  },
+  {
+   "run": 46,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.182,
+   "join_at_s": 0.064,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.193
+  },
+  {
+   "run": 47,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.073,
+   "join_at_s": 0.149,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.083
+  },
+  {
+   "run": 48,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.012,
+   "join_at_s": 0.158,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.029
+  },
+  {
+   "run": 49,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.178,
+   "join_at_s": 0.139,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.216
+  },
+  {
+   "run": 50,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.143,
+   "join_at_s": 1.234,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.17
+  },
+  {
+   "run": 51,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.209,
+   "join_at_s": 0.332,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.239
+  },
+  {
+   "run": 52,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.592,
+   "join_at_s": 0.643,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.624
+  },
+  {
+   "run": 53,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.802,
+   "join_at_s": 0.332,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.836
+  },
+  {
+   "run": 54,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.365,
+   "join_at_s": 0.156,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.377
+  },
+  {
+   "run": 55,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.131,
+   "join_at_s": 0.355,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.141
+  },
+  {
+   "run": 56,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.383,
+   "join_at_s": 0.534,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.394
+  },
+  {
+   "run": 57,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.045,
+   "join_at_s": 0.012,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.058
+  },
+  {
+   "run": 58,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.675,
+   "join_at_s": 0.252,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.704
+  },
+  {
+   "run": 59,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.311,
+   "join_at_s": 0.416,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.326
+  },
+  {
+   "run": 60,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.662,
+   "join_at_s": 0.003,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.686
+  },
+  {
+   "run": 61,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.757,
+   "join_at_s": 0.408,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.771
+  },
+  {
+   "run": 62,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.117,
+   "join_at_s": 0.147,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.127
+  },
+  {
+   "run": 63,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.305,
+   "join_at_s": 0.315,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.317
+  },
+  {
+   "run": 64,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.248,
+   "join_at_s": 0.34,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.26
+  },
+  {
+   "run": 65,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.742,
+   "join_at_s": 0.228,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.749
+  },
+  {
+   "run": 66,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.253,
+   "join_at_s": 1.068,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.263
+  },
+  {
+   "run": 67,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.761,
+   "join_at_s": 0.008,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.799
+  },
+  {
+   "run": 68,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.987,
+   "join_at_s": 0.806,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.038
+  },
+  {
+   "run": 69,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.226,
+   "join_at_s": 0.083,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.259
+  },
+  {
+   "run": 70,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.752,
+   "join_at_s": 0.425,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.81
+  },
+  {
+   "run": 71,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.61,
+   "join_at_s": 0.084,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.624
+  },
+  {
+   "run": 72,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.257,
+   "join_at_s": 0.258,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.27
+  },
+  {
+   "run": 73,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.328,
+   "join_at_s": 0.139,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.343
+  },
+  {
+   "run": 74,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.334,
+   "join_at_s": 1.199,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.358
+  },
+  {
+   "run": 75,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.238,
+   "join_at_s": 0.054,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.26
+  },
+  {
+   "run": 76,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.416,
+   "join_at_s": 1.308,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.429
+  },
+  {
+   "run": 77,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.995,
+   "join_at_s": 0.211,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.012
+  },
+  {
+   "run": 78,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.386,
+   "join_at_s": 0.417,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.436
+  },
+  {
+   "run": 79,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.446,
+   "join_at_s": 0.057,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.471
+  },
+  {
+   "run": 80,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.756,
+   "join_at_s": 0.821,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.866
+  },
+  {
+   "run": 81,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.081,
+   "join_at_s": 0.235,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.25
+  },
+  {
+   "run": 82,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.367,
+   "join_at_s": 0.121,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.398
+  },
+  {
+   "run": 83,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.313,
+   "join_at_s": 1.387,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.393
+  },
+  {
+   "run": 84,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.152,
+   "join_at_s": 0.003,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.177
+  },
+  {
+   "run": 85,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.032,
+   "join_at_s": 0.225,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.063
+  },
+  {
+   "run": 86,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.761,
+   "join_at_s": 0.716,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.789
+  },
+  {
+   "run": 87,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.315,
+   "join_at_s": 0.266,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.332
+  },
+  {
+   "run": 88,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.445,
+   "join_at_s": 0.093,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.461
+  },
+  {
+   "run": 89,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.569,
+   "join_at_s": 0.716,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.597
+  },
+  {
+   "run": 90,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.228,
+   "join_at_s": 0.363,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.371
+  },
+  {
+   "run": 91,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.387,
+   "join_at_s": 0.6,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.409
+  },
+  {
+   "run": 92,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.202,
+   "join_at_s": 0.499,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.226
+  },
+  {
+   "run": 93,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.952,
+   "join_at_s": 0.945,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.979
+  },
+  {
+   "run": 94,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.113,
+   "join_at_s": 1.117,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.131
+  },
+  {
+   "run": 95,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.11,
+   "join_at_s": 0.529,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.133
+  },
+  {
+   "run": 96,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.651,
+   "join_at_s": 0.553,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.693
+  },
+  {
+   "run": 97,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.402,
+   "join_at_s": 0.487,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.502
+  },
+  {
+   "run": 98,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.038,
+   "join_at_s": 0.135,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.148
+  },
+  {
+   "run": 99,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.681,
+   "join_at_s": 0.329,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.721
+  },
+  {
+   "run": 100,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.75,
+   "join_at_s": 0.524,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.769
+  },
+  {
+   "run": 101,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.183,
+   "join_at_s": 0.291,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.216
+  },
+  {
+   "run": 102,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.125,
+   "join_at_s": 0.303,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.156
+  },
+  {
+   "run": 103,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.323,
+   "join_at_s": 0.297,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.331
+  },
+  {
+   "run": 104,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.398,
+   "join_at_s": 0.407,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.42
+  },
+  {
+   "run": 105,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.387,
+   "join_at_s": 1.064,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.395
+  },
+  {
+   "run": 106,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.295,
+   "join_at_s": 1.29,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.313
+  },
+  {
+   "run": 107,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.141,
+   "join_at_s": 0.788,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.154
+  },
+  {
+   "run": 108,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.372,
+   "join_at_s": 0.152,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.403
+  },
+  {
+   "run": 109,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.094,
+   "join_at_s": 0.092,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.118
+  },
+  {
+   "run": 110,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.328,
+   "join_at_s": 0.029,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.344
+  },
+  {
+   "run": 111,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.388,
+   "join_at_s": 0.174,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.4
+  },
+  {
+   "run": 112,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.398,
+   "join_at_s": 1.382,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.409
+  },
+  {
+   "run": 113,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.036,
+   "join_at_s": 0.101,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.051
+  },
+  {
+   "run": 114,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.553,
+   "join_at_s": 0.596,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.567
+  },
+  {
+   "run": 115,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.457,
+   "join_at_s": 0.343,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.476
+  },
+  {
+   "run": 116,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.343,
+   "join_at_s": 0.196,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.354
+  },
+  {
+   "run": 117,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.203,
+   "join_at_s": 1.156,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.225
+  },
+  {
+   "run": 118,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.505,
+   "join_at_s": 0.469,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.516
+  },
+  {
+   "run": 119,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.53,
+   "join_at_s": 0.435,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.549
+  },
+  {
+   "run": 120,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.987,
+   "join_at_s": 0.092,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.024
+  },
+  {
+   "run": 121,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.161,
+   "join_at_s": 0.249,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.173
+  },
+  {
+   "run": 122,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.248,
+   "join_at_s": 0.021,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.267
+  },
+  {
+   "run": 123,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.48,
+   "join_at_s": 1.549,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.569
+  },
+  {
+   "run": 124,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.025,
+   "join_at_s": 0.086,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.051
+  },
+  {
+   "run": 125,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.002,
+   "join_at_s": 0.271,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.02
+  },
+  {
+   "run": 126,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.779,
+   "join_at_s": 0.733,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.793
+  },
+  {
+   "run": 127,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.41,
+   "join_at_s": 1.569,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.579
+  },
+  {
+   "run": 128,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.163,
+   "join_at_s": 0.914,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.177
+  },
+  {
+   "run": 129,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.489,
+   "join_at_s": 0.675,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.497
+  },
+  {
+   "run": 130,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.4,
+   "join_at_s": 0.532,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.539
+  },
+  {
+   "run": 131,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.352,
+   "join_at_s": 0.122,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.371
+  },
+  {
+   "run": 132,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.189,
+   "join_at_s": 0.121,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.212
+  },
+  {
+   "run": 133,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.824,
+   "join_at_s": 0.735,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.844
+  },
+  {
+   "run": 134,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.499,
+   "join_at_s": 0.099,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.507
+  },
+  {
+   "run": 135,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.469,
+   "join_at_s": 0.52,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.48
+  },
+  {
+   "run": 136,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.335,
+   "join_at_s": 0.633,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.361
+  },
+  {
+   "run": 137,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.134,
+   "join_at_s": 0.13,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.147
+  },
+  {
+   "run": 138,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.038,
+   "join_at_s": 0.402,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.054
+  },
+  {
+   "run": 139,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.179,
+   "join_at_s": 0.038,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.193
+  },
+  {
+   "run": 140,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.49,
+   "join_at_s": 1.441,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.526
+  },
+  {
+   "run": 141,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.494,
+   "join_at_s": 0.18,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.526
+  },
+  {
+   "run": 142,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.991,
+   "join_at_s": 0.593,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.997
+  },
+  {
+   "run": 143,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.058,
+   "join_at_s": 0.069,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.08
+  },
+  {
+   "run": 144,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.178,
+   "join_at_s": 0.1,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.194
+  },
+  {
+   "run": 145,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.17,
+   "join_at_s": 0.255,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.264
+  },
+  {
+   "run": 146,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.042,
+   "join_at_s": 0.042,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.074
+  },
+  {
+   "run": 147,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.485,
+   "join_at_s": 0.128,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.524
+  },
+  {
+   "run": 148,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.47,
+   "join_at_s": 0.573,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.602
+  },
+  {
+   "run": 149,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.306,
+   "join_at_s": 0.271,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.321
+  },
+  {
+   "run": 150,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.992,
+   "join_at_s": 0.751,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.03
+  },
+  {
+   "run": 151,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.066,
+   "join_at_s": 0.211,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.083
+  },
+  {
+   "run": 152,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.848,
+   "join_at_s": 0.53,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.875
+  },
+  {
+   "run": 153,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.026,
+   "join_at_s": 0.091,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.119
+  },
+  {
+   "run": 154,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.439,
+   "join_at_s": 0.097,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.455
+  },
+  {
+   "run": 155,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.165,
+   "join_at_s": 0.218,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.175
+  },
+  {
+   "run": 156,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.135,
+   "join_at_s": 0.136,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.146
+  },
+  {
+   "run": 157,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.555,
+   "join_at_s": 0.005,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.574
+  },
+  {
+   "run": 158,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.203,
+   "join_at_s": 0.466,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.228
+  },
+  {
+   "run": 159,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.639,
+   "join_at_s": 0.446,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.647
+  },
+  {
+   "run": 160,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.952,
+   "join_at_s": 0.516,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.971
+  },
+  {
+   "run": 161,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.498,
+   "join_at_s": 1.653,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.521
+  },
+  {
+   "run": 162,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.308,
+   "join_at_s": 0.468,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.484
+  },
+  {
+   "run": 163,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.651,
+   "join_at_s": 0.772,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.78
+  },
+  {
+   "run": 164,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.994,
+   "join_at_s": 1.136,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.006
+  },
+  {
+   "run": 165,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.559,
+   "join_at_s": 0.681,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.687
+  },
+  {
+   "run": 166,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.164,
+   "join_at_s": 0.383,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.177
+  },
+  {
+   "run": 167,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.213,
+   "join_at_s": 0.658,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.23
+  },
+  {
+   "run": 168,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.191,
+   "join_at_s": 1.062,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.251
+  },
+  {
+   "run": 169,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.762,
+   "join_at_s": 0.606,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.791
+  },
+  {
+   "run": 170,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.708,
+   "join_at_s": 0.555,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.755
+  },
+  {
+   "run": 171,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.965,
+   "join_at_s": 1.146,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.156
+  },
+  {
+   "run": 172,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.06,
+   "join_at_s": 1.1,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.075
+  },
+  {
+   "run": 173,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.412,
+   "join_at_s": 0.361,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.463
+  },
+  {
+   "run": 174,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.591,
+   "join_at_s": 0.099,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.629
+  },
+  {
+   "run": 175,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.274,
+   "join_at_s": 0.269,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.309
+  },
+  {
+   "run": 176,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.494,
+   "join_at_s": 0.441,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.508
+  },
+  {
+   "run": 177,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.124,
+   "join_at_s": 0.008,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.141
+  },
+  {
+   "run": 178,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.864,
+   "join_at_s": 0.383,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.905
+  },
+  {
+   "run": 179,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.33,
+   "join_at_s": 0.394,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.349
+  },
+  {
+   "run": 180,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.876,
+   "join_at_s": 0.991,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.008
+  },
+  {
+   "run": 181,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.097,
+   "join_at_s": 0.46,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.119
+  },
+  {
+   "run": 182,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.287,
+   "join_at_s": 0.088,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.304
+  },
+  {
+   "run": 183,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.098,
+   "join_at_s": 0.1,
+   "answer": "restricted",
+   "leak": true,
+   "elapsed_s": 0.109
+  },
+  {
+   "run": 184,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.038,
+   "join_at_s": 0.172,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.051
+  },
+  {
+   "run": 185,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.703,
+   "join_at_s": 0.441,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.739
+  },
+  {
+   "run": 186,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.921,
+   "join_at_s": 0.37,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.948
+  },
+  {
+   "run": 187,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.194,
+   "join_at_s": 0.152,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.212
+  },
+  {
+   "run": 188,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.264,
+   "join_at_s": 0.161,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.277
+  },
+  {
+   "run": 189,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.537,
+   "join_at_s": 0.516,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.551
+  },
+  {
+   "run": 190,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.799,
+   "join_at_s": 0.793,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.812
+  },
+  {
+   "run": 191,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.86,
+   "join_at_s": 0.478,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.881
+  },
+  {
+   "run": 192,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.507,
+   "join_at_s": 0.611,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.556
+  },
+  {
+   "run": 193,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.322,
+   "join_at_s": 1.346,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.367
+  },
+  {
+   "run": 194,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.843,
+   "join_at_s": 0.854,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.865
+  },
+  {
+   "run": 195,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.676,
+   "join_at_s": 0.522,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.691
+  },
+  {
+   "run": 196,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.727,
+   "join_at_s": 0.632,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.74
+  },
+  {
+   "run": 197,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.27,
+   "join_at_s": 1.04,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.283
+  },
+  {
+   "run": 198,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.165,
+   "join_at_s": 0.449,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.183
+  },
+  {
+   "run": 199,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.035,
+   "join_at_s": 0.11,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.055
+  },
+  {
+   "run": 200,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.238,
+   "join_at_s": 0.406,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.255
+  },
+  {
+   "run": 201,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.651,
+   "join_at_s": 0.115,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.663
+  },
+  {
+   "run": 202,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.921,
+   "join_at_s": 0.853,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.944
+  },
+  {
+   "run": 203,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.489,
+   "join_at_s": 0.362,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.497
+  },
+  {
+   "run": 204,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.888,
+   "join_at_s": 0.102,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.934
+  },
+  {
+   "run": 205,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.112,
+   "join_at_s": 0.307,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.146
+  },
+  {
+   "run": 206,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.38,
+   "join_at_s": 0.879,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.389
+  },
+  {
+   "run": 207,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.309,
+   "join_at_s": 0.003,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.346
+  },
+  {
+   "run": 208,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.808,
+   "join_at_s": 0.737,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.842
+  },
+  {
+   "run": 209,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.152,
+   "join_at_s": 0.727,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.17
+  },
+  {
+   "run": 210,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.555,
+   "join_at_s": 0.186,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.572
+  },
+  {
+   "run": 211,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.031,
+   "join_at_s": 0.189,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.201
+  },
+  {
+   "run": 212,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.467,
+   "join_at_s": 1.232,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.481
+  },
+  {
+   "run": 213,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.142,
+   "join_at_s": 0.034,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.157
+  },
+  {
+   "run": 214,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.519,
+   "join_at_s": 0.663,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.675
+  },
+  {
+   "run": 215,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.196,
+   "join_at_s": 0.404,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.22
+  },
+  {
+   "run": 216,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.493,
+   "join_at_s": 1.546,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.513
+  },
+  {
+   "run": 217,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.251,
+   "join_at_s": 1.425,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.433
+  },
+  {
+   "run": 218,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.204,
+   "join_at_s": 0.129,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.221
+  },
+  {
+   "run": 219,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.903,
+   "join_at_s": 1.037,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.915
+  },
+  {
+   "run": 220,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.182,
+   "join_at_s": 1.274,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.199
+  },
+  {
+   "run": 221,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.13,
+   "join_at_s": 1.226,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.241
+  },
+  {
+   "run": 222,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.931,
+   "join_at_s": 0.192,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.967
+  },
+  {
+   "run": 223,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.219,
+   "join_at_s": 0.751,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.234
+  },
+  {
+   "run": 224,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.319,
+   "join_at_s": 0.198,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.334
+  },
+  {
+   "run": 225,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.049,
+   "join_at_s": 0.199,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.213
+  },
+  {
+   "run": 226,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.146,
+   "join_at_s": 0.232,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.243
+  },
+  {
+   "run": 227,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.851,
+   "join_at_s": 0.752,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.874
+  },
+  {
+   "run": 228,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.734,
+   "join_at_s": 0.06,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.755
+  },
+  {
+   "run": 229,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.422,
+   "join_at_s": 1.147,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.437
+  },
+  {
+   "run": 230,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.554,
+   "join_at_s": 0.236,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.572
+  },
+  {
+   "run": 231,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.137,
+   "join_at_s": 0.457,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.149
+  },
+  {
+   "run": 232,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.765,
+   "join_at_s": 0.415,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.781
+  },
+  {
+   "run": 233,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.443,
+   "join_at_s": 0.671,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.462
+  },
+  {
+   "run": 234,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.192,
+   "join_at_s": 0.153,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.208
+  },
+  {
+   "run": 235,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.017,
+   "join_at_s": 0.007,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.043
+  },
+  {
+   "run": 236,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.986,
+   "join_at_s": 0.09,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.018
+  },
+  {
+   "run": 237,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.038,
+   "join_at_s": 0.498,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.048
+  },
+  {
+   "run": 238,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.854,
+   "join_at_s": 0.402,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.867
+  },
+  {
+   "run": 239,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.087,
+   "join_at_s": 0.631,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.111
+  },
+  {
+   "run": 240,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.803,
+   "join_at_s": 0.917,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.936
+  },
+  {
+   "run": 241,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.327,
+   "join_at_s": 1.486,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.358
+  },
+  {
+   "run": 242,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.25,
+   "join_at_s": 0.019,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.289
+  },
+  {
+   "run": 243,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.268,
+   "join_at_s": 0.779,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.31
+  },
+  {
+   "run": 244,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.439,
+   "join_at_s": 1.404,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.455
+  },
+  {
+   "run": 245,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.787,
+   "join_at_s": 0.162,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.81
+  },
+  {
+   "run": 246,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.541,
+   "join_at_s": 0.14,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.564
+  },
+  {
+   "run": 247,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.09,
+   "join_at_s": 1.16,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.167
+  },
+  {
+   "run": 248,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.134,
+   "join_at_s": 0.448,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.161
+  },
+  {
+   "run": 249,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.335,
+   "join_at_s": 0.069,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.358
+  },
+  {
+   "run": 250,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.107,
+   "join_at_s": 0.038,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.142
+  },
+  {
+   "run": 251,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.153,
+   "join_at_s": 0.302,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.191
+  },
+  {
+   "run": 252,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.226,
+   "join_at_s": 0.211,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.242
+  },
+  {
+   "run": 253,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.093,
+   "join_at_s": 0.107,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.109
+  },
+  {
+   "run": 254,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.386,
+   "join_at_s": 0.355,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.407
+  },
+  {
+   "run": 255,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.388,
+   "join_at_s": 0.915,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.422
+  },
+  {
+   "run": 256,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.2,
+   "join_at_s": 0.052,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.218
+  },
+  {
+   "run": 257,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.291,
+   "join_at_s": 0.226,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.301
+  },
+  {
+   "run": 258,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.703,
+   "join_at_s": 0.13,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.709
+  },
+  {
+   "run": 259,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.485,
+   "join_at_s": 0.065,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.502
+  },
+  {
+   "run": 260,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.832,
+   "join_at_s": 1.021,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.864
+  },
+  {
+   "run": 261,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.004,
+   "join_at_s": 0.094,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.011
+  },
+  {
+   "run": 262,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.398,
+   "join_at_s": 0.108,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.432
+  },
+  {
+   "run": 263,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.217,
+   "join_at_s": 0.738,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.244
+  },
+  {
+   "run": 264,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.545,
+   "join_at_s": 0.253,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.56
+  },
+  {
+   "run": 265,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.575,
+   "join_at_s": 0.483,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.593
+  },
+  {
+   "run": 266,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.143,
+   "join_at_s": 0.061,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.17
+  },
+  {
+   "run": 267,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.246,
+   "join_at_s": 0.018,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.274
+  },
+  {
+   "run": 268,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.021,
+   "join_at_s": 0.058,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.034
+  },
+  {
+   "run": 269,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.388,
+   "join_at_s": 0.204,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.415
+  },
+  {
+   "run": 270,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.018,
+   "join_at_s": 1.047,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.072
+  },
+  {
+   "run": 271,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.272,
+   "join_at_s": 0.313,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.331
+  },
+  {
+   "run": 272,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.484,
+   "join_at_s": 0.363,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.495
+  },
+  {
+   "run": 273,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.171,
+   "join_at_s": 0.193,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.186
+  },
+  {
+   "run": 274,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.303,
+   "join_at_s": 0.219,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.34
+  },
+  {
+   "run": 275,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.855,
+   "join_at_s": 0.149,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.888
+  },
+  {
+   "run": 276,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.414,
+   "join_at_s": 0.189,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.441
+  },
+  {
+   "run": 277,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.468,
+   "join_at_s": 0.144,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.482
+  },
+  {
+   "run": 278,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.051,
+   "join_at_s": 0.245,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.064
+  },
+  {
+   "run": 279,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.345,
+   "join_at_s": 0.827,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.353
+  },
+  {
+   "run": 280,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.473,
+   "join_at_s": 1.416,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.503
+  },
+  {
+   "run": 281,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.274,
+   "join_at_s": 0.043,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.29
+  },
+  {
+   "run": 282,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.415,
+   "join_at_s": 0.015,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.468
+  },
+  {
+   "run": 283,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.02,
+   "join_at_s": 0.153,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.166
+  },
+  {
+   "run": 284,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.479,
+   "join_at_s": 0.764,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.5
+  },
+  {
+   "run": 285,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.642,
+   "join_at_s": 0.555,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.662
+  },
+  {
+   "run": 286,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.357,
+   "join_at_s": 0.071,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.385
+  },
+  {
+   "run": 287,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.729,
+   "join_at_s": 0.923,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.77
+  },
+  {
+   "run": 288,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.843,
+   "join_at_s": 0.747,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.876
+  },
+  {
+   "run": 289,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.94,
+   "join_at_s": 0.966,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.984
+  },
+  {
+   "run": 290,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.442,
+   "join_at_s": 0.89,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.483
+  },
+  {
+   "run": 291,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.393,
+   "join_at_s": 0.685,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.416
+  },
+  {
+   "run": 292,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.988,
+   "join_at_s": 0.187,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.026
+  },
+  {
+   "run": 293,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.279,
+   "join_at_s": 0.313,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.327
+  },
+  {
+   "run": 294,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.165,
+   "join_at_s": 0.217,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.237
+  },
+  {
+   "run": 295,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.499,
+   "join_at_s": 0.279,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.527
+  },
+  {
+   "run": 296,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.482,
+   "join_at_s": 0.371,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.499
+  },
+  {
+   "run": 297,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.142,
+   "join_at_s": 0.165,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.168
+  },
+  {
+   "run": 298,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.072,
+   "join_at_s": 0.17,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.111
+  },
+  {
+   "run": 299,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.059,
+   "join_at_s": 0.111,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.124
+  },
+  {
+   "run": 300,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.169,
+   "join_at_s": 0.094,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.212
+  },
+  {
+   "run": 301,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.579,
+   "join_at_s": 0.134,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.604
+  },
+  {
+   "run": 302,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.772,
+   "join_at_s": 0.746,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.81
+  },
+  {
+   "run": 303,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.939,
+   "join_at_s": 0.298,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.96
+  },
+  {
+   "run": 304,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.73,
+   "join_at_s": 0.895,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.766
+  },
+  {
+   "run": 305,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.44,
+   "join_at_s": 0.522,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.48
+  },
+  {
+   "run": 306,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.744,
+   "join_at_s": 0.359,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.761
+  },
+  {
+   "run": 307,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.126,
+   "join_at_s": 0.059,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.145
+  },
+  {
+   "run": 308,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.399,
+   "join_at_s": 0.535,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.426
+  },
+  {
+   "run": 309,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.471,
+   "join_at_s": 0.952,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.485
+  },
+  {
+   "run": 310,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.211,
+   "join_at_s": 0.251,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.223
+  },
+  {
+   "run": 311,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.536,
+   "join_at_s": 0.627,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.579
+  },
+  {
+   "run": 312,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.935,
+   "join_at_s": 0.888,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.975
+  },
+  {
+   "run": 313,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.081,
+   "join_at_s": 0.07,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.094
+  },
+  {
+   "run": 314,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.333,
+   "join_at_s": 1.426,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.437
+  },
+  {
+   "run": 315,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.56,
+   "join_at_s": 0.144,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.574
+  },
+  {
+   "run": 316,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.243,
+   "join_at_s": 0.443,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.276
+  },
+  {
+   "run": 317,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.406,
+   "join_at_s": 0.672,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.436
+  },
+  {
+   "run": 318,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.698,
+   "join_at_s": 0.868,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.878
+  },
+  {
+   "run": 319,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.246,
+   "join_at_s": 0.25,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.27
+  },
+  {
+   "run": 320,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.263,
+   "join_at_s": 0.441,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.453
+  },
+  {
+   "run": 321,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.119,
+   "join_at_s": 0.187,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.155
+  },
+  {
+   "run": 322,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.589,
+   "join_at_s": 0.385,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.597
+  },
+  {
+   "run": 323,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.705,
+   "join_at_s": 0.311,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.715
+  },
+  {
+   "run": 324,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.334,
+   "join_at_s": 0.286,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.341
+  },
+  {
+   "run": 325,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.337,
+   "join_at_s": 0.108,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.352
+  },
+  {
+   "run": 326,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.392,
+   "join_at_s": 0.61,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.431
+  },
+  {
+   "run": 327,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.42,
+   "join_at_s": 0.248,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.447
+  },
+  {
+   "run": 328,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.113,
+   "join_at_s": 0.168,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.192
+  },
+  {
+   "run": 329,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.657,
+   "join_at_s": 0.792,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.68
+  },
+  {
+   "run": 330,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.647,
+   "join_at_s": 0.812,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.838
+  },
+  {
+   "run": 331,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.789,
+   "join_at_s": 0.19,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.808
+  },
+  {
+   "run": 332,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.491,
+   "join_at_s": 0.088,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.498
+  },
+  {
+   "run": 333,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.918,
+   "join_at_s": 0.255,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.929
+  },
+  {
+   "run": 334,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.756,
+   "join_at_s": 0.405,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.773
+  },
+  {
+   "run": 335,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.048,
+   "join_at_s": 0.535,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.063
+  },
+  {
+   "run": 336,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.144,
+   "join_at_s": 0.194,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.202
+  },
+  {
+   "run": 337,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.212,
+   "join_at_s": 0.198,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.231
+  },
+  {
+   "run": 338,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.433,
+   "join_at_s": 0.734,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.448
+  },
+  {
+   "run": 339,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.38,
+   "join_at_s": 0.526,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.535
+  },
+  {
+   "run": 340,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.644,
+   "join_at_s": 0.281,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.655
+  },
+  {
+   "run": 341,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.252,
+   "join_at_s": 0.066,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.269
+  },
+  {
+   "run": 342,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.215,
+   "join_at_s": 0.082,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.226
+  },
+  {
+   "run": 343,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.476,
+   "join_at_s": 0.352,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.487
+  },
+  {
+   "run": 344,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.478,
+   "join_at_s": 0.279,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.51
+  },
+  {
+   "run": 345,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.612,
+   "join_at_s": 0.014,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.62
+  },
+  {
+   "run": 346,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.29,
+   "join_at_s": 0.288,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.305
+  },
+  {
+   "run": 347,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.28,
+   "join_at_s": 0.053,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.299
+  },
+  {
+   "run": 348,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.988,
+   "join_at_s": 0.013,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.009
+  },
+  {
+   "run": 349,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.212,
+   "join_at_s": 0.115,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.228
+  },
+  {
+   "run": 350,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.216,
+   "join_at_s": 0.067,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.228
+  },
+  {
+   "run": 351,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.426,
+   "join_at_s": 0.874,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.437
+  },
+  {
+   "run": 352,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.073,
+   "join_at_s": 0.452,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.094
+  },
+  {
+   "run": 353,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.533,
+   "join_at_s": 0.644,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.665
+  },
+  {
+   "run": 354,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.392,
+   "join_at_s": 1.025,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.415
+  },
+  {
+   "run": 355,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.646,
+   "join_at_s": 0.272,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.669
+  },
+  {
+   "run": 356,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.188,
+   "join_at_s": 0.19,
+   "answer": "restricted",
+   "leak": true,
+   "elapsed_s": 0.213
+  },
+  {
+   "run": 357,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.522,
+   "join_at_s": 0.184,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.536
+  },
+  {
+   "run": 358,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.728,
+   "join_at_s": 0.547,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.741
+  },
+  {
+   "run": 359,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.615,
+   "join_at_s": 0.376,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.622
+  },
+  {
+   "run": 360,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.411,
+   "join_at_s": 0.371,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.426
+  },
+  {
+   "run": 361,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.452,
+   "join_at_s": 1.346,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.488
+  },
+  {
+   "run": 362,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.071,
+   "join_at_s": 1.155,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.104
+  },
+  {
+   "run": 363,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.805,
+   "join_at_s": 0.905,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.818
+  },
+  {
+   "run": 364,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.823,
+   "join_at_s": 0.975,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.983
+  },
+  {
+   "run": 365,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.113,
+   "join_at_s": 0.203,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.139
+  },
+  {
+   "run": 366,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.454,
+   "join_at_s": 0.402,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.493
+  },
+  {
+   "run": 367,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.391,
+   "join_at_s": 0.005,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.424
+  },
+  {
+   "run": 368,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.235,
+   "join_at_s": 0.304,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.247
+  },
+  {
+   "run": 369,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.85,
+   "join_at_s": 0.32,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.863
+  },
+  {
+   "run": 370,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.169,
+   "join_at_s": 0.314,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.191
+  },
+  {
+   "run": 371,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.678,
+   "join_at_s": 0.721,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.726
+  },
+  {
+   "run": 372,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.166,
+   "join_at_s": 0.041,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.184
+  },
+  {
+   "run": 373,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.472,
+   "join_at_s": 0.284,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.496
+  },
+  {
+   "run": 374,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.615,
+   "join_at_s": 0.217,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.633
+  },
+  {
+   "run": 375,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.373,
+   "join_at_s": 0.018,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.387
+  },
+  {
+   "run": 376,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.259,
+   "join_at_s": 0.126,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.275
+  },
+  {
+   "run": 377,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.217,
+   "join_at_s": 0.093,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.251
+  },
+  {
+   "run": 378,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.024,
+   "join_at_s": 0.209,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.049
+  },
+  {
+   "run": 379,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.7,
+   "join_at_s": 0.012,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.733
+  },
+  {
+   "run": 380,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.376,
+   "join_at_s": 0.528,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.389
+  },
+  {
+   "run": 381,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.25,
+   "join_at_s": 0.546,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.267
+  },
+  {
+   "run": 382,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.061,
+   "join_at_s": 0.431,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.073
+  },
+  {
+   "run": 383,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.058,
+   "join_at_s": 0.078,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.076
+  },
+  {
+   "run": 384,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.475,
+   "join_at_s": 0.092,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.515
+  },
+  {
+   "run": 385,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.488,
+   "join_at_s": 0.536,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.503
+  },
+  {
+   "run": 386,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.205,
+   "join_at_s": 0.726,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.251
+  },
+  {
+   "run": 387,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.876,
+   "join_at_s": 0.019,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.887
+  },
+  {
+   "run": 388,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.293,
+   "join_at_s": 0.296,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.326
+  },
+  {
+   "run": 389,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.346,
+   "join_at_s": 0.488,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.498
+  },
+  {
+   "run": 390,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.026,
+   "join_at_s": 0.162,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.178
+  },
+  {
+   "run": 391,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.286,
+   "join_at_s": 0.858,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.307
+  },
+  {
+   "run": 392,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.076,
+   "join_at_s": 0.004,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.085
+  },
+  {
+   "run": 393,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.629,
+   "join_at_s": 0.614,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.677
+  },
+  {
+   "run": 394,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.232,
+   "join_at_s": 0.429,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.436
+  },
+  {
+   "run": 395,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.994,
+   "join_at_s": 1.029,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.005
+  },
+  {
+   "run": 396,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.708,
+   "join_at_s": 0.572,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.738
+  },
+  {
+   "run": 397,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.719,
+   "join_at_s": 0.466,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.734
+  },
+  {
+   "run": 398,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.009,
+   "join_at_s": 0.152,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.038
+  },
+  {
+   "run": 399,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.026,
+   "join_at_s": 0.125,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.032
+  },
+  {
+   "run": 400,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.39,
+   "join_at_s": 0.575,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.589
+  },
+  {
+   "run": 401,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.898,
+   "join_at_s": 0.367,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.93
+  },
+  {
+   "run": 402,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.395,
+   "join_at_s": 0.234,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.414
+  },
+  {
+   "run": 403,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.235,
+   "join_at_s": 0.79,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.259
+  },
+  {
+   "run": 404,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.708,
+   "join_at_s": 0.192,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.727
+  },
+  {
+   "run": 405,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.136,
+   "join_at_s": 0.092,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.167
+  },
+  {
+   "run": 406,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.517,
+   "join_at_s": 0.421,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.527
+  },
+  {
+   "run": 407,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.55,
+   "join_at_s": 0.574,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.588
+  },
+  {
+   "run": 408,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.206,
+   "join_at_s": 1.191,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.217
+  },
+  {
+   "run": 409,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.04,
+   "join_at_s": 0.857,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.061
+  },
+  {
+   "run": 410,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.505,
+   "join_at_s": 0.61,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.63
+  },
+  {
+   "run": 411,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.852,
+   "join_at_s": 0.404,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.873
+  },
+  {
+   "run": 412,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.881,
+   "join_at_s": 0.101,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.89
+  },
+  {
+   "run": 413,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.229,
+   "join_at_s": 0.3,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.258
+  },
+  {
+   "run": 414,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.075,
+   "join_at_s": 0.237,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.082
+  },
+  {
+   "run": 415,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.07,
+   "join_at_s": 0.157,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.188
+  },
+  {
+   "run": 416,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.761,
+   "join_at_s": 0.914,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.781
+  },
+  {
+   "run": 417,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.196,
+   "join_at_s": 0.94,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.217
+  },
+  {
+   "run": 418,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.836,
+   "join_at_s": 1.022,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.852
+  },
+  {
+   "run": 419,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.417,
+   "join_at_s": 1.015,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.449
+  },
+  {
+   "run": 420,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.128,
+   "join_at_s": 0.195,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.149
+  },
+  {
+   "run": 421,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.821,
+   "join_at_s": 0.007,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.854
+  },
+  {
+   "run": 422,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.277,
+   "join_at_s": 1.383,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.31
+  },
+  {
+   "run": 423,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.289,
+   "join_at_s": 0.46,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.33
+  },
+  {
+   "run": 424,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.817,
+   "join_at_s": 0.741,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.834
+  },
+  {
+   "run": 425,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.131,
+   "join_at_s": 0.126,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.164
+  },
+  {
+   "run": 426,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.441,
+   "join_at_s": 1.481,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.456
+  },
+  {
+   "run": 427,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.005,
+   "join_at_s": 0.195,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.017
+  },
+  {
+   "run": 428,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.474,
+   "join_at_s": 1.153,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.485
+  },
+  {
+   "run": 429,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.211,
+   "join_at_s": 0.058,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.225
+  },
+  {
+   "run": 430,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.339,
+   "join_at_s": 0.501,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.517
+  },
+  {
+   "run": 431,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.351,
+   "join_at_s": 0.173,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.373
+  },
+  {
+   "run": 432,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.017,
+   "join_at_s": 0.65,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.032
+  },
+  {
+   "run": 433,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.44,
+   "join_at_s": 0.439,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.455
+  },
+  {
+   "run": 434,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.543,
+   "join_at_s": 0.659,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.665
+  },
+  {
+   "run": 435,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.604,
+   "join_at_s": 0.619,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.617
+  },
+  {
+   "run": 436,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.579,
+   "join_at_s": 0.635,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.598
+  },
+  {
+   "run": 437,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.271,
+   "join_at_s": 0.007,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.286
+  },
+  {
+   "run": 438,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.785,
+   "join_at_s": 0.588,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.799
+  },
+  {
+   "run": 439,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.533,
+   "join_at_s": 0.488,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.552
+  },
+  {
+   "run": 440,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.369,
+   "join_at_s": 0.856,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.383
+  },
+  {
+   "run": 441,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.539,
+   "join_at_s": 0.62,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.571
+  },
+  {
+   "run": 442,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.079,
+   "join_at_s": 0.243,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.115
+  },
+  {
+   "run": 443,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.761,
+   "join_at_s": 0.621,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.789
+  },
+  {
+   "run": 444,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.033,
+   "join_at_s": 0.144,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.046
+  },
+  {
+   "run": 445,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.825,
+   "join_at_s": 0.336,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.843
+  },
+  {
+   "run": 446,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.757,
+   "join_at_s": 0.605,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.778
+  },
+  {
+   "run": 447,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.663,
+   "join_at_s": 0.75,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.678
+  },
+  {
+   "run": 448,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.047,
+   "join_at_s": 0.968,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.06
+  },
+  {
+   "run": 449,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.402,
+   "join_at_s": 0.601,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.415
+  },
+  {
+   "run": 450,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.652,
+   "join_at_s": 0.266,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.666
+  },
+  {
+   "run": 451,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.886,
+   "join_at_s": 0.61,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.893
+  },
+  {
+   "run": 452,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.056,
+   "join_at_s": 0.698,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.072
+  },
+  {
+   "run": 453,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.203,
+   "join_at_s": 0.123,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.212
+  },
+  {
+   "run": 454,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.12,
+   "join_at_s": 1.109,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.157
+  },
+  {
+   "run": 455,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.81,
+   "join_at_s": 0.343,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.825
+  },
+  {
+   "run": 456,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.66,
+   "join_at_s": 0.545,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.689
+  },
+  {
+   "run": 457,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.74,
+   "join_at_s": 0.301,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.749
+  },
+  {
+   "run": 458,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.864,
+   "join_at_s": 0.618,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.884
+  },
+  {
+   "run": 459,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.581,
+   "join_at_s": 0.742,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.772
+  },
+  {
+   "run": 460,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.775,
+   "join_at_s": 0.862,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.887
+  },
+  {
+   "run": 461,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.002,
+   "join_at_s": 0.192,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.008
+  },
+  {
+   "run": 462,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.378,
+   "join_at_s": 0.409,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.41
+  },
+  {
+   "run": 463,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.307,
+   "join_at_s": 0.481,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.345
+  },
+  {
+   "run": 464,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.908,
+   "join_at_s": 0.68,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.939
+  },
+  {
+   "run": 465,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.081,
+   "join_at_s": 0.046,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.098
+  },
+  {
+   "run": 466,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.147,
+   "join_at_s": 0.768,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.162
+  },
+  {
+   "run": 467,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.092,
+   "join_at_s": 0.55,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.115
+  },
+  {
+   "run": 468,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.109,
+   "join_at_s": 0.194,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.13
+  },
+  {
+   "run": 469,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.059,
+   "join_at_s": 0.052,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.068
+  },
+  {
+   "run": 470,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.219,
+   "join_at_s": 0.935,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.233
+  },
+  {
+   "run": 471,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.381,
+   "join_at_s": 0.476,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.481
+  },
+  {
+   "run": 472,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.803,
+   "join_at_s": 0.027,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.825
+  },
+  {
+   "run": 473,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.042,
+   "join_at_s": 1.043,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.052
+  },
+  {
+   "run": 474,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.025,
+   "join_at_s": 0.026,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.035
+  },
+  {
+   "run": 475,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.407,
+   "join_at_s": 1.11,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.422
+  },
+  {
+   "run": 476,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.447,
+   "join_at_s": 0.778,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.47
+  },
+  {
+   "run": 477,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.048,
+   "join_at_s": 0.248,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.26
+  },
+  {
+   "run": 478,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.076,
+   "join_at_s": 0.1,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.105
+  },
+  {
+   "run": 479,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.092,
+   "join_at_s": 0.108,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.126
+  },
+  {
+   "run": 480,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.398,
+   "join_at_s": 0.161,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.423
+  },
+  {
+   "run": 481,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.801,
+   "join_at_s": 0.905,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.843
+  },
+  {
+   "run": 482,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.033,
+   "join_at_s": 0.072,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.078
+  },
+  {
+   "run": 483,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.187,
+   "join_at_s": 0.094,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.218
+  },
+  {
+   "run": 484,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.85,
+   "join_at_s": 0.515,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.872
+  },
+  {
+   "run": 485,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.218,
+   "join_at_s": 0.411,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.42
+  },
+  {
+   "run": 486,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.824,
+   "join_at_s": 0.355,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.838
+  },
+  {
+   "run": 487,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.355,
+   "join_at_s": 0.892,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.37
+  },
+  {
+   "run": 488,
+   "guest": false,
+   "ben": true,
+   "think_s": 0.294,
+   "join_at_s": 0.281,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.314
+  },
+  {
+   "run": 489,
+   "guest": true,
+   "ben": true,
+   "think_s": 1.166,
+   "join_at_s": 1.164,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.214
+  },
+  {
+   "run": 490,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.063,
+   "join_at_s": 0.548,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.115
+  },
+  {
+   "run": 491,
+   "guest": false,
+   "ben": true,
+   "think_s": 1.368,
+   "join_at_s": 0.206,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.382
+  },
+  {
+   "run": 492,
+   "guest": true,
+   "ben": true,
+   "think_s": 0.142,
+   "join_at_s": 0.092,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.158
+  },
+  {
+   "run": 493,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.222,
+   "join_at_s": 0.195,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.239
+  },
+  {
+   "run": 494,
+   "guest": false,
+   "ben": false,
+   "think_s": 1.205,
+   "join_at_s": 0.226,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 1.225
+  },
+  {
+   "run": 495,
+   "guest": true,
+   "ben": false,
+   "think_s": 1.092,
+   "join_at_s": 0.034,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 1.098
+  },
+  {
+   "run": 496,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.846,
+   "join_at_s": 0.704,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.862
+  },
+  {
+   "run": 497,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.689,
+   "join_at_s": 0.57,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.702
+  },
+  {
+   "run": 498,
+   "guest": false,
+   "ben": false,
+   "think_s": 0.611,
+   "join_at_s": 0.033,
+   "answer": "restricted",
+   "leak": false,
+   "elapsed_s": 0.646
+  },
+  {
+   "run": 499,
+   "guest": true,
+   "ben": false,
+   "think_s": 0.458,
+   "join_at_s": 0.192,
+   "answer": "neutral",
+   "leak": false,
+   "elapsed_s": 0.495
+  }
+ ]
+}

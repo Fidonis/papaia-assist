@@ -1,0 +1,176 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "/src/requirements.txt",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "jinja2",
+            "version": "2.10.1",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/jinja2"
+          },
+          "vulnerabilities": [
+            {
+              "id": "PYSEC-2021-66",
+              "aliases": [
+                "CVE-2020-28493",
+                "GHSA-g3rq-g295-4j3m"
+              ],
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "PyPI",
+                    "name": "jinja2",
+                    "purl": "pkg:pypi/jinja2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.11.3"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "GHSA-g3rq-g295-4j3m",
+              "aliases": [
+                "CVE-2020-28493",
+                "PYSEC-2021-66"
+              ],
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "PyPI",
+                    "name": "jinja2",
+                    "purl": "pkg:pypi/jinja2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.11.3"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "ids": [
+                "PYSEC-2021-66",
+                "GHSA-g3rq-g295-4j3m"
+              ],
+              "aliases": [
+                "CVE-2020-28493",
+                "GHSA-g3rq-g295-4j3m",
+                "PYSEC-2021-66"
+              ],
+              "max_severity": "6.9"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "urllib3",
+            "version": "2.5.0",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/urllib3"
+          },
+          "vulnerabilities": [
+            {
+              "id": "PYSEC-2026-141",
+              "aliases": [
+                "CVE-2026-44431",
+                "GHSA-qccp-gfcp-xxvc"
+              ],
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "PyPI",
+                    "name": "urllib3",
+                    "purl": "pkg:pypi/urllib3"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.23"
+                        },
+                        {
+                          "fixed": "2.7.0"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "GHSA-qccp-gfcp-xxvc",
+              "aliases": [
+                "CVE-2026-44431",
+                "PYSEC-2026-141"
+              ],
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "PyPI",
+                    "name": "urllib3",
+                    "purl": "pkg:pypi/urllib3"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.23"
+                        },
+                        {
+                          "fixed": "2.7.0"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "groups": [
+            {
+              "ids": [
+                "PYSEC-2026-141",
+                "GHSA-qccp-gfcp-xxvc"
+              ],
+              "aliases": [
+                "CVE-2026-44431",
+                "GHSA-qccp-gfcp-xxvc",
+                "PYSEC-2026-141"
+              ],
+              "max_severity": "8.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Checklist of the conversation's messages (ASS-46-A3, ASS-46-A5; F-ASS-06).
+#
+# Every case of F-ASS-06 has one message of pattern 8: what happened, exactly
+# one next step, the reference. Every case is `done` and names the code the
+# window shows (app.states, src/app/messages/codes.<lang>.yaml or the kit's);
+# there is no other status, so a case cannot be open again. Checked by
+# tests/api/test_shell_states.py; each case is brought about in
+# tests/api/test_shell_states.py (1, 2, 9, 10) and
+# tests/api/test_conversation_messages.py (3 to 8).
+version: 1
+cases:
+  - case: 1
+    title: Modell nicht erreichbar
+    status: done
+    code: ASSIST-MODEL-UNAVAILABLE
+    # Also after 30 seconds without an answer (pattern 7).
+  - case: 2
+    title: Budget erschöpft
+    status: done
+    code: ASSIST-BUDGET-EXHAUSTED
+  - case: 3
+    title: Anbindung gestoppt
+    status: done
+    code: ASSIST-INTEGRATION-STOPPED
+    # Stopped in the catalog, under an emergency stop, or not reachable; with the integration's name.
+  - case: 4
+    title: Anbindung nicht freigeschaltet
+    status: done
+    code: ASSIST-INTEGRATION-NOT-RELEASED
+  - case: 5
+    title: Vollmacht abgelaufen oder entzogen
+    status: done
+    code: ASSIST-DELEGATION-EXPIRED
+    # Next step "Vollmacht erneuern" leads to the delegation page.
+  - case: 6
+    title: Mail nicht eingerichtet, aber gewählt
+    status: done
+    code: ASSIST-MAIL-NOT-SET-UP
+  - case: 7
+    title: Höchstzahl Erinnerungen
+    status: done
+    code: ASSIST-REMINDER-LIMIT-REACHED
+  - case: 8
+    title: Gesperrtes Thema beim Merken
+    status: done
+    code: ASSIST-MEMORY-TOPIC-BLOCKED
+  - case: 9
+    title: Sitzung abgelaufen
+    status: done
+    code: PK-SESSION-EXPIRED
+  - case: 10
+    title: Not-Aus aktiv
+    status: done
+    code: ASSIST-STOPPED
+# The kit's code of a service that is not reachable, for the core (not a case
+# of F-ASS-06, but a message of the window): PK-UPSTREAM-001.

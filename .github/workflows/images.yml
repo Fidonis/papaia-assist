@@ -1,0 +1,223 @@
+name: Images
+
+# Every change and every night: build the image for both platforms, list its
+# contents (CycloneDX) and scan it, the pinned images and the lock files; the
+# scan reports are kept as the artifact image-scan-reports for 90 days; nothing
+# is pushed. Only a version tag on the default branch pushes the image, and only
+# after the build gave the digest the add-on pins; it is then signed, its lists
+# are attached and both are verified (docs/images.md). A push to a release
+# branch fails when the build no longer gives the pinned digest.
+on:
+  push:
+    branches: [main, "releases/**"]
+    tags: ["v*"]
+  pull_request:
+  merge_group:
+  schedule:
+    # PLT-36-A9: a finding published after the last change fails the next night.
+    - cron: "17 2 * * *"
+    # Rule R1 (docs/images.md): every Monday, the tags of the pinned images with
+    # an exception entry against the pinned digests (job upstream).
+    - cron: "43 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.11.28"
+  PYTHON_VERSION: "3.12"
+  # The builder is fixed as well: another BuildKit may pack the same files differently.
+  BUILDKIT_IMAGE: docker.io/moby/buildkit:v0.27.1@sha256:1e110c71d389d6d24f67b9438e2f7b8da749a6ff407b22a1631e025c95599368
+  # One builder per run, named after the run.
+  BUILDER: assist-images-${{ github.run_id }}-${{ github.run_attempt }}
+  # Emulation of the second platform (arm64) on the amd64 runner.
+  BINFMT_IMAGE: docker.io/tonistiigi/binfmt:qemu-v10.0.4@sha256:8f58e6214f4cc9dc83ce8f5acad1ece508eb6b20e696a8c1e9f274481982c541
+
+jobs:
+  images:
+    name: Build, list and scan (ASS-40, PLT-36)
+    # The weekly schedule is the tag check of the job upstream, not a second build.
+    if: github.event.schedule != '43 4 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      # A gate that stopped gating is noticed: the seeded fixable report must
+      # fail it, the seeded report without a fix must pass (docs/images.md).
+      - name: Gate self test
+        run: make scan-gate-selftest
+      # The runner is a fresh amd64 machine per job; the second platform is
+      # emulated with the pinned binfmt image.
+      - name: Emulation for the second platform
+        run: docker run --rm --privileged "${BINFMT_IMAGE}" --install arm64
+      - name: Builder for both platforms
+        run: |
+          docker buildx create --name "${BUILDER}" --driver docker-container \
+            --driver-opt "image=${BUILDKIT_IMAGE}" --platform linux/amd64,linux/arm64 --use
+      # The layers up to the dependency step, keyed by the lock file and the
+      # Dockerfile: the build needs the package index only when one of them
+      # changed. The folder lives in this job's own temporary directory.
+      - name: Dependency cache of the image build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/assist-image-cache
+          key: assist-image-deps-${{ hashFiles('docker/assist/requirements.txt', 'docker/assist/Dockerfile') }}
+      # A failed build is tried again (scripts/release_images.py, --attempts).
+      - name: Build
+        env:
+          IMAGE_CACHE: ${{ runner.temp }}/assist-image-cache
+        run: make image-build IMAGE_BUILD_FLAGS="--cache ${IMAGE_CACHE}"
+      - name: List the contents
+        run: make image-sbom
+      # Fixable "critical" and "high" findings fail; the others are listed in
+      # no-fix.txt and the step summary (docs/images.md, monthly review).
+      - name: Scan the images
+        id: scan
+        run: make image-scan
+      - name: Scan the lock files
+        id: vulns
+        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' }}
+        run: make vulns
+      - name: Keep the scan reports
+        if: ${{ !cancelled() && steps.scan.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image-scan-reports
+          path: |
+            dist/images/scan/
+            dist/vulns/vuln-gate.txt
+          retention-days: 90
+          if-no-files-found: error
+      # A release branch carries the digest the tag will push: a stale pin fails
+      # here, long before the release job would refuse it.
+      - name: The build gives the pinned digest (release branches)
+        if: >-
+          github.event_name == 'push'
+          && startsWith(github.ref, 'refs/heads/releases/')
+        run: make image-verify-pin
+      - name: Remove the builder
+        if: always()
+        run: docker buildx rm "${BUILDER}" || true
+
+  # A pinned third-party image with an exception entry is re-pinned within 3
+  # working days of an upstream rebuild: this run fails, naming the tag, the
+  # pinned and the current digest, when the tag points to another digest. It
+  # reads the registry index only, with an anonymous pull token.
+  upstream:
+    name: Upstream tags of the pinned images (weekly)
+    if: github.event_name == 'schedule' && github.event.schedule == '43 4 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: The tags still point to the pinned digests
+        run: make upstream-digests
+
+  release:
+    name: Push, sign and verify (version tag only)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [images]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The signing secrets belong to the protected environment `release` only.
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE_PUSH_PREFIX: ${{ vars.IMAGE_PUSH_PREFIX }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history: the tag is placed against the default branch.
+          fetch-depth: 0
+      # The registry sign-in stays in this job's own directory.
+      - name: Own client configuration
+        run: |
+          install -d -m 0700 "${RUNNER_TEMP}/docker-config"
+          echo "DOCKER_CONFIG=${RUNNER_TEMP}/docker-config" >> "${GITHUB_ENV}"
+      - name: The tag is on the default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git rev-parse --verify --quiet "refs/remotes/origin/${DEFAULT_BRANCH}" >/dev/null \
+            || { echo "default branch ${DEFAULT_BRANCH} not found"; exit 1; }
+          git merge-base --is-ancestor "${GITHUB_SHA}" "origin/${DEFAULT_BRANCH}" \
+            || { echo "the tagged commit is not on ${DEFAULT_BRANCH}; nothing is pushed or signed"; exit 1; }
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      # The tag check also refuses the release while an entry of
+      # security/exceptions.yaml is not countersigned (rule R2, docs/images.md).
+      - name: The tag is the version of the manifest, the project and the image, no entry pending
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          uv run --locked python scripts/release_images.py tag "${TAG}"
+          make check-images
+      # The runner is a fresh amd64 machine per job; the second platform is
+      # emulated with the pinned binfmt image.
+      - name: Emulation for the second platform
+        run: docker run --rm --privileged "${BINFMT_IMAGE}" --install arm64
+      - name: Builder for both platforms
+        run: |
+          docker buildx create --name "${BUILDER}" --driver docker-container \
+            --driver-opt "image=${BUILDKIT_IMAGE}" --platform linux/amd64,linux/arm64 --use
+      - name: Build, list and scan the pinned image
+        run: |
+          make image-build IMAGE_BUILD_FLAGS=--verify-pin
+          make image-sbom image-scan
+      - name: Sign in to the registry
+        env:
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "${REGISTRY_TOKEN}" | docker login "${IMAGE_PUSH_PREFIX%%/*}" -u "${REGISTRY_USER}" --password-stdin
+      # `make image-push` builds the archive again and compares its digest with
+      # the pin before any command names the registry; a different digest fails
+      # the job with nothing published. The registry build is compared as well.
+      - name: Push
+        run: make image-push
+      - name: Sign and attach the lists
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+        run: make image-sign
+      - name: Verify with the public key of the release
+        env:
+          COSIGN_PUBLIC_KEY_TEXT: ${{ vars.COSIGN_PUBLIC_KEY }}
+        run: |
+          key="$(mktemp)"
+          printf '%s\n' "${COSIGN_PUBLIC_KEY_TEXT}" > "${key}"
+          COSIGN_PUBLIC_KEY="${key}" make image-verify
+      - name: Sign out and remove the builder
+        if: always()
+        run: |
+          docker logout "${IMAGE_PUSH_PREFIX%%/*}" || true
+          docker buildx rm "${BUILDER}" || true

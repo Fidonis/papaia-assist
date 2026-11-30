@@ -1,0 +1,25 @@
+# git 260f725, 2026-11-18T09:05:10Z
+## make lint
+Success: no issues found in 242 source files
+uv run --locked yamllint --strict .
+hadolint docker/assets/Dockerfile
+hadolint docker/assist/Dockerfile
+exit 0
+## make test
+tests/unit/test_planner.py ....                                          [ 99%]
+tests/unit/test_services.py .......                                      [100%]
+
+===================== 7704 passed, 89 deselected in 12.10s =====================
+exit 0
+## make collections
+.......................                                                  [ 99%]
+tests/guarantee/test_upgrade_live.py ..                                  [100%]
+
+===================== 6485 passed, 50 deselected in 42.37s =====================
+exit 0
+## make test-live
+tests/live/test_signin_live.py .                                         [ 89%]
+tests/live/test_smoke.py ....                                            [100%]
+
+===================== 39 passed, 7754 deselected in 40.44s =====================
+exit 0

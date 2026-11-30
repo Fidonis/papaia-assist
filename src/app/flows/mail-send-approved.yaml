@@ -1,0 +1,58 @@
+# Send a mail on behalf of a person after approval (AR-09, SE-22 path A).
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata: {name: mail-send-approved, folder: assist,
+           title: "Assistant: send a mail after approval"}
+spec:
+  data_class: personal
+  run_as: {mode: service, identity: assist-gate}
+  timeout: 5bd
+  triggers:
+    - id: start
+      type: api@1
+      input_schema:
+        type: object
+        required: [principal, grant, to, subject, body]
+        properties:
+          principal: {type: string}
+          grant: {type: string}
+          to: {type: array, items: {type: string}, minItems: 1, maxItems: 20}
+          cc: {type: array, items: {type: string}, maxItems: 20}
+          subject: {type: string, maxLength: 200}
+          body: {type: string, maxLength: 20000}
+          in_reply_to: {type: string}
+  steps:
+    - id: bind
+      type: assist/bind@1
+      connection: assist-gate
+      input:
+        action: mail.send
+        person: "${trigger.data.principal}"
+        grant: "${trigger.data.grant}"
+        params:
+          to: "${trigger.data.to}"
+          cc: "${trigger.data.cc}"
+          subject: "${trigger.data.subject}"
+          body: "${trigger.data.body}"
+          in_reply_to: "${trigger.data.in_reply_to}"
+    - id: approve
+      type: approval@1
+      title: "Send the mail to ${trigger.data.to}"
+      assignees: {persons: ["${trigger.data.principal}"]}
+      form:
+        schema:
+          type: object
+          properties:
+            shown: {type: object, title: "Parameters (read only)", readOnly: true}
+        initial: {shown: "${steps.bind.output.params}"}
+      outcomes: [approved, rejected]
+      due: 2bd
+      escalation:
+        - {after: 1bd, remind: assignees}
+        - {after: 2bd, then: cancel}
+    - id: send
+      type: assist/execute@1
+      when: "${steps.approve.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind.output.binding}"
+      input: {binding: "${steps.bind.output.binding}"}

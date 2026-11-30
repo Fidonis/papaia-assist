@@ -1,0 +1,597 @@
+# Accepted findings of the image scan and of the lock files (make image-scan,
+# make vulns; docs/images.md, sections "Findings" and "Monthly review").
+#
+# The scans fail on every finding of severity "high" or "critical" that has a
+# fixed version. A finding without a fixed version never fails: the run lists
+# it in no-fix.txt and the step summary, and the monthly review reads it, so no
+# entry here covers it (`make image-scan` fails on an entry that covers only
+# findings without a fix).
+#
+# Two forms, both checked by `make check-images`:
+#
+# - the own image and the lock files: `id`, where it applies (`paths` or
+#   `purls`), `statement` with the reason (why it cannot be fixed or reached
+#   yet) and `expired_at` (YYYY-MM-DD, at most 90 days ahead). A `purls` scope
+#   names a package, not an image.
+# - a third-party image whose distribution ships the fix but whose upstream
+#   image is not rebuilt yet: `id`, `image` (repository@sha256:digest, pinned
+#   by the delivery), `package`, `statement`, `added`, `expires` (at most 14
+#   days after `added`) and `countersignature` ("pending" or "signed
+#   YYYY-MM-DD"). Such an entry waives exactly that finding of that digest; an
+#   expired entry, a longer term or a digest no longer pinned fails the run.
+#
+# Every entry is listed for the security officer's countersignature; until
+# then the approval is pending. A pending entry waives its finding on
+# milestone branches only: `make release-check` (and `release_images.py tag`
+# in the release job) refuses a release while any entry is not signed.
+#
+# Each third-party entry names the checked tag, its current digest and the
+# day of the check (rule R1 of docs/images.md). `make upstream-digests` runs
+# weekly and fails when such a tag points to another digest; the image is
+# then re-pinned within 3 working days. A re-pin never extends a term: an
+# entry carried over keeps its `added` and `expires`.
+#
+# The entries below are the fixable findings of postgres:18.7 on both
+# platforms (scan of 2026-11-29): zstd (fixed only in trixie-security) and
+# the Go standard library of gosu. Any other fixable finding fails the gate.
+vulnerabilities:
+  - id: CVE-2026-124851
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libzstd1
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Both
+      platforms carry libzstd1 and zstd 1.5.7+dfsg-1; the fix
+      1.5.7+dfsg-1+deb13u1 is only in trixie-security, not in the point release
+      the upstream image is built from. The add-on sets no zstd compression in
+      the server, and the database is reachable only in the internal network
+      assist-db. Re-pin to the first upstream digest that carries the fix.
+      Renewal of the entry of 2026-11-25 (pre-approved by the security officer
+      on 2026-11-25, ending 2026-12-09): no upstream digest carries the fix yet;
+      countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-124851
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: zstd
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Both
+      platforms carry libzstd1 and zstd 1.5.7+dfsg-1; the fix
+      1.5.7+dfsg-1+deb13u1 is only in trixie-security, not in the point release
+      the upstream image is built from. The add-on sets no zstd compression in
+      the server, and the database is reachable only in the internal network
+      assist-db. Re-pin to the first upstream digest that carries the fix.
+      Renewal of the entry of 2026-11-25 (pre-approved by the security officer
+      on 2026-11-25, ending 2026-12-09): no upstream digest carries the fix yet;
+      countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2025-61726
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2025-61729
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2025-68121
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-111943
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-25679
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-27145
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-32280
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-32281
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-32283
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-33811
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-33814
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-33818
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-39820
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-39821
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-39822
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-39836
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-42499
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-42504
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-56853
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-56858
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-56859
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-56860
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-56862
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-78667
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-78669
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30
+  - id: CVE-2026-97031
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: stdlib
+    statement: >-
+      The tag postgres:18.7, checked 2026-11-29, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; its linux/amd64 and linux/arm64 images are those of the
+      digest pinned before (Debian 13.8, built 2026-11-24), only linux/riscv64
+      was rebuilt; scanned on linux/amd64 and linux/arm64 on 2026-11-29. Go
+      standard library of the helper gosu (/usr/local/bin/gosu, built with
+      go1.24.6) on both platforms; fixed Go releases exist, the upstream image
+      is not rebuilt with them. The entrypoint runs gosu once to change from
+      root to the postgres user and exec the server; gosu opens no connection,
+      so the affected code is not reached. Re-pin to the first upstream digest
+      with a rebuilt gosu. Renewal of the entry of 2026-11-25 (pre-approved by
+      the security officer on 2026-11-25, ending 2026-12-09): no upstream digest
+      carries the fix yet; countersignature pending.
+    added: 2026-11-29
+    expires: 2026-12-13
+    countersignature: signed 2026-11-30

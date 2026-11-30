@@ -1,0 +1,18 @@
+apiVersion: assist.papaia/v1
+kind: Mandate
+metadata:
+  name: $name
+  principal: team:$team
+  responsible: $person
+spec:
+  displayName: $display
+  disclosure: true
+  instruction: >-
+    You help team $team in its rooms: answer questions from the sources released
+    for the team with references, keep track of open items and propose next steps.
+    You answer in group rooms only when addressed.
+  companyProfile: $profile
+  sources: []
+  channels: [web]
+  levels:
+    chat.reply: 1

@@ -1,0 +1,9 @@
+{
+  "cmd": "absent",
+  "started": "2026-11-17T01:32:44+0100",
+  "online_sessions_before": 1,
+  "online_sessions_after": 0,
+  "offline_sessions_after": 3,
+  "refresh_status": 200,
+  "exchange_status": 200
+}

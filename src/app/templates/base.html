@@ -1,0 +1,11 @@
+{#-
+  The kit's frame around every page (contract/shell/shell.md, ADR 0045): brand,
+  switcher, navigation, footer and page header come from papaia-kit; the page is
+  the content of `main`. The module's stylesheet only arranges the content and
+  uses the kit's variables; it defines none of its own (PLT-24-A2).
+-#}
+{% from "pk/shell.html" import shell %}
+{% call shell(pk) %}
+<link rel="stylesheet" href="/static/assist.css">
+{% block content %}{% endblock %}
+{% endcall %}

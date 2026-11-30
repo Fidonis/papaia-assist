@@ -1,0 +1,72 @@
+# The image this repository builds and the documented deviations of the delivery
+# from "not root, no capabilities" (scripts/release_images.py, make check-images;
+# docs/images.md).
+#
+# The compose file of the add-on pins each image as name:version@sha256:digest.
+# `make image-build` builds the image for the platforms below from the listed
+# inputs only (.dockerignore holds the same list); `make image-pin` writes its digest.
+version = 1
+platforms = ["linux/amd64", "linux/arm64"]
+
+[[image]]
+name = "ghcr.io/fidonis/papaia-assist"
+variable = "PAPAIA_ASSIST_IMAGE"
+dockerfile = "docker/assist/Dockerfile"
+target = "service"
+inputs = ["docker/assist/requirements.txt", "src/app", "vendor/papaia-kit/0.1.0"]
+
+# Every other container runs as a numeric user other than 0 and adds no capability.
+# A writer service of the erasure journal may run as the account that owns the
+# core's configuration (rule "config-owner", user ${UID:-1000}:${GID:-1000}).
+# A deviation of the rule "capabilities" lists the capabilities; the check holds
+# `cap_add` of the service to exactly that list. Host namespaces, unconfined
+# profiles, devices and the runtime socket cannot be listed at all.
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-db"
+rule = "root"
+reason = "the PostgreSQL entrypoint starts as root, hands the data directory to the postgres user (999) once and runs the server as that user"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-db"
+rule = "capabilities"
+capabilities = ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"]
+reason = "CHOWN, DAC_OVERRIDE, FOWNER, SETGID and SETUID for that one change of ownership and the drop to the postgres user; all others are dropped"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-key-publish"
+rule = "root"
+reason = "writes the public keys of the clients into the core's folder addons/papaia-assist/keys, which Docker makes for root; no capability, no network, client volumes read-only, so it cannot read a private key (uid 10001, mode 0600)"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-writer-init"
+rule = "root"
+reason = "hands the volumes of the writer services of the erasure journal (local copy papaia-erasure, key folder of assist-api) to the account that owns the core's configuration before every start (ADR 0048); no network, no other mount"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-writer-init"
+rule = "capabilities"
+capabilities = ["CHOWN"]
+reason = "CHOWN for that change of owner; the mode is set only on a fresh folder root still owns; all others are dropped"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-api"
+rule = "config-owner"
+reason = "a writer service of the erasure journal (behind the personal-area entry): the core binds the module's journal file, mode 0600 of the account that owns the configuration, and the service runs as that account (ADR 0048)"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-migrate"
+rule = "config-owner"
+reason = "a writer service of the erasure journal (action erasure-replay): the core binds the module's journal file, mode 0600 of the account that owns the configuration, and the service runs as that account (ADR 0048)"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-api-key-init"
+rule = "config-owner"
+reason = "makes the private key of assist-api (mode 0600) as the account assist-api runs as; no network, no other mount"

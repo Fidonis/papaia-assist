@@ -1,0 +1,31 @@
+# Läufe vom 2026-11-19T19:43Z, Register papaia-connections Branch feat/registry @ 43e9daa
+
+$ uv run --locked pytest -q
+110 passed, 12 deselected in 0.57s
+
+$ uv run --locked pytest -q -m live   # Postgres 18.3 und OpenBao 2.4.4 aus deploy/dev/compose.yaml
+====================== 12 passed, 110 deselected in 0.77s ======================
+
+$ make lint; echo $?
+0
+
+$ docker run --rm --entrypoint /app/.venv/bin/python papaia-connections:hardening-probe -c 'import ssl,json; ...'
+sbom components 25
+OpenSSL 3.5.7 9 Jun 2026
+OPENSSL_CONF /app/openssl-connections.cnf
+/usr/local/bin/python: No module named pip
+
+# TLS-Gruppen: Server = Register-TLS-Kontext (tls.server_context) im Image, mTLS;
+# Client = openssl s_client 3.5.7 (debian:trixie-slim) mit Client-Zertifikat. Lauf vom 19.11.2026:
+standard (openssl-connections.cnf):
+  client ohne -groups: Negotiated TLS1.3 group: X25519MLKEM768, TLS_AES_256_GCM_SHA384
+  client -groups X25519: TLSv1.3, TLS_AES_256_GCM_SHA384 (klassisch erlaubt)
+kritis (openssl-connections-kritis.cnf):
+  client ohne -groups: Negotiated TLS1.3 group: X25519MLKEM768, TLS_AES_256_GCM_SHA384
+  client -groups X25519: ssl/tls alert handshake failure (SSL alert number 40), group <NULL>
+
+# Assist gegen das Entwicklungsregister (neu gestartet mit Migrationen 0007 und 0008), 2026-11-19T19:47Z
+$ uv run --locked pytest -q tests/live/test_connections_live.py
+1 passed in 31.03s
+$ curl -s http://127.0.0.1:56520/metrics | grep -c connections_requests_total
+8

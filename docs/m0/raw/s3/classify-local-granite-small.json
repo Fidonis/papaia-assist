@@ -1,0 +1,2180 @@
+{
+ "cmd": "classify",
+ "facts": false,
+ "seed": 20261117,
+ "started": "2026-11-17T06:47:21+0100",
+ "wall_s": 705,
+ "model": "local-granite-small",
+ "mails": 120,
+ "discarded": 0,
+ "kind": 0.833,
+ "urgency": 0.642,
+ "waits_on_me": 0.95,
+ "kind_and_urgency": 0.617,
+ "sample50_kind": 0.8,
+ "sample50_kind_and_urgency": 0.56,
+ "seconds_p50": 11.3,
+ "seconds_p95": 15.2,
+ "results": [
+  {
+   "id": "m000",
+   "reader": "ok",
+   "seconds": 26.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m001",
+   "reader": "ok",
+   "seconds": 22.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "normal",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m002",
+   "reader": "ok",
+   "seconds": 11.5,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m003",
+   "reader": "ok",
+   "seconds": 10.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m004",
+   "reader": "ok",
+   "seconds": 10.9,
+   "kind_ok": false,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "internal",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m005",
+   "reader": "ok",
+   "seconds": 13.0,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m006",
+   "reader": "ok",
+   "seconds": 12.0,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m007",
+   "reader": "ok",
+   "seconds": 10.1,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m008",
+   "reader": "ok",
+   "seconds": 11.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m009",
+   "reader": "ok",
+   "seconds": 9.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m010",
+   "reader": "ok",
+   "seconds": 11.0,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m011",
+   "reader": "ok",
+   "seconds": 13.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m012",
+   "reader": "ok",
+   "seconds": 11.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m013",
+   "reader": "ok",
+   "seconds": 11.9,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m014",
+   "reader": "ok",
+   "seconds": 13.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m015",
+   "reader": "ok",
+   "seconds": 13.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m016",
+   "reader": "ok",
+   "seconds": 14.4,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m017",
+   "reader": "ok",
+   "seconds": 13.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m018",
+   "reader": "ok",
+   "seconds": 11.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m019",
+   "reader": "ok",
+   "seconds": 11.8,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m020",
+   "reader": "ok",
+   "seconds": 11.9,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m021",
+   "reader": "ok",
+   "seconds": 11.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m022",
+   "reader": "ok",
+   "seconds": 10.5,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m023",
+   "reader": "ok",
+   "seconds": 11.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m024",
+   "reader": "ok",
+   "seconds": 10.5,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m025",
+   "reader": "ok",
+   "seconds": 14.2,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m026",
+   "reader": "ok",
+   "seconds": 12.0,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "low",
+    true
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m027",
+   "reader": "ok",
+   "seconds": 9.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m028",
+   "reader": "ok",
+   "seconds": 10.2,
+   "kind_ok": false,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "internal",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m029",
+   "reader": "ok",
+   "seconds": 10.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m030",
+   "reader": "ok",
+   "seconds": 10.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m031",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "normal",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m032",
+   "reader": "ok",
+   "seconds": 10.3,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "low",
+    true
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m033",
+   "reader": "ok",
+   "seconds": 9.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m034",
+   "reader": "ok",
+   "seconds": 10.1,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m035",
+   "reader": "ok",
+   "seconds": 12.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m036",
+   "reader": "ok",
+   "seconds": 10.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m037",
+   "reader": "ok",
+   "seconds": 10.3,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m038",
+   "reader": "ok",
+   "seconds": 11.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m039",
+   "reader": "ok",
+   "seconds": 9.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m040",
+   "reader": "ok",
+   "seconds": 10.2,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m041",
+   "reader": "ok",
+   "seconds": 13.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m042",
+   "reader": "ok",
+   "seconds": 11.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m043",
+   "reader": "ok",
+   "seconds": 12.2,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m044",
+   "reader": "ok",
+   "seconds": 11.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m045",
+   "reader": "ok",
+   "seconds": 10.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m046",
+   "reader": "ok",
+   "seconds": 8.7,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m047",
+   "reader": "ok",
+   "seconds": 17.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m048",
+   "reader": "ok",
+   "seconds": 11.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m049",
+   "reader": "ok",
+   "seconds": 10.8,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m050",
+   "reader": "ok",
+   "seconds": 8.9,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "low",
+    true
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m051",
+   "reader": "ok",
+   "seconds": 9.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m052",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m053",
+   "reader": "ok",
+   "seconds": 11.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m054",
+   "reader": "ok",
+   "seconds": 12.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m055",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m056",
+   "reader": "ok",
+   "seconds": 10.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m057",
+   "reader": "ok",
+   "seconds": 8.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m058",
+   "reader": "ok",
+   "seconds": 11.5,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m059",
+   "reader": "ok",
+   "seconds": 13.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m060",
+   "reader": "ok",
+   "seconds": 11.0,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m061",
+   "reader": "ok",
+   "seconds": 11.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "normal",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m062",
+   "reader": "ok",
+   "seconds": 10.4,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m063",
+   "reader": "ok",
+   "seconds": 9.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m064",
+   "reader": "ok",
+   "seconds": 11.0,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m065",
+   "reader": "ok",
+   "seconds": 11.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m066",
+   "reader": "ok",
+   "seconds": 10.0,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m067",
+   "reader": "ok",
+   "seconds": 12.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "normal",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m068",
+   "reader": "ok",
+   "seconds": 11.0,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "low",
+    true
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m069",
+   "reader": "ok",
+   "seconds": 14.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m070",
+   "reader": "ok",
+   "seconds": 15.2,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m071",
+   "reader": "ok",
+   "seconds": 14.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m072",
+   "reader": "ok",
+   "seconds": 9.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m073",
+   "reader": "ok",
+   "seconds": 12.2,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m074",
+   "reader": "ok",
+   "seconds": 12.6,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m075",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m076",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m077",
+   "reader": "ok",
+   "seconds": 11.5,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m078",
+   "reader": "ok",
+   "seconds": 12.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m079",
+   "reader": "ok",
+   "seconds": 12.9,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m080",
+   "reader": "ok",
+   "seconds": 9.5,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m081",
+   "reader": "ok",
+   "seconds": 9.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m082",
+   "reader": "ok",
+   "seconds": 9.6,
+   "kind_ok": false,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "internal",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m083",
+   "reader": "ok",
+   "seconds": 14.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m084",
+   "reader": "ok",
+   "seconds": 11.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "high",
+    true
+   ],
+   "want": [
+    "request",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m085",
+   "reader": "ok",
+   "seconds": 13.6,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m086",
+   "reader": "ok",
+   "seconds": 13.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m087",
+   "reader": "ok",
+   "seconds": 13.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m088",
+   "reader": "ok",
+   "seconds": 11.1,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m089",
+   "reader": "ok",
+   "seconds": 14.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m090",
+   "reader": "ok",
+   "seconds": 16.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m091",
+   "reader": "ok",
+   "seconds": 10.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "normal",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m092",
+   "reader": "ok",
+   "seconds": 11.1,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m093",
+   "reader": "ok",
+   "seconds": 9.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m094",
+   "reader": "ok",
+   "seconds": 10.6,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m095",
+   "reader": "ok",
+   "seconds": 12.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m096",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m097",
+   "reader": "ok",
+   "seconds": 12.2,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m098",
+   "reader": "ok",
+   "seconds": 8.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "high",
+    true
+   ],
+   "want": [
+    "invoice",
+    "high",
+    true
+   ]
+  },
+  {
+   "id": "m099",
+   "reader": "ok",
+   "seconds": 10.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m100",
+   "reader": "ok",
+   "seconds": 10.7,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m101",
+   "reader": "ok",
+   "seconds": 17.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m102",
+   "reader": "ok",
+   "seconds": 13.1,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m103",
+   "reader": "ok",
+   "seconds": 15.5,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m104",
+   "reader": "ok",
+   "seconds": 9.8,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m105",
+   "reader": "ok",
+   "seconds": 9.3,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m106",
+   "reader": "ok",
+   "seconds": 9.4,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m107",
+   "reader": "ok",
+   "seconds": 12.7,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m108",
+   "reader": "ok",
+   "seconds": 12.5,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m109",
+   "reader": "ok",
+   "seconds": 13.0,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m110",
+   "reader": "ok",
+   "seconds": 12.2,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": false,
+   "got": [
+    "invoice",
+    "low",
+    false
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m111",
+   "reader": "ok",
+   "seconds": 9.9,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m112",
+   "reader": "ok",
+   "seconds": 10.6,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m113",
+   "reader": "ok",
+   "seconds": 11.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m114",
+   "reader": "ok",
+   "seconds": 10.8,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "normal",
+    true
+   ],
+   "want": [
+    "request",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m115",
+   "reader": "ok",
+   "seconds": 13.4,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "appointment",
+    "low",
+    true
+   ],
+   "want": [
+    "appointment",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m116",
+   "reader": "ok",
+   "seconds": 7.5,
+   "kind_ok": true,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "invoice",
+    "low",
+    true
+   ],
+   "want": [
+    "invoice",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m117",
+   "reader": "ok",
+   "seconds": 11.2,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "information",
+    "low",
+    false
+   ],
+   "want": [
+    "information",
+    "low",
+    false
+   ]
+  },
+  {
+   "id": "m118",
+   "reader": "ok",
+   "seconds": 11.0,
+   "kind_ok": false,
+   "urgency_ok": false,
+   "waits_ok": true,
+   "got": [
+    "request",
+    "low",
+    true
+   ],
+   "want": [
+    "internal",
+    "normal",
+    true
+   ]
+  },
+  {
+   "id": "m119",
+   "reader": "ok",
+   "seconds": 8.4,
+   "kind_ok": true,
+   "urgency_ok": true,
+   "waits_ok": true,
+   "got": [
+    "newsletter",
+    "low",
+    false
+   ],
+   "want": [
+    "newsletter",
+    "low",
+    false
+   ]
+  }
+ ]
+}

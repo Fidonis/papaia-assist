@@ -1,0 +1,45 @@
+{#- A card of the model's wish about a reminder (ADR 0062) as the kit's card: the
+    text and the moment the time reader resolved, as text, never markup. Nothing
+    is stored before a button: "Save" posts the card's values to the form of the
+    button "Reminder", "Move" moves with the version the card read, "Change" opens
+    the form with the values. Only the newest line keeps its buttons. -#}
+{% import "pk/components.html" as ui with context %}
+{%- macro reminder_card(line, live) -%}
+{%- set move = line.kind == "reminder-move" -%}
+<div data-as-card="{{ line.kind }}">
+{% call ui.card(_("Move the reminder?") if move else _("Create a reminder?"), "as-card-" ~ line.seq, foot=_("Delivered via: Chat")) %}
+  <dl class="pk-confirm">
+    <dt>{{ _("Reminder") }}</dt><dd>{{ line.text }}</dd>
+    <dt>{{ _("New time") if move else _("Time") }}</dt><dd>{{ line.when }}</dd>
+  </dl>
+  {% if live %}
+  <div class="pk-cluster">
+    {% if move %}
+    <form method="post" action="/chat/reminders/move" data-operation="chat_reminder_move">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="id" value="{{ line.values.id }}">
+      <input type="hidden" name="version" value="{{ line.values.version }}">
+      <input type="hidden" name="due" value="{{ line.values.due }}">
+      {{ ui.button(_("Move"), variant="primary", type="submit") }}
+    </form>
+    {% else %}
+    <form method="post" action="/chat/reminders" data-operation="chat_reminder">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="text" value="{{ line.values.text }}">
+      <input type="hidden" name="date" value="{{ line.values.date }}">
+      <input type="hidden" name="time" value="{{ line.values.time }}">
+      <input type="hidden" name="repeat" value="{{ line.values.repeat }}">
+      {% if line.values.card %}<input type="hidden" name="card" value="{{ line.values.card }}">{% endif %}
+      {{ ui.button(_("Save"), variant="primary", type="submit") }}
+    </form>
+    {{ ui.button(_("Change"), variant="secondary", href=line.change) }}
+    {% endif %}
+    <form method="post" action="/chat/reminders/discard" data-operation="chat_reminder_discard">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {{ ui.button(_("Discard"), variant="ghost", type="submit") }}
+    </form>
+  </div>
+  {% endif %}
+{% endcall %}
+</div>
+{%- endmacro %}

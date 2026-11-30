@@ -1,0 +1,224 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "releases/**"]
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+# Every job runs on a runner hosted by GitHub (`ubuntu-latest`), a fresh
+# machine per job; no job a pull request can start reads a secret
+# (tests/repo/test_ci_runner_guard.py).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.11.28"
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+
+jobs:
+  lint:
+    name: Lint and repository checks (OP-10, OS-02, OS-03, OS-04, OS-06)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: make lint
+        run: make lint
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: make test
+        run: make test JUNIT="${RUNNER_TEMP}/tests.junit.xml"
+      # ASS-40: every MUSS criterion has a cited test that passed in this run.
+      - name: Every MUSS criterion proven by a passing test
+        run: make check-must-run JUNIT="${RUNNER_TEMP}/tests.junit.xml"
+
+  design:
+    name: Design check (kit pk-conform --design, PLT-83)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # pk-conform comes from the kit's npm package vendored in this repository
+      # (vendor/papaia-kit/js, digest in kit-js.lock): no other checkout, no secret.
+      - name: Install
+        run: |
+          uv sync --locked
+          scripts/design-tools.sh
+      - name: pk-conform --design over the pages of ui/pages.yaml, both themes
+        run: scripts/design-check.sh 57840 "${RUNNER_TEMP}/design-report.json"
+      - name: Browser journeys of the chat window (phone width, keyboard, first use, live delivery)
+        run: scripts/browser-check.sh 57841 "${RUNNER_TEMP}/journeys-report.json"
+
+  commits:
+    name: DCO and Conventional Commits
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Check every commit of the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: uv run --locked python scripts/check_commits.py "${BASE}..${HEAD}"
+      - name: Check the pull request title (it becomes the squash commit)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: uv run --locked python scripts/check_commits.py --title "${TITLE}"
+
+  licenses:
+    name: License check against the platform policy (OS-06, PLT-40)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Every locked dependency against the policy of the kit
+        run: make check-license-policy
+
+  static:
+    name: Static conformance suite of the kit (PLT-63, PLT-12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Server code without generated code execution, built queries or scopes
+        run: make check-static
+
+  secrets:
+    name: Secret scan over the full history
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: a secret removed in a later commit is still leaked.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan every commit reachable from HEAD
+        run: make secrets
+
+  vulnerabilities:
+    name: Dependency vulnerability scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The gate over the scanner's report (scripts/vuln_gate.py) runs in the locked environment.
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      # Fails on fixable high and critical findings; exceptions in security/exceptions.yaml.
+      - name: Known vulnerabilities of uv.lock and the image runtime lock
+        run: make vulns
+
+  me-conformance:
+    name: Conformance programme me-v2 of the kit against a test instance (ME-19)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      # assist-api as the image starts it, on loopback, trusting the kit test
+      # issuer; the kit's programme runs against it and writes its JUnit report.
+      - name: papaia-kit conformance me-v2 against the module API
+        run: make conformance-me REPORT="${RUNNER_TEMP}/me-v2.junit.xml"
+
+  shellcheck:
+    name: Shellcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run shellcheck (pinned image unless installed)
+        run: make lint-shell
+
+  hadolint:
+    name: Hadolint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run hadolint on every Dockerfile (pinned image)
+        run: make lint-docker

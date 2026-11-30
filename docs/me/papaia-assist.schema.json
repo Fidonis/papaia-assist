@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://papaia.example/schemas/me/papaia-assist.schema.json",
+  "title": "Export of papaia Assist for the personal area (contract 2)",
+  "description": "The answer of GET /api/v2/me/data/export: every row of the module that names the signed-in person, by table. Rows carry the columns of their table; a memory entry blocked because its source is no longer visible carries no content.",
+  "type": "object",
+  "required": ["contract", "module", "person", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {"const": 2},
+    "module": {"const": "papaia-assist"},
+    "person": {"type": "string", "minLength": 1, "maxLength": 255},
+    "tables": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,62}$"},
+      "additionalProperties": {"type": "array", "items": {"type": "object"}},
+      "properties": {
+        "memory_entries": {"type": "array", "items": {"$ref": "#/$defs/memory_entry"}},
+        "reminders": {"type": "array", "items": {"$ref": "#/$defs/reminder"}}
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {"type": "string", "minLength": 10},
+    "source_ref": {
+      "type": "object",
+      "required": ["catalog_id", "resource_type", "resource_id", "data_class"],
+      "additionalProperties": false,
+      "properties": {
+        "catalog_id": {"type": "string", "minLength": 1, "maxLength": 200},
+        "resource_type": {"type": "string", "minLength": 1, "maxLength": 200},
+        "resource_id": {"type": "string", "minLength": 1, "maxLength": 200},
+        "data_class": {"type": "integer", "minimum": 0, "maximum": 3}
+      }
+    },
+    "memory_entry": {
+      "type": "object",
+      "required": ["id", "owner", "kind", "label", "state", "purpose", "created_at", "expires_at"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "owner": {"type": "string", "minLength": 1},
+        "content": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "kind": {"enum": ["preference", "fact", "rule"]},
+        "label": {"enum": ["persoenlich", "quelle", "raum", "oeffentlich"]},
+        "label_room": {"type": ["string", "null"]},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/source_ref"}},
+        "data_class": {"type": "integer", "minimum": 0, "maximum": 3},
+        "purpose": {"enum": ["personal_assistance", "room_collaboration"]},
+        "state": {"enum": ["aktiv", "gesperrt", "geloescht"]},
+        "origin_room": {"type": "string"},
+        "origin_msg": {"type": "string"},
+        "origin_at": {"$ref": "#/$defs/timestamp"},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "expires_at": {"$ref": "#/$defs/timestamp"},
+        "confirmed": {"type": "boolean"},
+        "derived": {"type": "boolean"}
+      },
+      "if": {"properties": {"state": {"const": "gesperrt"}}},
+      "then": {"not": {"required": ["content"]}},
+      "else": {"required": ["content"]}
+    },
+    "reminder": {
+      "type": "object",
+      "required": ["id", "owner", "text", "due_at", "tz", "state"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "owner": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "due_at": {"$ref": "#/$defs/timestamp"},
+        "tz": {"type": "string", "minLength": 1},
+        "state": {"type": "string", "minLength": 1},
+        "label": {"enum": ["persoenlich", "quelle"]},
+        "refs": {"type": "array", "maxItems": 3, "items": {"type": "object"}}
+      }
+    }
+  }
+}

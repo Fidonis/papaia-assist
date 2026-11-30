@@ -1,0 +1,173 @@
+diff -ruN a/src/ai/assist/docker-compose.yml b/src/ai/assist/docker-compose.yml
+--- a/src/ai/assist/docker-compose.yml	1970-01-01 01:00:00
++++ b/src/ai/assist/docker-compose.yml	2026-11-17 08:45:38
+@@ -0,0 +1,125 @@
++# ═══════════════════════════════════════════════════════════════════════════
++# papAIa — papaia-assist · team assistants with borrowed rights
++# by Fidonis GmbH · https://fidonis.de
++# ═══════════════════════════════════════════════════════════════════════════
++#
++# OPTIONAL — activate with profile `assist`:
++#   COMPOSE_PROFILES=...,assist
++#
++# Networks (no service of the module has a route outside):
++#   assist-platform  internal; assist-api, assist-gate, keycloak, nginx
++#   assist-internal  internal; assist-api, assist-core, assist-gate, assist-db
++#   assist-reader    internal; assist-reader and litellm only
++# Effects on third parties leave only through papaia Flow (network flow-egress,
++# added by profile `flow`, not part of this file).
++# No port is published: assist-api is reached through the ingress.
++# Check: `assist doctor --network src/ai/assist/docker-compose.yml`.
++
++x-assist: &assist
++  image: ghcr.io/fidonis/papaia-assist:${ASSIST_VERSION}
++  restart: unless-stopped
++  read_only: true
++  cap_drop: [ALL]
++  security_opt: ["no-new-privileges:true"]
++  tmpfs: [/tmp]
++  env_file:
++    - ./.env
++  depends_on:
++    assist-db:
++      condition: service_healthy
++  profiles: [assist]
++
++services:
++  assist-api:
++    <<: *assist
++    command: ["assist-api"]
++    environment:
++      ASSIST_OIDC_ISSUER: ${OIDC_ISSUER}
++    networks: [assist-platform, assist-internal]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   api
++
++  assist-core:
++    <<: *assist
++    command: ["assist-core"]
++    environment:
++      ASSIST_DB_DSN: postgresql://assist_core:${ASSIST_DB_PASSWORD_ASSIST_CORE}@assist-db/assist
++    depends_on:
++      assist-migrate:
++        condition: service_completed_successfully
++    networks: [assist-internal]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   core
++
++  assist-gate:
++    <<: *assist
++    command: ["assist-gate"]
++    networks: [assist-platform, assist-internal]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   gate
++
++  assist-reader:
++    <<: *assist
++    command: ["assist-reader"]
++    env_file: []       # the reader gets no secrets but its LiteLLM key
++    depends_on: {}
++    environment:
++      ASSIST_LITELLM_URL: http://litellm:4000
++      ASSIST_LITELLM_KEY: ${ASSIST_READER_LITELLM_KEY}
++    networks: [assist-reader]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   reader
++
++  # One-shot schema step with the owner role; the services wait for it.
++  assist-migrate:
++    <<: *assist
++    command: ["assist-migrate"]
++    restart: "no"
++    healthcheck:
++      disable: true
++    environment:
++      ASSIST_DB_OWNER_DSN: postgresql://assist_owner:${ASSIST_DB_OWNER_PASSWORD}@assist-db/assist
++    networks: [assist-internal]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   migrate
++
++  assist-db:
++    image: postgres:18.3
++    restart: unless-stopped
++    env_file:
++      - ./.env
++    environment:
++      POSTGRES_DB: assist
++      POSTGRES_USER: assist_owner
++      POSTGRES_PASSWORD: ${ASSIST_DB_OWNER_PASSWORD}
++    volumes:
++      - assist-postgresql:/var/lib/postgresql
++    healthcheck:
++      test: ["CMD-SHELL", "pg_isready -U assist_owner -d assist"]
++      interval: 5s
++      timeout: 3s
++      retries: 20
++    networks: [assist-internal]
++    labels:
++      de.fidonis.module: papaia-assist
++      de.fidonis.role:   database
++    profiles: [assist]
++
++networks:
++  assist-platform:
++    internal: true
++    name: ${COMPOSE_PROJECT_NAME}_assist-platform
++  assist-internal:
++    internal: true
++    name: ${COMPOSE_PROJECT_NAME}_assist-internal
++  assist-reader:
++    internal: true
++    name: ${COMPOSE_PROJECT_NAME}_assist-reader
++
++volumes:
++  assist-postgresql:
+diff -ruN a/src/ai/litellm/docker-compose.yml b/src/ai/litellm/docker-compose.yml
+--- a/src/ai/litellm/docker-compose.yml	2026-11-17 08:38:01
++++ b/src/ai/litellm/docker-compose.yml	2026-11-17 08:38:22
+@@ -36,6 +36,7 @@
+       - "${HOST_IP:-0.0.0.0}:${LITELLM_EXT_PORT}:4000"
+     networks:
+       - papaia-net
++      - assist-reader     # the only peer of assist-reader
+     labels:
+       de.fidonis.module: papaia-litellm
+       de.fidonis.role:   llm-proxy
+diff -ruN a/src/docker-compose.yml b/src/docker-compose.yml
+--- a/src/docker-compose.yml	2026-11-17 08:38:01
++++ b/src/docker-compose.yml	2026-11-17 08:38:22
+@@ -27,6 +27,7 @@
+   - path: ./ai/jinaai/docker-compose.yml
+   - path: ./ai/rag/docker-compose.yml
+   - path: ./ai/voice/docker-compose.yml
++  - path: ./ai/assist/docker-compose.yml
+ 
+ networks:
+   papaia-net:
+diff -ruN a/src/infra/keycloak/docker-compose.yml b/src/infra/keycloak/docker-compose.yml
+--- a/src/infra/keycloak/docker-compose.yml	2026-11-17 08:38:02
++++ b/src/infra/keycloak/docker-compose.yml	2026-11-17 08:38:22
+@@ -55,6 +55,7 @@
+     command: start --import-realm
+     networks:
+       - papaia-net
++      - assist-platform   # token checks and exchange for assist-api and assist-gate
+     labels:
+       de.fidonis.module: papaia-keycloak
+       de.fidonis.role:   identity-provider
+diff -ruN a/src/infra/nginx/docker-compose.yml b/src/infra/nginx/docker-compose.yml
+--- a/src/infra/nginx/docker-compose.yml	2026-11-17 08:38:02
++++ b/src/infra/nginx/docker-compose.yml	2026-11-17 08:38:22
+@@ -29,6 +29,7 @@
+       INITIAL_ADMIN_PASSWORD: "${NPM_ADMIN_PASSWORD}"
+     networks:
+       - papaia-net
++      - assist-platform   # reaches assist-api; internal network, no route outside
+     labels:
+       de.fidonis.module: papaia-nginx
+       de.fidonis.role:   reverse-proxy

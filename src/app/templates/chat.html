@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+{#- The way back to the room a full answer was asked from (F-ASS-20). -#}
+{% if back %}<nav aria-label="{{ _("Breadcrumb") }}"><a href="{{ back.href }}">{{ _("Back to {room}").replace("{room}", back.room) }}</a></nav>{% endif %}
+{{ ui.lead((name ~ " " ~ _("(AI)") ~ " · " ~ _("Your assistant. Only you see this conversation.")) | shown) }}
+{% if receipt %}{{ ui.alert(receipt | shown, tone="success") }}{% endif %}
+{#- The window listens on its event stream for new lines (ASS-42-A2). -#}
+<section class="as-chat" aria-label="{{ _("Conversation") }}" data-as-live="{{ live }}">
+  {% include "chat_lines.html" %}
+  {#- Shown by the page script when the session ended before the message was sent. -#}
+  <template id="as-session-expired">{% set m = session_expired %}{% include "partials/error.html" %}</template>
+  <form id="as-send" method="post" action="/chat" data-operation="chat_post" class="as-send">
+    {{ f.token(csrf) }}
+    {{ f.textarea("as-text", "text", _("Message to your assistant"), maxlength=4000, required=true, grow=true) }}
+    {{ ui.button(_("Send"), variant="primary", type="submit") }}
+  </form>
+  {#- Always at the field: remembering and reminders without the model (F-ASS-05, ASS-47-A3). -#}
+  <nav class="as-tools" aria-label="{{ _("Remember or be reminded") }}">
+    <div class="pk-cluster">
+      {{ ui.button(_("Remember"), href="/chat?card=memory") }}
+      {{ ui.button(_("Reminder"), href="/chat?card=reminder") }}
+    </div>
+    <form method="post" action="/chat/clear" data-operation="chat_clear">
+      {{ f.token(csrf) }}
+      {{ ui.button(_("Delete conversation"), variant="ghost", type="submit") }}
+    </form>
+  </nav>
+</section>
+<script src="/static/chat.js" defer></script>
+{% endblock %}

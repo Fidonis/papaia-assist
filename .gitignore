@@ -1,0 +1,45 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Node (the one-off CSS build in docker/ and the design check) ----------
+node_modules/
+# pk-conform of the vendored kit with its peers (make design-tools)
+.pk/
+design-report.json
+
+# --- Secrets and local configuration -------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.secrets/
+# Key pairs of the development clients (private_key_jwt), made by setup_realm.py.
+docker/dev/keys/
+
+# --- Design drafts --------------------------------------------------------
+docs/spec/mockups/
+
+# --- Editors and OS -------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# --- Measurement output (raw data is committed under docs/m0/raw only) ----
+spikes/**/out/
+
+# --- Local tool binaries and model files (never versioned) -----------------
+.tools/

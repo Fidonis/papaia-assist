@@ -1,0 +1,610 @@
+# papaia Assist add-on
+
+The assistant as an add-on of the papaia platform (contract generation 13).
+One installation serves every person of the realm; no setting names a person.
+
+## Contents
+
+| File | Content |
+| --- | --- |
+| `papaia-app.yaml` | manifest: catalog entries (`exposes:`), roles, delegation held by `assist-gate`, model aliases, volumes, personal settings, PKI request, ingress |
+| `docker-compose.yml` | `assist-api`, `assist-core`, `assist-gate`, `assist-db` and the one-shot steps `assist-migrate`, `assist-key-init` and `assist-key-publish` |
+| `.env.example` | settings and placeholders, seeded into `$PAPAIA_CONFIG_DIR/addons/papaia-assist/.env` |
+| `integration/assist-db/` | start of the database with TLS under the platform PKI |
+
+## Images
+
+`PAPAIA_ASSIST_IMAGE` and `PAPAIA_ASSIST_POSTGRES_IMAGE` name each image by
+version and digest (amd64 and arm64); a mirror keeps both. Every container runs
+read-only, without capabilities and as a numeric user other than 0, except the
+documented start of `assist-db` and the step `assist-key-publish` (root without
+any capability, see "Client keys"). Signature and lists of an image are checked with
+`make image-verify` (see `docs/images.md` of the repository).
+
+## Install
+
+```bash
+papaia-ctl addon install papaia-assist --path=<checkout>/deploy/papaia-addon
+papaia-ctl addon start papaia-assist
+```
+
+`install` seeds the `.env`, generates the database passwords and the signing
+secrets, and asks for `ASSISTANT_HOST`. The realm sync of the core creates the
+clients `assist-api` (sign-in of the pages, audience of the module API) and
+`assist-gate` (the only holder of grants and exchanged tokens), the roles
+`assist-member` and `assist-admin`, and the scope `offline_access` at
+`assist-gate` for the delegation purposes `assist.event`, `assist.tools` and
+`assist.room-check`. `start` makes the model key for the aliases `papaia-chat`
+and `papaia-structured`, and the client keys (see "Client keys"). Neither
+client has a secret; nothing is copied from the identity provider.
+
+### Client keys
+
+`assist-api` and `assist-gate` authenticate at the token endpoint with
+`private_key_jwt`: every request carries a fresh assertion (valid 60 s, its
+own `jti`) signed with the client's EC P-256 key.
+
+- `assist-key-init` (uid 10001, no network) makes the key pair of
+  `assist-gate`, and `assist-api-key-init` (the account `assist-api` runs as,
+  see "Erasure journal" below, no network) the one of `assist-api`, each once
+  in a volume of the client's own: `assist-api-client-key` and
+  `assist-gate-client-key`, each `client.pem` (mode 0600) and the public set
+  `client.jwks.json`. An existing key is kept, so the registered key stays
+  valid across restarts and upgrades.
+- Each client mounts only its own volume, read-only, at `/client-key`
+  (`ASSIST_WEB_CLIENT_KEY_FILE`, `ASSIST_GATE_CLIENT_KEY_FILE`). A client
+  secret of an earlier release left in the environment stops the start.
+- `assist-key-publish` checks that each public set holds public signing keys
+  only and writes it to `$PAPAIA_CONFIG_DIR/addons/papaia-assist/keys/`
+  (`assist-api.jwks.json`, `assist-gate.jwks.json`, mode 0644, through a
+  temporary file and a rename, never through a link). It runs as root only to
+  write into that folder, which Docker makes for root; without any capability
+  it cannot read a key of another account with mode 0600.
+- The manifest declares both files under `client_keys`; the core's realm sync
+  registers them at the clients (`client-jwt`). It runs with every
+  `papaia-ctl start`; right after the first `addon start`, or after a new key,
+  `papaia-ctl realm keys apply papaia-assist` registers them at once. Until
+  then the sign-in of the pages and the gate's requests are refused.
+- A new key: remove the client's volume while the add-on is stopped
+  (`docker volume rm <project>_assist-gate-client-key`), `addon start`, then
+  `papaia-ctl realm keys apply papaia-assist`; the old key is refused from then on.
+
+Without the add-on there is no service, client, role or catalog entry of the
+assistant.
+
+`assist-core` answers every signed-in person from the first message on. The
+person and her roles come from each signed event of `assist-api`; the core sends
+its answers to the chat window's channel at `assist-api` (ADR 0060).
+Released tools and workflows of a turn come through `assist-gate` for the
+event's person: the core gets the gate's address and its own caller secret
+(`PAPAIA_ASSIST_GATE_CORE_SECRET`), and the gate checks the person on every
+call. No setting names a person.
+
+Operator note: a new person needs no setup and no restart. `assist-core`
+drops an event without a valid person and writes one line to the audit log
+(`ASSIST-CORE-EVENT-PERSON`, `-FOREIGN`, `-SOURCE`).
+
+Flow is an optional neighbour (`requires.addons` with `optional: true`): when it
+is installed, the core starts and upgrades the assistant after it; without it,
+the assistant runs without starting workflows. Me is a profile of the core and
+comes before every add-on.
+
+`assist-gate` reaches Flow only through Flow's module relay (ADR 0065). The core
+of contract generation 17 joins `assist-gate`, and no other service, to Flow's
+internal network `${PAPAIA_PROJECT}-papaia-flow-modules`; Flow's app network is
+never joined. The address is the one of Flow's catalog entry `flow.runs` in
+`platform/services.json`; the package names no host of Flow. With the platform
+PKI the relay serves TLS and the gate checks it with the platform CA
+(`ASSIST_FLOW_CA_FILE`); under `kritis` a plain address stops the start. Every
+call carries the person's token exchanged for the audience `flow`. `assist-api`
+and `assist-core` read the same catalog only to learn whether Flow is installed.
+
+Operator note: when Flow is installed after the assistant, run
+`papaia-ctl addon start papaia-assist` afterwards. Only then does `assist-gate`
+join Flow's network and the assistant offers workflows. Without Flow the
+assistant starts as usual; no workflow is offered, and a request to start one
+is declined without detail.
+
+Workflows are started on Flow's conversation channel: a workflow needs
+`spec.conversation.startable: true` in its release in Flow and a release on the
+page "Abläufe" of the assistant. Without Flow there is no page "Abläufe" and no
+workflow is offered; everything else works.
+
+Operator note: after the update to this version the earlier releases on the
+page "Abläufe" count as changed. The administration releases each workflow
+there once more. Only workflows that Flow released for the conversation are
+offered.
+
+## Upgrade, backup and restore
+
+`assist-migrate` runs before every start. It takes a lock in the database and
+applies every missing migration in one transaction; a second run applies nothing
+(`applied: []`). A failing migration or a database that holds migrations of a
+newer release stops the step with a line `assist-migrate: <reason>` and the
+database as it was; the services wait for the step and do not start (ADR 0050).
+The step also sets the passwords of the service roles from the `.env`, so a
+changed password takes effect at the next `addon start`.
+
+`papaia-ctl backup` reads the top-level `volumes:` of the manifest (contract
+generation 13): `assist-db-data` is backed up, `assist-delegation-key`,
+`assist-api-client-key`, `assist-gate-client-key` and `papaia-erasure` never.
+
+**Erasure journal.** Every deletion a person makes and every delivery of a
+reminder is first a line in the erasure journal
+`$PAPAIA_BACKUP_DIR/erasure-journal/papaia-assist.jsonl` (ADR 0048), which lies
+at the backup target, outside every restore point. A restore runs the manifest's
+reserved actions (contract generation 14) on `assist-migrate`, with the database
+up and before any other service starts: `erasure-replay`
+(`assist-erasure-replay`, trigger from `PAPAIA_ERASURE_TRIGGER`) and then
+`post-restore` (`assist-post-restore`). An erased entry therefore never comes
+back with a restore point. The package needs the core's `lifecycle` profile,
+which makes the installation key `security/erasure-hmac` and the journal;
+without them the assistant does not start.
+
+- The core creates `papaia-assist.jsonl` (mode 0600, owned by the account that
+  owns `$PAPAIA_CONFIG_DIR`) and binds that one file read-write into the writer
+  services only, `assist-api` (behind the personal-area entry) and
+  `assist-migrate` (action `erasure-replay`), inside an empty folder
+  `/var/lib/papaia-backup/erasure-journal` of their own. This package mounts
+  nothing of the backup target: no service sees the folder, `epoch` or the
+  journal of another module.
+- `assist-api` and `assist-migrate` run as that account (`UID` and `GID` of the
+  core's `.env`) and read the installation key directly, read-only. At their
+  start they check that the journal is there and writable; otherwise they do
+  not start.
+- `assist-core` writes no line itself. For "forget that" in the conversation
+  and the erasure of a leaver it asks `assist-api` for the line
+  (`ASSIST_ERASURE_WRITER_URL`, signed like its answers on the channel) and
+  deletes only after the line is written.
+- `assist-writer-init` hands the local copy `papaia-erasure` (mode 0700) and
+  the key folder of `assist-api` to that account before every start. It runs
+  as root with `CHOWN` only and without network.
+
+After a restore the
+gate makes a new sealing key and persons grant their delegations again; the
+clients get new keys, which `papaia-ctl realm keys apply papaia-assist` (or the
+next `papaia-ctl start`) registers. The operations handbook `docs/operations.md` (German)
+describes install, upgrade, backup, restore, emergency stop and key change step
+by step.
+
+## Catalog, manager and personal area
+
+- `assist.workspace` (kind `ui`): the pages under the host key `assistant`, for
+  the roles `assist-member` and `assist-admin`. The manager lists the assistant
+  with its state and link; the module switcher shows it to these roles.
+- `assist.me` (kind `me`, audience `assist-api`): the module API of the
+  personal area, contract version 2, at `/api/v2/me`, with the data summary
+  (count, purpose and retention per category; the retention follows
+  `PAPAIA_ASSIST_MEMORY_MAX_DAYS`, `PAPAIA_ASSIST_LEAVER_DELETE_DAYS` and
+  `PAPAIA_ASSIST_REMINDERS_KEEP_DAYS`),
+  the export and the deletion of the categories `memory`, `reminders` and
+  `conversations`. `personal_settings:` (`api: 2`) declares the settings groups
+  `assistant`, `channels`, `approvals`, `memory` and `sharing` and the
+  collection `memory_entries` (role `memory`) that `assist-api` serves. The
+  routes of version 1 under `/api/v1/me/` stay for the settings page of the
+  assistant and the command line.
+
+## Delegations
+
+A person grants Assistant a delegation only on the grant page of the holder
+`assist-gate`, target `assistant:delegation`
+(`<ASSISTANT_HOST>/delegation?return_to=<from>`). The page asks for a fresh
+sign-in at the client `assist-gate` (`prompt=login`, `max_age=300`); the gate
+redeems the code and keeps the token sealed with its purposes. Afterwards the
+person returns with `303` to the page they came from, only to an own path of
+the platform hosts in the catalog, with the receipt "Vollmacht erteilt bis
+<Datum>.". The date is today plus `delegations.max_days` of the catalog
+(default 180 days, `kritis` 30); a changed setting changes the receipt without
+a new release.
+
+- `assist-api` reads the catalog the core renders
+  (`$PAPAIA_CONFIG_DIR/platform/services.json`, mounted read-only as
+  `/etc/papaia-assist/platform`). Without it no grant starts.
+- Mein Bereich lists the delegations with `GET /api/v1/me/delegations` and
+  revokes one purpose with `DELETE /api/v1/me/delegations/{id}/{purpose}`; no
+  fresh sign-in is needed. The last purpose revokes the token at the identity
+  provider (RFC 7009); the consent of the client is never removed for this.
+- Grant and revocation each write one `papaia.audit/1` row
+  (`delegation_granted`, `delegation_revoked`).
+
+## Tool servers from the platform catalog
+
+`assist-gate` reads the platform catalog `$PAPAIA_CONFIG_DIR/platform/services.json`
+(mounted read-only at `/etc/papaia-assist/platform`, `ASSIST_PLATFORM_CATALOG`)
+with the kit's catalog reader. Every entry of kind `mcp` whose `identity`
+contains `person` is a tool server of the assistant, named after its entry id
+(`paperless.documents` becomes `paperless-documents`). Entries are left out when
+their `azp` list does not name `assist-gate`, when their name starts like one of
+the assistant's own tools, or when two entries share a name. Installing or
+removing an add-on changes the list within 60 s; no file of the assistant is
+edited and nothing is restarted. An invalid catalog keeps the last valid one.
+
+- The page "Tool servers" (`assist-admin`) shows each server with the title,
+  data class and effect of each tool from the catalog entry. The server itself
+  is not asked for this list.
+- A reading tool is released when the catalog names it as reading and the
+  administration confirms it: for everyone, or for named persons. Persons can
+  ask, and the administration can also name a person by id. Each person can
+  switch a server off for their own assistant on the page "Abilities".
+- A tool the catalog declares as `write`, `send` or `delete`, or with no known
+  effect, is released one by one as a writing tool (ADR 0055). Assistant never
+  calls it from the conversation: `assist-gate` prepares a card with the
+  action, the server, the target's current title (read with the person's own
+  token) and the values, and calls the tool only when the same person answers
+  "Ausführen" in her direct conversation, once per card, within 10 minutes.
+  The call carries the correlation id (header `X-Papaia-Correlation-Id` and
+  `_meta.correlation_id`) and the card id as `Idempotency-Key`; `assist-gate`
+  writes one `papaia.audit/1` row as caller with the target's id and the
+  result, never a value or a title. A stop of `tool.read` or `tool.write`
+  (also per server, `tool.write:<server>`) ends waiting cards.
+- A release holds the pin of the catalog operation with the server's address
+  and audience. When the operation changes, the tool rests until it is released
+  again. When the server offers other inputs than its entry names, it is not
+  called.
+- Every call uses the person's own token for exactly the server's audience,
+  exchanged by `assist-gate`; there is no service account. A refusal of the
+  target system (error class of the kit) is shown as a message, never as the
+  server's own text.
+- Every change of a release, a decision about a person, a request and a switch
+  writes one `papaia.audit/1` row (writer `papaia-assist/assist-gate`) to the
+  log `papaia.audit` of `assist-gate`, besides the governance chain.
+
+Operator note: the administration releases writing tools one by one on the
+page "Werkzeugserver" with "Mit Bestätigung freigeben". Every call then needs
+the person's confirmation on a card in her direct conversation; open cards are
+held only in the memory of `assist-gate` and `assist-core` and expire after
+10 minutes, on an emergency stop and on a restart. Withdrawing a release also
+ends waiting cards.
+
+## Frame of the pages
+
+`assist-api` builds the frame of every page (module switcher, rows into the
+personal area, brand) from the same catalog with the kit's reader (ADR 0045).
+Without a readable catalog the frame shows the assistant alone; nothing is
+granted or withheld by the frame, every route checks the roles itself.
+
+## Sign-in, roles and revocation
+
+`assist-api` checks every request with the kit's check chain
+(`papaia_kit.authz`) against the keys of the realm. `assist-api` and
+`assist-gate` fetch the keys from `OIDC_JWKS_URL` and send token requests to
+`OIDC_TOKEN_URL`, the endpoints on the internal network (both taken from the
+core's `.env` at install); the issuer stays `OIDC_ISSUER`.
+
+- The token carries exactly the audience `assist-api`; its `azp` is the
+  sign-in client `assist-api` or a client the allow list of the realm sync
+  (`ASSIST_AZP_ALLOWLIST`, default `/run/papaia/security/azp-allowlist.json`)
+  releases for the effect of the request (`read` for GET, `delete` for
+  DELETE, `write` otherwise).
+- The person is the token's `sub`. Roles are the realm roles `assist-member`
+  (use) and `assist-admin` (manage) in the flat `roles` claim; client roles
+  are not read.
+- The signed revocation list of `papaia-lifecycle` is read from
+  `ASSIST_REVOCATIONS_DIR` (default `/run/papaia/security-state`, the
+  read-only volume `papaia-security-state`) at least every 15 s and checked
+  against the pinned key `ASSIST_REVOCATIONS_KEY_FILE` (default
+  `revocations.pub.pem` in that folder). A revoked person is refused on the
+  next request after the reload. Until the key and the list exist, no list is
+  loaded and the check is skipped.
+- Back-channel logout: set the client's "Backchannel logout URL" to
+  `<ASSISTANT_HOST>/signin/backchannel-logout` with "Backchannel logout session
+  required" on. A logout ends the named session (or, without `sid`, every
+  earlier session of the person) in `assist-api`; each end writes one
+  `papaia.audit/1` row (`operation: session_end`).
+
+Refused requests and ended sessions are written as `papaia.audit/1` rows to the
+log `papaia.audit` of `assist-api`; they never contain a token.
+
+## Models
+
+`assist-core` and `assist-reader` reach models only through the model gateway
+(`http://litellm:4000`, `POST /v1/chat/completions`), by the aliases the
+manifest declares: `papaia-chat` (planner and functions, needs `tools`) and
+`papaia-structured` (reader, intent and block list, needs `json_schema`). The
+module key `PAPAIA_MODEL_KEY` reaches exactly these two aliases. Assist names
+no model; to use another model, point the alias at it in the core's LiteLLM
+overlay and run `papaia-ctl start` again. Every request is checked against the
+declared needs before it is sent (no `user`, no metadata, no provider-specific
+parameter), and errors are told apart by status and `error.type` only. Every
+request names its data class in `x-papaia-data-class`; the gateway's refusals
+are told apart by their code: `class_exceeded` (the request's class is above
+the route), `invalid_data_class` (the header is invalid) and
+`route_class_unknown` (the gateway knows no class for the route; no model is
+used). Both needs declare `max_class: confidential`, the highest value
+`PAPAIA_ASSIST_MODEL_MAX_CLASS` can take.
+
+- **Class ceiling.** The platform catalog names the highest data class of each
+  alias (`models[].max_class` in `platform/services.json`); that class is the
+  upper bound. `PAPAIA_ASSIST_MODEL_MAX_CLASS` (default `internal`) can only
+  lower it, never raise it: per alias the lower of the two applies, read anew
+  on every turn, so a class lowered in the catalog holds from the next turn.
+  Without a valid class for an alias (catalog missing or invalid, `models`
+  empty, alias missing, class not exactly a value of the scale) `assist-core`
+  calls no model for it; the person gets "Für das eingesetzte Modell nennt die
+  Plattform keine gültige Datenklasse, deshalb verwendet Assistant es nicht.
+  Bitte wenden Sie sich an die Verwaltung." (`ASSIST-MODEL-ROUTE-CLASS`) and
+  one audit row per alias names alias, catalog, operator and room class, never
+  content. Details in `docs/operations.md`, "Modellklassen-Obergrenze". A service
+  started without a valid `PAPAIA_ASSIST_MODEL_MAX_CLASS` stops with "Modellklassen-Obergrenze fehlt oder
+  ist ungültig. Assistant startet nicht. Setzen Sie `ASSIST_MODEL_MAX_CLASS`
+  nach Betriebshandbuch und starten Sie neu." Content above the ceiling is
+  neither fetched from a tool server that declares a higher class nor passed
+  to a model when an answer carries one; the person gets "Ein Teil der Inhalte
+  ist für das eingesetzte Modell zu vertraulich und wurde nicht verwendet. …"
+  with the source. Choose `confidential` only for a model you run yourself.
+- **Capability check.** At start and every ten minutes `assist-core` sends one
+  probe per alias and feature. If a feature is missing, conversations with
+  functions are locked and persons get a fixed notice; remembering and
+  reminders by buttons go on. The state is in the log of `assist-core`
+  (`Modell ungeeignet: <Merkmal>` with the operator text) and at
+  `GET /status/model` of `assist-core` with the metrics token
+  (`ASSIST_METRICS_TOKEN`). While the gateway does not answer, the state stays
+  open and the probe is repeated after a minute.
+- **Time limit.** A model call that takes longer than `ASSIST_MODEL_TIMEOUT_S`
+  (default 30 s) counts as unavailable; functions without a model keep working.
+
+## Networks and ports
+
+No service publishes a port; the core's proxy reaches `assist-api` on the
+add-on network. Every network is internal:
+
+| Network | Members |
+| --- | --- |
+| `${PAPAIA_PROJECT}-papaia-assist-net` | `assist-api`, `assist-core`, `assist-gate`; attached by the core: `nginx-proxy-manager`, `keycloak`, `litellm`, `papaia-audit`, `smtp-relay`, `prefs`, `me-web` (My area calls the module API of the personal area at `assist-api`) |
+| `assist-int` | `assist-api`, `assist-core`, `assist-gate` |
+| `assist-db` | `assist-db`, `assist-migrate`, `assist-api`, `assist-core`, `assist-gate`, `assist-timer` |
+| `assist-timer-net` | `assist-timer`, `assist-api` |
+| `${PAPAIA_PROJECT}-papaia-flow-modules` | Flow's network for modules, created by Flow: `flow-module-relay`; joined by the core: `assist-gate`, while Flow is installed and active (`networks.join_addons`, contract generation 17) |
+
+`assist-key-init` runs without a network. `assist doctor --network
+deploy/papaia-addon/docker-compose.yml` checks these rules.
+
+`assist-reader` is not part of the package. Its rule is a network shared with
+nothing but the model gateway (OP-02); the core attaches the model gateway only
+to the one add-on network, which the other services and the attached core
+services share. The reader comes into the package once the core offers an
+isolated network for it (proposal papaia 0006 in `docs/upstream/`).
+
+## Remembering in the conversation
+
+Persons ask Assistant to remember something in their own words; Assistant
+shows a card and stores nothing until the person confirms it (ADR 0049).
+Suggestions to remember are off by default.
+
+Operator note: `PAPAIA_ASSIST_MEMORY_SUGGESTIONS=on` turns on suggestions to
+remember. Assistant then suggests remembering something in the direct
+conversation, always as the card "Soll ich mir das merken?" and only for
+persons in the learning mode "Mit Rückfrage". Without the person's "Ja"
+nothing is stored. Values: `on` or `off` (default); any other value stops
+`assist-core` from starting. After a change run
+`papaia-ctl addon start papaia-assist`.
+
+## Reminders and the due service
+
+`assist-timer` makes reminders due (ADR 0041). Every 15 s it takes the jobs whose
+time has come and sends one signed event per job to `POST /internal/due` of
+`assist-api`. The event holds the job id, its kind and the due time, nothing
+else. `assist-api` loads the reminder and its owner from `assist-db` and shows
+the reminder in the owner's chat window, once. A reminder that comes more than
+two minutes late, for example after a restart, says so with its original due
+time.
+
+- No token, no client secret, no model key; the service does not start with one
+  in its environment. Its database role `assist_timer` reads only id, kind and
+  due time of the jobs.
+- `PAPAIA_ASSIST_DUE_SECRET` is shared by `assist-timer` and `assist-api` only.
+- `/internal/due` answers only on the timer's network. A call that came through
+  the proxy of the public host (it carries `X-Forwarded-For`, `X-Real-IP`,
+  `X-Forwarded-Host` or `Forwarded`) gets 404, whatever its signature.
+  `PAPAIA_ASSIST_DUE_SOURCES` (networks, comma separated) narrows it further to
+  the subnet of `assist-timer-net`; empty, the header rule alone applies.
+- `PAPAIA_ASSIST_TIMEZONE` is the zone of expressions such as "morgen um neun";
+  `PAPAIA_ASSIST_REMINDERS_MAX_ACTIVE` limits the open reminders per person
+  (default 200).
+- `PAPAIA_ASSIST_REMINDERS_RECURRING` (`on` or `off`, default `on`) allows
+  repeating reminders such as "jeden Montag um 8"; `off` refuses them in the
+  conversation and in the personal area.
+- `PAPAIA_ASSIST_REMINDERS_KEEP_DAYS` (1 to 365, default 30): done and cancelled
+  reminders stay listed this many days, then a retention job of `assist-timer`
+  deletes them.
+- The container listens on no port. Its health check reads the age of a file it
+  touches after every round.
+
+Reminders on an occasion in the archive (ASS-15, ADR 0047): with
+`PAPAIA_ASSIST_OCCASION_ARCHIVE` set to the catalog id of the archive's tool
+server, a person saves "remind me when a document from correspondent Y comes
+in". `assist-timer` plans a check job per rule, every
+`PAPAIA_ASSIST_OCCASION_CHECK_S` seconds (60 to 3600, default 300). Each check
+asks the archive through `assist-gate` with the person's delegation
+`assist.event` only: a token with her own `sub` and exactly the archive's
+audience, never a service account. Without that delegation the rule is held
+and she gets one notice. The line names the document by its id, never by its
+content.
+
+Managing reminders (ASS-18): the person lists, changes, postpones, cancels and
+restores her reminders in the conversation's cards (`/api/v1/me/reminders`) and
+in the personal area (collection `reminders` of the module API, operations
+`create`, `update`, `delete`, `end`, `renew`). A change removes the open job and
+plans a new one, so nothing comes at the old time.
+
+Operator note: reminders are delivered also when Flow is not running.
+Cancelled and completed reminders stay visible for 30 days
+(`PAPAIA_ASSIST_REMINDERS_KEEP_DAYS`) and are deleted afterwards. When
+`assist-timer` was down, it delivers the reminders that fell due exactly once
+after its start; they then carry the sentence "Verspätet zugestellt; fällig
+war <date, time>."
+
+## Emergency stop and platform halt
+
+Two switches stop the assistant (F-ASS-29, PLT-61). Both hold within 10 s and
+survive a restart of every container.
+
+- **Emergency stop of the module** (`/api/v1/stops`, role `assist-admin`):
+  `assist-api` writes the stop into `assist-db` together with an entry of the
+  governance chain, so `assist-core` (before every model call, delivery and
+  card) and `assist-gate` (before every exchange, tool and workflow call) see
+  it within 2 s. Scope `installation` with value `*` stops the whole
+  organisation. Every set, lift and refused attempt writes one
+  `papaia.audit/1` row with person and time (`stop_set`, `stop_lift`).
+  Lifting needs a sign-in of at most five minutes ago.
+- **Own stop of a person** (`/api/v1/me/stop`, role `assist-member`): stops only
+  the caller's own assistant; others are served.
+- **Platform halt of the core** (`papaia-ctl halt set`): `assist-api`,
+  `assist-core` and `assist-gate` mount `${PAPAIA_CONFIG_DIR}/state` read-only
+  at `/run/papaia-halt` (`PAPAIA_HALT_DIR`) and read `halt.json` through the
+  kit's halt guard (`papaia_kit.halt.HaltGuard`) before every step. An
+  unreadable file, a file removed after it was seen or a missing folder counts
+  as a halt. No database and no identity provider is needed for it.
+
+Under either switch the chat window shows the fixed notice and passes nothing
+to the core. Due reminders stay; after lifting they are delivered once, marked
+as late. Open cards are asked again at the yes, so nothing runs without a new
+confirmation.
+
+Operator note: the administration sets the emergency stop for the whole
+organisation with `POST /api/v1/stops` and
+`{"scope": "installation", "value": "*"}`, and lifts it with
+`DELETE /api/v1/stops/installation/*` after a fresh sign-in. While the
+platform halt holds, only `papaia-ctl halt clear --reason <reason>` on the host
+lifts it.
+
+## Delivery by the person's preference
+
+A due reminder follows the preference the person sets in My area under
+"Notifications" (ADR 0053); the assistant has no channel setting of its own.
+
+- `PAPAIA_ASSIST_PREFS_URL` with `PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET`:
+  `assist-api` reads the five notification fields as `svc-assist-notify` (role
+  `prefs-read`, audience `papaia-prefs`) and keeps each answer at most 300 s.
+  Without them, or while the store does not answer, every reminder goes to the
+  chat window. On the platform the address is `http://prefs:8080`: the core
+  attaches its preference store `prefs` to the add-on network. Plain http is
+  taken only for such a service name without a dot, and not under the security
+  profile `kritis`; any other address must be https. The realm needs the
+  client `svc-assist-notify` with an audience mapper for `papaia-prefs`, and
+  the allow list of the store (`PREFS_AZP_ALLOWLIST_FILE`) must name it.
+- Quiet hours hold every channel: a reminder due in them is delivered once at
+  their end, with its original due time.
+- Not opened in the preferred channel within the waiting time (2 to 60 minutes),
+  it is delivered once in the fallback channel. A preferred channel that cannot
+  take it, such as a stopped relay, passes it to the fallback channel at once.
+- `PAPAIA_ASSIST_SMTP_HOST` (`smtp-relay`), `PAPAIA_ASSIST_SMTP_PORT` (587) and
+  `PAPAIA_ASSIST_MAIL_FROM` make mail a channel, together with
+  `PAPAIA_ASSIST_ME_URL`: the mail links to the notifications in My area, and
+  without My area there is no preference to choose mail. The mail goes only to
+  the address the identity provider verified for the person, under the name of
+  the installation (`PAPAIA_ASSIST_INSTALLATION_NAME`). It is the platform kit's
+  notification mail, the same template Flow uses: subject "Erinnerung: <text>",
+  first line "Aus Assistant", her text, the due time, a link into the
+  conversation and the footer with the reason; never a linked source.
+- A linked source is kept as a reference and checked with the person's rights at
+  delivery; one she can no longer open is replaced by a fixed notice.
+
+Operator note: without the mail relay every reminder arrives in the
+conversation. A mail goes only to the address the identity provider confirmed
+for the person and that `assist-api` saw at a sign-in since its last start;
+when it is not known, the conversation takes over.
+
+### Test message for the chat window
+
+My area offers "Testnachricht senden" for the chat window on its page
+"Benachrichtigungen" and calls `POST /api/v1/channels/chat_window/test` at
+`assist-api` with the person's token of the audience `assist-api` (the entry
+`assist.me`); My area itself sends nothing.
+
+- No body; any field is refused with 422 `ASSIST-API-INVALID`. Only a person
+  with the role `assist-member` gets a test message, and only in her own
+  conversation.
+- The assistant puts one card with the fixed sentence "Dies ist eine
+  Testnachricht von <name of the installation>." ("This is a test message from
+  <name>." for `Accept-Language: en`) into the conversation "Zugestellte
+  Erinnerungen", where it stands unread like a delivered reminder, and answers
+  `202` with `{"code": "ASSIST-TEST-SENT"}`. The name is
+  `PAPAIA_ASSIST_INSTALLATION_NAME` (empty: papAIa). Quiet hours and the
+  preferred channel do not apply; no mail goes out.
+- At most 3 per person within 10 minutes, counted in assist-db (table
+  `assist.channel_tests`: a digest of the person and the time, deleted after
+  the 10 minutes), so a restart does not reset it. The fourth answers 429
+  `ASSIST-TEST-RATE-LIMITED` with `Retry-After` and the text "Sie haben gerade
+  mehrere Testnachrichten angefordert. Es wurde keine weitere gesendet.
+  Versuchen Sie es in 10 Minuten erneut."; nothing is posted.
+- The platform halt or an emergency stop answers 503 `ASSIST-TEST-STOPPED`.
+- Each call writes one `papaia.audit/1` row (operation `channel.test`, effect
+  `send`, result and error code) with the correlation id, never the text.
+
+## Group rooms
+
+Persons create rooms on the page "Rooms" and add members through the core's
+people lookup: the whole name or the whole e-mail address, nobody by a part
+of it (ADR 0054). assist-gate asks the lookup with the person's own token for
+the audience `papaia-people`; set `PAPAIA_ASSIST_PEOPLE_URL` to the address
+of the core's people service (profile `people`) as assist-gate reaches it.
+Empty: rooms work, but no member can be added.
+
+- `PAPAIA_ASSIST_ROOM_LINES_DAYS` (1 to 365, default 90): lines of rooms are
+  deleted after this many days.
+- An answer in a room uses only what every member may see. For a source with
+  `rights_check: server_and_check_access` the gate checks each further member
+  with that member's own delegation `assist.room-check`; without it the source
+  contributes public content only.
+- `PAPAIA_ASSIST_ROOM_CHECKS_PER_MINUTE` (1 to 10000, default 240): rights
+  checks per room and minute, counted in assist-db for every worker of the
+  gate. A question that would go over it checks nobody: the room's answer uses
+  public content only and the room gets a fixed notice. Missing or out of
+  range, assist-gate does not start. See `docs/operations.md`.
+
+Room memory and room reminders (ADR 0058) need no setting of their own: they
+use the rooms, the due service `assist-timer` and the notification preference
+of each member. Migration 0034 adds the tables `room_memory`, `room_reminders`
+and `room_mail_claims` and the job kinds `room_due` and `room_notice`.
+
+Operator note (ISB-B21): what members write in a room themselves is not
+filtered; every member sees it, also one who joins later. Only answers of
+Assistant are filtered: whoever was not a member at the time of an answer sees
+a fixed stand-in text in its place. Room lines are deleted after
+`PAPAIA_ASSIST_ROOM_LINES_DAYS` days; memberships and own lines of a departed
+account go with the erasure of that account.
+
+Withheld content and catching up (ADR 0057): when Assistant leaves out
+content in a room that not every member may see, only the asking person sees
+"Nur für Sie sichtbar" below the answer, with a fixed sentence and no title,
+count or name. "Was habe ich verpasst?" summarises the messages since the last
+read mark; every statement links to a message of the room. `assist-core`
+computes the summary with the model alias of `ASSIST_READER_MODEL`; it is not
+stored. Without a model a fixed notice appears and the read mark stays.
+
+Operator note on room memory and room reminders: entries and reminders
+belong to the room. Every member sees, changes and deletes them; a member who
+leaves loses access at once, and the entry stays for the others. When a
+reminder falls due the room gets exactly one message and every member a notice
+by her own preference and quiet hours; members who left get nothing. When no
+channel can deliver a notice, the log says so (`room_reminder_undelivered`).
+The erasure of a departed account deletes its entries and reminders and
+removes its name from change notes; the access report names the entries and
+reminders a person created or changed.
+
+## Internal TLS (security profile `kritis`)
+
+With `PAPAIA_PKI_DIR` set, each service mounts
+`<PAPAIA_PKI_DIR>/papaia-assist/<service>/` read-only, the services listen with
+TLS, call each other over https and verify the database (`verify-full`); the
+database accepts network connections over TLS 1.3 only. Under `kritis` the
+gate refuses a sealing key from a file and needs OpenBao
+(`ASSIST_GRANT_KEY_PROVIDER=openbao`); this package does not wire OpenBao yet,
+so under `kritis` the gate does not start. The key step `assist-key-init`
+writes no key file under `kritis`.
+
+Without `PAPAIA_PKI_DIR`, the PKI mounts point at
+`./pki/papaia-assist/<service>/` next to the installed compose file. Docker
+creates these directories empty (owned by root) on the first start; nothing
+reads them, and they may be left in place or removed after `addon uninstall`.
+
+## Volumes
+
+| Volume | Backup | Note |
+| --- | --- | --- |
+| `assist-db-data` | include | database |
+| `assist-delegation-key` | exclude | sealing key of the grants; made anew after a restore, the grants are given again. Mounted at `/keys`, which the image makes for uid 10001 with mode 0700; a fresh volume takes that owner and mode |
+| `assist-api-client-key` | exclude | key pair of the client `assist-api`; made anew after a restore and registered again by the core. Mounted at `/client-keys/api` (`assist-api-key-init`, write) and `/client-key` (`assist-api`, read-only); `assist-writer-init` hands the folder to the account `assist-api` runs as (mode 0755), the key itself is 0600 |
+| `assist-gate-client-key` | exclude | key pair of the client `assist-gate`, as above, at `/client-keys/gate` and `/client-key` of `assist-gate` |
+| `papaia-erasure` | exclude | local copy of the erasure journal (the account that owns the configuration, mode 0700) at `/var/lib/papaia-assist/erasure` of `assist-api` and `assist-migrate`; the journal itself lies at the backup target |

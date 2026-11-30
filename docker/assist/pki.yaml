@@ -1,0 +1,34 @@
+# Certificates papaia Assist requests from the platform's PKI (contract
+# papaia.platform-pki/1, ADR 0037). Assist is a core profile, not an add-on
+# with a manifest: this block is what the profile asks for, in the shape of
+# an add-on manifest's `pki:` key (proposal docs/upstream/papaia/0005).
+# Module directory: <PAPAIA_PKI_DIR>/papaia-assist/<service>/.
+pki:
+  services:
+    - name: assist-api
+      uid: 10001
+      server: {dns: [assist-api]}
+      client: true
+    - name: assist-core
+      uid: 10001
+      server: {dns: [assist-core]}
+      client: true
+    - name: assist-gate
+      uid: 10001
+      server: {dns: [assist-gate]}
+      client: true
+    - name: assist-reader
+      uid: 10001
+      server: {dns: [assist-reader]}
+      client: true
+    # The due service: no server, a client certificate for the database and assist-api.
+    - name: assist-timer
+      uid: 10001
+      client: true
+    # One-shot schema step: only the bundle and a client certificate for the database.
+    - name: assist-migrate
+      uid: 10001
+      client: true
+    - name: assist-db
+      uid: 999
+      server: {dns: [assist-db]}

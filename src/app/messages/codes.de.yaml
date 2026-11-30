@@ -1,0 +1,70 @@
+# Meldungen von Assistant im Gespräch nach Muster 8 (F-ASS-06, RE-70).
+#
+# what         Teil 1, ein Satz: was geschah
+# consequence  Kennung eines Folgesatzes aus der geschlossenen Liste des Kits
+# todo         Teil 2, genau eine Handlung
+# notes        Satz unter der Meldung (Rolle status), wo er gilt
+#
+# actions      genau ein nächster Schritt als Schaltfläche: Beschriftung und Ziel
+#              (grant, me:reminders, me:notifications), wo das Ziel erreichbar ist
+#
+# Teil 3 „Kennung: <Korrelationskennung>“ setzt app.states zusammen. Platzhalter:
+# {contact} (Ansprechstelle aus dem Katalog, sonst die des Kits) und die Werte
+# des Servers {integration} (Name der Anbindung aus dem Katalog), {topic} (Thema
+# der festen Liste gesperrter Themen) und {n} (Höchstzahl offener Erinnerungen).
+version: 1
+lang: de
+codes:
+  ASSIST-MODEL-UNAVAILABLE:
+    what: Assistant kann gerade nicht antworten, weil das Modell nicht erreichbar ist.
+    consequence: kept
+    todo: Versuchen Sie es in einigen Minuten erneut.
+  ASSIST-BUDGET-EXHAUSTED:
+    what: Das Nutzungskontingent von Assistant ist für diesen Zeitraum aufgebraucht.
+    consequence: kept
+    todo: Wenden Sie sich an {contact}.
+  ASSIST-STOPPED:
+    what: Assistant ist durch einen Not-Aus angehalten.
+    consequence: kept
+    todo: Warten Sie, bis die Verwaltung den Not-Aus aufhebt.
+  ASSIST-INTEGRATION-STOPPED:
+    what: Assistant kann die Anbindung „{integration}“ gerade nicht nutzen, weil sie angehalten oder nicht erreichbar ist.
+    consequence: kept
+    todo: Versuchen Sie es später erneut.
+  ASSIST-INTEGRATION-NOT-RELEASED:
+    what: Die Anbindung „{integration}“ ist für Sie nicht freigeschaltet.
+    consequence: kept
+    todo: Bitten Sie {contact}, die Anbindung für Sie freizuschalten.
+  ASSIST-DELEGATION-EXPIRED:
+    what: Ihre Vollmacht für Assistant fehlt, ist abgelaufen oder wurde entzogen.
+    consequence: not_executed
+    todo: Erneuern Sie Ihre Vollmacht.
+  ASSIST-MAIL-NOT-SET-UP:
+    what: Sie haben Mail als Kanal gewählt, aber in dieser Installation ist kein Mail-Ausgang eingerichtet.
+    todo: Wählen Sie in Mein Bereich unter ‚Benachrichtigungen‘ einen anderen Kanal.
+  ASSIST-REMINDER-LIMIT-REACHED:
+    what: Sie haben die Höchstzahl von {n} offenen Erinnerungen erreicht.
+    consequence: not_saved
+    todo: Beenden Sie in Mein Bereich Erinnerungen, die Sie nicht mehr brauchen.
+  ASSIST-MEMORY-TOPIC-BLOCKED:
+    what: Assistant merkt sich nichts über {topic}.
+    consequence: not_saved
+    todo: Notieren Sie es außerhalb von Assistant, wenn Sie es behalten möchten.
+notes:
+  # Without the model the two buttons at the field still work (ASS-47-A3).
+  ASSIST-MODEL-UNAVAILABLE: Merken und Erinnerungen gehen weiterhin über die Schaltflächen ‚Merken‘ und ‚Erinnerung‘.
+  ASSIST-BUDGET-EXHAUSTED: Merken und Erinnerungen gehen weiterhin über die Schaltflächen ‚Merken‘ und ‚Erinnerung‘.
+  ASSIST-STOPPED: >-
+    Bis dahin antwortet Assistant nicht, stellt keine Erinnerungen zu und führt nichts aus.
+    Gedächtnis und Erinnerungen sehen Sie weiterhin in Mein Bereich.
+  ASSIST-MAIL-NOT-SET-UP: Bis dahin kommen Ihre Erinnerungen im Chat.
+actions:
+  ASSIST-DELEGATION-EXPIRED:
+    label: Vollmacht erneuern
+    target: grant
+  ASSIST-MAIL-NOT-SET-UP:
+    label: Benachrichtigungen öffnen
+    target: me:notifications
+  ASSIST-REMINDER-LIMIT-REACHED:
+    label: Erinnerungen verwalten
+    target: me:reminders

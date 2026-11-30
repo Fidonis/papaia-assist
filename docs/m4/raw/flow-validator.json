@@ -1,0 +1,38 @@
+{
+ "appointment-external": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:237ee4fb1a0af3857af7b6f8f82c068fbb494c69c9e1e2aa4042407ce699470f"
+ },
+ "invitation": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:a9931f043959cabd634d87dc388e478ccc3820d169561cb5e3bb49efd960baca"
+ },
+ "knowledge-proposal": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:39ca8f669aa720cafb05612b7fbcad57e12db95cdc81e3bb3c9a5393b6f73164"
+ },
+ "mail-send-approved": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:eb7977da5a5368039d886312b2acd589ba07546b755fcc1234264f5bc809b9dd"
+ },
+ "meeting-minutes": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:e1f7b6c533bc9a785f2af57f54c0b86f4b39e48baf33048ba9dc49cc7e35da83"
+ },
+ "task-handout": {
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "definition_digest": "sha256:e742cda6a218448116e2187c304c6b11baa30cf5ef8abbd02ba7a58ebd351148"
+ }
+}

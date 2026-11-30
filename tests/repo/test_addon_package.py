@@ -1,0 +1,587 @@
+"""The add-on package `deploy/papaia-addon/` (ASS-39, PLT-31; spec F-ASS-35).
+
+One installation serves every person: the package wires the services into the core,
+offers the assistant to the catalog and the personal area, and publishes nothing past
+the core's proxy. These checks need no running stack; the install in a test stack is
+part of the joint acceptance runs.
+"""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+from papaia_kit.conformance.manifest import check_manifest_files
+
+from app.api import me_reminders, me_v2
+from app.core import personal_settings as ps
+from app.core.reminders import STATE_LINE as STATES
+from app.ops.network import check_network
+from app.pki import SERVICES as PKI_SERVICES
+
+ROOT = Path(__file__).resolve().parents[2]
+PACKAGE = ROOT / "deploy" / "papaia-addon"
+MANIFEST = PACKAGE / "papaia-app.yaml"
+COMPOSE = PACKAGE / "docker-compose.yml"
+ENV_EXAMPLE = PACKAGE / ".env.example"
+DOCKERFILE = ROOT / "docker" / "assist" / "Dockerfile"
+
+# The services of the assistant (spec F-ASS-01). The reader sits on the isolated
+# network of contract generation 16 (ASS-35, tests/repo/test_reader_isolation.py).
+SERVICES = {
+    "assist-api",
+    "assist-core",
+    "assist-gate",
+    "assist-reader",
+    "assist-timer",
+    "assist-db",
+}
+ONE_SHOT = {
+    "assist-migrate",
+    "assist-key-init",
+    "assist-api-key-init",
+    "assist-key-publish",
+    "assist-writer-init",
+}
+# The private key of each client lies in a volume of its own (ASS-39-A1): the key step
+# writes it, the client reads it, the publish step reads only the public set next to it.
+CLIENT_KEYS = {"assist-api": "assist-api-client-key", "assist-gate": "assist-gate-client-key"}
+KEY_ENV = {"assist-api": "ASSIST_WEB_CLIENT_KEY_FILE", "assist-gate": "ASSIST_GATE_CLIENT_KEY_FILE"}
+# Runs as root to write into the core's folder, but without any capability: it cannot
+# read a file of another account with mode 0600, so it never sees a private key.
+ROOT_STEPS = {"assist-db", "assist-key-publish", "assist-writer-init"}
+# The writers of the erasure journal and the step that makes the key of assist-api run
+# as the account that owns the core's configuration, which owns the journal file the
+# core binds (ADR 0048).
+CONFIG_OWNER = "${UID:-1000}:${GID:-1000}"
+OWNER_SERVICES = {"assist-api", "assist-migrate", "assist-api-key-init"}
+# Capabilities a step keeps (ADR 0048): the writer step hands the writers' volumes to
+# the account that owns the configuration; nothing else adds a capability but the
+# database.
+CAPABILITIES = {
+    "assist-db": ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"],
+    "assist-writer-init": ["CHOWN"],
+}
+# Core services the package attaches, and nothing else (least privilege): the proxy
+# reaches the pages, the identity provider signs in and exchanges, the model gateway
+# answers, the audit service takes events, the mail relay sends, the preference
+# store of My area tells how a person wants to be notified, and My area (me-web)
+# calls the module API of the personal area at assist-api.
+ATTACH = {
+    "nginx-proxy-manager",
+    "keycloak",
+    "litellm",
+    "papaia-audit",
+    "smtp-relay",
+    "prefs",
+    "me-web",
+}
+# Variables the core writes into the add-on's environment or its own `.env`; UID and
+# GID name the account that owns the configuration (root `.env` of the core).
+FROM_CORE = {
+    "UID",
+    "GID",
+    "PAPAIA_PROJECT",
+    "PAPAIA_PKI_DIR",
+    "PAPAIA_MODEL_KEY",
+    "PAPAIA_SECURITY_PROFILE",
+    "PAPAIA_CONFIG_DIR",
+    "PAPAIA_BACKUP_DIR",
+}
+PERSON_VARIABLES = ("ASSIST_PRINCIPAL", "ASSIST_PERSON", "ASSIST_LINKED", "ASSIST_MEMBER_PERSONS")
+SECRET_KEY = re.compile(r"(PASSWORD|SECRET|_KEY)$")
+BACKUP = {
+    "assist-api-client-key": "exclude",
+    "assist-db-data": "include",
+    "assist-delegation-key": "exclude",
+    "assist-gate-client-key": "exclude",
+    "papaia-erasure": "exclude",
+}
+
+
+def _yaml(path: Path) -> dict[str, Any]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    assert isinstance(data, dict), path
+    return data
+
+
+@pytest.fixture(scope="module")
+def manifest() -> dict[str, Any]:
+    return _yaml(MANIFEST)
+
+
+@pytest.fixture(scope="module")
+def compose() -> dict[str, Any]:
+    return _yaml(COMPOSE)
+
+
+def _entries(manifest: dict[str, Any], kind: str) -> list[dict[str, Any]]:
+    return [e for e in manifest["exposes"] if e["kind"] == kind]
+
+
+def _env_example() -> dict[str, str]:
+    pairs = {}
+    for line in ENV_EXAMPLE.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.lstrip().startswith("#"):
+            key, _, value = line.partition("=")
+            pairs[key.strip()] = value.strip()
+    return pairs
+
+
+@pytest.mark.req("OP-01")
+def test_manifest_passes_the_manifest_suite_of_the_kit() -> None:
+    result = check_manifest_files([MANIFEST], compose=COMPOSE)
+    assert result.ok, [(c.name, c.failures) for c in result.failed]
+
+
+@pytest.mark.req("OP-01")
+def test_manifest_names_the_module_and_contract_generation(manifest: dict[str, Any]) -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert manifest["name"] == "papaia-assist"
+    # The release the package belongs to; the project carries it with a development suffix.
+    version = re.sub(r"\.dev\d+$", "", project["version"])
+    assert manifest["version"] == version
+    (primary,) = [c for c in manifest["components"] if c["role"] == "primary"]
+    assert primary["version"] == version
+    assert f"PAPAIA_ASSIST_IMAGE=ghcr.io/fidonis/papaia-assist:{version}" in ENV_EXAMPLE.read_text(
+        encoding="utf-8"
+    )
+    # Generation 13: the backup reads the volume declaration (BE-14); 14: the restore runs
+    # the reserved actions erasure-replay and post-restore (ADR 0048); 16: the isolated
+    # network of the reader (ADR 0064); 17: assist-gate joins the network Flow offers
+    # for modules (ADR 0065). Generations are additive, and a core below 17 must
+    # refuse the manifest, so 17 alone is named. Flow is an optional neighbour: the
+    # core starts and upgrades the assistant after it, never requires it.
+    assert manifest["requires"] == {
+        "addon_api": [17],
+        "addons": [{"name": "papaia-flow", "optional": True}],
+    }
+    for entry in manifest["exposes"]:
+        assert entry.get("requires", {"addon_api": [12]}) == {"addon_api": [12]}, entry["id"]
+
+
+@pytest.mark.req("OP-01")
+def test_no_service_publishes_a_port(compose: dict[str, Any]) -> None:
+    # ASS-39-A4: nothing of the assistant is reachable past the core's proxy.
+    for name, service in compose["services"].items():
+        assert "ports" not in service, name
+        assert service.get("network_mode") in (None, "none"), name
+        assert "extra_hosts" not in service, name
+
+
+@pytest.mark.req("OP-02")
+def test_every_network_is_internal_and_there_is_no_way_out(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    networks = compose["networks"]
+    assert networks, "the package declares its networks"
+    for name, network in networks.items():
+        assert network.get("internal") is True, name
+        assert not network.get("external"), name
+    assert "egress" not in manifest["networks"]
+
+
+@pytest.mark.req("OP-02")
+def test_the_network_rule_of_the_module_passes_on_the_package(compose: dict[str, Any]) -> None:
+    # The rule of `assist doctor --network`: the reader shares each network with
+    # LiteLLM alone or with assist-core alone; every other service stays internal.
+    assert check_network(compose) == []
+
+
+@pytest.mark.req("SE-04")
+def test_the_key_volume_is_mounted_where_the_image_makes_a_directory_for_its_user(
+    compose: dict[str, Any],
+) -> None:
+    # A fresh named volume takes owner and mode of the image's directory; without one
+    # Docker makes it root:root 0755 and the step cannot write the key.
+    services = compose["services"]
+    targets = {
+        name: str(m).split(":")[1]
+        for name in ("assist-key-init", "assist-gate")
+        for m in services[name]["volumes"]
+        if str(m).startswith("assist-delegation-key:")
+    }
+    assert set(targets) == {"assist-key-init", "assist-gate"}
+    (target,) = set(targets.values())
+    assert services["assist-key-init"]["environment"]["ASSIST_GRANT_KEY_DIR"] == target
+    assert services["assist-gate"]["environment"]["ASSIST_GRANT_KEY_DIR"] == target
+    assert str(services["assist-gate"]["volumes"][0]).endswith(":ro")
+    steps = " ".join(
+        line.strip().rstrip("\\")
+        for line in DOCKERFILE.read_text(encoding="utf-8").splitlines()
+        if not line.lstrip().startswith("#")
+    )
+    made = re.search(rf"mkdir -p {re.escape(target)}( |$)", steps)
+    owned = re.search(rf"chown 10001:10001 {re.escape(target)}( |$)", steps)
+    private = re.search(rf"chmod 0?700 {re.escape(target)}( |$)", steps)
+    assert made and owned and private, steps
+
+
+@pytest.mark.req("OP-01")
+def test_the_core_attaches_only_the_services_the_assistant_calls(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    app_network = manifest["networks"]["app_network"]
+    assert app_network == "${PAPAIA_PROJECT:-papaia}-papaia-assist-net"
+    assert set(manifest["networks"]["attach"]) == ATTACH
+    # The compose file creates the bridge the core's override attaches to.
+    named = [n for n in compose["networks"].values() if n.get("name") == app_network]
+    assert len(named) == 1
+
+
+@pytest.mark.req("OP-01")
+def test_services_are_the_ones_of_the_assistant_and_hardened(compose: dict[str, Any]) -> None:
+    services = compose["services"]
+    assert set(services) == SERVICES | ONE_SHOT
+    for name, service in services.items():
+        assert service.get("read_only") is True, name
+        assert service.get("cap_drop") == ["ALL"], name
+        assert "no-new-privileges:true" in service.get("security_opt", []), name
+        assert service.get("labels", {}).get("de.fidonis.module") == "papaia-assist", name
+        assert "privileged" not in service, name
+        if name in OWNER_SERVICES:
+            assert service.get("user") == CONFIG_OWNER, name
+        elif name not in ROOT_STEPS:
+            assert service.get("user") == "10001:10001", name
+        assert sorted(service.get("cap_add", [])) == CAPABILITIES.get(name, []), name
+
+
+@pytest.mark.req("OP-01")
+def test_database_sits_only_on_its_own_network(compose: dict[str, Any]) -> None:
+    services = compose["services"]
+    db_networks = set(services["assist-db"]["networks"])
+    assert db_networks == {"assist-db"}
+    users = {n for n, s in services.items() if "assist-db" in s.get("networks", [])}
+    assert users == {
+        "assist-db",
+        "assist-migrate",
+        "assist-api",
+        "assist-core",
+        "assist-gate",
+        "assist-timer",
+    }
+
+
+# What the due service must never hold (ASS-14-A5): a model key, a client secret,
+# a secret of the gate or of the conversation inlet.
+TIMER_FORBIDDEN = re.compile(r"LITELLM|MODEL_KEY|CLIENT_SECRET|GATE_|INLET_|OIDC")
+
+
+@pytest.mark.req("OP-02", "FA-61")
+def test_the_due_service_reaches_only_its_database_and_assist_api(compose: dict[str, Any]) -> None:
+    # ASS-14-A5: no network to the model gateway or to tool servers.
+    services = compose["services"]
+    timer = services["assist-timer"]
+    # The network name of the specification (F-ASS-14, A-02).
+    assert set(timer["networks"]) == {"assist-db", "assist-timer-net"}
+    members = {n for n, s in services.items() if "assist-timer-net" in s.get("networks", [])}
+    assert members == {"assist-timer", "assist-api"}
+    assert compose["networks"]["assist-timer-net"] == {"internal": True}
+    assert "assist-timer" not in compose["networks"]
+    assert timer["command"] == ["assist-timer"]
+    env = timer["environment"]
+    assert env["ASSIST_DB_DSN"].startswith("postgresql://assist_timer:")
+    assert [k for k in env if TIMER_FORBIDDEN.search(k)] == []
+    assert not TIMER_FORBIDDEN.search(" ".join(str(v) for v in env.values()))
+    assert "volumes" not in timer or all("/pki/" in str(m) for m in timer["volumes"])
+    # assist-api checks the events with the same secret, the core never sees it.
+    assert services["assist-api"]["environment"]["ASSIST_DUE_SECRET"] == env["ASSIST_DUE_SECRET"]
+    assert "ASSIST_DUE_SECRET" not in services["assist-core"]["environment"]
+    assert "ASSIST_DUE_SECRET" not in services["assist-gate"]["environment"]
+
+
+@pytest.mark.req("OP-01")
+def test_images_are_pinned(compose: dict[str, Any]) -> None:
+    images = {n: s["image"] for n, s in compose["services"].items()}
+    assert re.search(r"@sha256:[0-9a-f]{64}\}$", images["assist-db"])
+    for name, image in images.items():
+        if name != "assist-db":
+            assert image.startswith("${PAPAIA_ASSIST_IMAGE:-"), name
+
+
+@pytest.mark.req("OP-01")
+def test_catalog_offers_the_assistant_with_its_page(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # PLT-31-A1, ASS-39-A2: the manager's module list and the switcher read this entry.
+    # ASS-39-A3: page, roles and route come with the bundle only, so an installation
+    # without it has no entry of the assistant (with a core checkout:
+    # tests/repo/test_install_without_assistant.py).
+    (workspace,) = _entries(manifest, "ui")
+    roles = {r["name"] for r in workspace["roles"]}
+    assert roles == {"assist-member", "assist-admin"}
+    (page,) = workspace["ui"]
+    assert page["host_key"] == "assistant"
+    assert page["path"] == "/"
+    assert set(page["visible_for_roles"]) == roles
+    ingress = manifest["integration"]["nginx"]
+    assert ingress == [
+        {
+            "host_key": "assistant",
+            "service": "assist-api",
+            "port": 8080,
+            "websocket": False,
+            "max_body": "10m",
+        }
+    ]
+    assert "assist-api" in compose["services"]
+    networks = compose["services"]["assist-api"]["networks"]
+    assert "assist-front" in networks
+
+
+@pytest.mark.req("OP-01")
+def test_personal_area_finds_the_assistant(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    (me,) = _entries(manifest, "me")
+    assert me["audience"] == "assist-api"
+    assert me["identity"] == ["person"]
+    assert me["address"]["service"] in compose["services"]
+    # Contract version 2: address, base path and audience come from this entry only.
+    assert me["address"]["path"] == me_v2.BASE
+    area = manifest["personal_settings"]
+    assert area["api"] == me_v2.CONTRACT
+    assert area["module"] == "papaia-assist" == me_v2.MODULE
+    assert area["exposes"] == me["id"]
+    assert "endpoint" not in area
+    assert {c["id"] for c in area["data"]["categories"]} == set(me_v2.CATEGORIES)
+    for category in area["data"]["categories"]:
+        assert category["erasure"] == me_v2.CATEGORIES[category["id"]].erasure
+        if category["erasure"] == "self":
+            path = f"{me_v2.BASE}/data/{category['id']}/erase"
+            assert category["erasure_endpoint"] == path
+
+
+@pytest.mark.req("OP-01")
+def test_my_area_reaches_the_module_api_on_the_add_on_network(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # The core renders the address of `assist.me` as http://assist-api:8080 and me-web
+    # calls it directly; me-web resolves and reaches it only when the core attaches it
+    # to the add-on network, which assist-api is on.
+    (me,) = _entries(manifest, "me")
+    assert "me-web" in manifest["networks"]["attach"]
+    service = compose["services"][me["address"]["service"]]
+    front = [
+        key
+        for key, net in compose["networks"].items()
+        if net.get("name") == manifest["networks"]["app_network"]
+    ]
+    assert front and front[0] in service["networks"]
+    assert me["address"]["port"] == 8080
+
+
+@pytest.mark.req("OP-01")
+def test_personal_settings_declare_what_assist_api_serves(manifest: dict[str, Any]) -> None:
+    groups = {g["id"]: g for g in manifest["personal_settings"]["groups"]}
+    assert set(groups) == {*ps.GROUPS, me_v2.COLLECTION, me_reminders.GROUP}
+    fields = [f["key"] for f in groups[me_v2.COLLECTION]["item"]["fields"]]
+    assert fields == [*me_v2.EDITABLE, *me_v2.READ_ONLY]
+    reminders = groups[me_reminders.GROUP]["item"]["fields"]
+    assert [f["key"] for f in reminders] == [*me_reminders.EDITABLE, *me_reminders.READ_ONLY]
+    states = next(f for f in reminders if f["key"] == "status")["options"]
+    assert {o["value"] for o in states} == set(STATES)
+    for gid, group in ps.GROUPS.items():
+        declared = groups[gid]
+        assert tuple(s["key"] for s in declared["settings"]) == group.keys, gid
+        assert declared["sensitive"] is group.sensitive, gid
+    levels = [o["value"] for o in groups["approvals"]["settings"][1]["options"]]
+    assert levels == [0, 1, 2, 3, 4, 5]
+    for setting in groups["approvals"]["settings"]:
+        if setting["key"] in ps.LEVEL_KEYS:
+            assert [o["value"] for o in setting["options"]] == levels, setting["key"]
+            assert "default" not in setting, setting["key"]
+
+
+@pytest.mark.req("OP-01")
+def test_delegation_is_held_by_the_gate_only(manifest: dict[str, Any]) -> None:
+    held = [e for e in manifest["exposes"] if "delegation" in e]
+    assert len(held) == 1
+    purposes = held[0]["delegation"]["purposes"]
+    assert purposes == ["assist.event", "assist.tools", "assist.room-check"]
+    volumes = {v["name"]: v["backup"] for e in manifest["exposes"] for v in e.get("volumes", [])}
+    # The sealing key and the client keys never go into a backup (ISB-P05).
+    assert volumes == BACKUP
+
+
+@pytest.mark.req("OP-01")
+def test_pki_requests_match_the_services(manifest: dict[str, Any], compose: dict[str, Any]) -> None:
+    # ASS-39-A5: under kritis every internal link uses a certificate of the platform PKI.
+    requested = {s["name"] for s in manifest["pki"]["services"]}
+    assert requested == {*PKI_SERVICES, "assist-db"}
+    assert requested <= set(compose["services"])
+    for name in requested:
+        mounts = compose["services"][name]["volumes"]
+        assert any(f"/papaia-assist/{name}:" in str(m) for m in mounts), name
+
+
+@pytest.mark.req("OP-01")
+def test_every_variable_is_documented_and_secrets_are_placeholders(compose: dict[str, Any]) -> None:
+    example = _env_example()
+    used = set(re.findall(r"\$\{([A-Z][A-Z0-9_]*)", COMPOSE.read_text(encoding="utf-8")))
+    assert used - FROM_CORE <= set(example), sorted(used - FROM_CORE - set(example))
+    for key, value in example.items():
+        if SECRET_KEY.search(key) and key != "PAPAIA_MODEL_KEY":
+            assert value.startswith(("GENERATE_", "CHANGE_ME")), key
+    assert example["PAPAIA_MODEL_KEY"] == ""
+
+
+@pytest.mark.req("OP-01")
+def test_no_person_is_configured_by_variable() -> None:
+    # One installation for every person: no person in docker/ or the package. The
+    # core takes the person of each turn from the signed event (ASS-01).
+    files = [p for p in (ROOT / "docker").rglob("*") if p.is_file()]
+    files += [p for p in PACKAGE.rglob("*") if p.is_file()]
+    hits = [
+        (p.relative_to(ROOT).as_posix(), name)
+        for p in files
+        for name in PERSON_VARIABLES
+        if re.search(rf"\b{name}\b", p.read_text(encoding="utf-8", errors="replace"))
+    ]
+    assert hits == []
+
+
+@pytest.mark.req("OP-05")
+def test_the_backup_declaration_is_the_one_the_core_reads(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # ASS-41-A4: `papaia-ctl backup` reads the top-level `volumes[]` (generation 13); every
+    # volume of the package is named, the sealing key never goes into a backup.
+    declared = manifest["volumes"]
+    assert [v["name"] for v in declared] == sorted(compose["volumes"])
+    for volume in declared:
+        assert set(volume) <= {"name", "backup", "reason"}, volume
+        assert volume["backup"] in ("include", "exclude"), volume
+        reason = volume.get("reason")
+        assert isinstance(reason, str) and 0 < len(reason) <= 200, volume  # noqa: PLR2004
+    backup = {v["name"]: v["backup"] for v in declared}
+    assert backup == BACKUP
+    # The same choice as the entry of the personal area the kit checks.
+    entry = {v["name"]: v["backup"] for e in manifest["exposes"] for v in e.get("volumes", [])}
+    assert entry == backup
+
+
+@pytest.mark.req("OP-01")
+def test_install_and_upgrade_come_after_flow_without_needing_it(
+    manifest: dict[str, Any],
+) -> None:
+    # ASS-41-A1: the assistant installs on a core without Flow; with Flow, the core's
+    # dependency order starts and upgrades it after Flow. Me is a profile of the core
+    # and always comes first.
+    (flow,) = manifest["requires"]["addons"]
+    assert flow == {"name": "papaia-flow", "optional": True}
+
+
+@pytest.mark.req("OP-01")
+def test_both_clients_declare_their_public_key_for_the_core(manifest: dict[str, Any]) -> None:
+    # The core's realm sync registers these files with private_key_jwt (papaia
+    # architecture "Client keys"); no realm token and no console step is needed.
+    assert manifest["client_keys"] == [
+        {"client": "assist-api", "jwks_file": "keys/assist-api.jwks.json"},
+        {"client": "assist-gate", "jwks_file": "keys/assist-gate.jwks.json"},
+    ]
+
+
+@pytest.mark.req("OP-01")
+def test_no_secret_of_the_two_clients_remains(manifest: dict[str, Any]) -> None:
+    secret = re.compile(r"ASSIST_(WEB|GATE)_CLIENT_SECRET")
+    files = [MANIFEST, COMPOSE, ENV_EXAMPLE, PACKAGE / "README.md", ROOT / ".env.example"]
+    hits = [p.name for p in files if secret.search(p.read_text(encoding="utf-8"))]
+    assert hits == []
+    assert not [k for k in manifest["env_prompts"] if secret.search(k)]
+
+
+@pytest.mark.req("OP-01")
+def test_install_needs_no_step_at_the_identity_providers_console(
+    manifest: dict[str, Any],
+) -> None:
+    console = re.compile(r"console|credentials tab", re.IGNORECASE)
+    notes = " ".join(manifest["install_notes"])
+    assert not console.search(notes)
+    install = (PACKAGE / "README.md").read_text(encoding="utf-8").split("## Install", 1)[1]
+    install = install.split("\n## ", 1)[0]
+    assert not console.search(install), install
+
+
+@pytest.mark.req("OP-01")
+def test_each_private_key_is_mounted_read_only_into_its_own_client_only(
+    compose: dict[str, Any],
+) -> None:
+    services = compose["services"]
+    mounts: dict[str, dict[str, str]] = {}
+    for name, service in services.items():
+        for m in service.get("volumes", []):
+            source, target, *mode = str(m).split(":")
+            if source in CLIENT_KEYS.values():
+                mounts.setdefault(name, {})[source] = f"{target}:{''.join(mode) or 'rw'}"
+    makers = {"assist-api": "assist-api-key-init", "assist-gate": "assist-key-init"}
+    assert set(mounts) == {
+        *makers.values(),
+        "assist-writer-init",
+        "assist-key-publish",
+        *CLIENT_KEYS,
+    }
+    for client, volume in CLIENT_KEYS.items():
+        (target,) = mounts[client].values()
+        assert list(mounts[client]) == [volume], client
+        assert target.endswith(":ro"), client
+        key_file = services[client]["environment"][KEY_ENV[client]]
+        assert key_file == f"{target.removesuffix(':ro')}/client.pem", client
+        assert not re.search(r"(WEB|GATE)_CLIENT_SECRET", " ".join(services[client]["environment"]))
+        # Each key is made by a step that runs as its client, never read by another.
+        maker = makers[client]
+        assert volume in mounts[maker], client
+        assert services[maker]["user"] == services[client]["user"], client
+    assert all(t.endswith(":ro") for t in mounts["assist-key-publish"].values())
+    for maker in makers.values():
+        assert not any(t.endswith(":ro") for t in mounts[maker].values()), maker
+    # The writer step only changes the owner of the api key's folder.
+    assert list(mounts["assist-writer-init"]) == ["assist-api-client-key"]
+    # The gate's key step writes where the image makes a directory for uid 10001.
+    steps = " ".join(
+        line.strip().rstrip("\\")
+        for line in DOCKERFILE.read_text(encoding="utf-8").splitlines()
+        if not line.lstrip().startswith("#")
+    )
+    for target in mounts["assist-key-init"].values():
+        folder = target.split(":")[0]
+        assert re.search(rf"mkdir -p [^&]*{re.escape(folder)}( |$)", steps), folder
+        assert re.search(rf"chown 10001:10001 [^&]*{re.escape(folder)}( |$)", steps), folder
+    env = services["assist-key-init"]["environment"]
+    assert "ASSIST_WEB_CLIENT_KEY_DIR" not in env
+    assert (
+        env["ASSIST_GATE_CLIENT_KEY_DIR"]
+        == mounts["assist-key-init"]["assist-gate-client-key"][:-3]
+    )
+    api_step = services["assist-api-key-init"]["environment"]
+    assert (
+        api_step["ASSIST_WEB_CLIENT_KEY_DIR"]
+        == mounts["assist-api-key-init"]["assist-api-client-key"][:-3]
+    )
+
+
+@pytest.mark.req("OP-01")
+def test_the_public_keys_reach_the_core_by_a_step_without_capabilities(
+    compose: dict[str, Any],
+) -> None:
+    services = compose["services"]
+    publish = services["assist-key-publish"]
+    assert publish["command"] == ["assist-client-jwks"]
+    assert publish["network_mode"] == "none"
+    assert publish["cap_drop"] == ["ALL"] and "cap_add" not in publish
+    assert publish["read_only"] is True
+    assert publish["depends_on"] == {
+        "assist-key-init": {"condition": "service_completed_successfully"},
+        "assist-api-key-init": {"condition": "service_completed_successfully"},
+    }
+    (out,) = [m for m in publish["volumes"] if isinstance(m, dict)]
+    assert out["source"] == "${PAPAIA_CONFIG_DIR:?set by the core}/addons/papaia-assist/keys"
+    assert out["target"] == publish["environment"]["ASSIST_CLIENT_JWKS_DIR"]
+    for client, step in (("assist-api", "assist-api-key-init"), ("assist-gate", "assist-key-init")):
+        assert services[client]["depends_on"][step] == {
+            "condition": "service_completed_successfully"
+        }

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% block content %}
+{% call ui.grid(min="lg") %}
+{% call ui.card(_("Talking to your assistant"), "as-help-talk") %}
+  <p>{{ _("Write in your own words in the conversation. Your assistant works with your rights only and starts nothing that changes something without your yes.") }}</p>
+{% endcall %}
+{% call ui.card(_("When something goes wrong"), "as-help-errors") %}
+  <p>{{ _("Every message says what happened and what you can do next. Give the reference shown with it to your contact person if you need help.") }}</p>
+{% endcall %}
+{% endcall %}
+{% endblock %}

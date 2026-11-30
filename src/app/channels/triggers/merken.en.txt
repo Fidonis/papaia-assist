@@ -1,0 +1,6 @@
+# Fixed phrases of a wish to remember (F-ASS-08, ASS-47-A1), read by code, never by the model.
+# One phrase per line, lower case; it must open the message. "#" starts a comment.
+remember
+please remember
+note that
+keep in mind

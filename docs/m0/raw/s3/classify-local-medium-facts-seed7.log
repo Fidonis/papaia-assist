@@ -1,0 +1,18 @@
+{
+ "cmd": "classify",
+ "facts": true,
+ "seed": 7,
+ "started": "2026-11-17T05:41:50+0100",
+ "wall_s": 1122,
+ "model": "local-medium",
+ "mails": 120,
+ "discarded": 0,
+ "kind": 0.833,
+ "urgency": 0.667,
+ "waits_on_me": 0.675,
+ "kind_and_urgency": 0.5,
+ "sample50_kind": 0.8,
+ "sample50_kind_and_urgency": 0.6,
+ "seconds_p50": 17.8,
+ "seconds_p95": 28.4
+}

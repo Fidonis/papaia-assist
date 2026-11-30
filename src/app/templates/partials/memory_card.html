@@ -1,0 +1,35 @@
+{#- A card of remembering (ADR 0049) as the kit's card. The content is text,
+    never markup. A button posts the fixed answer as the person's own message,
+    so assist-core decides; "Change" only puts the text into the field. Only
+    the newest line keeps its buttons; "Undo" goes after its window. -#}
+{% import "pk/components.html" as ui with context %}
+{%- macro memory_card(line, live) -%}
+{%- set titles = {"proposed": _("Remember?"), "suggested": _("Shall I remember this?"), "saved": _("Remembered."), "delete": _("Delete this entry?")} -%}
+{%- set title = titles[line.kind] -%}
+<div data-as-card="{{ line.kind }}">
+{% call ui.card(title, "as-card-" ~ line.seq, foot=_("Applies: {label}").replace("{label}", line.label) | shown) %}
+  {% if line.kind == "saved" %}
+  <p role="status">{{ _("You find it in My area under 'Memory'.") }}</p>
+  {% endif %}
+  <p class="as-pre as-memory-text">„{{ line.content }}“</p>
+  {% if live %}
+  {%- set answers = [(_("Save"), "primary"), (_("Discard"), "secondary")] if line.kind == "proposed"
+       else ([(_("Yes"), "primary"), (_("No"), "secondary")] if line.kind == "suggested"
+       else ([(_("Delete"), "danger"), (_("Keep it"), "secondary")] if line.kind == "delete"
+       else ([(_("Undo"), "secondary")] if buttons == "all" else []))) -%}
+  <div class="pk-cluster">
+    {% for word, variant in answers %}
+    <form method="post" action="/chat" data-as-reply data-operation="chat_post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="text" value="{{ word }}">
+      {{ ui.button(word, variant=variant, type="submit") }}
+    </form>
+    {% endfor %}
+    {% if line.kind not in ("suggested", "delete") %}
+    <button type="button" class="pk-btn" data-pk-variant="ghost" data-as-example="{{ _("Change") }}: {{ line.content }}">{{ ui.icon("pencil") }}{{ _("Change") }}</button>
+    {% endif %}
+  </div>
+  {% endif %}
+{% endcall %}
+</div>
+{%- endmacro %}

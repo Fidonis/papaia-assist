@@ -1,0 +1,54 @@
+# Invite people to an appointment after approval (AR-09).
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata: {name: invitation, folder: assist, title: "Assistant: send an invitation after approval"}
+spec:
+  data_class: personal
+  run_as: {mode: service, identity: assist-gate}
+  timeout: 5bd
+  triggers:
+    - id: start
+      type: api@1
+      input_schema:
+        type: object
+        required: [principal, grant, attendees, start, minutes, subject]
+        properties:
+          principal: {type: string}
+          grant: {type: string}
+          attendees: {type: array, items: {type: string}, minItems: 1, maxItems: 50}
+          start: {type: string}
+          zone: {type: string}
+          minutes: {type: integer, minimum: 5, maximum: 600}
+          subject: {type: string, maxLength: 200}
+  steps:
+    - id: bind
+      type: assist/bind@1
+      connection: assist-gate
+      input:
+        action: calendar.invite
+        person: "${trigger.data.principal}"
+        grant: "${trigger.data.grant}"
+        params:
+          attendees: "${trigger.data.attendees}"
+          start: "${trigger.data.start}"
+          zone: "${trigger.data.zone}"
+          minutes: "${trigger.data.minutes}"
+          subject: "${trigger.data.subject}"
+    - id: approve
+      type: approval@1
+      title: "Send the invitation \"${trigger.data.subject}\""
+      assignees: {persons: ["${trigger.data.principal}"]}
+      form:
+        schema:
+          type: object
+          properties:
+            shown: {type: object, title: "Parameters (read only)", readOnly: true}
+        initial: {shown: "${steps.bind.output.params}"}
+      outcomes: [approved, rejected]
+      due: 2bd
+    - id: invite
+      type: assist/execute@1
+      when: "${steps.approve.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind.output.binding}"
+      input: {binding: "${steps.bind.output.binding}"}

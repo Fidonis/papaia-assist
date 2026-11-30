@@ -1,0 +1,41 @@
+{#- The overview (F-ASS-04): lead and the one primary action, the recent
+    conversations, what the assistant can do (mail and calendar only with the
+    platform's connection registry) and the way into My area as list rows. Before
+    the first conversation the kit's empty state leads into the conversation. -#}
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+<div class="pk-stack">
+  {{ ui.lead(_("Ask in your own words, have something remembered or be reminded. Only you see your conversation.")) }}
+  <div class="pk-cluster">{{ ui.button(_("Open the conversation"), variant="primary", href="/chat") }}</div>
+</div>
+{% call ui.section(_("Recent conversations"), "as-recent") %}
+{% if talked or rooms %}
+{% call ui.list(_("Recent conversations")) %}
+{{ ui.list_row(_("Conversation"), href="/chat", symbol="chat", meta=_("Your assistant. Only you see this conversation.")) }}
+{% for room in rooms %}
+{{ ui.list_row(room.name | shown, href="/rooms/" ~ room.id, symbol="user", meta=_("{count} members").replace("{count}", room.members | length | string)) }}
+{% endfor %}
+{% endcall %}
+{% else %}
+{{ ui.empty(_("You have not talked to your assistant yet."), action={"label": _("Open the conversation"), "href": "/chat"}, symbol="chat") }}
+{% endif %}
+{% endcall %}
+{% call ui.section(_("Abilities"), "as-abilities") %}
+{% call ui.list(_("Abilities")) %}
+{% if mail %}{{ ui.list_row(_("Mail and calendar"), href="/abilities", symbol="calendar", meta=_("Reads your unread mail and today's appointments, marks mail as done and drafts replies for you to send.")) }}{% endif %}
+{{ ui.list_row(_("Rooms"), href="/rooms", symbol="user") }}
+{% endcall %}
+{% endcall %}
+{% if me_links %}
+{% call ui.section(_("My area"), "as-me") %}
+{% call ui.list(_("My area")) %}
+{% for href, text in me_links %}
+{{ ui.list_row(text, href=href, symbol="me") }}
+{% endfor %}
+{% endcall %}
+{% endcall %}
+{% endif %}
+</div>
+{% endblock %}

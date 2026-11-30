@@ -1,0 +1,140 @@
+{
+ "started": "2026-11-17T04:34:59+0100",
+ "channels": {
+  "matrix": {
+   "channel": "matrix",
+   "server": "Conduit 0.10.17",
+   "instance": {
+    "ok": true,
+    "note": "server_name des Heimservers"
+   },
+   "room": {
+    "ok": true,
+    "note": "room_id je Ereignis"
+   },
+   "sender_id_server_set": {
+    "ok": true,
+    "note": "sender (MXID)"
+   },
+   "message_id": {
+    "ok": true,
+    "note": "event_id; Senden mit txn_id"
+   },
+   "address_mention": {
+    "ok": true,
+    "note": "m.mentions (Intentional Mentions); fehlt bei alten Clients"
+   },
+   "member_list_api": {
+    "ok": true,
+    "note": "joined_members"
+   },
+   "join_leave_events": {
+    "ok": true,
+    "note": "m.room.member"
+   },
+   "member_list_follows": {
+    "ok": true,
+    "note": ""
+   },
+   "attribution_not_by_name": {
+    "ok": true,
+    "note": "Anzeigename gefälscht, sender unverändert"
+   },
+   "undelivered_unaddressed": {
+    "ok": false,
+    "note": "Kanal stellt allen Mitgliedern alles zu; Verwerfen im Kanalanbieter (FA-02)"
+   }
+  },
+  "zulip": {
+   "channel": "zulip",
+   "server": "Zulip 11.6",
+   "instance": {
+    "ok": true,
+    "note": "Realm-URL"
+   },
+   "room": {
+    "ok": true,
+    "note": "stream_id + topic"
+   },
+   "sender_id_server_set": {
+    "ok": true,
+    "note": "sender_id"
+   },
+   "message_id": {
+    "ok": true,
+    "note": "id; Senden ohne Idempotenzschlüssel"
+   },
+   "address_mention": {
+    "ok": true,
+    "note": "flags: mentioned"
+   },
+   "member_list_api": {
+    "ok": true,
+    "note": "streams/{id}/members"
+   },
+   "join_leave_events": {
+    "ok": true,
+    "note": "subscription peer_add / peer_remove"
+   },
+   "member_list_follows": {
+    "ok": true,
+    "note": ""
+   },
+   "attribution_not_by_name": {
+    "ok": true,
+    "note": "gleicher Anzeigename, andere sender_id"
+   },
+   "undelivered_unaddressed": {
+    "ok": false,
+    "note": "generischer Bot erhält alles im abonnierten Kanal; Bot-Typ für Erwähnungen nicht geprüft"
+   }
+  },
+  "talk": {
+   "channel": "nextcloud_talk",
+   "server": "Nextcloud 32.0.15, Talk 22.0.20",
+   "instance": {
+    "ok": true,
+    "note": "Server-URL"
+   },
+   "room": {
+    "ok": true,
+    "note": "token"
+   },
+   "sender_id_server_set": {
+    "ok": true,
+    "note": "actorType/actorId"
+   },
+   "message_id": {
+    "ok": true,
+    "note": "id; referenceId als Idempotenzschlüssel"
+   },
+   "address_mention": {
+    "ok": true,
+    "note": "messageParameters mention-user"
+   },
+   "member_list_api": {
+    "ok": true,
+    "note": "participants"
+   },
+   "join_leave_events": {
+    "ok": true,
+    "note": "Systemnachrichten user_added / user_removed"
+   },
+   "member_list_follows": {
+    "ok": true,
+    "note": ""
+   },
+   "attribution_not_by_name": {
+    "ok": true,
+    "note": "gleicher Anzeigename, andere actorId"
+   },
+   "undelivered_unaddressed": {
+    "ok": false,
+    "note": "Abruf über Chat-API liefert alles; Bot-Schnittstelle (Webhook) nicht geprüft"
+   }
+  },
+  "teams": {
+   "error": "nicht geprüft: kein Microsoft-365-Mandant"
+  }
+ }
+}

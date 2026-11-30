@@ -1,0 +1,14 @@
+# git 42b92a0, 2026-11-17T21:24:30Z
+# An earlier run of this sequence at 20:08Z under heavy CPU load (collections 209 s instead of about 40 s; cause not established): make test-live 2 failed, 30 passed in 440 s; the failing tests were not recorded. This run with Ollama idle:
+$ make lint
+All checks passed!
+exit 0
+$ make collections
+============================ 4594 passed in 36.35s =============================
+exit 0
+$ make test
+===================== 5740 passed, 32 deselected in 5.45s ======================
+exit 0
+$ make test-live
+===================== 32 passed, 5740 deselected in 38.12s =====================
+exit 0

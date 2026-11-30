@@ -1,0 +1,70 @@
+# Messages of Assistant in the conversation in pattern 8 (F-ASS-06, RE-70).
+#
+# what         part 1, one sentence: what happened
+# consequence  id of a sentence of the kit's closed list of consequences
+# todo         part 2, exactly one action
+# notes        sentence below the message (role status), where it applies
+#
+# actions      exactly one next step as a button: label and target
+#              (grant, me:reminders, me:notifications), where the target is reachable
+#
+# Part 3 "Reference: <correlation id>" is built by app.states. Placeholders:
+# {contact} (contact point from the catalog, else the kit's) and the server's
+# values {integration} (name of the integration from the catalog), {topic}
+# (topic of the fixed list of blocked topics) and {n} (limit of open reminders).
+version: 1
+lang: en
+codes:
+  ASSIST-MODEL-UNAVAILABLE:
+    what: Assistant cannot answer right now because the model is not reachable.
+    consequence: kept
+    todo: Try again in a few minutes.
+  ASSIST-BUDGET-EXHAUSTED:
+    what: The usage quota of Assistant is used up for this period.
+    consequence: kept
+    todo: Ask {contact}.
+  ASSIST-STOPPED:
+    what: Assistant has been halted by an emergency stop.
+    consequence: kept
+    todo: Wait until the administration lifts the emergency stop.
+  ASSIST-INTEGRATION-STOPPED:
+    what: Assistant cannot use the integration “{integration}” right now because it is stopped or not reachable.
+    consequence: kept
+    todo: Try again later.
+  ASSIST-INTEGRATION-NOT-RELEASED:
+    what: The integration “{integration}” is not released for you.
+    consequence: kept
+    todo: Ask {contact} to release the integration for you.
+  ASSIST-DELEGATION-EXPIRED:
+    what: Your delegation for Assistant is missing, has expired or was revoked.
+    consequence: not_executed
+    todo: Renew your delegation.
+  ASSIST-MAIL-NOT-SET-UP:
+    what: You chose mail as your channel, but no mail exit is set up in this installation.
+    todo: Choose another channel in My area under 'Notifications'.
+  ASSIST-REMINDER-LIMIT-REACHED:
+    what: You have reached the highest number of {n} open reminders.
+    consequence: not_saved
+    todo: End reminders you no longer need in My area.
+  ASSIST-MEMORY-TOPIC-BLOCKED:
+    what: Assistant remembers nothing about {topic}.
+    consequence: not_saved
+    todo: Note it outside Assistant if you want to keep it.
+notes:
+  # Without the model the two buttons at the field still work (ASS-47-A3).
+  ASSIST-MODEL-UNAVAILABLE: Remembering and reminders still work with the buttons 'Remember' and 'Reminder'.
+  ASSIST-BUDGET-EXHAUSTED: Remembering and reminders still work with the buttons 'Remember' and 'Reminder'.
+  ASSIST-STOPPED: >-
+    Until then Assistant does not answer, deliver reminders or carry anything out.
+    You still see memory and reminders in My area.
+  ASSIST-MAIL-NOT-SET-UP: Until then your reminders come in the chat.
+actions:
+  ASSIST-DELEGATION-EXPIRED:
+    label: Renew delegation
+    target: grant
+  ASSIST-MAIL-NOT-SET-UP:
+    label: Open notifications
+    target: me:notifications
+  ASSIST-REMINDER-LIMIT-REACHED:
+    label: Manage reminders
+    target: me:reminders

@@ -1,0 +1,17 @@
+# Personen-Token über assist-gate (ADR 0027), Läufe vom 2026-11-19T20:15Z
+# Register papaia-connections feat/registry @ d0ded75, gestartet mit CONNECTIONS_DELEGATE_CLIENTS=assist-gate=assist
+
+## Austausch am Entwicklungs-Keycloak 26.7.0 (Gate-Freigabe -> Token nur für das Register)
+aud=papaia-connections, azp=assist-gate, sub=<Person>, Laufzeit 300 s; ohne Scope aud-papaia-connections: 400 "Requested audience not available"
+
+$ uv run --locked pytest -q tests/live/test_registry_grant_live.py
+1 passed in 1.17s
+  (ohne Vollmacht und ohne Personen-Token: kein Postfach; mit Annas Token: Postfach gelesen; für Ben mit Annas Token: 403;
+   nach Eintrag in assist.grant_revocations (Rolle assist_api, Weg der Transparenzseite): kein Token; nach Beenden über den Gate: Zeile weg, Offline-Sitzung beim Anmeldedienst beendet)
+
+## Oberfläche: Erteilen im Browser-Ablauf gegen die Demo (assist-api 56500, assist-gate 56530)
+$ uv run --locked python docs/m6/raw/probes/grant_e2e.py
+connections page 200 grant button: True revoke button: False
+grant start 303 http://localhost:56080/realms/papaia/protocol/openid-connect/auth
+after callback 200 http://localhost:56500/connections
+granted shown: True

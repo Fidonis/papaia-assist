@@ -1,0 +1,160 @@
+---
+adr: 0042
+title: Gedächtniseintrag mit Rechteetikett, Zweck und Frist
+status: Proposed
+date: 2026-11-22
+tags:
+  - daten
+  - sicherheit
+requirements: [FA-50, FA-51, FA-54, DS-03, DS-05, AR-10]
+supersedes: null
+superseded_by: null
+---
+
+# 0042. Gedächtniseintrag mit Rechteetikett, Zweck und Frist
+
+## Kontext
+
+Ein Eintrag des Gedächtnisses trug bisher Inhalt, Art, Herkunft und eine
+Sichtbarkeit `person:<id>` oder `room:<id>`. Es fehlten das Rechteetikett,
+der Zweck, der Zeitpunkt der Anlage und ein Ablauf für jeden Eintrag. Ein
+Eintrag, den die Person sich merken lässt, nachdem ihr eine Quelle gezeigt
+wurde, galt als persönlich, obwohl die früheren Zeilen des Gesprächs mit dem
+Inhalt der Quelle an das Modell gehen. Eine Frist für das Gedächtnis gab es
+nicht, ebenso wenig einen Umgang mit Konten, die deaktiviert werden. Die
+Spezifikation verlangt beides (ASS-06, ASS-11, Wortlaut ISB-B06, ISB-B07).
+
+## Entscheidung
+
+1. **Etikett vom Code.** `label_for` bestimmt das Etikett aus dem Kontext
+   des Schritts: Hat ein Schritt dieses Gesprächs innerhalb der mitgesendeten
+   früheren Zeilen ein nicht öffentliches Ergebnis gezeigt, wird der Eintrag
+   `quelle` mit den Kennungen dieser Ergebnisse (`catalog_id`,
+   `resource_type`, `resource_id`) und der höchsten Datenklasse darunter.
+   Sonst wird er im Gruppenraum `raum` mit dem Raum, im Direktgespräch
+   `persoenlich`. `oeffentlich` setzt der Code nie. `learn` nimmt kein
+   Etikett entgegen; eine Angabe des Modells hat keine Wirkung.
+2. **Quellenmarken.** Nach jedem Schritt der Person hält `assist-core` die
+   Kennungen der gezeigten Ergebnisse in `assist.memory_source_marks` fest
+   (nur Kennungen, Zeilenregel je Person, die letzten 50 Schritte je Raum).
+   Beim Merken zählen so viele Schritte, wie Zeilen an das Modell gehen
+   (`ASSIST_HISTORY_MAX_LINES`), mindestens aber die letzten zehn Schritte des
+   Raums. Das Fenster hängt nicht am Verlauf für das Modell: Ohne Verlauf
+   (Matrix, Zulip, Talk) oder mit 0 Zeilen hat die Person die Quelle trotzdem
+   gesehen. Jeder Schritt hat mindestens eine Zeile, die Zählung ist also eher
+   zu weit als zu eng. Die Marken überstehen einen Neustart.
+3. **Verwendung.** Persönliche Einträge nur im Direktgespräch, Raumeinträge
+   nur in ihrem Raum. Einträge mit `quelle` werden nicht verwendet, bis die
+   Sichtbarkeitsprüfung der Quellen für alle Anwesenden besteht; bis dahin
+   fehlen sie in jeder Modellanfrage, bleiben aber für die Person einsehbar.
+4. **Zweck.** Feste Liste: `personal_assistance` (Unterstützung der Person im
+   Gespräch) und `room_collaboration` (Zusammenarbeit im Raum). Der Code wählt
+   den Zweck nach der Herkunft.
+5. **Frist.** Jeder Eintrag erhält bei der Anlage seinen Ablauf:
+   `ASSIST_MEMORY_MAX_DAYS` Tage nach der Anlage, 1 bis 1095 (36 Monate),
+   Vorgabe 1095. Ein später verkürzter Wert gilt auch für ältere Einträge,
+   weil der Lauf das Frühere von beiden nimmt; der Kern prüft dieselbe Grenze
+   schon beim Lesen, also auch vor dem nächsten Lauf. Der Lauf löscht fällige
+   Einträge endgültig aus der Tabelle; das Löschprotokoll nennt Kennung,
+   Eigner und Grund `expiry`, nie den Inhalt.
+6. **Lauf ohne eigenen Zeitgeber.** `assist-core` führt den Lauf beim Start
+   und bei jedem signierten Ereignis `papaia.assist.retention.tick.v1` am
+   Eingang aus. Den Takt gibt der eine Fälligkeitsdienst vor (ADR 0041, löst
+   FA-61 ab); der Kern hat keine Schleife mit Warten. Ein fehlgeschlagener Lauf wird ohne
+   Inhalt protokolliert, der nächste versucht es wieder.
+7. **Gedächtnis aus.** Bei `learning_mode = off` entsteht kein Eintrag; die
+   Person erhält den festen Satz aus F-ASS-11. Bestehende Einträge gehen in
+   keine Modellanfrage und bleiben einsehbar.
+8. **Ausscheiden.** Ein deaktiviertes Konto steht in `assist.person_leavers`.
+   Eingetragen wird es mit der Eigentümerrolle (`assist.person_deactivate`);
+   kein Dienst hat dieses Recht. Der Betrieb hält dabei die Kanalkennung der
+   Person und die Kennung ihres Assistenten fest; `assist.person_erase` nimmt
+   diese Werte aus dem Vermerk, nie vom Aufrufer, denn `assist-core` setzt die
+   Person frei. Ab dann beantwortet `assist-core` für die
+   Person nichts mehr und verwendet nichts von ihr. Nach
+   `ASSIST_LEAVER_DELETE_DAYS` Tagen (0 bis 90, Vorgabe 30) löscht
+   `assist.person_erase` alle Daten der Person:
+   - Gedächtnis: Einträge (mit Löschprotokoll, Grund `leaver`) und
+     Quellenmarken;
+   - Gespräch: Zeilen, Wartemarke, Hinweise von Flow (`flow_notices`);
+   - Einstellungen;
+   - Fälle mit ihren Wiedervorlagen (`cases`, die Erinnerungen), über die
+     Kanalkennung der Person;
+   - versiegelte Zugänge, Vollmachten und Widerrufe (`sealed_grants`,
+     `delegations`, `grant_revocations`);
+   - Werkzeuge: Anfragen, Abschaltungen, Nutzung (`tool_persons`,
+     `tool_off`, `tool_usage`);
+   - Zustand des eigenen Kerns: Entwürfe von Workflow-Starts und
+     Stummschaltungen (`workflow_drafts`, `room_mutes`), über die Kennung des
+     Assistenten.
+
+   Danach legt sie einen Löschnachweis an: Digest der Person, Zeit, Anzahl je
+   Tabelle (auch null), kein Inhalt. `erased_at` hält die Löschung fest; ein
+   späterer Lauf löscht nicht erneut und schreibt keinen zweiten Nachweis.
+   Die Frist prüft auch die Datenbank: Die übergebene Uhr gilt höchstens bis
+   zu ihrem eigenen `now()`, die übergebene Frist muss zwischen 0 und 90
+   Tagen liegen. Ebenso nimmt `assist.memory_expire` keine Uhr an, die der
+   Datenbank vorausgeht; ein Dienst kann so nichts vorzeitig löschen.
+
+   Ein Repo-Test findet jede Tabelle mit einer Spalte `person`, `owner`,
+   `principal` oder `assistant` aus den Migrationen und verlangt, dass die
+   Funktion sie leert oder dass sie hier mit Grund ausgenommen ist:
+   - `memory_deletions`: Kennung, Eigner und Grund gelöschter Einträge, ohne
+     Inhalt; wird nach einer Wiederherstellung erneut angewendet (FA-52),
+     damit ein gelöschter Eintrag nicht zurückkommt.
+   - `person_leavers`: der Vermerk der Deaktivierung und der Löschung; er
+     verhindert Verwendung und doppelte Löschung.
+
+   Tabellen ohne Spalte der Person bleiben außen vor, jede mit Grund im Test:
+   `governance` (unveränderliche Hash-Kette nach SE-52 ohne Inhalt; eine
+   gelöschte Zeile bräche den Nachweis jeder späteren), `inbox` (ohne
+   Schlüssel der Person; ein Ereignis ist nach der Verarbeitung leer, und
+   Ereignisse einer ausgeschiedenen Person werden ohne Antwort verarbeitet),
+   `erasure_proofs` sowie Mandate, Stopps und Freigaben der Organisation.
+
+   Der Digest im Nachweis ist ein ungesalzener SHA-256 der Personenkennung.
+   Er ist absichtlich verknüpfbar: Der Betrieb kennt die Kennungen und weist
+   die Löschung je Person nach. Er ist nicht anonym. Kein Dienst hat ein
+   Recht an `erasure_proofs`.
+9. **Prüfprotokoll.** Jeder Lauf, der löscht, schreibt eine Zeile
+   `papaia.audit/1` mit Dienstidentität `assist-core`, Wirkung `delete`, den
+   Tabellen und der Anzahl, ohne Inhalt.
+10. **Bestand.** Migration 0019 setzt alte Einträge auf `persoenlich` (oder
+    `raum` bei `room:`), Anlage gleich Herkunft und Ablauf höchstens 36 Monate
+    nach der Herkunft. `assist-migrate` schlüsselt Eigner, die noch eine
+    Kanalkennung tragen, mit `ASSIST_MEMBER_PERSONS` auf die Personenkennung
+    der Plattform um, in den Einträgen und im Löschprotokoll, damit eine
+    Wiederherstellung weiter greift. Eine Umschlüsselung, die Zeilen ändert,
+    steht mit den Anzahlen (ohne Kennungen) in der Governance-Kette
+    (`memory.rekey`). Quellenmarken, Gespräch und Einstellungen tragen seit
+    ihrer Anlage die Personenkennung und brauchen keinen Schritt.
+11. **Erinnerungen.** Die Löschung eines Ausscheidens erfasst auch die
+    Erinnerungen der Person (`reminders`), ihre Zustellungen
+    (`reminder_deliveries`) und ihre Aufträge an den Fälligkeitsdienst
+    (`timer_jobs`), je mit eigener Anzahl im Nachweis.
+
+## Folgen
+
+- Die Spalte `visibility` entfällt; Etikett, Raum, Quellen, Klasse, Zweck,
+  Anlage und Zustand sind Spalten mit geschlossenen Mengen und Prüfregeln.
+- Die Bestätigung nach zwölf Monaten ohne Nutzung (E-19) braucht den Hinweis
+  an die Person und `last_used_at`; sie kommt mit der Verwaltung der Einträge.
+- `assist-api` stellt Erinnerungen eines deaktivierten Kontos bis zur
+  Löschung noch zu; die Sperre dort kommt mit einem Folgeticket.
+- Das Signal der Plattform zum Ausscheiden ist noch nicht angebunden; bis
+  dahin trägt der Betrieb ein deaktiviertes Konto mit der Eigentümerrolle ein.
+- Der Takt aus dem Fälligkeitsdienst `assist-timer` (ADR 0041, Auftragsart
+  `retention`) ist noch nicht angebunden. Bis dahin läuft die Löschung beim Start und bei jedem Ereignis
+  `papaia.assist.retention.tick.v1`; die Löschfrist eines Ausscheidens
+  (ASS-11-A3) hält nur, wenn eines davon rechtzeitig kommt. Die Anbindung ist
+  ein eigenes Folgeticket.
+
+## Verworfene Alternativen
+
+- Etikett aus der Modellausgabe übernehmen: Das Modell könnte einen Eintrag
+  aus einer Quelle als persönlich ausgeben.
+- Quellen nur im Prozess merken: Nach einem Neustart gingen die früheren
+  Zeilen mit dem Inhalt der Quelle weiter an das Modell, der Eintrag wäre aber
+  persönlich.
+- Eigene Schleife mit Warten im Kern: widerspricht ADR 0041 (ein
+  Fälligkeitsdienst, kein weiterer Zeitgeber).

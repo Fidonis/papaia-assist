@@ -1,0 +1,28 @@
+# Ein Ablauf mit zwei Auslösern am laufenden Flow, 2026-11-19 (Stapel papaia-assist-flow,
+# Flow aus Branch feat/chat-trigger-hints 64c8b3e, Realm papaia).
+# Definition: tests/live/flow_stack/lieferschein-erfassen.yaml (Auslöser chat: mcp@1,
+# Auslöser ablage: files/new_file@1 auf lieferscheine/*.pdf).
+
+$ flow release submit lieferschein-erfassen.yaml      (als erik)
+2 H ['reviewer', 'data_owner'] ['author_ceiling:dev-files', 'effect:write', 'run_as:service', 'shared_folder']
+$ flow release approve 2 --slot reviewer               (als ben)   -> submitted
+$ flow release approve 2 --slot data_owner             (als dora)  -> approved
+$ flow workflow apply lieferschein-erfassen.yaml       (als erik)
+state: active, subscriptions.active: ["lieferschein-erfassen.ablage"]
+
+# Weg 1, Chat: FlowLink der Pforte mit Annas getauschtem Token (derselbe Code wie assist-gate)
+listed for erik: ['bestellung-anlegen', 'lieferschein-erfassen']
+run from the chat path: 4
+
+# Weg 2, Ablage: Datei lieferscheine/ls-4711.pdf in der Freigabe des Anbieters files
+$ flow run list --workflow lieferschein-erfassen --limit 5   (als erik)
+run_id 5, run_mode service, started_by "",                                     state succeeded
+run_id 4, run_mode service, started_by 07e879fb-00f0-412c-b1ba-5995c779f457,   state succeeded
+
+# Was die Läufe schrieben (Freigabe des Anbieters files)
+erfasst/lieferscheine/ls-4711.pdf.txt: aus der Ablage: lieferscheine/ls-4711.pdf
+erfasst/chat-LS-4711.txt: aus dem Chat: Mueller GmbH LS-4711
+
+# Beobachtet: Der Lauf aus der Ablage kam erst nach rund einer Minute; im Protokoll von
+# flow-poller steht davor einmal "poll of lieferschein-erfassen.ablage failed: PollError"
+# (HTTP 400 vom Anbieter). Ursache nicht untersucht.

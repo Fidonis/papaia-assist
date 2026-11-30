@@ -1,0 +1,47 @@
+# Hand out a task from approved minutes (FA-32, L9). The chair approves; the
+# task is created for the person through the gate.
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata: {name: task-handout, folder: assist, title: "Assistant: hand out a task from the minutes"}
+spec:
+  data_class: confidential
+  run_as: {mode: service, identity: assist-gate}
+  timeout: 5bd
+  triggers:
+    - id: start
+      type: api@1
+      input_schema:
+        type: object
+        required: [principal, person, task, room]
+        properties:
+          principal: {type: string}
+          person: {type: string}
+          task: {type: string, maxLength: 500}
+          room: {type: string}
+  steps:
+    - id: bind
+      type: assist/bind@1
+      connection: assist-gate
+      input:
+        action: task.assign
+        person: "${trigger.data.principal}"
+        params: {assignee: "${trigger.data.person}", task: "${trigger.data.task}",
+                 room: "${trigger.data.room}"}
+    - id: approve
+      type: approval@1
+      title: "Hand out the task to ${trigger.data.person}"
+      assignees: {persons: ["${trigger.data.principal}"]}
+      form:
+        schema:
+          type: object
+          properties:
+            shown: {type: object, title: "Parameters (read only)", readOnly: true}
+        initial: {shown: "${steps.bind.output.params}"}
+      outcomes: [approved, rejected]
+      due: 3bd
+    - id: assign
+      type: assist/execute@1
+      when: "${steps.approve.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind.output.binding}"
+      input: {binding: "${steps.bind.output.binding}"}

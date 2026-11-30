@@ -1,0 +1,39 @@
+{#- A card of remembering or a reminder (F-ASS-09, F-ASS-12; ASS-47) as the kit's
+    card with the field pattern: a form, nothing is stored before "Save". -#}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+<div data-as-card="{{ card.kind }}">
+{%- if card.kind == "memory" %}
+{% call ui.card(_("Remember?"), "as-card-title", foot=_("Applies: Only for you")) %}
+  {% if card.error %}{{ ui.alert(card.error | shown, tone="error") }}{% endif %}
+  <form method="post" action="/chat/memory" data-operation="chat_memory" class="pk-stack">
+    {{ f.token(csrf) }}
+    {{ f.textarea("as-card-text", "text", _("What should Assistant remember?"), value=card.values.text, rows=3, maxlength=2000, required=true, autofocus=true) }}
+    <div class="pk-form-actions">
+      {{ ui.button(_("Save"), variant="primary", type="submit") }}
+      {{ ui.button(_("Discard"), variant="ghost", href="/chat") }}
+    </div>
+  </form>
+{% endcall %}
+{%- else %}
+{% call ui.card(_("Create a reminder?"), "as-card-title", foot=_("Delivered via: Chat")) %}
+  {% if card.error %}{{ ui.alert(card.error | shown, tone="error") }}{% endif %}
+  {% if card.note %}{{ ui.alert(card.note | shown) }}{% endif %}
+  <form method="post" action="/chat/reminders" data-operation="chat_reminder" class="pk-stack">
+    {{ f.token(csrf) }}
+    {% if card.values.card %}<input type="hidden" name="card" value="{{ card.values.card }}">{% endif %}
+    {{ f.input("as-card-text", "text", _("What should I remind you of?"), value=card.values.text, maxlength=500, required=true, autofocus=true) }}
+    <div class="as-fields">
+      {#- The native control shows the browser's own format; the hint says the page's. -#}
+      {{ f.input("as-card-date", "date", _("Date"), type="date", value=card.values.date, required=true, hint=_("Day, month and year, for example 7 Mar 2026")) }}
+      {{ f.input("as-card-time", "time", _("Time of day"), type="time", value=card.values.time, required=true, hint=_("24 hours, for example 14:05")) }}
+      {{ f.select("as-card-repeat", "repeat", _("Repeat"), [("none", _("Once")), ("daily", _("Daily")), ("weekdays", _("On working days")), ("weekly", _("Weekly")), ("monthly", _("Monthly"))], value=card.values.repeat) }}
+    </div>
+    <div class="pk-form-actions">
+      {{ ui.button(_("Save"), variant="primary", type="submit") }}
+      {{ ui.button(_("Discard"), variant="ghost", href="/chat") }}
+    </div>
+  </form>
+{% endcall %}
+{%- endif %}
+</div>

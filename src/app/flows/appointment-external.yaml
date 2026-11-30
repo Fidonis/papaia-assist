@@ -1,0 +1,99 @@
+# Agree an appointment with an external person (FA-22). The run can wait days;
+# the external answer is foreign content and only reaches the run through the
+# reader with the schema `extract_appointment`.
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata: {name: appointment-external, folder: assist,
+           title: "Assistant: agree an appointment with an external person"}
+spec:
+  data_class: personal
+  run_as: {mode: service, identity: assist-gate}
+  timeout: 15bd
+  concurrency: {key: "${trigger.data.case}", max: 1, on_conflict: reject}
+  triggers:
+    - id: start
+      type: api@1
+      input_schema:
+        type: object
+        required: [principal, grant, case, external, subject, slots, body]
+        properties:
+          principal: {type: string}
+          grant: {type: string}
+          case: {type: string}
+          external: {type: string}
+          subject: {type: string, maxLength: 200}
+          slots: {type: array, minItems: 1, maxItems: 5, items: {type: object}}
+          body: {type: string, maxLength: 5000}
+  steps:
+    - id: bind_proposal
+      type: assist/bind@1
+      connection: assist-gate
+      input:
+        action: mail.send
+        person: "${trigger.data.principal}"
+        grant: "${trigger.data.grant}"
+        params:
+          to: ["${trigger.data.external}"]
+          subject: "${trigger.data.subject}"
+          body: "${trigger.data.body}"
+    - id: approve_proposal
+      type: approval@1
+      title: "Send the appointment proposal to ${trigger.data.external}"
+      assignees: {persons: ["${trigger.data.principal}"]}
+      form:
+        schema:
+          type: object
+          properties:
+            shown: {type: object, title: "Parameters (read only)", readOnly: true}
+        initial: {shown: "${steps.bind_proposal.output.params}"}
+      outcomes: [approved, rejected]
+      due: 2bd
+    - id: send_proposal
+      type: assist/execute@1
+      when: "${steps.approve_proposal.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind_proposal.output.binding}"
+      input: {binding: "${steps.bind_proposal.output.binding}"}
+    - id: reply
+      type: wait_signal@1
+      when: "${steps.approve_proposal.output.decision == 'approved'}"
+      signal: appointment-reply
+      correlation: "${steps.send_proposal.output.message_id}"
+      timeout: 10bd
+    - id: read_reply
+      type: assist/read@1
+      when: "${has(steps.reply.output)}"
+      connection: assist-gate
+      input: {task: extract_appointment, message: "${steps.reply.output.ref}",
+              offered: "${trigger.data.slots}"}
+    - id: bind_booking
+      type: assist/bind@1
+      when: "${has(steps.read_reply.output.slot)}"
+      connection: assist-gate
+      input:
+        action: calendar.invite
+        person: "${trigger.data.principal}"
+        grant: "${trigger.data.grant}"
+        params:
+          attendees: ["${trigger.data.external}"]
+          slot: "${steps.read_reply.output.slot}"
+          subject: "${trigger.data.subject}"
+    - id: approve_booking
+      type: approval@1
+      when: "${has(steps.bind_booking.output)}"
+      title: "Book the appointment with ${trigger.data.external}"
+      assignees: {persons: ["${trigger.data.principal}"]}
+      form:
+        schema:
+          type: object
+          properties:
+            shown: {type: object, title: "Parameters (read only)", readOnly: true}
+        initial: {shown: "${steps.bind_booking.output.params}"}
+      outcomes: [approved, rejected]
+      due: 2bd
+    - id: book
+      type: assist/execute@1
+      when: "${has(steps.approve_booking.output) && steps.approve_booking.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind_booking.output.binding}"
+      input: {binding: "${steps.bind_booking.output.binding}"}

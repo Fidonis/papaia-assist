@@ -1,0 +1,42 @@
+{#- Every redraw is a new element; the page script asks again at the given interval.
+    Notices are the kit's alert (pattern 3), no messages its compact empty state. -#}
+{% from "pk/shell.html" import icon %}
+<div id="lines" class="as-lines" data-as-poll="/rooms/{{ room.id }}/lines?have={{ mark }}" data-as-every="{{ every }}" aria-live="polite">
+  {% set ns = namespace(unread=false) %}
+  {% for line in lines %}
+    {% if since and not ns.unread and line.seq > since and line.sender != "notice" %}
+    {% set ns.unread = true %}
+    <p class="as-unread" id="as-unread">{{ _("Unread") }}</p>
+    {% endif %}
+    {% if line.sender == "notice" %}
+    {#- F-ASS-20: drawn for the asker alone; the fixed words, no count, no title, no name. -#}
+    <div class="pk-alert as-note" data-pk-tone="info" role="note" aria-label="{{ _(notice_label) }}">
+      {{ icon(pk, "lock") }}
+      <div class="pk-message-text">
+        <p><strong>{{ _(notice_label) }}</strong></p>
+        <p>{{ _(line.text) }}</p>
+      </div>
+      <form method="post" action="/rooms/{{ room.id }}/messages/{{ line.seq }}/private-answer" data-operation="room_private_answer">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="idem" value="{{ idem }}">
+        <button type="submit" class="pk-btn" data-pk-variant="secondary" data-pk-size="sm">{{ _(notice_button) }}</button>
+      </form>
+    </div>
+    {% elif line.sender == "person" %}
+    <div class="as-bubble" data-as-from="person" id="m-{{ line.seq }}">
+      <p class="as-muted">{{ names.get(line.author, line.author) }}</p>
+      <p class="as-pre">{{ line.text }}</p>
+    </div>
+    {% elif line.placeholder %}
+    {#- ASS-23-A6: the same words at every answer outside the reader's stamp, no time of a source. -#}
+    <div class="pk-alert" role="note" data-pk-tone="info" id="m-{{ line.seq }}" data-placeholder>{{ icon(pk, "info") }}<p class="pk-message-text">{{ _(line.text) }}</p></div>
+    {% else %}
+    <div class="as-bubble" data-as-from="assistant" id="m-{{ line.seq }}">
+      <p class="as-muted">{{ assistant_name }}{% if line.asked_by %} &middot; {{ _("Answer to {name}").replace("{name}", names.get(line.asked_by, line.asked_by)) }}{% endif %}</p>
+      <p class="as-pre">{{ line.text }}</p>
+    </div>
+    {% endif %}
+  {% else %}
+    <div class="pk-empty" data-pk-state="empty" data-pk-compact>{{ icon(pk, "chat") }}<p>{{ _("No messages in this room yet.") }}</p></div>
+  {% endfor %}
+</div>

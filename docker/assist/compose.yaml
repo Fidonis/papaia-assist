@@ -1,0 +1,106 @@
+# Profile `assist` for local checks of OP-02, NF-09 and NF-10 (not the core
+# profile itself: that is proposal papaia 0001). Networks:
+# - assist-internal: api, core, gate and assist-db; no route outside.
+# - assist-reader: the reader and LiteLLM only; no route outside.
+# - assist-reader-call: the reader and assist-core only; the core sends the
+#   foreign text there and never gives it to a model itself (ASS-35).
+# The development LiteLLM joins assist-reader under the name `litellm`
+# (scripts/measure_ops.py connects it). No `.env` file: the values below are
+# fixed development values.
+name: papaia-assist-profile
+
+x-service: &service
+  image: papaia-assist:dev
+  build:
+    context: ../..
+    dockerfile: docker/assist/Dockerfile
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+  labels:
+    de.fidonis.module: papaia-assist
+
+services:
+  assist-api:
+    <<: *service
+    command: ["assist-api"]
+    environment:
+      ASSIST_OIDC_ISSUER: http://keycloak:8080/realms/assist-dev
+      # Settings and memory shared with assist-core (ADR 0019).
+      ASSIST_DB_DSN: postgresql://assist_api:dev-only-db@assist-db/assist
+    depends_on:
+      assist-migrate:
+        condition: service_completed_successfully
+    networks: [assist-internal]
+
+  assist-core:
+    <<: *service
+    command: ["assist-core"]
+    environment:
+      ASSIST_INLET_SOURCE: dev-flow
+      ASSIST_INLET_SECRET: whsec_ZGV2LW9ubHktaW5sZXQ=
+      ASSIST_DB_DSN: postgresql://assist_core:dev-only-db@assist-db/assist
+      ASSIST_READER_URL: http://assist-reader:8080
+    depends_on:
+      assist-migrate:
+        condition: service_completed_successfully
+    networks: [assist-internal, assist-reader-call]
+
+  assist-migrate:
+    <<: *service
+    command: ["assist-migrate"]
+    restart: "no"
+    healthcheck:
+      disable: true
+    environment:
+      ASSIST_DB_OWNER_DSN: postgresql://assist_owner:dev-only-db@assist-db/assist
+      ASSIST_DB_PASSWORD_ASSIST_API: dev-only-db
+      ASSIST_DB_PASSWORD_ASSIST_CORE: dev-only-db
+      ASSIST_DB_PASSWORD_ASSIST_READER: dev-only-db
+      ASSIST_DB_PASSWORD_ASSIST_GATE: dev-only-db
+      ASSIST_DB_PASSWORD_ASSIST_TIMER: dev-only-db
+    depends_on:
+      assist-db:
+        condition: service_healthy
+    networks: [assist-internal]
+
+  assist-db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: assist
+      POSTGRES_USER: assist_owner
+      POSTGRES_PASSWORD: dev-only-db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U assist_owner -d assist"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    tmpfs: [/var/lib/postgresql]
+    networks: [assist-internal]
+
+  assist-gate:
+    <<: *service
+    command: ["assist-gate"]
+    networks: [assist-internal]
+
+  assist-reader:
+    <<: *service
+    command: ["assist-reader"]
+    environment:
+      ASSIST_LITELLM_URL: http://litellm:4000
+      ASSIST_LITELLM_KEY: sk-dev-only-litellm
+      ASSIST_READER_MODEL: papaia-structured
+      # The development models run on this machine.
+      ASSIST_MODEL_MAX_CLASS: professional_secret
+    networks: [assist-reader, assist-reader-call]
+
+networks:
+  assist-internal:
+    internal: true
+  assist-reader:
+    internal: true
+  assist-reader-call:
+    internal: true

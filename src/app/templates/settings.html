@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+<div class="pk-stack">
+{{ ui.lead(_("This is how your assistant works for you. Changes apply at once; you can also simply tell your assistant.")) }}
+{% if me_url %}
+<p>{{ _("All your settings of the platform in one place: in My area.") }}
+  <a href="{{ me_url }}">{{ _("Open My area") }}</a></p>
+{% endif %}
+</div>
+
+{% if error %}
+<div class="pk-alert" role="alert" data-pk-tone="error">
+  {{ ui.icon("circle-x") }}
+  <div class="pk-message-text">
+    <p>{{ error }}</p>
+    {% if step_up %}
+    <form method="get" action="/signin">
+      <input type="hidden" name="next" value="/settings">
+      <input type="hidden" name="fresh" value="1">
+      {{ ui.button(_("Sign in again and continue"), size="sm", type="submit") }}
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% if notice %}{{ ui.alert(notice | shown) }}{% endif %}
+
+{% call ui.section(_("Start profile"), "as-profile", description=_("A profile sets everything below at once. Afterwards each line can be changed on its own.")) %}
+  <form method="post" action="/settings/profile" data-operation="settings_profile" class="pk-cluster">
+    {{ f.token(csrf) }}
+    <input type="hidden" name="version" value="{{ version }}">
+    {% for key, label in profiles %}
+    {{ ui.button(label, type="submit", name="profile", value=key) }}
+    {% endfor %}
+  </form>
+{% endcall %}
+
+<form method="post" action="/settings" data-operation="settings_change" class="pk-stack" data-pk-gap="lg">
+  {{ f.token(csrf) }}
+  <input type="hidden" name="version" value="{{ version }}">
+
+  {{ f.input("as-assistant-name", "assistant_name", _("Name of your assistant"), value=settings.assistant_name, maxlength=24, required=true, hint=_("Your assistant answers to this name and introduces itself again in every room after a change.")) }}
+
+  <fieldset class="as-group">
+    <legend>{{ _("What your assistant may do") }}</legend>
+    <p class="as-muted">{{ _("Fixed and not adjustable: your assistant deletes nothing, pays nothing, signs no contracts and changes no rights.") }}</p>
+    {% for row in levels %}
+    {{ f.choices("as-level-" ~ loop.index, "level:" ~ row.name, row.label, row.choices, value=row.current) }}
+    {% endfor %}
+  </fieldset>
+
+  {{ f.choices("as-learning-mode", "learning_mode", _("Learning"), learning_modes, value=settings.learning_mode, hint=_("Your assistant never learns about other persons and never from foreign content.")) }}
+
+  {{ f.choices("as-group-mode", "group_mode", _("In group rooms"), group_modes, value=settings.group_mode) }}
+
+  <div class="pk-form-actions">{{ ui.button(_("Save"), variant="primary", type="submit") }}</div>
+</form>
+</div>
+{% endblock %}

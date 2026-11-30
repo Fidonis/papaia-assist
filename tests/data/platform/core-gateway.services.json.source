@@ -1,0 +1,10 @@
+# Source of core-gateway.services.json (test fixture, unchanged copy).
+#
+# The platform catalog as the core renders it with the model gateway profile:
+# the golden file tools/tests/golden/catalog/core-gateway.services.json of the
+# platform repository at the commit that gave every model route a data class
+# and published it in the catalog (models[].max_class).
+repository: Fidonis/papaia
+path: tools/tests/golden/catalog/core-gateway.services.json
+commit: 0964ed50be82a88ed65604cb0c38d56f4a76cf86
+sha256: 5a94da837dba41c41f9efe4edd31ca64c15f6b179238ec0e1beace84d4330112

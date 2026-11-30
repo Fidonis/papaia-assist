@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+{{ ui.lead(_("What your assistant can do for you. It works with your rights only: it sees nothing you could not see yourself.")) }}
+
+{% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+
+{% if not mail and workflows is none and servers is none %}
+{#- Nothing beyond the conversation is set up: say what still works there. -#}
+{{ ui.empty(_("No further ability is set up in this installation. Remembering, reminders and rooms work in the conversation."), action={"label": _("Open the conversation"), "href": "/chat"}, symbol="chat") }}
+{% endif %}
+
+{#- Mail and calendar only with the platform's connection registry (ADR 0020). -#}
+{% if mail %}
+{% call ui.section(_("Mail and calendar"), "as-mail", description=_("Reads your unread mail and today's appointments, marks mail as done and drafts replies for you to send.")) %}
+  {% call ui.list(_("Mail and calendar")) %}
+    {{ ui.list_row(_("Connect or change accounts"), href="/connections", symbol="calendar") }}
+    {{ ui.list_row(_("Set how far the assistant may go"), href="/settings", symbol="user") }}
+  {% endcall %}
+{% endcall %}
+{% endif %}
+
+{% if workflows is not none %}
+{% call ui.section(_("Workflows"), "as-workflows", description=_("Ask for one in the chat in your own words. The assistant asks for what is missing and starts only after your yes.")) %}
+  {% if not workflows %}
+  {{ ui.empty(_("No workflow is released for you yet."), symbol="flow") }}
+  {% else %}
+  {% call ui.list(_("Workflows")) %}
+    {% for w in workflows %}
+    {%- set meta = (_("For example:") ~ " „" ~ (w.examples | map("shown") | join("“, „")) ~ "“") if w.examples else none -%}
+    {{ ui.list_row(w.title | shown, symbol="flow", meta=meta) }}
+    {% endfor %}
+  {% endcall %}
+  {% endif %}
+{% endcall %}
+{% endif %}
+
+{% if servers is not none %}
+{% call ui.section(_("Systems of your organisation"), "as-servers", description=_("The assistant looks things up there with your own sign-in. It only reads; what changes something runs as a workflow.")) %}
+  {% if not servers %}
+  {{ ui.empty(_("Your organisation has not released a system yet."), symbol="data") }}
+  {% endif %}
+  {% call ui.grid(min="lg") %}
+  {% for s in servers %}
+  {%- set switch -%}
+  <form method="post" action="/abilities/{{ s.server }}/switch">
+    {{ f.token(csrf) }}
+    <input type="hidden" name="on" value="{{ '1' if s.off else '0' }}">
+    {{ ui.button(_("Switch on") if s.off else _("Switch off for me"), variant="ghost", size="sm", type="submit") }}
+  </form>
+  {%- endset -%}
+  <article class="pk-card" aria-labelledby="as-server-{{ loop.index }}">
+    <div class="pk-card-head">
+      <h3 id="as-server-{{ loop.index }}">{{ s.title }}</h3>
+      {{ switch }}
+    </div>
+    {% if s.off %}<p>{{ ui.badge(_("switched off"), symbol="circle-x") }}</p>{% endif %}
+    {% if s.error %}{{ ui.alert(s.error_text | shown, tone="error") }}{% endif %}
+    {% if s.tools %}
+    <ul class="pk-list" data-pk-density="compact" aria-label="{{ s.title }}">
+      {% for t in s.tools %}
+      {%- set trail -%}
+      {%- if t.state == "request" -%}
+      <form method="post" action="/abilities/{{ s.server }}/{{ t.tool }}/request">
+        {{ f.token(csrf) }}
+        {{ ui.button(_("Request"), size="sm", type="submit") }}
+      </form>
+      {%- elif t.state == "requested" -%}
+      {{ ui.badge(_("requested"), tone="warning", symbol="clock") }}
+      {%- else -%}
+      {{ ui.badge(_("available"), tone="success", symbol="circle-check") }}
+      {%- endif -%}
+      {%- endset -%}
+      {{ ui.list_row(t.title | shown, meta=(t.description | shown) if t.description else none, trail=trail) }}
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% endcall %}
+{% endcall %}
+{% endif %}
+</div>
+{% endblock %}

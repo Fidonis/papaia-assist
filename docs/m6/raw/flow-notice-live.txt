@@ -1,0 +1,14 @@
+$ uv run --locked pytest -m live tests/live/test_flow_notice_live.py tests/guarantee/test_upgrade_live.py tests/guarantee/test_export_live.py -v
+tests/live/test_flow_notice_live.py::test_a_notice_is_kept_once_with_its_journal_entry_and_is_part_of_the_export PASSED [ 12%]
+tests/live/test_flow_notice_live.py::test_ids_of_shown_deliveries_are_kept_longer_than_seven_days_and_then_go PASSED [ 25%]
+tests/live/test_flow_notice_live.py::test_the_step_back_removes_notices_and_keeps_the_conversation PASSED [ 37%]
+tests/guarantee/test_upgrade_live.py::test_hundred_open_cases_survive_restart_upgrade_and_step_back PASSED [ 50%]
+tests/guarantee/test_upgrade_live.py::test_every_migration_after_the_first_has_a_step_back PASSED [ 62%]
+tests/guarantee/test_export_live.py::test_export_covers_every_table_that_names_a_person PASSED [ 75%]
+tests/guarantee/test_export_live.py::test_export_names_releases_requests_and_use_of_tools PASSED [ 87%]
+tests/guarantee/test_export_live.py::test_every_table_without_a_person_column_is_named_with_a_reason PASSED [100%]
+============================== 8 passed in 1.03s ===============================
+
+Run on 2026-11-20 against the PostgreSQL of the development stack (127.0.0.1:56432).
+Each test creates a fresh database, applies the migrations up to 0015 and drops it.
+The sender of the notifications is not part of this run.

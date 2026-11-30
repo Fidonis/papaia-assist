@@ -1,0 +1,87 @@
+name: Live tests
+
+# Two jobs against running containers.
+#
+# `roundtrip` installs the add-on's database, writes data, backs up every volume
+# the manifest includes, removes the host, restores onto an empty one and runs
+# the restore steps (ASS-41; tests/live/test_install_roundtrip_live.py). It runs
+# on every push, pull request and merge queue entry of the default branch and of
+# each release branch, so the branch rules can require it.
+#
+# `live` starts the whole development stack and runs every live suite; it is
+# started by hand, for example before a milestone. The joint tests of the
+# platform run the module pairings against a real stack.
+on:
+  push:
+    branches: [main, "releases/**"]
+  pull_request:
+    branches: [main, "releases/**"]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.11.28"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  roundtrip:
+    name: Install, backup and restore round trip (ASS-41)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # One compose project per run, named after the run.
+      ASSIST_ROUNDTRIP_PROJECT: assist-roundtrip-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      - name: Round trip
+        run: make test-roundtrip
+      # The test removes its project itself; this catches a cancelled run.
+      - name: Remove the project
+        if: always()
+        env:
+          # Only to satisfy the compose file; `down` starts nothing.
+          ASSIST_ROUNDTRIP_DB_IMAGE: none
+          ASSIST_ROUNDTRIP_DB_PASSWORD: none
+        run: docker compose -p "${ASSIST_ROUNDTRIP_PROJECT}" -f tests/live/roundtrip/compose.yml down -v --remove-orphans || true
+
+  live:
+    name: Development environment and live tests (OP-09)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Start
+        run: |
+          uv sync --locked
+          make dev-up
+      - name: Smoke test
+        run: make dev-smoke
+      - name: Live tests
+        run: make test-live
+      - name: Stop
+        if: always()
+        run: make dev-reset

@@ -1,0 +1,83 @@
+{
+ "cmd": "measure_ops.py",
+ "image": "sha256:819d670c1b382c75542f4dfe402889c2229b5cd5312c487c6b65e5dcf2acf0f9",
+ "op02": {
+  "assist-api": "{'default_route': False, 'outside': 'OSError', 'litellm': None}",
+  "assist-core": "{'default_route': False, 'outside': 'OSError', 'litellm': None}",
+  "assist-gate": "{'default_route': False, 'outside': 'OSError', 'litellm': None}",
+  "assist-reader": "{'default_route': False, 'outside': 'OSError', 'litellm': True}"
+ },
+ "nf09_events": {
+  "sent": "[202]",
+  "open_before": 100,
+  "open_after_restarts": 100,
+  "sent_again": "[202]",
+  "open_after_resend": 100
+ },
+ "nf10_idle": {
+  "papaia-assist-profile-assist-api-1": {
+   "cpu": "0.14%",
+   "mem": "44.28MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-core-1": {
+   "cpu": "6.66%",
+   "mem": "45.17MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-gate-1": {
+   "cpu": "2.32%",
+   "mem": "47.48MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-reader-1": {
+   "cpu": "1.58%",
+   "mem": "47.65MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-db-1": {
+   "cpu": "0.02%",
+   "mem": "91.32MiB / 31.29GiB"
+  }
+ },
+ "nf09_restart_s": {
+  "assist-api": [
+   5.77,
+   5.88,
+   5.88
+  ],
+  "assist-core": [
+   5.99,
+   5.78,
+   5.87
+  ],
+  "assist-gate": [
+   5.86,
+   5.9,
+   5.96
+  ],
+  "assist-reader": [
+   6.41,
+   5.9,
+   5.94
+  ]
+ },
+ "nf10_after": {
+  "papaia-assist-profile-assist-api-1": {
+   "cpu": "0.11%",
+   "mem": "43.87MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-core-1": {
+   "cpu": "7.60%",
+   "mem": "44.77MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-gate-1": {
+   "cpu": "0.11%",
+   "mem": "43.74MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-reader-1": {
+   "cpu": "8.71%",
+   "mem": "44.11MiB / 31.29GiB"
+  },
+  "papaia-assist-profile-assist-db-1": {
+   "cpu": "0.02%",
+   "mem": "92.49MiB / 31.29GiB"
+  }
+ }
+}

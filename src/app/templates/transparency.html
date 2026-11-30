@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+{{ ui.lead(_("Your assistant acts only with the rights you lent it. Each grant can be revoked here; it ends at once.")) }}
+
+{% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+
+{#- "Revoke" opens the kit's destructive dialog as a step (`?revoke=<grant>`). -#}
+{% for g in grants if g.id == revoke %}
+{{ f.destructive(g.target, "/transparency/revoke", "/transparency", csrf, operation="transparency_revoke", fields=[("grant", g.id)]) }}
+{% endfor %}
+
+{% if grants %}
+{% call ui.table(_("Standing grants"), columns=[{"label": _("Target")}, {"label": _("Grant")}, {"label": _("Used on")}], actions=true) %}
+  {% for g in grants %}
+    <tr>
+      <td>{{ g.target }}</td>
+      <td><code>{{ g.id }}</code></td>
+      <td>{{ g.days | join(", ") if g.days else _("not used yet") }}</td>
+      <td>{{ ui.button(_("Revoke"), variant="danger", size="sm", href="/transparency?revoke=" ~ g.id ~ "#as-dialog") }}</td>
+    </tr>
+  {% endfor %}
+{% endcall %}
+{% else %}
+{{ ui.empty(_("You have not lent your assistant any rights."), symbol="lock") }}
+{% endif %}
+
+{% call ui.section(_("Sources read"), "reads") %}
+  {% if reads %}
+  <dl class="pk-dl">
+  {% for r in reads %}<dt data-day="{{ r.day }}">{{ r.day }}</dt><dd>{{ r.sources | join(", ") }}</dd>
+  {% endfor %}
+  </dl>
+  {% else %}
+  {{ ui.empty(_("None."), symbol="eye", compact=true) }}
+  {% endif %}
+{% endcall %}
+
+{% call ui.section(_("What your assistant remembers"), "memory") %}
+  <div class="pk-stack">
+  {% if memory_url %}<p><a class="pk-link" href="{{ memory_url }}">{{ _("View, correct and delete in My area") }}</a></p>
+  {% else %}<p>{{ _("You view, correct and delete the entries in My area.") }}</p>{% endif %}
+  <h3 id="memory-log">{{ _("Operations on your memory") }}</h3>
+  <p class="as-muted">{{ _("Only you see this list. It names what happened to your entries and every attempt by someone else to open one, never their content.") }}</p>
+  {% if memory_log %}
+  {% call ui.table(_("Operations on your memory"), columns=[{"label": _("Time")}, {"label": _("Operation")}, {"label": _("Entry")}, {"label": _("Role")}]) %}
+    {% for l in memory_log %}
+      <tr data-memory-log="{{ l.operation }}">
+        <td>{{ l.time }}</td>
+        <td>{{ l.text }}</td>
+        <td>{% if l.entry %}<code>{{ l.entry }}</code>{% else %}{{ _("all entries") }} ({{ l.count }}){% endif %}</td>
+        <td>{{ l.role or "–" }}</td>
+      </tr>
+    {% endfor %}
+  {% endcall %}
+  {% else %}
+  {{ ui.empty(_("Nothing has happened to your memory yet."), symbol="assistant", compact=true) }}
+  {% endif %}
+  </div>
+{% endcall %}
+
+{% call ui.section(_("Actions"), "actions") %}
+  {% if actions %}
+  <dl class="pk-dl">
+  {% for a in actions %}<dt data-seq="{{ a.seq }}">{{ a.action }} ({{ a.origin }})</dt><dd>{{ _("undo") }}: {{ _(a.undo) }}</dd>
+  {% endfor %}
+  </dl>
+  {% else %}
+  {{ ui.empty(_("None."), symbol="check", compact=true) }}
+  {% endif %}
+{% endcall %}
+
+{% call ui.section(_("Exchange with other assistants"), "exchanges") %}
+  {% if exchanges %}
+  <dl class="pk-dl">
+  {% for x in exchanges %}<dt data-exchange="{{ x.intent }}">{{ x.sender }} → {{ x.receiver }}: {{ x.intent }}</dt><dd>{{ x.asked | tojson }} → {{ x.answer | tojson }}</dd>
+  {% endfor %}
+  </dl>
+  {% else %}
+  {{ ui.empty(_("None."), symbol="user", compact=true) }}
+  {% endif %}
+{% endcall %}
+</div>
+{% endblock %}

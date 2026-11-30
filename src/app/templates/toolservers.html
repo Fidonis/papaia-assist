@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+<div class="pk-stack">
+{{ ui.lead(_("Systems of the platform the assistant may use. You release single functions, for everyone or on request. The assistant always uses the sign-in of the person it works for; a function that changes something runs only after the person confirms a card.")) }}
+<p class="as-muted">{{ _("The list comes from the platform catalog: an add-on that is installed appears here, one that is removed disappears.") }}</p>
+</div>
+
+{% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+
+{% if not servers %}
+{{ ui.empty(_("The platform catalog names no tool server."), symbol="data") }}
+{% endif %}
+
+{% for s in servers %}
+{%- set sid = "as-server-" ~ loop.index -%}
+<section aria-labelledby="{{ sid }}">
+  <div class="pk-section-head">
+    <h2 id="{{ sid }}">{{ s.title }}</h2>
+    {{ ui.badge(_("Data class") ~ ": " ~ _(s.data_class), symbol="lock") }}
+    <p class="pk-section-description"><code>{{ s.server }}</code></p>
+  </div>
+  <div class="pk-stack">
+  {% if s.error %}
+  {{ ui.alert(s.error_text | shown, tone="error") }}
+  {% elif not s.tools %}
+  {{ ui.empty(_("This server offers no tool to you."), compact=true) }}
+  {% endif %}
+  {% for t in s.tools %}
+  {%- set tid = sid ~ "-tool-" ~ loop.index -%}
+  {%- set writing = t.effect and t.effect != "read" -%}
+  <article class="pk-card" aria-labelledby="{{ tid }}">
+    <div class="pk-card-head">
+      <h3 id="{{ tid }}">{{ t.title }}</h3>
+      {% if t.scope %}
+      {{ f.menu(pk_ui.fixed(pk_lang, "patterns", "row_actions"), [{"label": _("Withdraw"), "href": "/toolservers/" ~ s.server ~ "/" ~ t.tool ~ "/release", "post": true, "fields": [("scope", "")], "destructive": true}], csrf) }}
+      {% endif %}
+    </div>
+    <p class="pk-cluster">
+      {%- if t.scope == "all" %}{{ ui.badge(_("Released for everyone"), tone="success", symbol="circle-check") }}
+      {%- elif t.scope == "persons" %}{{ ui.badge(_("Released on request"), tone="success", symbol="user") }}
+      {%- elif t.changed %}{{ ui.badge(_("changed since its release"), tone="warning", symbol="warning") }}{% endif %}
+      {%- if t.title != t.tool %} <code>{{ t.tool }}</code>{% endif -%}
+    </p>
+    <p class="as-pre">{{ t.description }}</p>
+    {% if writing and t.offerable and not t.scope %}
+    {#- A writing tool (ADR 0055): released one by one, every call behind the person's card. -#}
+    {{ ui.alert(_("Changes something in the target system. Assistant calls it only after the person confirms a card that names the target, and logs every call."), tone="warning") }}
+    <form method="post" action="/toolservers/{{ s.server }}/{{ t.tool }}/release" class="as-send">
+      {{ f.token(csrf) }}
+      {{ f.select(tid ~ "-scope", "scope", _("Release for"), [("persons", _("on request, person by person")), ("all", _("for everyone"))]) }}
+      {{ ui.button(_("Release with confirmation") if not t.changed else _("Release again"), variant="primary", type="submit") }}
+    </form>
+    {% elif not t.offerable %}
+    <p>{{ _("Cannot be offered: name, description or inputs do not fit what the assistant accepts.") }}</p>
+    {% elif not t.scope %}
+    {% if not t.reads_hint %}{{ ui.alert(_("The server does not call this tool read-only."), tone="warning") }}{% endif %}
+    <form method="post" action="/toolservers/{{ s.server }}/{{ t.tool }}/release" class="pk-stack" data-pk-gap="sm">
+      {{ f.token(csrf) }}
+      <div class="pk-field"><label for="{{ tid }}-reads"><input type="checkbox" id="{{ tid }}-reads" name="reads_only" value="1" required aria-required="true"> {{ _("I checked: this tool only reads.") }} {{ pk_ui.fixed(pk_lang, "patterns", "required") }}</label></div>
+      <div class="as-send">
+        {{ f.select(tid ~ "-scope", "scope", _("Release for"), [("all", _("for everyone")), ("persons", _("on request, person by person"))]) }}
+        {{ ui.button(_("Release") if not t.changed else _("Release again"), variant="primary", type="submit") }}
+      </div>
+    </form>
+    {% endif %}
+    {% if t.scope == "persons" %}
+    <form method="post" action="/toolservers/{{ s.server }}/{{ t.tool }}/persons" class="as-send">
+      {{ f.token(csrf) }}
+      {{ f.input(tid ~ "-person", "person", _("Person ID"), maxlength=255, required=true, grow=true) }}
+      {{ ui.button(_("Allow for this person"), type="submit") }}
+    </form>
+    {% endif %}
+    {% if t.requests or t.granted %}
+    <ul class="pk-list" data-pk-density="compact" aria-label="{{ t.title }}">
+      {% for p in t.requests %}
+      {%- set trail -%}
+      <form method="post" action="/toolservers/{{ s.server }}/{{ t.tool }}/persons/{{ p.person }}" class="pk-cluster">
+        {{ f.token(csrf) }}
+        {{ ui.button(_("Allow"), variant="primary", size="sm", type="submit", name="grant", value="1") }}
+        {{ ui.button(_("Decline"), variant="ghost", size="sm", type="submit", name="grant", value="0") }}
+      </form>
+      {%- endset -%}
+      {%- set who %}{{ (p.name or p.person) | shown }}{% endset -%}
+      <li class="pk-list-row">
+        <span class="pk-list-symbol">{{ ui.icon("user") }}</span>
+        <div class="pk-list-body"><p class="pk-list-primary">{{ who }}</p><p class="pk-list-meta">{{ ui.badge(_("requested"), tone="warning", symbol="clock") }}</p></div>
+        <span class="pk-list-trail">{{ trail }}</span>
+      </li>
+      {% endfor %}
+      {% for p in t.granted %}
+      {%- set trail -%}
+      <form method="post" action="/toolservers/{{ s.server }}/{{ t.tool }}/persons/{{ p.person }}">
+        {{ f.token(csrf) }}
+        {{ ui.button(_("Take back"), variant="danger", size="sm", type="submit", name="grant", value="0") }}
+      </form>
+      {%- endset -%}
+      {{ ui.list_row((p.name or p.person) | shown, symbol="user", trail=trail) }}
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% if known %}
+{% call ui.section(_("Someone left"), "as-left", description=_("Removes the person's requests, permissions, switches and counts of use here and ends the permission the assistant has for their accounts. Releases for everyone stay.")) %}
+  <form method="post" action="/toolservers/persons/forget" class="as-send">
+    {{ f.token(csrf) }}
+    {{ f.select("as-forget", "person", _("Person"), [("", _("Choose a person"))] + known | list, required=true) }}
+    {{ ui.button(_("Remove this person"), variant="danger", type="submit") }}
+  </form>
+{% endcall %}
+{% endif %}
+</div>
+{% endblock %}

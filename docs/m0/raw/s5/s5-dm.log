@@ -1,0 +1,6 @@
+{
+ "runs": 500,
+ "variant": "dm",
+ "guest_dm_join_refused": 500,
+ "leaks": 0
+}

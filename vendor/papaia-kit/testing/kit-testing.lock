@@ -1,0 +1,22 @@
+# The kit's test issuer for the conformance programme me-v2 in CI (ME-19-A3).
+#
+# testing/issuer/issuer.py of the kit at the commit in kit.lock, copied
+# unchanged, with the kit's LICENSE (MIT). The issuer signs any token it is
+# asked for: it runs only on loopback in the test run of
+# scripts/me_conformance.py, and no image contains it (.dockerignore keeps
+# vendor/papaia-kit/testing out of the build context). Check with:
+#   shasum -a 256 vendor/papaia-kit/testing/issuer.py vendor/papaia-kit/testing/LICENSE
+# or, in a kit checkout, `git show <commit>:testing/issuer/issuer.py | shasum -a 256`.
+
+version = "0.1.0"
+commit = "b0d9d819b7eef89ad3efd3c9916d604c776663dc"
+
+[[files]]
+path = "vendor/papaia-kit/testing/issuer.py"
+source = "testing/issuer/issuer.py"
+sha256 = "40f59106d22bcd61efa6ffc4c34acf56d5f2413a07b2e69d86a7598c28cab78a"
+
+[[files]]
+path = "vendor/papaia-kit/testing/LICENSE"
+source = "LICENSE"
+sha256 = "2fa7ab966f460486dca3c398eea9aa744a41bc72e19642c7ce61d0bba9f54d69"

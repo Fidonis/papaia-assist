@@ -1,0 +1,87 @@
+# Spike S4 and S5/S8: live test instances of self-hostable channels.
+# Throw-away, development only. Fixed dev-only values, ports on 127.0.0.1.
+name: papaia-assist-s4
+
+services:
+  # Matrix home server (Conduit, Apache-2.0), unmodified network service.
+  matrix:
+    image: matrixconduit/matrix-conduit:v0.10.17
+    environment:
+      CONDUIT_SERVER_NAME: matrix.example.test
+      CONDUIT_DATABASE_PATH: /var/lib/matrix-conduit/
+      CONDUIT_DATABASE_BACKEND: rocksdb
+      CONDUIT_PORT: "6167"
+      CONDUIT_ADDRESS: 0.0.0.0
+      CONDUIT_ALLOW_REGISTRATION: "true"
+      CONDUIT_REGISTRATION_TOKEN: dev-only-matrix
+      CONDUIT_ALLOW_FEDERATION: "false"
+      CONDUIT_TRUSTED_SERVERS: "[]"
+      CONDUIT_CONFIG: ""
+    ports:
+      - "127.0.0.1:56601:6167"
+    volumes:
+      - s4-matrix:/var/lib/matrix-conduit
+
+  # Nextcloud with Talk (AGPL, unmodified network service, used only as a test instance).
+  nextcloud:
+    image: nextcloud:32-apache
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: dev-only-nextcloud
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost nextcloud"
+    ports:
+      - "127.0.0.1:56602:80"
+    volumes:
+      - s4-nextcloud:/var/www/html
+
+  # Zulip (Apache-2.0) with its dependencies.
+  zulip-db:
+    image: zulip/zulip-postgresql:14
+    environment:
+      POSTGRES_DB: zulip
+      POSTGRES_USER: zulip
+      POSTGRES_PASSWORD: dev-only-zulip-db
+    volumes:
+      - s4-zulip-db:/var/lib/postgresql/data
+  zulip-mq:
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: zulip
+      RABBITMQ_DEFAULT_PASS: dev-only-zulip-mq
+  zulip-redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--requirepass", "dev-only-zulip-redis"]
+  zulip-cache:
+    image: memcached:1.6-alpine
+  zulip:
+    image: zulip/docker-zulip:11.6-0
+    depends_on: [zulip-db, zulip-mq, zulip-redis, zulip-cache]
+    environment:
+      DB_HOST: zulip-db
+      DB_HOST_PORT: "5432"
+      DB_USER: zulip
+      SETTING_MEMCACHED_LOCATION: zulip-cache:11211
+      SETTING_RABBITMQ_HOST: zulip-mq
+      SETTING_REDIS_HOST: zulip-redis
+      SECRETS_postgres_password: dev-only-zulip-db
+      SECRETS_rabbitmq_password: dev-only-zulip-mq
+      SECRETS_redis_password: dev-only-zulip-redis
+      SECRETS_secret_key: dev-only-zulip-secret-key-0123456789abcdef
+      SETTING_EXTERNAL_HOST: zulip.localhost:56603
+      SETTING_ZULIP_ADMINISTRATOR: admin@example.test
+      SETTING_PUSH_NOTIFICATION_BOUNCER_URL: ""
+      DISABLE_HTTPS: "True"
+      SSL_CERTIFICATE_GENERATION: self-signed
+      LOADBALANCER_IPS: 0.0.0.0/0
+      ZULIP_AUTH_BACKENDS: EmailAuthBackend
+    ports:
+      - "127.0.0.1:56603:80"
+    volumes:
+      - s4-zulip:/data
+
+volumes:
+  s4-matrix:
+  s4-nextcloud:
+  s4-zulip-db:
+  s4-zulip:

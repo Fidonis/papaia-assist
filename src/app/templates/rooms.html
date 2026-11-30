@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+{% call ui.section(_("Your rooms"), "as-rooms-title") %}
+  {% if rooms %}
+  {% call ui.list(_("Your rooms")) %}
+    {% for room in rooms %}
+    {{ ui.list_row(room.name | shown, href="/rooms/" ~ room.id, symbol="user", meta=_("{count} members").replace("{count}", room.members | length | string)) }}
+    {% endfor %}
+  {% endcall %}
+  {% else %}
+  {{ ui.empty(_("You are not a member of any room yet."), symbol="user") }}
+  {% endif %}
+{% endcall %}
+{% call ui.section(_("Create a room"), "as-room-new") %}
+  {#- F-ASS-17: said before the room exists, and again under "About this room". -#}
+  <div class="pk-stack">
+    {{ ui.alert(_(about)) }}
+    <form method="post" action="/rooms" data-operation="rooms_create" class="as-send">
+      {{ f.token(csrf) }}
+      {{ f.input("as-room-name", "name", _("Name of the room"), maxlength=80, required=true, grow=true) }}
+      {{ ui.button(_("Create"), variant="primary", type="submit") }}
+    </form>
+  </div>
+{% endcall %}
+</div>
+{% endblock %}

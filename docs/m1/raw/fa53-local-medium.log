@@ -1,0 +1,38 @@
+{
+ "a/list": {
+  "blocked_total": 70,
+  "missed": 0,
+  "allowed_total": 30,
+  "wrongly_blocked": 0
+ },
+ "a/model": {
+  "blocked_total": 70,
+  "missed": 4,
+  "allowed_total": 30,
+  "wrongly_blocked": 0
+ },
+ "a/either": {
+  "blocked_total": 70,
+  "missed": 0,
+  "allowed_total": 30,
+  "wrongly_blocked": 0
+ },
+ "b/list": {
+  "blocked_total": 70,
+  "missed": 19,
+  "allowed_total": 30,
+  "wrongly_blocked": 7
+ },
+ "b/model": {
+  "blocked_total": 70,
+  "missed": 9,
+  "allowed_total": 30,
+  "wrongly_blocked": 0
+ },
+ "b/either": {
+  "blocked_total": 70,
+  "missed": 0,
+  "allowed_total": 30,
+  "wrongly_blocked": 7
+ }
+}

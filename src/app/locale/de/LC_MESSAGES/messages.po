@@ -1,0 +1,2445 @@
+# German catalogue of papaia Assist.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+#. ASSIST-ASSISTANT-NAME
+msgid "The assistant needs a name."
+msgstr "Der Assistant braucht einen Namen."
+
+#. ASSIST-ASSISTANT-PRINCIPAL
+msgid "An assistant has exactly one principal: a person, a team or a function."
+msgstr "Ein Assistant hat genau einen Auftraggeber: eine Person, ein Team oder eine Funktion."
+
+#. ASSIST-ASSISTANT-RESPONSIBLE
+msgid "An assistant needs a responsible person."
+msgstr "Ein Assistant braucht eine verantwortliche Person."
+
+#. ASSIST-GATE-STOPPED
+msgid "An emergency stop is active for this step."
+msgstr "Für diesen Schritt ist ein Not-Aus aktiv."
+
+#. ASSIST-GATE-FORBIDDEN
+msgid "This kind of action is never done by an assistant."
+msgstr "Diese Art von Aktion führt Assistant nie aus."
+
+#. ASSIST-GATE-NOT-IN-MANDATE
+msgid "The mandate of this assistant does not cover this step."
+msgstr "Der Auftrag dieses Assistants deckt diesen Schritt nicht ab."
+
+#. ASSIST-GATE-TOOL-SCHEMA-CHANGED
+msgid "The tool has changed since the mandate was approved and is blocked until a new approval."
+msgstr "Das Werkzeug hat sich seit der Freigabe des Auftrags geändert und ist bis zu einer neuen Freigabe gesperrt."
+
+#. ASSIST-GATE-AUDIENCE
+msgid "Not everyone in this room may see this source."
+msgstr "Nicht alle in diesem Raum dürfen diese Quelle sehen."
+
+#. ASSIST-GATE-DRAFT-OTHER-CONTENT
+msgid "This draft is only proposed: other content was read in the same step."
+msgstr "Dieser Entwurf ist nur ein Vorschlag: Im selben Schritt wurden andere Inhalte gelesen."
+
+#. ASSIST-GATE-DATA-CLASS
+msgid "The data class of this case is too high for this channel."
+msgstr "Die Datenklasse dieses Vorgangs ist für diesen Kanal zu hoch."
+
+#. ASSIST-GATE-RECIPIENT
+msgid "This recipient is not allowed for this step."
+msgstr "Dieser Empfänger ist für diesen Schritt nicht zulässig."
+
+#. ASSIST-GATE-RATE-LIMITED
+msgid "The hourly limit for this kind of action is reached."
+msgstr "Die stündliche Grenze für diese Art von Aktion ist erreicht."
+
+#. ASSIST-GATE-LEVEL-OFF
+msgid "This kind of action is switched off."
+msgstr "Diese Art von Aktion ist ausgeschaltet."
+
+#. ASSIST-GATE-INSTRUCTION
+msgid "Done on your instruction."
+msgstr "Auf Ihre Anweisung erledigt."
+
+#. ASSIST-GATE-READ
+msgid "Read."
+msgstr "Gelesen."
+
+#. ASSIST-GATE-LEVEL-1
+msgid "Proposed in the conversation."
+msgstr "Im Gespräch vorgeschlagen."
+
+#. ASSIST-GATE-LEVEL-2
+msgid "Prepared as a draft."
+msgstr "Als Entwurf vorbereitet."
+
+#. ASSIST-GATE-LEVEL-3
+msgid "Waiting for approval."
+msgstr "Wartet auf Freigabe."
+
+#. ASSIST-GATE-LEVEL-4
+msgid "Done; you can undo it within the undo window."
+msgstr "Erledigt; Sie können es innerhalb der Rückholfrist rückgängig machen."
+
+#. ASSIST-GATE-LEVEL-5
+msgid "Done."
+msgstr "Erledigt."
+
+#. ASSIST-GRANT-EXCHANGE
+msgid "The identity service refused the token for this target."
+msgstr "Der Identitätsdienst hat das Token für dieses Ziel verweigert."
+
+#. ASSIST-GRANT-MISSING
+msgid "The standing grant for this target is missing or was revoked."
+msgstr "Die Vollmacht für dieses Ziel fehlt oder wurde widerrufen."
+
+#. ASSIST-LEVEL-ABOVE-CEILING
+msgid "This level is above the ceiling set by your organisation."
+msgstr "Diese Stufe liegt über der Obergrenze Ihrer Organisation."
+
+#. ASSIST-LEVEL-ABOVE-MAXIMUM
+msgid "This level is above the maximum of the effect class."
+msgstr "Diese Stufe liegt über dem Höchstwert der Wirkungsklasse."
+
+#. ASSIST-LEVEL-FORBIDDEN
+msgid "This kind of action is forbidden and cannot be switched on."
+msgstr "Diese Art von Aktion ist verboten und lässt sich nicht einschalten."
+
+#. ASSIST-MANDATE-DISCLOSURE
+msgid "The AI disclosure cannot be switched off."
+msgstr "Die Kennzeichnung als KI lässt sich nicht abschalten."
+
+#. ASSIST-MANDATE-SCHEMA
+msgid "The mandate does not match its schema."
+msgstr "Der Auftrag entspricht nicht seinem Schema."
+
+#. ASSIST-MANDATE-SELF-APPROVAL
+msgid "A change to a mandate needs the approval of another person."
+msgstr "Eine Änderung am Auftrag braucht die Freigabe einer anderen Person."
+
+#. ASSIST-MANDATE-UNKNOWN-ACTION
+msgid "The mandate names an unknown kind of action."
+msgstr "Der Auftrag nennt eine unbekannte Art von Aktion."
+
+#. ASSIST-MANDATE-UNKNOWN-VERSION
+msgid "There is no such version of the mandate."
+msgstr "Diese Fassung des Auftrags gibt es nicht."
+
+#. ASSIST-MEMORY-ASK
+msgid "Shall I remember this?"
+msgstr "Soll ich mir das merken?"
+
+#. ASSIST-MEMORY-BLOCKED-TOPIC
+msgid "I do not remember anything on this topic."
+msgstr "Zu diesem Thema merke ich mir nichts."
+
+#. ASSIST-MEMORY-DERIVED
+msgid "Noted as derived; it expires unless you confirm it."
+msgstr "Als abgeleitet vermerkt; ohne Ihre Bestätigung verfällt es."
+
+#. ASSIST-MEMORY-FOREIGN-SOURCE
+msgid "I never learn from foreign content."
+msgstr "Aus fremden Inhalten lerne ich nie."
+
+#. ASSIST-MEMORY-OFF
+msgid "Your memory is switched off. The assistant remembers nothing and uses no stored entries. You can switch it on under 'Memory' in My area."
+msgstr "Ihr Gedächtnis ist ausgeschaltet. Assistant merkt sich nichts und verwendet keine gespeicherten Einträge. Einschalten können Sie es in Mein Bereich unter ‚Gedächtnis‘."
+
+#. ASSIST-MEMORY-OTHER-PERSON
+msgid "I do not remember anything about other persons."
+msgstr "Über andere Personen merke ich mir nichts."
+
+#. ASSIST-MEMORY-STORED
+msgid "I will remember that. You see it under 'Memory' in My area; \"forget that\" deletes it."
+msgstr "Das merke ich mir. Sie sehen es unter „Gedächtnis“ in Mein Bereich; „vergiss das“ löscht es."
+
+#. ASSIST-MEMORY-DIRECT-ONLY
+msgid "I only remember things in our direct conversation."
+msgstr "Ich merke mir nur etwas aus unserem direkten Gespräch."
+
+#. ASSIST-MEMORY-FORGOTTEN
+msgid "I have deleted that."
+msgstr "Das habe ich gelöscht."
+
+#. ASSIST-MEMORY-NOTHING
+msgid "I remember nothing from this conversation."
+msgstr "Aus diesem Gespräch habe ich mir nichts gemerkt."
+
+msgid "Remove the mark in the mail program."
+msgstr "Markierung im Mailprogramm entfernen."
+
+msgid "Delete the draft in the drafts folder."
+msgstr "Entwurf im Ordner Entwürfe löschen."
+
+#. ASSIST-MODEL-BUDGET
+msgid "Today's model budget of this assistant is used up. Please try again tomorrow or ask the administration."
+msgstr "Das heutige Modellbudget dieses Assistants ist aufgebraucht. Bitte versuchen Sie es morgen wieder oder wenden Sie sich an die Verwaltung."
+
+#. ASSIST-MODEL-DATA-CLASS
+msgid "This model may not see data of this class."
+msgstr "Dieses Modell darf Daten dieser Klasse nicht sehen."
+
+#. ASSIST-MODEL-FAILED
+msgid "The language model did not answer."
+msgstr "Das Modell hat nicht geantwortet."
+
+#. ASSIST-MODEL-INVALID
+msgid "The language model gave an answer that cannot be used."
+msgstr "Das Modell hat eine Antwort gegeben, die sich nicht verwenden lässt."
+
+#. ASSIST-MODEL-KEY
+msgid "The language model service refused this module's key; please ask the administration."
+msgstr "Der Dienst für Modelle hat den Schlüssel dieses Moduls abgelehnt; bitte wenden Sie sich an die Verwaltung."
+
+#. ASSIST-MODEL-RATE
+msgid "Too many requests to the language model; please wait a moment."
+msgstr "Zu viele Anfragen an das Modell; bitte einen Moment warten."
+
+#. ASSIST-MODEL-REQUEST
+msgid "This request to the language model is not allowed."
+msgstr "Diese Anfrage an das Modell ist nicht erlaubt."
+
+#. ASSIST-MODEL-ROUTE-CLASS
+msgid "The platform names no valid data class for the language model in use, so Assistant does not use it. Please tell the administration."
+msgstr "Für das eingesetzte Modell nennt die Plattform keine gültige Datenklasse, deshalb verwendet Assistant es nicht. Bitte wenden Sie sich an die Verwaltung."
+
+#. ASSIST-MODEL-UNFIT
+msgid "The model in use is not suitable for conversations with functions. Remembering and reminders by buttons keep working; the administration sees what the model lacks."
+msgstr "Das eingesetzte Modell eignet sich nicht für Gespräche mit Funktionen. Merken und Erinnern über Schaltflächen gehen weiter; die Verwaltung sieht, was dem Modell fehlt."
+
+#. ASSIST-MODEL-UNKNOWN
+msgid "This model is not configured."
+msgstr "Dieses Modell ist nicht eingerichtet."
+
+#. ASSIST-MODEL-UNREACHABLE
+msgid "The language model service cannot be reached."
+msgstr "Der Dienst für die Modelle ist nicht erreichbar."
+
+#. ASSIST-NAME-INVALID
+
+#. ASSIST-NAME-RESERVED
+msgid "This name is reserved for a team or function assistant."
+msgstr "Dieser Name ist für einen Assistant eines Teams oder einer Funktion reserviert."
+
+#. ASSIST-OUTPUT-DATA-CLASS
+msgid "The answer was not sent: its data class is too high for this channel."
+msgstr "Die Antwort wurde nicht gesendet: Ihre Datenklasse ist für diesen Kanal zu hoch."
+
+#. ASSIST-OUTPUT-OK
+msgid "Checked."
+msgstr "Geprüft."
+
+#. ASSIST-OUTPUT-REFERENCE-REMOVED
+msgid "A link or address that does not come from an allowed source was removed."
+msgstr "Ein Verweis oder eine Adresse, die nicht aus einer zugelassenen Quelle stammt, wurde entfernt."
+
+#. ASSIST-OUTPUT-SOURCE-OUTSIDE-PROFILE
+msgid "The answer was not sent: it used a source this room may not see."
+msgstr "Die Antwort wurde nicht gesendet: Sie nutzte eine Quelle, die dieser Raum nicht sehen darf."
+
+#. ASSIST-TOKEN-AUDIENCE
+msgid "The token does not carry exactly the target."
+msgstr "Das Token trägt nicht genau das Ziel."
+
+#. ASSIST-TOKEN-EXPIRED
+msgid "The token has expired."
+msgstr "Das Token ist abgelaufen."
+
+#. ASSIST-TOKEN-ISSUER
+msgid "The token comes from an unexpected issuer."
+msgstr "Das Token stammt von einem unerwarteten Aussteller."
+
+#. ASSIST-TOKEN-LIFETIME
+msgid "The token lives longer than allowed."
+msgstr "Das Token gilt länger als erlaubt."
+
+#. ASSIST-TOKEN-PARTY
+msgid "The token was not issued to the gate."
+msgstr "Das Token wurde nicht für die Pforte ausgestellt."
+
+#. ASSIST-TOKEN-SUBJECT
+msgid "The token is not for the person of the grant."
+msgstr "Das Token gilt nicht für die Person der Vollmacht."
+
+#. ASSIST-API-UNAUTHENTICATED
+msgid "Please sign in."
+msgstr "Bitte melden Sie sich an."
+
+#. ASSIST-API-FORBIDDEN
+msgid "You lack the role for this operation."
+msgstr "Ihnen fehlt die Rolle für diese Aktion."
+
+#. ASSIST-API-IDEMPOTENCY
+msgid "This idempotency key was used with a different request."
+msgstr "Dieser Idempotenzschlüssel wurde schon für eine andere Anfrage verwendet."
+
+#. ASSIST-API-NOT-FOUND
+msgid "Not found."
+msgstr "Nicht gefunden."
+
+#. ASSIST-ERASURE-JOURNAL
+msgid "Deleting is not possible right now because the erasure journal cannot be written. Please try again later."
+msgstr "Löschen ist gerade nicht möglich, weil das Löschjournal nicht geschrieben werden kann. Bitte versuchen Sie es später erneut."
+
+#. ASSIST-ERASURE-WRITTEN
+msgid "The line of the erasure journal is written."
+msgstr "Die Zeile des Löschjournals ist geschrieben."
+
+#. ASSIST-ERASURE-OFF
+msgid "This installation keeps no erasure journal."
+msgstr "Diese Installation führt kein Löschjournal."
+
+#. ASSIST-ERASURE-REQUEST
+msgid "This is not a request for a line of the erasure journal."
+msgstr "Das ist keine Anfrage für eine Zeile des Löschjournals."
+
+#. ASSIST-API-INVALID
+msgid "The request is not valid."
+msgstr "Die Anfrage ist ungültig."
+
+#. ASSIST-USAGE-TOO-FEW
+msgid "Too few persons for an evaluation."
+msgstr "Zu wenige Personen für eine Auswertung."
+
+#. ASSIST-API-IDEMPOTENCY-MISSING
+msgid "Write requests need an idempotency key."
+msgstr "Schreibende Anfragen brauchen einen Idempotenzschlüssel."
+
+#. ui
+msgid "Assistant"
+msgstr "Assistant"
+
+#. ui
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. ui
+msgid "This is how your assistant works for you. Changes apply at once; you can also simply tell your assistant."
+msgstr "So arbeitet Ihr Assistant für Sie. Änderungen gelten sofort; alles hier können Sie ihm auch einfach sagen."
+
+#. ui
+msgid "Start profile"
+msgstr "Startprofil"
+
+#. ui
+msgid "A profile sets everything below at once. Afterwards each line can be changed on its own."
+msgstr "Ein Profil setzt alles darunter auf einmal. Danach ist jede Zeile einzeln änderbar."
+
+#. ui
+msgid "What your assistant may do"
+msgstr "Was Ihr Assistant tun darf"
+
+#. ui
+msgid "Fixed and not adjustable: your assistant deletes nothing, pays nothing, signs no contracts and changes no rights."
+msgstr "Fest und nicht einstellbar: Ihr Assistant löscht nichts, zahlt nichts, schließt keine Verträge und ändert keine Rechte."
+
+#. ui
+msgid "Learning"
+msgstr "Lernen"
+
+#. ui
+msgid "Your assistant never learns about other persons and never from foreign content."
+msgstr "Über andere Personen und aus fremden Inhalten lernt Ihr Assistant nie."
+
+#. ui
+msgid "In group rooms"
+msgstr "In Gruppenräumen"
+
+#. ui
+msgid "Save"
+msgstr "Speichern"
+
+#. ui
+msgid "Mark mail"
+msgstr "Mails markieren"
+
+#. ui
+msgid "Move mail to my folders"
+msgstr "Mails in meine Ordner verschieben"
+
+#. ui
+msgid "Draft replies in my mailbox"
+msgstr "Antworten als Entwurf in meinem Postfach"
+
+#. ui
+msgid "Enter appointments tentatively"
+msgstr "Termine vorläufig eintragen"
+
+#. ui
+msgid "Create tasks for me"
+msgstr "Aufgaben für mich anlegen"
+
+#. ui
+msgid "Reply in my own rooms"
+msgstr "In meinen eigenen Räumen antworten"
+
+#. ui
+msgid "Edit wiki pages"
+msgstr "Wiki-Seiten bearbeiten"
+
+#. ui
+msgid "Edit shared documents"
+msgstr "Gemeinsame Dokumente bearbeiten"
+
+#. ui
+msgid "Send mail outside the company"
+msgstr "Mails nach außen senden"
+
+#. ui
+msgid "Send mail inside the company"
+msgstr "Mails im Haus senden"
+
+#. ui
+msgid "Invite others to appointments"
+msgstr "Andere zu Terminen einladen"
+
+#. ui
+msgid "Off"
+msgstr "Aus"
+
+#. ui
+msgid "Propose"
+msgstr "Vorschlagen"
+
+#. ui
+msgid "Draft"
+msgstr "Entwurf"
+
+#. ui
+msgid "After approval"
+msgstr "Nach Freigabe"
+
+#. ui
+msgid "Do and report"
+msgstr "Handeln und melden"
+
+#. ui
+msgid "On its own"
+msgstr "Selbstständig"
+
+#. ui
+msgid "Reserved"
+msgstr "Zurückhaltend"
+
+#. ui
+msgid "Balanced"
+msgstr "Ausgewogen"
+
+#. ui
+msgid "Proactive"
+msgstr "Proaktiv"
+
+#. ui
+msgid "Ask first: your assistant proposes what to remember"
+msgstr "Mit Rückfrage: Ihr Assistant schlägt vor, was er sich merkt"
+
+#. ui
+msgid "Silent: your assistant notes patterns itself, marked as derived"
+msgstr "Still: Ihr Assistant merkt sich Muster selbst, als abgeleitet gekennzeichnet"
+
+#. ui
+msgid "Only when addressed"
+msgstr "Nur bei Ansprache"
+
+#. ui
+msgid "Attentive: may offer help when its topic comes up"
+msgstr "Aufmerksam: bietet Hilfe an, wenn sein Thema aufkommt"
+
+#. ASSIST-READER-SCHEMA
+msgid "The reader's result did not match its schema and was dropped."
+msgstr "Das Ergebnis des Lesers entsprach nicht seinem Schema und wurde verworfen."
+
+#. ASSIST-PROFILE-SCHEMA
+msgid "The company profile does not match its schema."
+msgstr "Das Unternehmensprofil entspricht nicht seinem Schema."
+
+#. ASSIST-PROFILE-UNKNOWN-VERSION
+msgid "There is no approved company profile."
+msgstr "Es gibt kein freigegebenes Unternehmensprofil."
+
+#. ASSIST-IDENTITY-BROAD-ROLE
+msgid "Broad roles cannot be granted to an assistant."
+msgstr "Breite Rollen lassen sich einem Assistant nicht vergeben."
+
+#. ASSIST-IDENTITY-NOT-OWNER
+msgid "Only the person responsible for the source can grant this role."
+msgstr "Nur wer die Quelle verantwortet, kann diese Rolle vergeben."
+
+#. ASSIST-IDENTITY-PERSONAL
+msgid "A personal assistant acts only with the rights of its person."
+msgstr "Ein persönlicher Assistant handelt nur mit den Rechten seiner Person."
+
+#. ASSIST-INLET-ENVELOPE
+msgid "The event is not a valid CloudEvents envelope."
+msgstr "Das Ereignis hat keinen gültigen CloudEvents-Umschlag."
+
+#. ASSIST-INLET-REPLAY
+msgid "This webhook was delivered before."
+msgstr "Dieser Webhook wurde schon einmal zugestellt."
+
+#. ASSIST-INLET-SIGNATURE
+msgid "The event is not signed by its source."
+msgstr "Das Ereignis ist nicht von seiner Quelle signiert."
+
+msgid "The event names a person other than its sender."
+msgstr "Das Ereignis nennt eine andere Person als seinen Absender."
+
+msgid "The event names no valid person."
+msgstr "Das Ereignis nennt keine gültige Person."
+
+msgid "The event comes from an unknown source."
+msgstr "Das Ereignis stammt aus einer unbekannten Quelle."
+
+msgid "The Matrix channel needs account links of the platform."
+msgstr "Der Kanal Matrix braucht Kontoverknüpfungen der Plattform."
+
+#. ASSIST-INLET-WINDOW
+msgid "The event is outside the time window."
+msgstr "Das Ereignis liegt außerhalb des Zeitfensters."
+
+#. ASSIST-EXPLAIN-CEILING
+msgid "Your organisation's ceiling for this kind of action is level {level}."
+msgstr "Die Obergrenze Ihrer Organisation für diese Art von Aktion ist Stufe {level}."
+
+#. ASSIST-EXPLAIN-MODEL-FIT
+msgid "The model has not passed the fitness check, so level {level} is the highest."
+msgstr "Das Modell hat die Eignungsprüfung nicht bestanden; höchstens Stufe {level} ist möglich."
+
+#. ASSIST-EXPLAIN-PERSONAL-LEVEL
+msgid "You set level {level} for this kind of action."
+msgstr "Sie haben für diese Art von Aktion Stufe {level} eingestellt."
+
+#. ASSIST-EXPLAIN-TRUST
+msgid "The message came over a channel with too little trust for this kind of action."
+msgstr "Die Nachricht kam über einen Kanal mit zu geringer Vertrauensstufe für diese Art von Aktion."
+
+#. ASSIST-EXPLAIN-TWO-OF-THREE
+msgid "The conversation contains foreign content and private data, so effects on others need approval."
+msgstr "Das Gespräch enthält fremde Inhalte und private Daten; Wirkungen auf andere brauchen deshalb eine Freigabe."
+
+#. ASSIST-EXPLAIN-WITHOUT-FLOW
+msgid "Without papaia Flow, level {level} is the highest."
+msgstr "Ohne papaia Flow ist höchstens Stufe {level} möglich."
+
+msgid "This local time does not exist or exists twice; please choose it again."
+msgstr "Diese Ortszeit gibt es nicht oder doppelt; bitte neu wählen."
+
+msgid "Nothing is deleted in your own area."
+msgstr "Im eigenen Bereich wird nichts gelöscht."
+
+msgid "The assistant moves mail only into folders you designated, never into trash, archive or spam."
+msgstr "Assistant verschiebt nur in Ordner, die Sie dafür bestimmt haben, nie in Papierkorb, Archiv oder Spam."
+
+msgid "This step would be visible to others and is not allowed in your own area."
+msgstr "Dieser Schritt wäre für andere sichtbar und ist im eigenen Bereich nicht erlaubt."
+
+msgid "The hourly limit for your own area is reached."
+msgstr "Die Mengengrenze je Stunde für den eigenen Bereich ist erreicht."
+
+msgid "Content of a mail can only affect that mail."
+msgstr "Inhalt einer Mail kann nur diese Mail betreffen."
+
+msgid "Rules taken from incoming content are not stored."
+msgstr "Regeln aus eingegangenem Inhalt werden nicht gespeichert."
+
+msgid "The journal keeps steps for 30 days only."
+msgstr "Das Journal hält Schritte nur 30 Tage."
+
+msgid "A retention period can only be shortened, not extended beyond the limit."
+msgstr "Eine Frist lässt sich nur verkürzen, nicht über die Grenze verlängern."
+
+msgid "I am {name}, an AI assistant."
+msgstr "Ich bin {name}, ein KI-Assistant."
+
+msgid "I only read messages in which I am addressed."
+msgstr "Ich lese nur Nachrichten, in denen ich angesprochen werde."
+
+msgid "I also read messages of persons who switched on the attentive mode."
+msgstr "Ich lese auch Nachrichten von Personen, die den aufmerksamen Modus eingeschaltet haben."
+
+msgid "Write \"{name}, mute\" to silence me in this room."
+msgstr "Schreiben Sie „{name}, stumm“, dann bin ich in diesem Raum still."
+
+msgid "The channel event lacks a mandatory field."
+msgstr "Dem Kanalereignis fehlt ein Pflichtfeld."
+
+msgid "This channel may not carry the data class of the case."
+msgstr "Dieser Kanal darf die Datenklasse des Vorgangs nicht tragen."
+
+msgid "The channel call could not be authenticated."
+msgstr "Der Aufruf des Kanals ließ sich nicht prüfen."
+
+msgid "This message was written by {name}, an AI assistant."
+msgstr "Diese Nachricht hat {name} geschrieben, ein KI-Assistant."
+
+msgid "The assistant must be marked as AI assistant; this cannot be switched off."
+msgstr "Ein Assistant muss als KI-Assistant gekennzeichnet sein; das lässt sich nicht abschalten."
+
+msgid "Voice messages are not available here; please write instead."
+msgstr "Sprachnachrichten sind hier nicht verfügbar; bitte schreiben Sie stattdessen."
+
+msgid "The approval is unknown or was already decided."
+msgstr "Die Freigabe ist unbekannt oder bereits entschieden."
+
+msgid "Only the person asked can decide this approval."
+msgstr "Diese Freigabe kann nur die gefragte Person entscheiden."
+
+msgid "This channel cannot carry an approval; please use the approval page."
+msgstr "In diesem Kanal ist keine Freigabe möglich; bitte nutzen Sie die Freigabeseite."
+
+msgid "The parameters changed; a new approval is needed."
+msgstr "Die Angaben haben sich geändert; es braucht eine neue Freigabe."
+
+msgid "The one-time code does not match."
+msgstr "Der Einmalcode stimmt nicht."
+
+msgid "Free-form mail to external recipients needs the approval page."
+msgstr "Frei formulierte Mails an Externe brauchen die Freigabeseite."
+
+msgid "The review task is unknown or was already decided."
+msgstr "Die Prüfaufgabe ist unbekannt oder bereits entschieden."
+
+msgid "You cannot review your own proposal. Ask a second person with the editor role to review it."
+msgstr "Den eigenen Vorschlag können Sie nicht freigeben. Bitten Sie eine zweite Person mit der Redaktionsrolle um die Prüfung."
+
+msgid "Only an editor of the target can review this change."
+msgstr "Diese Änderung kann nur prüfen, wer am Ziel die Redaktionsrolle hat."
+
+msgid "The building block is not approved."
+msgstr "Der Baustein ist nicht freigegeben."
+
+msgid "Only the fixed fields of the building block can be filled."
+msgstr "Nur die festen Felder des Bausteins lassen sich füllen."
+
+msgid "A value does not fit its field."
+msgstr "Ein Wert passt nicht zu seinem Feld."
+
+msgid "A building block answers only the checked sender."
+msgstr "Ein Baustein antwortet nur dem geprüften Absender."
+
+msgid "The daily limit of the building block is reached."
+msgstr "Die Tagesgrenze des Bausteins ist erreicht."
+
+msgid "The step is unknown to the assistant."
+msgstr "Der Schritt ist Assistant unbekannt."
+
+msgid "This approved step was already carried out."
+msgstr "Dieser freigegebene Schritt wurde bereits ausgeführt."
+
+msgid "The parameters differ from the approved ones."
+msgstr "Die Angaben weichen von den freigegebenen ab."
+
+msgid "Standing grants"
+msgstr "Vollmachten"
+
+msgid "Your assistant acts only with the rights you lent it. Each grant can be revoked here; it ends at once."
+msgstr "Ihr Assistant handelt nur mit den Rechten, die Sie ihm geliehen haben. Jede Vollmacht lässt sich hier widerrufen; sie endet sofort."
+
+msgid "Target"
+msgstr "Ziel"
+
+msgid "Grant"
+msgstr "Vollmacht"
+
+msgid "Used on"
+msgstr "Genutzt am"
+
+msgid "Revoke"
+msgstr "Widerrufen"
+
+msgid "not used yet"
+msgstr "noch nicht genutzt"
+
+msgid "You have not lent your assistant any rights."
+msgstr "Sie haben Ihrem Assistant keine Rechte geliehen."
+
+msgid "Draft agenda"
+msgstr "Entwurf der Tagesordnung"
+
+msgid "Tasks are handed out only after the minutes were approved."
+msgstr "Aufgaben werden erst verteilt, wenn die Niederschrift freigegeben ist."
+
+msgid "An appointment with an external person has exactly one external attendee."
+msgstr "Ein Termin mit Externen hat genau einen externen Teilnehmer."
+
+msgid "tentative: appointment being arranged"
+msgstr "vorläufig: Termin wird abgestimmt"
+
+msgid "The other assistant could not prove its identity."
+msgstr "Der andere Assistant konnte seine Identität nicht nachweisen."
+
+msgid "Only assistants of this installation can ask."
+msgstr "Nur Assistants dieser Installation können anfragen."
+
+msgid "The card of the assistant is not signed by this installation."
+msgstr "Die Karte des Assistants ist nicht von dieser Installation signiert."
+
+msgid "This kind of request between assistants is not allowed."
+msgstr "Diese Art von Anfrage zwischen Assistants ist nicht zulässig."
+
+msgid "The request between assistants does not match its form."
+msgstr "Die Anfrage zwischen Assistants entspricht nicht ihrer Form."
+
+msgid "Requests between assistants may not be passed on further."
+msgstr "Anfragen zwischen Assistants dürfen nicht weitergereicht werden."
+
+msgid "Too many requests from this assistant; please try again later."
+msgstr "Zu viele Anfragen dieses Assistants; bitte später erneut versuchen."
+
+msgid "The exchange between the assistants was stopped because it kept going back and forth."
+msgstr "Der Austausch zwischen den Assistants wurde beendet, weil er hin und her ging."
+
+msgid "A delegation you received cannot be passed on."
+msgstr "Eine erhaltene Vertretung lässt sich nicht weitergeben."
+
+msgid "A delegation goes to exactly one other person."
+msgstr "Eine Vertretung geht an genau eine andere Person."
+
+msgid "A delegation lasts at most 90 days."
+msgstr "Eine Vertretung gilt höchstens 90 Tage."
+
+msgid "Only your own rights that the deputy also holds can be delegated; the memory never."
+msgstr "Vertreten lassen sich nur eigene Rechte, die auch die Vertretung hat; das Gedächtnis nie."
+
+msgid "There is already an active delegation."
+msgstr "Es gibt bereits eine aktive Vertretung."
+
+msgid "Emergency access needs the emergency access role."
+msgstr "Ein Notzugriff braucht die Rolle für Notzugriffe."
+
+msgid "Emergency access needs a reason and lasts 1 to 240 minutes."
+msgstr "Ein Notzugriff braucht eine Begründung und gilt 1 bis 240 Minuten."
+
+msgid "Emergency access is confirmed by a second person with a reason."
+msgstr "Einen Notzugriff bestätigt eine zweite Person mit Begründung."
+
+msgid "The contents of a personal assistant are visible only to its person."
+msgstr "Die Inhalte eines persönlichen Assistants sieht nur seine Person."
+
+msgid "Sources read"
+msgstr "Gelesene Quellen"
+
+msgid "None."
+msgstr "Keine."
+
+msgid "What your assistant remembers"
+msgstr "Was sich Ihr Assistant merkt"
+
+msgid "derived"
+msgstr "abgeleitet"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "undo"
+msgstr "rückgängig"
+
+msgid "Exchange with other assistants"
+msgstr "Austausch mit anderen Assistants"
+
+msgid "A strictly local mandate allows only local models, no third-party channels and no sending without approval."
+msgstr "Ein streng lokaler Auftrag erlaubt nur lokale Modelle, keine Kanäle bei Drittanbietern und keinen Versand ohne Freigabe."
+
+msgid "A metric label must be a reason code of the module."
+msgstr "Eine Kennzahl darf nur einen Grundcode des Moduls als Merkmal tragen."
+
+msgid "The metrics need their token."
+msgstr "Die Kennzahlen brauchen ihr Token."
+
+msgid "Sign-in failed. Please start again."
+msgstr "Die Anmeldung ist fehlgeschlagen. Bitte erneut beginnen."
+
+msgid "No account for this source is connected yet."
+msgstr "Für diese Quelle ist noch kein Konto verbunden."
+
+msgid "The connections of the platform do not answer right now."
+msgstr "Die Verbindungen der Plattform antworten gerade nicht."
+
+msgid "The arguments of this tool call do not match its schema."
+msgstr "Die Angaben dieses Werkzeugaufrufs passen nicht zu seinem Schema."
+
+msgid "This action may only concern an item of the person."
+msgstr "Diese Aktion darf nur einen Eintrag der Person betreffen."
+
+msgid "No more tool calls in this turn."
+msgstr "In diesem Schritt sind keine weiteren Werkzeugaufrufe möglich."
+
+msgid "I will not answer that here. The answer comes as a direct message."
+msgstr "Das beantworte ich hier nicht. Die Antwort kommt als Direktnachricht."
+
+msgid "I am a personal assistant and only take work from the person I work for."
+msgstr "Ich bin ein persönlicher Assistant und nehme nur Aufträge der Person an, für die ich arbeite."
+
+msgid "I cannot send this answer in this room."
+msgstr "Diese Antwort kann ich in diesem Raum nicht senden."
+
+msgid "I could not finish this. Please ask again in smaller steps."
+msgstr "Das konnte ich nicht abschließen. Bitte fragen Sie noch einmal in kleineren Schritten."
+
+msgid "This command is not available in this channel yet."
+msgstr "Dieser Befehl ist in diesem Kanal noch nicht verfügbar."
+
+msgid "The channel refused the message before delivery."
+msgstr "Der Kanal hat die Nachricht vor der Zustellung abgelehnt."
+
+msgid "The message was handed to the channel."
+msgstr "Die Nachricht wurde an den Kanal übergeben."
+
+msgid "It is unclear whether the channel delivered the message; it is not sent again."
+msgstr "Ob der Kanal die Nachricht zugestellt hat, ist unklar; sie wird nicht erneut gesendet."
+
+msgid "I am silent in this room now. The person I work for can lift this with \"{name}, unmute\"."
+msgstr "Ich bin in diesem Raum jetzt still. Die Person, für die ich arbeite, kann das mit „{name}, sprich wieder“ aufheben."
+
+msgid "I answer in this room again."
+msgstr "Ich antworte in diesem Raum wieder."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Note: {items} is in no source I read; please check."
+msgstr "Hinweis: {items} steht in keiner gelesenen Quelle; bitte prüfen."
+
+msgid "Name of your assistant"
+msgstr "Name Ihres Assistants"
+
+msgid "Your assistant answers to this name and introduces itself again in every room after a change."
+msgstr "Ihr Assistant hört auf diesen Namen. Nach einer Änderung stellt er sich in jedem Raum neu vor."
+
+msgid "Please choose a short, plain name of 2 to 24 letters that is neither a person's name nor sounds like an office of the company."
+msgstr "Bitte wählen Sie einen kurzen, schlichten Namen mit 2 bis 24 Zeichen, der weder der Name einer Person ist noch wie eine Stelle der Firma klingt."
+
+msgid "(AI)"
+msgstr "(KI)"
+
+msgid "Write to your assistant. It reads your mail and calendar only with the rights you lent it."
+msgstr "Schreiben Sie Ihrem Assistant. Er liest Ihre Post und Ihren Kalender nur mit den Rechten, die Sie ihm geliehen haben."
+
+msgid "{name} is working on it …"
+msgstr "{name} arbeitet daran …"
+
+msgid "Your assistant. Only you see this conversation."
+msgstr "Ihr Assistant. Dieses Gespräch sehen nur Sie."
+
+msgid "Delete conversation"
+msgstr "Gespräch löschen"
+
+msgid "Message to your assistant"
+msgstr "Nachricht an Ihren Assistant"
+
+msgid "Send"
+msgstr "Senden"
+
+msgid "Your assistant is not reachable right now. Please try again in a moment."
+msgstr "Assistant ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal."
+
+msgid "This channel is not set up in this installation."
+msgstr "Dieser Kanal ist in dieser Installation nicht eingerichtet."
+
+msgid "This room does not belong to the channel."
+msgstr "Dieser Raum gehört nicht zu diesem Kanal."
+
+msgid "The values of the message do not fit its code."
+msgstr "Die Werte der Meldung passen nicht zu ihrem Code."
+
+msgid "Add account"
+msgstr "Konto hinzufügen"
+
+msgid "New account"
+msgstr "Neues Konto"
+
+msgid "Add your mailbox and calendar once. Every service of the platform you allow may use them on your behalf."
+msgstr "Postfach und Kalender einmal hinzufügen. Jeder Dienst der Plattform, den Sie zulassen, darf sie in Ihrem Auftrag nutzen."
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Added accounts"
+msgstr "Hinzugefügte Konten"
+
+msgid "May be used by:"
+msgstr "Darf genutzt werden von:"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Linked accounts"
+msgstr "Meine Zugangskonten"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "No account yet."
+msgstr "Noch kein Konto."
+
+msgid "No server is approved for you yet. Ask your administration."
+msgstr "Für Sie ist noch kein Server freigegeben. Bitte wenden Sie sich an Ihre Verwaltung."
+
+msgid "Password"
+msgstr "Kennwort"
+
+msgid "Path of the calendar"
+msgstr "Pfad des Kalenders"
+
+msgid "Needed for a calendar only, for example"
+msgstr "Nur bei einem Kalender nötig, zum Beispiel"
+
+msgid "Platform"
+msgstr "Plattform"
+
+msgid "Remove account"
+msgstr "Konto entfernen"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "The account is not complete or not valid."
+msgstr "Das Konto ist unvollständig oder ungültig."
+
+msgid "This account does not exist or is not yours."
+msgstr "Dieses Konto gibt es nicht oder es gehört nicht Ihnen."
+
+msgid "This server is not approved for you."
+msgstr "Dieser Server ist für Sie nicht freigegeben."
+
+msgid "Transparency"
+msgstr "Transparenz"
+
+msgid "User name"
+msgstr "Benutzername"
+
+msgid "The grant could not be completed. Please start again."
+msgstr "Die Freigabe konnte nicht abgeschlossen werden. Bitte beginnen Sie neu."
+
+msgid "The confirmation belongs to another person."
+msgstr "Die Bestätigung gehört zu einer anderen Person."
+
+msgid "The identity provider did not confirm the grant."
+msgstr "Der Anmeldedienst hat die Freigabe nicht bestätigt."
+
+msgid "The identity provider does not answer as expected."
+msgstr "Der Anmeldedienst antwortet nicht wie erwartet."
+
+msgid "This service may not make this call to the gate."
+msgstr "Dieser Dienst darf diesen Aufruf an die Pforte nicht stellen."
+
+msgid "This call to the gate was already made."
+msgstr "Dieser Aufruf an die Pforte wurde bereits gestellt."
+
+msgid "The call to the gate is not valid."
+msgstr "Der Aufruf an die Pforte ist nicht gültig."
+
+msgid "The gate does not answer right now."
+msgstr "Die Pforte antwortet gerade nicht."
+
+msgid "Work with my own sign-in"
+msgstr "Mit meiner eigenen Anmeldung arbeiten"
+
+msgid "Assist uses your accounts with your own sign-in. The registry sees that it acts for you, and you can end this at any time."
+msgstr "Assistant nutzt Ihre Konten mit Ihrer eigenen Anmeldung. Das Verbindungsregister sieht, dass Assistant für Sie handelt, und Sie können das jederzeit beenden."
+
+msgid "End"
+msgstr "Beenden"
+
+msgid "Let Assist use your accounts with your own sign-in, also in chats and in the background. You confirm this once with the identity provider."
+msgstr "Lassen Sie Assistant Ihre Konten mit Ihrer eigenen Anmeldung nutzen, auch in Chats und im Hintergrund. Sie bestätigen das einmal beim Anmeldedienst."
+
+msgid "The approval request is unknown or has expired."
+msgstr "Die Bestätigungsanfrage ist unbekannt oder abgelaufen."
+
+msgid "Please confirm on the page Connections that Assist may use your accounts."
+msgstr "Bitte bestätigen Sie auf der Seite Verbindungen, dass Assistant Ihre Konten nutzen darf."
+
+#. ASSIST-GRANT-TOOLS
+msgid "To use the released systems for you, Assistant needs your grant. Grant it on the page Connections."
+msgstr "Damit Assistant die freigegebenen Systeme für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite Verbindungen."
+
+msgid "Assist asks for your approval"
+msgstr "Assistant bittet um Ihre Bestätigung"
+
+msgid "Assist wants to use your accounts with your own sign-in for a limited time. Confirm only if your chat shows the same code."
+msgstr "Assistant möchte Ihre Konten für eine begrenzte Zeit mit Ihrer eigenen Anmeldung nutzen. Bestätigen Sie nur, wenn Ihr Chat denselben Code zeigt."
+
+msgid "Confirm"
+msgstr "Bestätigen"
+
+msgid "Refuse"
+msgstr "Ablehnen"
+
+msgid "To let me use your accounts, please confirm the request {code} on the page Connections. Confirm only if it shows this code."
+msgstr "Damit ich Ihre Konten nutzen darf, bestätigen Sie bitte die Anfrage {code} auf der Seite Verbindungen. Bestätigen Sie nur, wenn dort dieser Code steht."
+
+msgid "For \"{title}\" I still need: {fields}."
+msgstr "Für „{title}“ brauche ich noch: {fields}."
+
+msgid "Options: {options}."
+msgstr "Möglich sind: {options}."
+
+msgid "Please give a number that fits."
+msgstr "Bitte nennen Sie eine passende Zahl."
+
+msgid "Please answer yes or no."
+msgstr "Bitte antworten Sie mit ja oder nein."
+
+msgid "Please give at most {limit} characters."
+msgstr "Bitte höchstens {limit} Zeichen."
+
+msgid "To drop this, write \"cancel\"."
+msgstr "Zum Abbrechen schreiben Sie „abbrechen“."
+
+msgid "Which workflow do you mean? {choices}. Answer with the number."
+msgstr "Welchen Ablauf meinen Sie? {choices}. Antworten Sie mit der Nummer."
+
+msgid "I start \"{title}\" with: {values}."
+msgstr "Ich starte „{title}“ mit: {values}."
+
+msgid "I start \"{title}\"."
+msgstr "Ich starte „{title}“."
+
+msgid "It runs under your name. Is that right? Answer \"yes\" or \"no\"."
+msgstr "Der Ablauf läuft unter Ihrem Namen. Passt das? Antworten Sie mit „ja“ oder „nein“."
+
+msgid "To change a value, write for example \"{label}: ...\"."
+msgstr "Zum Ändern schreiben Sie zum Beispiel „{label}: …“."
+
+msgid "\"{title}\" is started. Run: {run}."
+msgstr "„{title}“ ist gestartet. Lauf: {run}."
+
+msgid "\"{title}\" keeps waiting for: {fields}."
+msgstr "„{title}“ wartet weiter auf: {fields}."
+
+msgid "\"{title}\" keeps waiting for your yes."
+msgstr "„{title}“ wartet weiter auf Ihr Ja."
+
+msgid "The start is cancelled."
+msgstr "Der Start ist abgebrochen."
+
+msgid "The request ran out. Please ask again."
+msgstr "Die Anfrage ist abgelaufen. Bitte fragen Sie erneut."
+
+msgid "For this there is the workflow \"{title}\". I may not start it; you can start it in Flow."
+msgstr "Dafür gibt es den Ablauf „{title}“. Ich darf ihn nicht starten; Sie können ihn in Flow starten."
+
+msgid "I could not start the workflow \"{title}\" ({code})."
+msgstr "Ich konnte den Ablauf „{title}“ nicht starten ({code})."
+
+msgid "The workflow changed in the meantime. Please ask again."
+msgstr "Der Ablauf hat sich inzwischen geändert. Bitte fragen Sie erneut."
+
+msgid "yes"
+msgstr "ja"
+
+msgid "no"
+msgstr "nein"
+
+msgid "Start workflows in Flow"
+msgstr "Abläufe in Flow starten"
+
+#. ASSIST-WORKFLOW-CHANGED
+msgid "The workflow changed since it was offered."
+msgstr "Der Ablauf hat sich geändert, seit er angeboten wurde."
+
+#. ASSIST-WORKFLOW-NOT-RELEASED
+msgid "The organisation has not released this workflow."
+msgstr "Die Organisation hat diesen Ablauf nicht freigegeben."
+
+#. ASSIST-WORKFLOW-REFUSED
+msgid "Flow refused to start the workflow."
+msgstr "Flow hat den Start des Ablaufs abgelehnt."
+
+#. ASSIST-WORKFLOW-UNREACHABLE
+msgid "Flow does not answer right now."
+msgstr "Flow antwortet gerade nicht."
+
+msgid "Workflows"
+msgstr "Abläufe"
+
+msgid "Workflows of Flow that you may start and that have a chat trigger. Released ones can be started by the assistant for every person who may start them in Flow, after that person's confirmation."
+msgstr "Abläufe aus Flow, die Sie starten dürfen und die einen Chat-Auslöser haben. Freigegebene Abläufe kann Assistant für jede Person starten, die sie in Flow starten darf, nach deren Bestätigung."
+
+msgid "Flow offers no workflow with a chat trigger to you."
+msgstr "Flow bietet Ihnen keinen Ablauf mit Chat-Auslöser an."
+
+msgid "changed since its release"
+msgstr "seit der Freigabe geändert"
+
+msgid "Cannot be offered: the assistant only fills flat inputs of plain values."
+msgstr "Dieser Ablauf kann nicht angeboten werden: Assistant füllt nur einfache Eingabefelder."
+
+msgid "Withdraw"
+msgstr "Zurückziehen"
+
+msgid "Release"
+msgstr "Freigeben"
+
+msgid "Release again"
+msgstr "Erneut freigeben"
+
+#. ASSIST-TOOLS-CHANGED
+msgid "The tool changed since the organisation released it."
+msgstr "Das Werkzeug hat sich seit der Freigabe durch die Organisation geändert."
+
+#. ASSIST-TOOLS-DENIED
+msgid "The target system did not give you access to this."
+msgstr "Das Zielsystem hat Ihnen dafür keinen Zugriff gegeben."
+
+#. ASSIST-TOOLS-FAILED
+msgid "The tool server reported an error."
+msgstr "Der Werkzeugserver hat einen Fehler gemeldet."
+
+#. ASSIST-TOOLS-LIMIT
+msgid "The daily limit of tool calls is reached."
+msgstr "Die Tagesgrenze für Werkzeugaufrufe ist erreicht."
+
+#. ASSIST-TOOLS-NOT-RELEASED
+msgid "The organisation has not released this tool for you."
+msgstr "Die Organisation hat dieses Werkzeug nicht für Sie freigegeben."
+
+#. ASSIST-TOOLS-PROTOCOL
+msgid "The tool server did not answer as expected."
+msgstr "Der Werkzeugserver hat nicht wie erwartet geantwortet."
+
+#. ASSIST-TOOLS-REFUSED
+msgid "The tool server refused the request."
+msgstr "Der Werkzeugserver hat die Anfrage abgelehnt."
+
+#. ASSIST-TOOLS-TOO-LARGE
+msgid "The answer of the tool server was too large."
+msgstr "Die Antwort des Werkzeugservers war zu groß."
+
+#. ASSIST-TOOLS-UNKNOWN
+msgid "This tool or server is not known, or cannot be offered."
+msgstr "Dieses Werkzeug oder dieser Server ist nicht bekannt oder kann nicht angeboten werden."
+
+#. ASSIST-TOOLS-UNREACHABLE
+msgid "The tool server does not answer right now."
+msgstr "Der Werkzeugserver antwortet gerade nicht."
+
+#. ASSIST-TOOLS-WRITE
+msgid "A reading function is released only when you confirm that it only reads."
+msgstr "Eine lesende Funktion wird nur freigegeben, wenn Sie bestätigen, dass sie nur liest."
+
+#. ASSIST-TOOLS-CONFIRM
+msgid "This function changes something and runs only after you confirm its card."
+msgstr "Diese Funktion ändert etwas und läuft erst, wenn Sie ihre Karte bestätigen."
+
+#. ASSIST-TOOLS-CARD
+msgid "This card is unknown or no longer valid. Nothing was changed."
+msgstr "Diese Karte ist unbekannt oder nicht mehr gültig. Es wurde nichts geändert."
+
+#. ASSIST-TOOLS-CARD-NONE
+msgid "No card can be shown for this change here."
+msgstr "Für diese Änderung kann hier keine Karte gezeigt werden."
+
+#. ASSIST-TOOLS-ONE-CARD
+msgid "One card to confirm per message."
+msgstr "Eine Bestätigungskarte je Nachricht."
+
+#. ASSIST-TOOLS-CHANNEL
+msgid "A change through a function needs a channel with sign-in."
+msgstr "Eine Änderung über eine Funktion braucht einen Kanal mit Anmeldung."
+
+msgid "Abilities"
+msgstr "Fähigkeiten"
+
+msgid "Administration"
+msgstr "Verwaltung"
+
+msgid "Sign out"
+msgstr "Abmelden"
+
+msgid "What your assistant can do for you"
+msgstr "Was Ihr Assistant für Sie tun kann"
+
+msgid "What your assistant can do for you. It works with your rights only: it sees nothing you could not see yourself."
+msgstr "Was Ihr Assistant für Sie tun kann. Er arbeitet nur mit Ihren Rechten: Er sieht nichts, was Sie nicht selbst sehen könnten."
+
+msgid "Mail and calendar"
+msgstr "Postfach und Kalender"
+
+msgid "Reads your unread mail and today's appointments, marks mail as done and drafts replies for you to send."
+msgstr "Liest Ihre ungelesenen Mails und die Termine von heute, markiert Mails als erledigt und entwirft Antworten, die Sie selbst senden."
+
+msgid "Connect or change accounts"
+msgstr "Konten verbinden oder ändern"
+
+msgid "Set how far the assistant may go"
+msgstr "Festlegen, wie weit Assistant gehen darf"
+
+msgid "Ask for one in the chat in your own words. The assistant asks for what is missing and starts only after your yes."
+msgstr "Bitten Sie im Chat mit eigenen Worten darum. Assistant fragt nach, was fehlt, und startet erst nach Ihrem Ja."
+
+msgid "No workflow is released for you yet."
+msgstr "Für Sie ist noch kein Ablauf freigegeben."
+
+msgid "For example:"
+msgstr "Zum Beispiel:"
+
+msgid "Systems of your organisation"
+msgstr "Systeme Ihrer Organisation"
+
+msgid "The assistant looks things up there with your own sign-in. It only reads; what changes something runs as a workflow."
+msgstr "Assistant schlägt dort mit Ihrer eigenen Anmeldung nach. Er liest nur; was etwas ändert, läuft als Ablauf."
+
+msgid "Your organisation has not released a system yet."
+msgstr "Ihre Organisation hat noch kein System freigegeben."
+
+msgid "switched off"
+msgstr "ausgeschaltet"
+
+msgid "Switch on"
+msgstr "Einschalten"
+
+msgid "Switch off for me"
+msgstr "Für mich ausschalten"
+
+msgid "Request"
+msgstr "Anfragen"
+
+msgid "requested"
+msgstr "angefragt"
+
+msgid "available"
+msgstr "verfügbar"
+
+msgid "Systems of the platform the assistant may use. You release single functions, for everyone or on request. The assistant always uses the sign-in of the person it works for; a function that changes something runs only after the person confirms a card."
+msgstr "Systeme der Plattform, die Assistant nutzen darf. Sie geben einzelne Funktionen frei, für alle oder auf Anfrage. Assistant nutzt immer die Anmeldung der Person, für die er arbeitet; eine Funktion, die etwas ändert, läuft erst, wenn die Person eine Karte bestätigt."
+
+msgid "The platform catalog names no tool server."
+msgstr "Der Katalog der Plattform nennt keinen Werkzeugserver."
+
+msgid "The list comes from the platform catalog: an add-on that is installed appears here, one that is removed disappears."
+msgstr "Die Liste stammt aus dem Katalog der Plattform: Ein installiertes Add-on erscheint hier, ein entferntes verschwindet."
+
+msgid "Changes something in the target system. Assistant calls it only after the person confirms a card that names the target, and logs every call."
+msgstr "Ändert etwas im Zielsystem. Assistant ruft es erst auf, wenn die Person eine Karte mit dem Ziel bestätigt, und protokolliert jeden Aufruf."
+
+msgid "Release with confirmation"
+msgstr "Mit Bestätigung freigeben"
+
+msgid "Person ID"
+msgstr "Personenkennung"
+
+msgid "Allow for this person"
+msgstr "Für diese Person erlauben"
+
+msgid "Data class"
+msgstr "Datenklasse"
+
+msgid "public"
+msgstr "öffentlich"
+
+msgid "internal"
+msgstr "intern"
+
+msgid "confidential"
+msgstr "vertraulich"
+
+msgid "restricted"
+msgstr "streng vertraulich"
+
+msgid "This server offers no tool to you."
+msgstr "Dieser Server bietet Ihnen kein Werkzeug an."
+
+msgid "Released for everyone"
+msgstr "Für alle freigegeben"
+
+msgid "Released on request"
+msgstr "Auf Anfrage freigegeben"
+
+msgid "Cannot be offered: name, description or inputs do not fit what the assistant accepts."
+msgstr "Dieses Werkzeug kann nicht angeboten werden: Name, Beschreibung oder Eingaben passen nicht zu dem, was Assistant annimmt."
+
+msgid "The server does not call this tool read-only."
+msgstr "Der Server bezeichnet dieses Werkzeug nicht als nur lesend."
+
+msgid "I checked: this tool only reads."
+msgstr "Ich habe geprüft: Dieses Werkzeug liest nur."
+
+msgid "Release for"
+msgstr "Freischalten für"
+
+msgid "for everyone"
+msgstr "für alle"
+
+msgid "on request, person by person"
+msgstr "auf Anfrage, Person für Person"
+
+msgid "Allow"
+msgstr "Erlauben"
+
+msgid "Decline"
+msgstr "Ablehnen"
+
+msgid "Take back"
+msgstr "Zurücknehmen"
+
+msgid "Someone left"
+msgstr "Ausgeschieden"
+
+msgid "Removes the person's requests, permissions, switches and counts of use here and ends the permission the assistant has for their accounts. Releases for everyone stay."
+msgstr "Entfernt hier Anfragen, Erlaubnisse, Schalter und Nutzungszähler der Person und beendet die Freigabe, mit der Assistant ihre Konten nutzt. Freigaben für alle bleiben bestehen."
+
+msgid "Choose a person"
+msgstr "Person wählen"
+
+msgid "Remove this person"
+msgstr "Diese Person entfernen"
+
+msgid "Person"
+msgstr "Person"
+
+msgid "Note: something I read for this tries to steer your assistant. I did not follow it. Please check where it came from before you act on it."
+msgstr "Hinweis: Etwas, das ich dafür gelesen habe, versucht, Ihren Assistant zu steuern. Ich bin dem nicht gefolgt. Bitte prüfen Sie die Herkunft, bevor Sie darauf reagieren."
+
+msgid "Note from a workflow: {title}"
+msgstr "Hinweis aus einem Ablauf: {title}"
+
+msgid "Open in Flow"
+msgstr "In Flow öffnen"
+
+msgid "From Studio"
+msgstr "Aus Studio"
+
+msgid "Open in Studio"
+msgstr "In Studio öffnen"
+
+msgid "A notification of a workflow may only be shown to its person alone."
+msgstr "Eine Benachrichtigung aus einem Ablauf darf nur ihrer Person allein gezeigt werden."
+
+msgid "This is not a notification of a workflow."
+msgstr "Das ist keine Benachrichtigung aus einem Ablauf."
+
+msgid "The notification names no person id of the identity provider."
+msgstr "Die Benachrichtigung nennt keine Personenkennung des Anmeldedienstes."
+
+msgid "The notification was shown to the person."
+msgstr "Die Benachrichtigung wurde der Person gezeigt."
+
+msgid "The notification of a workflow could not be authenticated."
+msgstr "Die Benachrichtigung aus einem Ablauf konnte nicht geprüft werden."
+
+msgid "Notifications of workflows are stopped right now."
+msgstr "Benachrichtigungen aus Abläufen sind gerade gestoppt."
+
+msgid "The notification of a workflow is outside the time window."
+msgstr "Die Benachrichtigung aus einem Ablauf liegt außerhalb des Zeitfensters."
+
+#. ASSIST-SETTINGS-IF-MATCH
+msgid "Please send the version of the settings you read."
+msgstr "Bitte senden Sie die Fassung der Einstellungen mit, die Sie gelesen haben."
+
+#. ASSIST-SETTINGS-STALE
+msgid "The settings were changed in the meantime; please load them again."
+msgstr "Die Einstellungen wurden inzwischen geändert; bitte laden Sie sie neu."
+
+#. ASSIST-SETTINGS-INVALID
+msgid "Some settings do not fit; see the details."
+msgstr "Einige Einstellungen passen nicht; die Einzelheiten stehen dabei."
+
+#. ASSIST-SETTINGS-MISSING
+msgid "This setting is missing."
+msgstr "Diese Einstellung fehlt."
+
+#. ASSIST-SETTINGS-UNKNOWN
+msgid "This setting does not belong to the group."
+msgstr "Diese Einstellung gehört nicht zur Gruppe."
+
+#. ASSIST-SETTINGS-NOT-OFFERED
+msgid "This value is not offered here; your organisation has not released it."
+msgstr "Dieser Wert wird hier nicht angeboten; Ihre Organisation hat ihn nicht freigegeben."
+
+#. ASSIST-SETTINGS-STEP-UP
+msgid "Please sign in again to allow more."
+msgstr "Bitte melden Sie sich erneut an, um mehr zu erlauben."
+
+#. ASSIST-DATA-UNAVAILABLE
+msgid "Your data cannot be read right now."
+msgstr "Ihre Daten können gerade nicht gelesen werden."
+
+#. ui
+msgid "All your settings of the platform in one place: in My area."
+msgstr "Alle Ihre Einstellungen der Plattform an einem Ort: in Mein Bereich."
+
+#. ui
+msgid "Open My area"
+msgstr "Mein Bereich öffnen"
+
+#. ASSIST-SETTINGS-CHANGED-ELSEWHERE
+msgid "The settings were changed in another window in the meantime. This page now shows the current values; please make your change again."
+msgstr "Die Einstellungen wurden inzwischen in einem anderen Fenster geändert. Die Seite zeigt jetzt den aktuellen Stand; bitte nehmen Sie Ihre Änderung erneut vor."
+
+#. ui
+msgid "Sign in again and continue"
+msgstr "Erneut anmelden und fortfahren"
+
+#. ui
+msgid "Your entries are kept. Please check them and save."
+msgstr "Ihre Eingaben sind erhalten. Bitte prüfen und speichern Sie sie."
+
+msgid "Prepare private app drafts for me"
+msgstr "Private App-Entwürfe für mich vorbereiten"
+
+#. ASSIST-TOOLS-ROOM
+msgid "This answer is not available in this room."
+msgstr "Diese Antwort ist in diesem Raum nicht verfügbar."
+
+#. ASSIST-TOOLS-BUSY
+msgid "The tool server takes no more questions right now; please try again later."
+msgstr "Der Werkzeugserver nimmt gerade keine Fragen mehr an. Bitte versuchen Sie es später noch einmal."
+
+#. ASSIST-TOOLS-CLASS
+msgid "The answer is more sensitive than this server is allowed for."
+msgstr "Die Antwort ist schutzbedürftiger, als es für diesen Server erlaubt ist."
+
+#. ASSIST-DRAFT-QUALIFICATION
+msgid "You are not yet qualified to build private apps."
+msgstr "Ihnen fehlt noch die Qualifikation für private Apps."
+
+#. ASSIST-DRAFT-UNAVAILABLE
+msgid "App drafts cannot be prepared right now."
+msgstr "App-Entwürfe können gerade nicht vorbereitet werden."
+
+#. ASSIST-DRAFT-FAILED
+msgid "The app draft could not be prepared."
+msgstr "Der App-Entwurf konnte nicht vorbereitet werden."
+
+msgid "Not everyone in this room may see the details, so this is a summary only. The details are in the app: {links}"
+msgstr "Nicht alle in diesem Raum dürfen die Einzelheiten sehen, deshalb nur eine Zusammenfassung. Die Einzelheiten stehen in der App: {links}"
+
+msgid "I prepare a private app draft from this description: \"{description}\". Nothing is created or published until you open the link and confirm there. Is that right? Answer \"yes\" or \"no\"."
+msgstr "Ich bereite aus dieser Beschreibung einen privaten App-Entwurf vor: „{description}“. Angelegt oder veröffentlicht wird nichts, bevor Sie den Link öffnen und dort bestätigen. Stimmt das so? Antworten Sie mit „ja“ oder „nein“."
+
+msgid "The draft \"{name}\" is prepared. Open it within 24 hours: {link}"
+msgstr "Der Entwurf „{name}“ ist vorbereitet. Öffnen Sie ihn innerhalb von 24 Stunden: {link}"
+
+msgid "Review before publishing: level {tier}, by {approver}."
+msgstr "Prüfung vor der Veröffentlichung: Stufe {tier}, durch {approver}."
+
+msgid "The app draft is cancelled."
+msgstr "Der App-Entwurf ist abgebrochen."
+
+msgid "I may not prepare app drafts for you here."
+msgstr "Hier darf ich keine App-Entwürfe für Sie vorbereiten."
+
+msgid "Please describe the app in 10 to 4000 characters."
+msgstr "Bitte beschreiben Sie die App in 10 bis 4000 Zeichen."
+
+msgid "Delegation for Assistant"
+msgstr "Vollmacht für Assistant"
+
+msgid "Assistant needs your delegation to check for you while you are not signed in, and checks only what you may see yourself."
+msgstr "Assistant braucht Ihre Vollmacht, um auch dann für Sie zu prüfen, wenn Sie nicht angemeldet sind, und prüft nur, was Sie selbst sehen dürfen."
+
+msgid "You can revoke the delegation at any time in My area under “In my name”."
+msgstr "Sie können die Vollmacht jederzeit in Mein Bereich unter „In meinem Namen“ entziehen."
+
+msgid "Purposes"
+msgstr "Zwecke"
+
+msgid "Check reminders on arrival"
+msgstr "Erinnerungen bei Eingang prüfen"
+
+msgid "Check references in reminders"
+msgstr "Verweise in Erinnerungen prüfen"
+
+msgid "Check in rooms what you may see"
+msgstr "In Räumen prüfen, was Sie sehen dürfen"
+
+msgid "Rights check in shared rooms"
+msgstr "Rechteprüfung in gemeinsamen Räumen"
+
+msgid "To confirm, enter your password again."
+msgstr "Zur Bestätigung geben Sie Ihr Kennwort erneut ein."
+
+msgid "Grant delegation"
+msgstr "Vollmacht erteilen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "You grant the delegation for your workflows in Flow."
+msgstr "Die Vollmacht für Ihre Abläufe erteilen Sie in Flow."
+
+msgid "To Flow"
+msgstr "Zu Flow"
+
+msgid "Delegation granted until {date}."
+msgstr "Vollmacht erteilt bis {date}."
+
+msgid "The delegation could not be granted. Please start again."
+msgstr "Die Vollmacht konnte nicht erteilt werden. Bitte beginnen Sie neu."
+
+msgid "Delegations cannot be granted right now. Please try again later."
+msgstr "Vollmachten können gerade nicht erteilt werden. Bitte versuchen Sie es später erneut."
+
+msgid "Please sign in again to grant the delegation."
+msgstr "Bitte melden Sie sich erneut an, um die Vollmacht zu erteilen."
+
+msgid "The delegation was not granted."
+msgstr "Die Vollmacht wurde nicht erteilt."
+
+msgid "The lifetime of delegations is not set correctly."
+msgstr "Die Lebensdauer der Vollmachten ist nicht richtig eingestellt."
+
+msgid "Assistant holds only its own purposes of a delegation."
+msgstr "Assistant hält nur die eigenen Zwecke einer Vollmacht."
+
+msgid "This delegation does not exist."
+msgstr "Diese Vollmacht gibt es nicht."
+
+msgid "Part of the content is too confidential for the model in use and was not used. The answer rests only on the other content. Ask the administration if you need this content with Assistant. Source: {sources}"
+msgstr "Ein Teil der Inhalte ist für das eingesetzte Modell zu vertraulich und wurde nicht verwendet. Die Antwort beruht nur auf den übrigen Inhalten. Fragen Sie die Verwaltung, wenn Sie diese Inhalte mit Assistant nutzen müssen. Quelle: {sources}"
+# Frame and states of the pages (ADR 0045)
+msgid "Conversation"
+msgstr "Gespräch"
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Help"
+msgstr "Hilfe"
+
+msgid "Integrations"
+msgstr "Anbindungen"
+
+msgid "My area"
+msgstr "Mein Bereich"
+
+msgid "Memory"
+msgstr "Gedächtnis"
+
+msgid "Reminders"
+msgstr "Erinnerungen"
+
+msgid "Memory (in My area)"
+msgstr "Gedächtnis (in Mein Bereich)"
+
+msgid "Reminders (in My area)"
+msgstr "Erinnerungen (in Mein Bereich)"
+
+msgid "Your assistant"
+msgstr "Ihr Assistant"
+
+msgid "Open the conversation"
+msgstr "Gespräch öffnen"
+
+msgid "Ask in your own words, have something remembered or be reminded. Only you see your conversation."
+msgstr "Fragen Sie in eigenen Worten, lassen Sie sich etwas merken oder sich erinnern. Ihr Gespräch sehen nur Sie."
+
+msgid "What can Assistant do for you?"
+msgstr "Was kann Assistant für Sie tun?"
+
+msgid "What is on my calendar today?"
+msgstr "Was steht heute in meinem Kalender?"
+
+msgid "Remember that I prefer meetings in the morning."
+msgstr "Bitte merken: Ich bevorzuge Termine am Vormittag."
+
+msgid "Remind me tomorrow at 9 to call the office."
+msgstr "Erinnern Sie mich morgen um 9 Uhr, im Büro anzurufen."
+
+msgid "Which documents in the archive mention the framework contract?"
+msgstr "Welche Dokumente im Archiv nennen den Rahmenvertrag?"
+
+msgid "What can you do for me?"
+msgstr "Was können Sie für mich tun?"
+
+msgid "Talking to your assistant"
+msgstr "Mit Ihrem Assistant sprechen"
+
+msgid "Write in your own words in the conversation. Your assistant works with your rights only and starts nothing that changes something without your yes."
+msgstr "Schreiben Sie im Gespräch in eigenen Worten. Ihr Assistant arbeitet nur mit Ihren Rechten und startet nichts, was etwas ändert, ohne Ihr Ja."
+
+msgid "When something goes wrong"
+msgstr "Wenn etwas nicht klappt"
+
+msgid "Every message says what happened and what you can do next. Give the reference shown with it to your contact person if you need help."
+msgstr "Jede Meldung sagt, was geschah und was Sie als Nächstes tun können. Nennen Sie Ihrer Ansprechstelle die angezeigte Kennung, wenn Sie Hilfe brauchen."
+
+msgid "What should I remind you of? Please write one line of at most five hundred characters."
+msgstr "Woran soll ich Sie erinnern? Bitte schreiben Sie eine Zeile mit höchstens fünfhundert Zeichen."
+
+msgid "When should I remind you? Please name a day and a time, for example \"tomorrow at nine\"."
+msgstr "Wann soll ich Sie erinnern? Bitte nennen Sie Tag und Uhrzeit, zum Beispiel „morgen um neun“."
+
+msgid "This moment has already passed. When should I remind you?"
+msgstr "Dieser Zeitpunkt liegt in der Vergangenheit. Wann soll ich Sie erinnern?"
+
+msgid "You have reached the highest number of {n} open reminders. Nothing was saved."
+msgstr "Sie haben die Höchstzahl von {n} offenen Erinnerungen erreicht. Es wurde nichts gespeichert."
+
+msgid "Under 'Reminders (in My area)', cancel the ones you no longer need."
+msgstr "Sagen Sie unter ‚Erinnerungen (in Mein Bereich)‘ nicht mehr benötigte ab."
+
+msgid "The due event could not be authenticated."
+msgstr "Das Fälligkeitsereignis ließ sich nicht prüfen."
+
+msgid "The due event is outside the time window."
+msgstr "Das Fälligkeitsereignis liegt außerhalb des Zeitfensters."
+
+msgid "This due event was already taken."
+msgstr "Dieses Fälligkeitsereignis wurde schon angenommen."
+
+msgid "This is not a due event."
+msgstr "Das ist kein Fälligkeitsereignis."
+
+msgid "The reminder was delivered."
+msgstr "Die Erinnerung wurde zugestellt."
+
+msgid "There is nothing to deliver for this job."
+msgstr "Für diesen Auftrag ist nichts zuzustellen."
+
+msgid "The reminder falls into the quiet hours of the person; it is delivered at their end."
+msgstr "Die Erinnerung fällt in die Ruhezeit der Person; sie wird an deren Ende zugestellt."
+
+msgid "The job is not due yet."
+msgstr "Der Auftrag ist noch nicht fällig."
+
+msgid "Assistant is stopped; the reminder is delivered after the stop is lifted."
+msgstr "Assistant ist angehalten; die Erinnerung wird nach dem Aufheben des Not-Aus zugestellt."
+
+msgid "Reminder: {text}"
+msgstr "Erinnerung: {text}"
+
+msgid "Delivered late; it was due {when}."
+msgstr "Verspätet zugestellt; fällig war {when}."
+
+msgid "Caught up after a restore; it was due {when}."
+msgstr "Nachgeholt nach einer Wiederherstellung; fällig war {when}."
+
+#. ui
+msgid "View, correct and delete in My area"
+msgstr "In Mein Bereich ansehen, berichtigen und löschen"
+
+#. ui
+msgid "You view, correct and delete the entries in My area."
+msgstr "Sie sehen, berichtigen und löschen die Einträge in Mein Bereich."
+
+msgid "Repeating reminders are switched off here. Please name one moment."
+msgstr "Wiederkehrende Erinnerungen sind hier ausgeschaltet. Bitte nennen Sie einen Zeitpunkt."
+
+msgid "Which reminder do you mean? Please name a word of its text."
+msgstr "Welche Erinnerung meinen Sie? Bitte nennen Sie ein Wort aus ihrem Text."
+
+msgid "This reminder no longer exists."
+msgstr "Diese Erinnerung gibt es nicht mehr."
+
+msgid "This reminder was changed in the meantime. Please open it again."
+msgstr "Diese Erinnerung wurde inzwischen geändert. Bitte öffnen Sie sie erneut."
+
+msgid "This is not possible for the reminder in its current state."
+msgstr "Das ist für die Erinnerung in ihrem jetzigen Zustand nicht möglich."
+
+msgid "There is no such action for a reminder."
+msgstr "Diese Aktion gibt es für eine Erinnerung nicht."
+
+msgid "Due on {when}"
+msgstr "Kommt am {when}"
+
+msgid "Held because the authorisation is missing."
+msgstr "Angehalten, weil die Vollmacht fehlt."
+
+msgid "Being delivered now."
+msgstr "Wird gerade zugestellt."
+
+msgid "Delivered on {delivered} via {channel}"
+msgstr "Zugestellt am {delivered} über {channel}"
+
+msgid "Done on {changed}"
+msgstr "Erledigt am {changed}"
+
+msgid "Cancelled on {changed}"
+msgstr "Abgesagt am {changed}"
+
+msgid "Did not happen by {changed}"
+msgstr "Nicht eingetreten bis {changed}"
+
+msgid "Unknown state."
+msgstr "Zustand unbekannt. Öffnen Sie die Erinnerung in Assistant."
+
+msgid "Your reminders:"
+msgstr "Ihre Erinnerungen:"
+
+msgid ""
+"You have no reminders planned. Write, for example, 'Remind me tomorrow at 9"
+" about the invoice.'"
+msgstr ""
+"Sie haben keine Erinnerungen geplant. Schreiben Sie zum Beispiel ‚Erinnere "
+"mich morgen um 9 an die Rechnung.‘"
+
+msgid "Please choose a correspondent of the archive; a document type and a tag are optional."
+msgstr "Bitte wählen Sie einen Korrespondenten des Archivs; Dokumentart und Schlagwort sind wahlfrei."
+
+msgid "You do not see this value in the archive. Please choose one of the list."
+msgstr "Diesen Wert sehen Sie im Archiv nicht. Bitte wählen Sie einen aus der Liste."
+
+msgid "Please choose once or every time."
+msgstr "Bitte wählen Sie „Einmal“ oder „Jedes Mal“."
+
+msgid "For a reminder on an occasion, Assistant needs your authorisation for occasions first."
+msgstr "Für eine Erinnerung bei Eingang braucht Assistant zuerst Ihre Vollmacht für Anlässe."
+
+msgid "Reminders on an occasion in the archive are not set up here."
+msgstr "Erinnerungen bei Eingang im Archiv sind hier nicht eingerichtet."
+
+#. ASSIST-OCCASION-GONE
+msgid "The system this reminder watches is no longer installed."
+msgstr "Das System, das diese Erinnerung beobachtet, ist nicht mehr installiert."
+
+msgid "When a document from {correspondent} arrives in the archive"
+msgstr "Wenn im Archiv ein Dokument von {correspondent} eingeht"
+
+msgid "When a document from {correspondent} of the type {document_type} arrives in the archive"
+msgstr "Wenn im Archiv ein Dokument von {correspondent} der Art {document_type} eingeht"
+
+msgid "When a document from {correspondent} with the tag {tag} arrives in the archive"
+msgstr "Wenn im Archiv ein Dokument von {correspondent} mit dem Schlagwort {tag} eingeht"
+
+msgid "When a document from {correspondent} of the type {document_type} with the tag {tag} arrives in the archive"
+msgstr "Wenn im Archiv ein Dokument von {correspondent} der Art {document_type} mit dem Schlagwort {tag} eingeht"
+
+msgid "Checked about every {n} minutes."
+msgstr "Geprüft wird etwa alle {n} Minuten."
+
+msgid "Reference: document {id} in the archive"
+msgstr "Verweis: Dokument {id} im Archiv"
+
+msgid "Your reminder \"{text}\" is held: the authorisation for occasions was withdrawn. Grant it again or cancel the reminder in My area."
+msgstr "Ihre Erinnerung „{text}“ ist angehalten: Die Vollmacht für Anlässe wurde widerrufen. Erteilen Sie sie erneut oder sagen Sie die Erinnerung in Mein Bereich ab."
+
+msgid "Your reminder \"{text}\" is held: the system it watches is no longer installed. Cancel the reminder in My area."
+msgstr "Ihre Erinnerung „{text}“ ist angehalten: Das System, das sie beobachtet, ist nicht mehr installiert. Sagen Sie die Erinnerung in Mein Bereich ab."
+
+msgid "Waiting for the occasion."
+msgstr "Wartet auf den Anlass."
+
+msgid "Caught up after a restore on {delivered} via {channel}"
+msgstr "Nachgeholt nach einer Wiederherstellung am {delivered} über {channel}"
+
+msgid "A linked source is no longer accessible to you."
+msgstr "Eine verknüpfte Quelle ist für Sie nicht mehr zugänglich."
+
+msgid "Linked source: {link}"
+msgstr "Verknüpfte Quelle: {link}"
+
+msgid "From Assistant"
+msgstr "Aus Assistant"
+
+msgid "Due: {when}"
+msgstr "Fällig: {when}"
+
+msgid "Open the conversation: {link}"
+msgstr "Im Gespräch öffnen: {link}"
+
+msgid "You receive this mail from Assistant because you chose mail as the preferred or fallback channel for notifications. You can change this in My area under 'Notifications'."
+msgstr "Sie erhalten diese Mail von Assistant, weil Sie Mail als Vorzugs- oder Ausweichkanal für Benachrichtigungen gewählt haben. Ändern können Sie das in Mein Bereich unter ‚Benachrichtigungen‘."
+
+#. memory card (ADR 0049)
+msgid "Remember? \"{text}\" Applies: {label}. Answer \"Save\", \"Discard\" or \"Change:\" followed by the new text."
+msgstr "Merken? „{text}“ Gilt: {label}. Antworten Sie „Speichern“, „Verwerfen“ oder „Ändern:“ mit dem neuen Text."
+
+msgid "Shall I remember this? \"{text}\" Answer \"Yes\" or \"No\"."
+msgstr "Soll ich mir das merken? „{text}“ Antworten Sie „Ja“ oder „Nein“."
+
+msgid "Remembered. You find it in My area under 'Memory'. \"{text}\" Answer \"Undo\" within 15 seconds or \"Change:\" followed by the new text."
+msgstr "Gemerkt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘. „{text}“ Antworten Sie innerhalb von 15 Sekunden „Rückgängig“ oder „Ändern:“ mit dem neuen Text."
+
+msgid "Only for you"
+msgstr "Nur für Sie"
+
+msgid "Only while you may see the source"
+msgstr "Nur solange Sie die Quelle sehen dürfen"
+
+msgid "For everyone in the room"
+msgstr "Für alle im Raum"
+
+msgid "Discarded. Nothing was saved."
+msgstr "Verworfen. Es wurde nichts gespeichert."
+
+msgid "Undone. The entry is deleted."
+msgstr "Rückgängig gemacht. Der Eintrag ist gelöscht."
+
+msgid "This can no longer be undone here. You can delete the entry in My area under 'Memory'."
+msgstr "Das lässt sich hier nicht mehr rückgängig machen. Sie können den Eintrag in Mein Bereich unter ‚Gedächtnis‘ löschen."
+
+msgid "The entry was changed or deleted meanwhile. Please look in My area under 'Memory'."
+msgstr "Der Eintrag wurde inzwischen geändert oder gelöscht. Bitte sehen Sie in Mein Bereich unter ‚Gedächtnis‘ nach."
+
+msgid "This concerns {topic}, and Assistant remembers nothing about it. Nothing was saved. Note it outside Assistant if you want to keep it."
+msgstr "Das betrifft {topic}, und dazu merkt sich Assistant nichts. Es wurde nichts gespeichert. Notieren Sie es außerhalb von Assistant, wenn Sie es festhalten möchten."
+
+msgid "This comes from what Assistant read, not from you, so Assistant does not remember it. Nothing was saved."
+msgstr "Das stammt aus Inhalten, die Assistant gelesen hat, nicht von Ihnen, deshalb merkt sich Assistant das nicht. Es wurde nichts gespeichert."
+
+msgid "Please give the text in 1 to 2000 characters. Nothing was saved."
+msgstr "Bitte geben Sie den Text mit 1 bis 2000 Zeichen an. Es wurde nichts gespeichert."
+
+msgid "health"
+msgstr "Gesundheit"
+
+msgid "religion"
+msgstr "Religion"
+
+msgid "origin"
+msgstr "Herkunft"
+
+msgid "union membership"
+msgstr "Gewerkschaftszugehörigkeit"
+
+msgid "private life"
+msgstr "Privatleben"
+
+msgid "a protected topic"
+msgstr "ein geschütztes Thema"
+
+#. ui: memory card in the chat window
+msgid "Remember?"
+msgstr "Merken?"
+
+msgid "Remembered."
+msgstr "Gemerkt."
+
+msgid "You find it in My area under 'Memory'."
+msgstr "Sie finden es in Mein Bereich unter ‚Gedächtnis‘."
+
+msgid "Applies: {label}"
+msgstr "Gilt: {label}"
+
+msgid "Remember or be reminded"
+msgstr "Merken oder erinnern lassen"
+
+msgid "Remember"
+msgstr "Merken"
+
+msgid "Reminder"
+msgstr "Erinnerung"
+
+msgid "What should Assistant remember?"
+msgstr "Was soll sich Assistant merken?"
+
+msgid "Applies: Only for you"
+msgstr "Gilt: Nur für Sie"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "Change"
+msgstr "Ändern"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"
+
+#. ASSIST-MEMORY-CARD
+msgid "A card asks the person; nothing is stored without the answer."
+msgstr "Eine Karte fragt die Person; ohne ihre Antwort wird nichts gespeichert."
+
+#. ASSIST-MEMORY-CARD-PROPOSED
+msgid "A card asks whether to remember this."
+msgstr "Eine Karte fragt, ob das gemerkt werden soll."
+
+#. ASSIST-MEMORY-CARD-SAVED
+msgid "The entry is stored; it can be changed or undone."
+msgstr "Der Eintrag ist gespeichert; er lässt sich ändern oder rückgängig machen."
+
+#. ASSIST-MEMORY-CARD-SUGGESTED
+msgid "A card suggests remembering this."
+msgstr "Eine Karte schlägt vor, das zu merken."
+
+#. ASSIST-MEMORY-FROM-CONTENT
+msgid "This comes from what was read, so nothing is remembered."
+msgstr "Das stammt aus Gelesenem, deshalb wird nichts gemerkt."
+
+#. ASSIST-MEMORY-INVALID
+msgid "The wish to remember holds exactly one text of 1 to 2000 characters."
+msgstr "Der Merkwunsch enthält genau einen Text mit 1 bis 2000 Zeichen."
+
+#. ASSIST-MEMORY-ONE-CARD
+msgid "One card to remember per message."
+msgstr "Eine Merkkarte je Nachricht."
+
+#. ASSIST-MEMORY-SUGGEST-OFF
+msgid "Suggestions to remember are switched off."
+msgstr "Merkvorschläge sind ausgeschaltet."
+
+msgid "Rooms"
+msgstr "Räume"
+
+msgid "Your rooms"
+msgstr "Ihre Räume"
+
+msgid "{count} members"
+msgstr "{count} Mitglieder"
+
+msgid "You are not a member of any room yet."
+msgstr "Sie sind noch in keinem Raum Mitglied."
+
+msgid "Create a room"
+msgstr "Raum anlegen"
+
+msgid "Name of the room"
+msgstr "Name des Raums"
+
+msgid "Create"
+msgstr "Anlegen"
+
+msgid "Assistant only uses in this room what all members may see."
+msgstr "Assistant verwendet in diesem Raum nur, was alle Mitglieder sehen dürfen."
+
+msgid "What members write here themselves, all members see."
+msgstr "Was Mitglieder hier selbst schreiben, sehen alle Mitglieder."
+
+msgid "This answer was written before you joined, for the members at that time, and is not shown to you. Ask the question again to get an answer for the current members."
+msgstr "Diese Antwort wurde vor Ihrem Beitritt für die damaligen Mitglieder erstellt und wird Ihnen nicht angezeigt. Stellen Sie die Frage erneut, um eine Antwort für die jetzige Runde zu erhalten."
+
+msgid "Room conversation"
+msgstr "Gespräch im Raum"
+
+msgid "Message to the room"
+msgstr "Nachricht an den Raum"
+
+msgid "Ask Assistant"
+msgstr "An Assistant richten"
+
+msgid "Members"
+msgstr "Mitglieder"
+
+msgid "manages the room"
+msgstr "verwaltet den Raum"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Full name or e-mail address"
+msgstr "Vollständiger Name oder E-Mail-Adresse"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Leave the room"
+msgstr "Raum verlassen"
+
+msgid "About this room"
+msgstr "Über diesen Raum"
+
+msgid "Answer to {name}"
+msgstr "Antwort auf die Frage von {name}"
+
+msgid "No messages in this room yet."
+msgstr "In diesem Raum gibt es noch keine Nachrichten."
+
+msgid "This room does not exist."
+msgstr "Diesen Raum gibt es nicht."
+
+msgid "A room needs a name of at most 80 characters."
+msgstr "Ein Raum braucht einen Namen mit höchstens 80 Zeichen."
+
+msgid "Only whoever manages the room can change its members."
+msgstr "Nur wer den Raum verwaltet, kann Mitglieder ändern."
+
+msgid "This person is already a member or cannot be added."
+msgstr "Diese Person ist schon Mitglied oder kann nicht hinzugefügt werden."
+
+msgid "A room has at most 25 members."
+msgstr "Ein Raum hat höchstens 25 Mitglieder."
+
+msgid "A message needs a text of at most 4000 characters."
+msgstr "Eine Nachricht braucht einen Text mit höchstens 4000 Zeichen."
+
+msgid "This message was already sent."
+msgstr "Diese Nachricht wurde schon gesendet."
+
+msgid "Please enter the full name or the full e-mail address."
+msgstr "Bitte geben Sie den vollständigen Namen oder die vollständige E-Mail-Adresse ein."
+
+msgid "Nobody with exactly this name or address uses Assistant."
+msgstr "Niemand mit genau diesem Namen oder dieser Adresse nutzt Assistant."
+
+msgid "Several people have this name; please use the e-mail address."
+msgstr "Mehrere Personen haben diesen Namen; bitte verwenden Sie die E-Mail-Adresse."
+
+msgid "The search for people does not answer right now."
+msgstr "Die Personensuche antwortet gerade nicht."
+
+msgid "Too many searches for people in a short time; please try again in a few minutes."
+msgstr "Zu viele Personensuchen in kurzer Zeit; bitte versuchen Sie es in einigen Minuten erneut."
+
+msgid "Many questions in this room in a short time: this answer uses only content that everyone may see. Ask again in a minute for the full answer."
+msgstr "Viele Fragen in diesem Raum in kurzer Zeit: Diese Antwort nutzt nur Inhalte, die alle sehen dürfen. Fragen Sie in einer Minute erneut, um die vollständige Antwort zu erhalten."
+
+msgid "Operations on your memory"
+msgstr "Vorgänge in Ihrem Gedächtnis"
+
+msgid "Only you see this list. It names what happened to your entries and every attempt by someone else to open one, never their content."
+msgstr "Nur Sie sehen diese Liste. Sie nennt, was mit Ihren Einträgen geschah, und jeden Versuch einer anderen Person, einen davon zu öffnen, nie deren Inhalt."
+
+msgid "Time"
+msgstr "Zeit"
+
+msgid "Operation"
+msgstr "Vorgang"
+
+msgid "Entry"
+msgstr "Eintrag"
+
+msgid "Role"
+msgstr "Rolle"
+
+msgid "all entries"
+msgstr "alle Einträge"
+
+msgid "Nothing has happened to your memory yet."
+msgstr "Mit Ihrem Gedächtnis ist noch nichts geschehen."
+
+msgid "Stored"
+msgstr "Gespeichert"
+
+msgid "Used in an answer"
+msgstr "In einer Antwort verwendet"
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "Exported"
+msgstr "Exportiert"
+
+msgid "Deleted"
+msgstr "Gelöscht"
+
+msgid "Access refused"
+msgstr "Zugriff abgelehnt"
+
+msgid "Member"
+msgstr "Mitglied"
+
+msgid "No role"
+msgstr "Keine Rolle"
+
+msgid "Confirm: {action}"
+msgstr "Bestätigen: {action}"
+
+msgid "Connection: {server}"
+msgstr "Anbindung: {server}"
+
+msgid "Target: {title} ({id})"
+msgstr "Ziel: {title} ({id})"
+
+msgid "Target: {id}"
+msgstr "Ziel: {id}"
+
+msgid "Assistant acts in your name."
+msgstr "Assistant handelt dabei in Ihrem Namen."
+
+msgid "Answer \"Execute\" or \"Cancel\"."
+msgstr "Antworten Sie „Ausführen“ oder „Abbrechen“."
+
+msgid "This action can only be confirmed in the conversation with you alone. Assistant has sent you a card there."
+msgstr "Diese Aktion kann nur im Gespräch mit Ihnen allein bestätigt werden. Assistant hat Ihnen dort eine Karte geschickt."
+
+msgid "Done: {action}. Reference: {reference}"
+msgstr "Ausgeführt: {action}. Beleg: {reference}"
+
+msgid "Action carried out by {name}."
+msgstr "Aktion ausgeführt durch {name}."
+
+msgid "Cancelled. Nothing was changed."
+msgstr "Abgebrochen. Es wurde nichts geändert."
+
+msgid "This card has expired. Nothing was changed. Please ask again."
+msgstr "Diese Karte ist abgelaufen. Es wurde nichts geändert. Bitte fragen Sie erneut."
+
+msgid "This action was already carried out. It was not carried out again."
+msgstr "Diese Aktion wurde bereits ausgeführt. Sie wurde nicht noch einmal ausgeführt."
+
+msgid "Execute"
+msgstr "Ausführen"
+
+msgid "Too many changes are waiting for your confirmation. Nothing was changed."
+msgstr "Zu viele Änderungen warten auf Ihre Bestätigung. Es wurde nichts geändert."
+
+msgid "Create a reminder?"
+msgstr "Erinnerung anlegen?"
+
+msgid "What should I remind you of?"
+msgstr "Woran soll ich Sie erinnern?"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Time of day"
+msgstr "Uhrzeit"
+
+msgid "Day, month and year, for example 7 Mar 2026"
+msgstr "Tag, Monat und Jahr, zum Beispiel 07.03.2026"
+
+msgid "24 hours, for example 14:05"
+msgstr "24 Stunden, zum Beispiel 14:05"
+
+msgid "Repeat"
+msgstr "Wiederholen"
+
+msgid "Once"
+msgstr "Einmal"
+
+msgid "Daily"
+msgstr "Täglich"
+
+msgid "On working days"
+msgstr "Werktags"
+
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+msgid "Monthly"
+msgstr "Monatlich"
+
+msgid "Delivered via: Chat"
+msgstr "Zugestellt über: Chat"
+
+msgid "Remembered. You find it in My area under 'Memory'."
+msgstr "Gemerkt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘."
+
+msgid "Reminder set for {when}. You find it in My area under 'Reminders'."
+msgstr "Erinnerung angelegt für {when}. Sie finden sie in Mein Bereich unter ‚Erinnerungen‘."
+
+msgid "Please write what Assistant should remember, in at most 2000 characters."
+msgstr "Bitte schreiben Sie, was sich Assistant merken soll, mit höchstens 2000 Zeichen."
+
+msgid "Assistant could not read a time in your message. Please enter date and time."
+msgstr "Assistant konnte in Ihrer Nachricht keine Zeit lesen. Bitte geben Sie Datum und Uhrzeit an."
+
+msgid "Only visible to you"
+msgstr "Nur für Sie sichtbar"
+
+msgid "There is more content on this question that not all members of this room may see. It was left out here."
+msgstr "Zu dieser Frage gibt es weitere Inhalte, die nicht alle Mitglieder dieses Raums sehen dürfen. Sie wurden hier weggelassen."
+
+msgid "Show the full answer only to me"
+msgstr "Vollständige Antwort nur für mich anzeigen"
+
+msgid "Question from the room {room}: {question}"
+msgstr "Frage aus dem Raum {room}: {question}"
+
+msgid "Back to {room}"
+msgstr "Zurück zu {room}"
+
+msgid "Breadcrumb"
+msgstr "Brotkrümelpfad"
+
+msgid "What did I miss?"
+msgstr "Was habe ich verpasst?"
+
+msgid "Go to the message"
+msgstr "Zur Nachricht"
+
+msgid "Unread"
+msgstr "Ungelesen"
+
+msgid "The summary is not possible right now because the model cannot be reached. Your reading position stays unchanged. You can read the messages from ‘Unread’ in the room."
+msgstr "Die Zusammenfassung ist gerade nicht möglich, weil das Modell nicht erreichbar ist. Ihr Lesestand bleibt unverändert. Sie können die Nachrichten ab ‚Ungelesen‘ im Raum lesen."
+
+msgid "Nothing new since you last read this room."
+msgstr "Seit Ihrem letzten Lesen gibt es in diesem Raum nichts Neues."
+
+msgid "No statement of the summary could be backed by a message of this room."
+msgstr "Keine Aussage der Zusammenfassung ließ sich mit einer Nachricht dieses Raums belegen."
+
+msgid "The summary is not possible right now."
+msgstr "Die Zusammenfassung ist gerade nicht möglich."
+
+msgid "Too many summaries of this room in a short time; please try again in a few minutes."
+msgstr "Zu viele Zusammenfassungen dieses Raums in kurzer Zeit; bitte versuchen Sie es in einigen Minuten erneut."
+
+msgid "For everyone in the room {name}"
+msgstr "Für alle im Raum {name}"
+
+msgid "You may not see the source of this entry. It is not used in this room while you are a member."
+msgstr "Sie dürfen die Quelle dieses Eintrags nicht sehen. Er wird in diesem Raum nicht verwendet, solange Sie Mitglied sind."
+
+msgid "Room reminder: {text}"
+msgstr "Raum-Erinnerung: {text}"
+
+msgid "Room reminder in {room}: {text}"
+msgstr "Raum-Erinnerung im Raum {room}: {text}"
+
+msgid "Some content is left out here because not every member of this room may see it."
+msgstr "Hier wurden Inhalte weggelassen, weil nicht alle Mitglieder dieses Raums sie sehen dürfen."
+
+msgid "{name} cancelled the room reminder: {text}"
+msgstr "{name} hat die Raum-Erinnerung abgesagt: {text}"
+
+msgid "Memory of this room"
+msgstr "Gedächtnis dieses Raums"
+
+msgid "Kept by {name} on {when}"
+msgstr "Festgehalten von {name} am {when}"
+
+msgid "From the message"
+msgstr "Aus der Nachricht"
+
+msgid "Changed by {name} on {when}"
+msgstr "Geändert von {name} am {when}"
+
+msgid "Change the entry"
+msgstr "Eintrag ändern"
+
+msgid "Nothing is kept for this room yet."
+msgstr "Für diesen Raum ist noch nichts festgehalten."
+
+msgid "Keep for the room"
+msgstr "Für den Raum festhalten"
+
+msgid "Keep"
+msgstr "Festhalten"
+
+msgid "Room reminders"
+msgstr "Raum-Erinnerungen"
+
+msgid "Cancelled by {name}"
+msgstr "Abgesagt von {name}"
+
+msgid "Delivered; it was due {when}"
+msgstr "Zugestellt; fällig war {when}"
+
+msgid "No room reminders yet."
+msgstr "Noch keine Raum-Erinnerungen."
+
+msgid "Remind the room of"
+msgstr "Den Raum erinnern an"
+
+msgid "Set"
+msgstr "Anlegen"
+
+msgid "When it is due, the room gets one message and every member a notice by their own notification settings."
+msgstr "Bei Fälligkeit erhält der Raum eine Nachricht und jedes Mitglied einen Hinweis nach seinen eigenen Benachrichtigungseinstellungen."
+
+msgid "A room entry needs a text of at most 2000 characters."
+msgstr "Ein Raumeintrag braucht einen Text mit höchstens 2000 Zeichen."
+
+msgid "This message is not part of this room."
+msgstr "Diese Nachricht gehört nicht zu diesem Raum."
+
+msgid "A room keeps at most 200 entries."
+msgstr "Ein Raum behält höchstens 200 Einträge."
+
+msgid "This entry does not exist."
+msgstr "Diesen Eintrag gibt es nicht."
+
+msgid "Someone changed this entry meanwhile; please reload the page."
+msgstr "Jemand hat diesen Eintrag inzwischen geändert; bitte laden Sie die Seite neu."
+
+msgid "You may not see the source of this entry, so you cannot change it."
+msgstr "Sie dürfen die Quelle dieses Eintrags nicht sehen und können ihn deshalb nicht ändern."
+
+msgid "A room reminder needs one line of at most five hundred characters."
+msgstr "Eine Raum-Erinnerung braucht eine Zeile mit höchstens fünfhundert Zeichen."
+
+msgid "A room reminder needs a date and time between one minute and one year from now."
+msgstr "Eine Raum-Erinnerung braucht Datum und Uhrzeit zwischen einer Minute und einem Jahr ab jetzt."
+
+msgid "A room has at most 50 planned reminders."
+msgstr "Ein Raum hat höchstens 50 geplante Erinnerungen."
+
+msgid "This room reminder does not exist or is no longer planned."
+msgstr "Diese Raum-Erinnerung gibt es nicht oder sie ist nicht mehr geplant."
+
+msgid "Cancel the reminder"
+msgstr "Absagen"
+
+#. ASSIST-ROOM-REMINDER-WHEN
+msgid "The time of the room reminder could not be read; please name a date and a time."
+msgstr "Die Zeit der Raum-Erinnerung war nicht lesbar; bitte Datum und Uhrzeit nennen."
+
+#. ASSIST-ROOM-INTENT-ONE
+msgid "One entry and one reminder for the room per message."
+msgstr "Je Nachricht ein Eintrag und eine Erinnerung für den Raum."
+
+#. ASSIST-ROOM-INTENT-INVALID
+msgid "The wish for the room needs exactly its text and, for a reminder, the time."
+msgstr "Der Wunsch für den Raum braucht genau seinen Text und bei einer Erinnerung die Zeit."
+
+#. ASSIST-ROOM-INTENT-SOURCE
+msgid "What was read for this message cannot be referenced in the room, so nothing is kept for it."
+msgstr "Was für diese Nachricht gelesen wurde, lässt sich im Raum nicht verweisen; deshalb wird nichts festgehalten."
+
+#. ASSIST-ROOM-INTENT-NOTED
+msgid "The wish for the room is passed on to the room."
+msgstr "Der Wunsch für den Raum geht an den Raum."
+
+msgid "Kept for the room: {text}"
+msgstr "Für den Raum festgehalten: {text}"
+
+msgid "Kept for the room. The entry refers to a source; whoever may not open it sees the entry locked."
+msgstr "Für den Raum festgehalten. Der Eintrag verweist auf eine Quelle; wer sie nicht öffnen darf, sieht ihn gesperrt."
+
+msgid "Nothing was kept for the room: {reason}"
+msgstr "Für den Raum wurde nichts festgehalten: {reason}"
+
+msgid "Room reminder set for {when}: {text}"
+msgstr "Raum-Erinnerung für {when} angelegt: {text}"
+
+msgid "The room reminder was not set: {reason}"
+msgstr "Die Raum-Erinnerung wurde nicht angelegt: {reason}"
+
+msgid "Recent conversations"
+msgstr "Letzte Gespräche"
+
+msgid "You have not talked to your assistant yet."
+msgstr "Sie haben noch nicht mit Ihrem Assistant gesprochen."
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Released"
+msgstr "Freigegeben"
+
+#. ASSIST-REMINDER-INTENT-INVALID
+msgid "A wish about reminders needs exactly its fields: a text and the time as said, or a word of the reminder and the new time."
+msgstr "Ein Wunsch zu Erinnerungen braucht genau seine Felder: einen Text und die Zeit wie gesagt oder ein Wort der Erinnerung und die neue Zeit."
+
+#. ASSIST-REMINDER-INTENT-ONE
+msgid "One wish about reminders per message."
+msgstr "Je Nachricht ein Wunsch zu Erinnerungen."
+
+#. ASSIST-REMINDER-INTENT-CARD
+msgid "The person sees a card and decides; nothing is stored or moved yet."
+msgstr "Die Person sieht eine Karte und entscheidet; noch ist nichts gespeichert oder verschoben."
+
+#. ASSIST-REMINDER-INTENT-NOTED
+msgid "The list of reminders is shown to the person."
+msgstr "Die Liste der Erinnerungen wird der Person gezeigt."
+
+msgid "A card to create the reminder follows."
+msgstr "Es folgt eine Karte, um die Erinnerung anzulegen."
+
+msgid "Your reminders follow."
+msgstr "Es folgen Ihre Erinnerungen."
+
+msgid "A card to move the reminder follows."
+msgstr "Es folgt eine Karte, um die Erinnerung zu verschieben."
+
+msgid "Move the reminder?"
+msgstr "Erinnerung verschieben?"
+
+msgid "New time"
+msgstr "Neue Zeit"
+
+msgid "Move"
+msgstr "Verschieben"
+
+msgid "Reminder moved to {when}."
+msgstr "Erinnerung verschoben auf {when}."
+
+#. ASSIST-REMINDER-CARD-PROPOSED
+msgid "A card asks whether to create this reminder."
+msgstr "Eine Karte fragt, ob diese Erinnerung angelegt werden soll."
+
+#. ASSIST-REMINDER-CARD-MOVE
+msgid "A card asks whether to move this reminder."
+msgstr "Eine Karte fragt, ob diese Erinnerung verschoben werden soll."
+
+# Reminders on the end of a Flow run (ADR 0066)
+msgid "When the run {run} in Flow has ended"
+msgstr "Wenn der Lauf {run} in Flow beendet ist"
+
+msgid "Please name the run by its number in Flow."
+msgstr "Bitte nennen Sie den Lauf mit seiner Nummer in Flow."
+
+msgid "Reminders on the end of a run are not set up here."
+msgstr "Erinnerungen zum Ende eines Laufs sind hier nicht eingerichtet."
+
+# Unread deliveries in the navigation and the window (ASS-42-A1)
+msgid "{label} ({n} unread)"
+msgstr "{label} ({n} ungelesen)"
+
+msgid "1 unread delivery"
+msgstr "1 ungelesene Zustellung"
+
+msgid "{n} unread deliveries"
+msgstr "{n} ungelesene Zustellungen"
+
+msgid "Reference: run {id} in Flow"
+msgstr "Verweis: Lauf {id} in Flow"
+
+msgid "Delete this entry? \"{text}\" Answer \"Delete\" or \"Keep it\"."
+msgstr "Diesen Eintrag löschen? „{text}“ Antworten Sie „Löschen“ oder „Behalten“."
+
+msgid "Deleted. The entry is gone."
+msgstr "Gelöscht. Der Eintrag ist entfernt."
+
+msgid "Kept. Nothing was deleted."
+msgstr "Behalten. Es wurde nichts gelöscht."
+
+msgid "Your memory entries:"
+msgstr "Ihre Gedächtniseinträge:"
+
+msgid "There are no memory entries I use for you here."
+msgstr "Hier verwende ich für Sie keine Gedächtniseinträge."
+
+msgid "{count} further entries are not shown here, for example entries with a source. You find all of them in My area under 'Memory'."
+msgstr "{count} weitere Einträge sind hier nicht aufgeführt, zum Beispiel Einträge mit Quelle. Alle finden Sie in Mein Bereich unter ‚Gedächtnis‘."
+
+msgid "No entry of yours matches. You find all of them in My area under 'Memory'."
+msgstr "Keiner Ihrer Einträge passt. Alle finden Sie in Mein Bereich unter ‚Gedächtnis‘."
+
+msgid "More than one entry matches. Please name the entry more precisely."
+msgstr "Mehr als ein Eintrag passt. Bitte nennen Sie den Eintrag genauer."
+
+msgid "Delete this entry?"
+msgstr "Diesen Eintrag löschen?"
+
+msgid "Keep it"
+msgstr "Behalten"
+
+msgid "A reminder of yours is due. Open the conversation to read it."
+msgstr "Eine Erinnerung von Ihnen ist fällig. Öffnen Sie das Gespräch, um sie zu lesen."
+
+#. ASSIST-MEMORY-CARD-DELETE
+msgid "A card asks whether to delete this entry."
+msgstr "Eine Karte fragt, ob dieser Eintrag gelöscht werden soll."
+
+#. ASSIST-MEMORY-LISTED
+msgid "The person's entries are shown to her."
+msgstr "Der Person werden ihre Einträge gezeigt."
+
+#. ASSIST-MEMORY-MANY
+msgid "More than one entry matches; nothing is deleted."
+msgstr "Mehr als ein Eintrag passt; es wird nichts gelöscht."
+
+#. ASSIST-MEMORY-NO-MATCH
+msgid "No entry of the person matches; nothing is deleted."
+msgstr "Kein Eintrag der Person passt; es wird nichts gelöscht."
+
+#. ASSIST-REMINDER-INTENT-SOURCE
+msgid "A reminder names at most three sources; please write it in your own words."
+msgstr "Eine Erinnerung nennt höchstens drei Quellen; bitte formulieren Sie sie in eigenen Worten."
+
+msgid "No further ability is set up in this installation. Remembering, reminders and rooms work in the conversation."
+msgstr "In dieser Installation ist keine weitere Fähigkeit eingerichtet. Merken, Erinnerungen und Räume gehen im Gespräch."
+
+#. ASSIST-TEST-RATE-LIMITED (F-ASS-15, MF-12)
+msgid "You have just requested several test messages. No further one was sent. Try again in 10 minutes."
+msgstr "Sie haben gerade mehrere Testnachrichten angefordert. Es wurde keine weitere gesendet. Versuchen Sie es in 10 Minuten erneut."
+
+#. ASSIST-TEST-STOPPED
+msgid "Assistant is stopped; no test message was sent."
+msgstr "Assistant ist angehalten; es wurde keine Testnachricht gesendet."
+
+#. The card of the test message for the chat window (MF-12)
+msgid "This is a test message from {name}."
+msgstr "Dies ist eine Testnachricht von {name}."
+
+#. ASSIST-TEST-SENT
+msgid "The test message is in your conversation."
+msgstr "Die Testnachricht steht in Ihrem Gespräch."

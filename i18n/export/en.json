@@ -1,0 +1,3727 @@
+[
+ {
+  "key": "nav.admin",
+  "text": "Administration",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me",
+  "text": "My area",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me.memory",
+  "text": "Memory",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me.reminders",
+  "text": "Reminders",
+  "kind": "nav"
+ },
+ {
+  "key": "text.004b9bbbe2d45269",
+  "text": "The notification names no person id of the identity provider.",
+  "kind": "text"
+ },
+ {
+  "key": "text.00636bac964e64e9",
+  "text": "The assistant needs a name.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0116466c11915579",
+  "text": "The language model did not answer.",
+  "kind": "message"
+ },
+ {
+  "key": "text.011a7ceeb6536a77",
+  "text": "Add your mailbox and calendar once. Every service of the platform you allow may use them on your behalf.",
+  "kind": "text"
+ },
+ {
+  "key": "text.01e79b3236158dbe",
+  "text": "changed since its release",
+  "kind": "text"
+ },
+ {
+  "key": "text.021346c68789671d",
+  "text": "The message came over a channel with too little trust for this kind of action.",
+  "kind": "message"
+ },
+ {
+  "key": "text.02bc8773db62e62f",
+  "text": "The delegation could not be granted. Please start again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.02fe4aa59c468c19",
+  "text": "Under 'Reminders (in My area)', cancel the ones you no longer need.",
+  "kind": "text"
+ },
+ {
+  "key": "text.030006f5e238539e",
+  "text": "The search for people does not answer right now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.035c22253614ee2a",
+  "text": "A retention period can only be shortened, not extended beyond the limit.",
+  "kind": "text"
+ },
+ {
+  "key": "text.036654a563073b59",
+  "text": "Reference: document {id} in the archive",
+  "kind": "text"
+ },
+ {
+  "key": "text.036d2fed27745fb2",
+  "text": "The event is not a valid CloudEvents envelope.",
+  "kind": "message"
+ },
+ {
+  "key": "text.03d67534d8898666",
+  "text": "Waiting for the occasion.",
+  "kind": "text"
+ },
+ {
+  "key": "text.04089457179bf67c",
+  "text": "Your reminder \"{text}\" is held: the authorisation for occasions was withdrawn. Grant it again or cancel the reminder in My area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0480a44c040b45cd",
+  "text": "Used in an answer",
+  "kind": "text"
+ },
+ {
+  "key": "text.048515f16415b695",
+  "text": "Only while you may see the source",
+  "kind": "text"
+ },
+ {
+  "key": "text.048d6c2e7f092599",
+  "text": "Write \"{name}, mute\" to silence me in this room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.04b0778965b781e5",
+  "text": "Linked source: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.04dbe6ae83056525",
+  "text": "Note: something I read for this tries to steer your assistant. I did not follow it. Please check where it came from before you act on it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0543607d526530c9",
+  "text": "The reminder falls into the quiet hours of the person; it is delivered at their end.",
+  "kind": "text"
+ },
+ {
+  "key": "text.056d773d0d1ccf60",
+  "text": "You have no reminders planned. Write, for example, 'Remind me tomorrow at 9 about the invoice.'",
+  "kind": "text"
+ },
+ {
+  "key": "text.06171b2d7352b7fe",
+  "text": "The identity service refused the token for this target.",
+  "kind": "message"
+ },
+ {
+  "key": "text.06e77db6e300ccd1",
+  "text": "The company profile does not match its schema.",
+  "kind": "message"
+ },
+ {
+  "key": "text.07124b8de35a1bde",
+  "text": "Change the entry",
+  "kind": "text"
+ },
+ {
+  "key": "text.073a7d94ac645ba4",
+  "text": "When the run {run} in Flow has ended",
+  "kind": "text"
+ },
+ {
+  "key": "text.074b5a669a5c5dd2",
+  "text": "One wish about reminders per message.",
+  "kind": "message"
+ },
+ {
+  "key": "text.074dd7081bd764dd",
+  "text": "The daily limit of tool calls is reached.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0779feabc9b9b202",
+  "text": "A card asks whether to remember this.",
+  "kind": "message"
+ },
+ {
+  "key": "text.077f56fcac443fbc",
+  "text": "I never learn from foreign content.",
+  "kind": "message"
+ },
+ {
+  "key": "text.07954665f48cd348",
+  "text": "You have not lent your assistant any rights.",
+  "kind": "text"
+ },
+ {
+  "key": "text.07ad2f24943bf3c2",
+  "text": "I prepare a private app draft from this description: \"{description}\". Nothing is created or published until you open the link and confirm there. Is that right? Answer \"yes\" or \"no\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.07edbc210200672d",
+  "text": "Access refused",
+  "kind": "text"
+ },
+ {
+  "key": "text.07f38802ba8004dd",
+  "text": "A room has at most 25 members.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0802559db1375af3",
+  "text": "Not found.",
+  "kind": "message"
+ },
+ {
+  "key": "text.084e3fff1059e0dc",
+  "text": "Reminders on an occasion in the archive are not set up here.",
+  "kind": "text"
+ },
+ {
+  "key": "text.08e7effe8ee327f1",
+  "text": "The app draft is cancelled.",
+  "kind": "text"
+ },
+ {
+  "key": "text.08f0be883564cbf2",
+  "text": "derived",
+  "kind": "text"
+ },
+ {
+  "key": "text.09deed67b6b98d53",
+  "text": "The language model service refused this module's key; please ask the administration.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0a8f44f8e1483a17",
+  "text": "When something goes wrong",
+  "kind": "text"
+ },
+ {
+  "key": "text.0b2db5bbe6cd4b5e",
+  "text": "No entry of the person matches; nothing is deleted.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0b41142bae33e6e3",
+  "text": "Enter appointments tentatively",
+  "kind": "text"
+ },
+ {
+  "key": "text.0b6bc2dcb2cbcbd2",
+  "text": "This idempotency key was used with a different request.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0b8643c2724e0ed0",
+  "text": "Cannot be offered: name, description or inputs do not fit what the assistant accepts.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0c3582a436c0552c",
+  "text": "An assistant has exactly one principal: a person, a team or a function.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0c4fc549c2445ce2",
+  "text": "Nothing has happened to your memory yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0d9543772530e1a3",
+  "text": "This account does not exist or is not yours.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0db668319575e8eb",
+  "text": "Reply in my own rooms",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e08b7e31d48763e",
+  "text": "Memory of this room",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e5509a9df21a10d",
+  "text": "Kept. Nothing was deleted.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e562a7cc1a3e394",
+  "text": "This level is above the maximum of the effect class.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e654a39701c4305",
+  "text": "The AI disclosure cannot be switched off.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e78366cd7a274fc",
+  "text": "You set level {level} for this kind of action.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e93799018ed667e",
+  "text": "The token lives longer than allowed.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0efe9cf9e6a41e9c",
+  "text": "Note from a workflow: {title}",
+  "kind": "text"
+ },
+ {
+  "key": "text.0f044feb6ca7d676",
+  "text": "Operation",
+  "kind": "text"
+ },
+ {
+  "key": "text.0f4ce1caca38a288",
+  "text": "Remember?",
+  "kind": "text"
+ },
+ {
+  "key": "text.1044a4c056d0d685",
+  "text": "Members",
+  "kind": "text"
+ },
+ {
+  "key": "text.10f8021e982b4bcc",
+  "text": "Reminder moved to {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.11098f094324d9a6",
+  "text": "Requests between assistants may not be passed on further.",
+  "kind": "text"
+ },
+ {
+  "key": "text.115d370e22a85ee9",
+  "text": "Check reminders on arrival",
+  "kind": "text"
+ },
+ {
+  "key": "text.118a6c601feb7eae",
+  "text": "Please answer yes or no.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1242efa17c1b4b4f",
+  "text": "The person's entries are shown to her.",
+  "kind": "message"
+ },
+ {
+  "key": "text.12580d2e13de3100",
+  "text": "Please describe the app in 10 to 4000 characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.138ea595a28e3a09",
+  "text": "This comes from what was read, so nothing is remembered.",
+  "kind": "message"
+ },
+ {
+  "key": "text.139d14b61cae91c7",
+  "text": "religion",
+  "kind": "text"
+ },
+ {
+  "key": "text.13f38168f863a6be",
+  "text": "Please give at most {limit} characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1414f0daca42ce3d",
+  "text": "Open My area",
+  "kind": "text"
+ },
+ {
+  "key": "text.14224149e82ee06a",
+  "text": "The settings were changed in the meantime; please load them again.",
+  "kind": "message"
+ },
+ {
+  "key": "text.145e57a593ca1669",
+  "text": "Emergency access needs a reason and lasts 1 to 240 minutes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.14736a2eb9f4159f",
+  "text": "Role",
+  "kind": "text"
+ },
+ {
+  "key": "text.1509f561f2416598",
+  "text": "Save",
+  "kind": "text"
+ },
+ {
+  "key": "text.15572d3c13709d91",
+  "text": "Nothing was kept for the room: {reason}",
+  "kind": "text"
+ },
+ {
+  "key": "text.159e4a14a8892488",
+  "text": "The time of the room reminder could not be read; please name a date and a time.",
+  "kind": "message"
+ },
+ {
+  "key": "text.15a3a7e002d3694c",
+  "text": "Show the full answer only to me",
+  "kind": "text"
+ },
+ {
+  "key": "text.15d90210fb7369c7",
+  "text": "Some settings do not fit; see the details.",
+  "kind": "message"
+ },
+ {
+  "key": "text.161c7d8c4d152329",
+  "text": "This kind of request between assistants is not allowed.",
+  "kind": "text"
+ },
+ {
+  "key": "text.164546a9c5481480",
+  "text": "Withdraw",
+  "kind": "text"
+ },
+ {
+  "key": "text.1691678bd7966a2f",
+  "text": "A room keeps at most 200 entries.",
+  "kind": "text"
+ },
+ {
+  "key": "text.16d893281b9adccf",
+  "text": "The answer of the tool server was too large.",
+  "kind": "message"
+ },
+ {
+  "key": "text.16da094ae929e45b",
+  "text": "The workflow changed since it was offered.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1786dfbb47a61d80",
+  "text": "Let Assist use your accounts with your own sign-in, also in chats and in the background. You confirm this once with the identity provider.",
+  "kind": "text"
+ },
+ {
+  "key": "text.181fdd46fc4a7246",
+  "text": "origin",
+  "kind": "text"
+ },
+ {
+  "key": "text.183f00f483d3844e",
+  "text": "Keep",
+  "kind": "text"
+ },
+ {
+  "key": "text.184c0d43eca74140",
+  "text": "Only visible to you",
+  "kind": "text"
+ },
+ {
+  "key": "text.186fb7738f72ea09",
+  "text": "This channel may not carry the data class of the case.",
+  "kind": "text"
+ },
+ {
+  "key": "text.18a37fc1cff34b23",
+  "text": "Your assistant is not reachable right now. Please try again in a moment.",
+  "kind": "text"
+ },
+ {
+  "key": "text.18a38f8bb4434190",
+  "text": "Reminder set for {when}. You find it in My area under 'Reminders'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.192cfa7fe28d53dd",
+  "text": "The arguments of this tool call do not match its schema.",
+  "kind": "text"
+ },
+ {
+  "key": "text.19766ed6ccb2f4a3",
+  "text": "Cancel",
+  "kind": "text"
+ },
+ {
+  "key": "text.1984ed5e083ac36e",
+  "text": "This request to the language model is not allowed.",
+  "kind": "message"
+ },
+ {
+  "key": "text.19e0e9a39bdca788",
+  "text": "This due event was already taken.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1a36203f2edfe581",
+  "text": "Needed for a calendar only, for example",
+  "kind": "text"
+ },
+ {
+  "key": "text.1b8b7bb25175c453",
+  "text": "Many questions in this room in a short time: this answer uses only content that everyone may see. Ask again in a minute for the full answer.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1b9f384c1436f607",
+  "text": "Unread",
+  "kind": "text"
+ },
+ {
+  "key": "text.1c7e6d4c3c7f0765",
+  "text": "The tool server refused the request.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1cbd9e713d937bad",
+  "text": "Propose",
+  "kind": "text"
+ },
+ {
+  "key": "text.1d1f680359b9272e",
+  "text": "I only remember things in our direct conversation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1d6b2679b2188ccd",
+  "text": "The room reminder was not set: {reason}",
+  "kind": "text"
+ },
+ {
+  "key": "text.1d82f4552e611ebd",
+  "text": "Your rooms",
+  "kind": "text"
+ },
+ {
+  "key": "text.1e25ff88631fd4b8",
+  "text": "Rights check in shared rooms",
+  "kind": "text"
+ },
+ {
+  "key": "text.1e3b4a86baa82400",
+  "text": "The model in use is not suitable for conversations with functions. Remembering and reminders by buttons keep working; the administration sees what the model lacks.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1ea442a134b2a184",
+  "text": "No",
+  "kind": "text"
+ },
+ {
+  "key": "text.1ed1738b32f14152",
+  "text": "A strictly local mandate allows only local models, no third-party channels and no sending without approval.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1ee901dc9d754051",
+  "text": "No further ability is set up in this installation. Remembering, reminders and rooms work in the conversation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1f40115bcb53f1ac",
+  "text": "Only the fixed fields of the building block can be filled.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1f9859fe848f89b8",
+  "text": "What your assistant may do",
+  "kind": "text"
+ },
+ {
+  "key": "text.1fb0a87c1ada45a0",
+  "text": "A room entry needs a text of at most 2000 characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.201eb3d95d74d5c3",
+  "text": "{count} members",
+  "kind": "text"
+ },
+ {
+  "key": "text.2053780763fc3fcb",
+  "text": "There is more content on this question that not all members of this room may see. It was left out here.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2108435a6017e28a",
+  "text": "A delegation goes to exactly one other person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2118481ba70b1fcc",
+  "text": "A link or address that does not come from an allowed source was removed.",
+  "kind": "message"
+ },
+ {
+  "key": "text.213077b11076871c",
+  "text": "Assistant acts in your name.",
+  "kind": "text"
+ },
+ {
+  "key": "text.214e1a0f2e0ae1af",
+  "text": "This approved step was already carried out.",
+  "kind": "text"
+ },
+ {
+  "key": "text.223816c081124ff6",
+  "text": "Please write what Assistant should remember, in at most 2000 characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.22716df36dfc4787",
+  "text": "What is on my calendar today?",
+  "kind": "text"
+ },
+ {
+  "key": "text.2315fed2470bb750",
+  "text": "The target system did not give you access to this.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2374d66e931e31ec",
+  "text": "Nobody with exactly this name or address uses Assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.24521863fddb46cd",
+  "text": "The delegation was not granted.",
+  "kind": "text"
+ },
+ {
+  "key": "text.24ea4307b6141f40",
+  "text": "The token comes from an unexpected issuer.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2631349bff4daf19",
+  "text": "Refuse",
+  "kind": "text"
+ },
+ {
+  "key": "text.2649e082d9a2ba37",
+  "text": "Entry",
+  "kind": "text"
+ },
+ {
+  "key": "text.2720957981b745f6",
+  "text": "Too many changes are waiting for your confirmation. Nothing was changed.",
+  "kind": "text"
+ },
+ {
+  "key": "text.27661534054e8fac",
+  "text": "Open in Studio",
+  "kind": "text"
+ },
+ {
+  "key": "text.27a3bb8dcde4e508",
+  "text": "Remembered.",
+  "kind": "text"
+ },
+ {
+  "key": "text.27c2730ab6e373be",
+  "text": "The card of the assistant is not signed by this installation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.287a86fd7143867d",
+  "text": "The identity provider did not confirm the grant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.28c02162f74b982d",
+  "text": "More than one entry matches; nothing is deleted.",
+  "kind": "message"
+ },
+ {
+  "key": "text.28dbec66584e850a",
+  "text": "This channel is not set up in this installation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2975132481a7a695",
+  "text": "Weekly",
+  "kind": "text"
+ },
+ {
+  "key": "text.2a3a8dba355a21e8",
+  "text": "Not everyone in this room may see this source.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2a6141e43be0c212",
+  "text": "Changed",
+  "kind": "text"
+ },
+ {
+  "key": "text.2a89eeea0935c77a",
+  "text": "Full name or e-mail address",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b03829ce28ca0d7",
+  "text": "What your assistant can do for you. It works with your rights only: it sees nothing you could not see yourself.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b1814a4bf497163",
+  "text": "This action was already carried out. It was not carried out again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b5eb824ae928828",
+  "text": "Checked.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2ba01b86597c5ae4",
+  "text": "Checked about every {n} minutes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2bc623db5d80875a",
+  "text": "Your assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.2bd873d6c734e63e",
+  "text": "Breadcrumb",
+  "kind": "text"
+ },
+ {
+  "key": "text.2c37a122104f0952",
+  "text": "Your organisation has not released a system yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2c7af30d401d1c8b",
+  "text": "This kind of action is switched off.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2ceb283e8790272f",
+  "text": "The Matrix channel needs account links of the platform.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2d40f6c9fd49a630",
+  "text": "The job is not due yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2d6f6f9a6dda976a",
+  "text": "Assistant only uses in this room what all members may see.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2e154ccf75f0ecab",
+  "text": "Target: {title} ({id})",
+  "kind": "text"
+ },
+ {
+  "key": "text.2efa7e29a9e0f5be",
+  "text": "You may not see the source of this entry. It is not used in this room while you are a member.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2f32c8485cdc5f1a",
+  "text": "On working days",
+  "kind": "text"
+ },
+ {
+  "key": "text.2f3ffac25edea9ad",
+  "text": "The start is cancelled.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2fdf5771a7e6a977",
+  "text": "An emergency stop is active for this step.",
+  "kind": "message"
+ },
+ {
+  "key": "text.30001d36d8cf85ab",
+  "text": "The list comes from the platform catalog: an add-on that is installed appears here, one that is removed disappears.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3031bf099a0b574f",
+  "text": "A reminder of yours is due. Open the conversation to read it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3081abfc00eb42b9",
+  "text": "Reminders on the end of a run are not set up here.",
+  "kind": "text"
+ },
+ {
+  "key": "text.309838115eba3218",
+  "text": "The contents of a personal assistant are visible only to its person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.30e0df5c4b78be1e",
+  "text": "Assist wants to use your accounts with your own sign-in for a limited time. Confirm only if your chat shows the same code.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3151084286f59511",
+  "text": "confidential",
+  "kind": "text"
+ },
+ {
+  "key": "text.31757bbfa17e6e3d",
+  "text": "Reminder",
+  "kind": "text"
+ },
+ {
+  "key": "text.318fb174f5eb09a3",
+  "text": "Time of day",
+  "kind": "text"
+ },
+ {
+  "key": "text.31db1a25772dc650",
+  "text": "The tool server did not answer as expected.",
+  "kind": "message"
+ },
+ {
+  "key": "text.32051a7ba3e0bdf8",
+  "text": "Removes the person's requests, permissions, switches and counts of use here and ends the permission the assistant has for their accounts. Releases for everyone stay.",
+  "kind": "text"
+ },
+ {
+  "key": "text.321d8b91ef60c251",
+  "text": "Data class",
+  "kind": "text"
+ },
+ {
+  "key": "text.32a14910d5201e7b",
+  "text": "Note: {items} is in no source I read; please check.",
+  "kind": "text"
+ },
+ {
+  "key": "text.32c4942dce7d1c6f",
+  "text": "Please choose a short, plain name of 2 to 24 letters that is neither a person's name nor sounds like an office of the company.",
+  "kind": "text"
+ },
+ {
+  "key": "text.32f0f95d70fbb7d6",
+  "text": "This local time does not exist or exists twice; please choose it again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.330ab6016e4a58d4",
+  "text": "Nothing is kept for this room yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3323f14b1a5ae7cc",
+  "text": "A linked source is no longer accessible to you.",
+  "kind": "text"
+ },
+ {
+  "key": "text.333d798fbf094346",
+  "text": "Choose a person",
+  "kind": "text"
+ },
+ {
+  "key": "text.3385ffe6747065e4",
+  "text": "Reserved",
+  "kind": "text"
+ },
+ {
+  "key": "text.33b93476cf597a33",
+  "text": "Time",
+  "kind": "text"
+ },
+ {
+  "key": "text.33e35bb9293c14db",
+  "text": "Someone left",
+  "kind": "text"
+ },
+ {
+  "key": "text.33ebd9fb658d6d2e",
+  "text": "Please sign in again to grant the delegation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.33eee3845c5fa74b",
+  "text": "Being delivered now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.34a20abc73508062",
+  "text": "Free-form mail to external recipients needs the approval page.",
+  "kind": "text"
+ },
+ {
+  "key": "text.34acac99171b4bb1",
+  "text": "Mark mail",
+  "kind": "text"
+ },
+ {
+  "key": "text.35082d6ff38d3af6",
+  "text": "This service may not make this call to the gate.",
+  "kind": "text"
+ },
+ {
+  "key": "text.354098c188c6e05b",
+  "text": "The tool server takes no more questions right now; please try again later.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3552f1e234775e32",
+  "text": "It is unclear whether the channel delivered the message; it is not sent again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.35daa5df5fc9dba6",
+  "text": "The request is not valid.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3651a8938948eb8a",
+  "text": "for everyone",
+  "kind": "text"
+ },
+ {
+  "key": "text.36ad490a03f71fd7",
+  "text": "Kept for the room: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.36d11daa751617db",
+  "text": "Today's model budget of this assistant is used up. Please try again tomorrow or ask the administration.",
+  "kind": "message"
+ },
+ {
+  "key": "text.37825ecb37f81183",
+  "text": "The due event could not be authenticated.",
+  "kind": "text"
+ },
+ {
+  "key": "text.38435d3e1fc507ed",
+  "text": "The event is not signed by its source.",
+  "kind": "message"
+ },
+ {
+  "key": "text.391065e4dc23592a",
+  "text": "Exported",
+  "kind": "text"
+ },
+ {
+  "key": "text.391e405152779acc",
+  "text": "Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.39697efcbbbbbdf8",
+  "text": "Kept by {name} on {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.39814a741e990caf",
+  "text": "This kind of action is never done by an assistant.",
+  "kind": "message"
+ },
+ {
+  "key": "text.39b1466a1ec8dbad",
+  "text": "Write in your own words in the conversation. Your assistant works with your rights only and starts nothing that changes something without your yes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a04c90136dee980",
+  "text": "Cannot be offered: the assistant only fills flat inputs of plain values.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a1d94bf558595b6",
+  "text": "The gate does not answer right now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a1ebd7f71c1383e",
+  "text": "Remind the room of",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a89093d0b947f41",
+  "text": "Open the conversation: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.3ab79acdde0ba57b",
+  "text": "Please give the text in 1 to 2000 characters. Nothing was saved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3b01ae463757b7fb",
+  "text": "\"{title}\" keeps waiting for your yes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3bc7ab93330c0df7",
+  "text": "One card to confirm per message.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3bed2cb3a3acf7b6",
+  "text": "internal",
+  "kind": "text"
+ },
+ {
+  "key": "text.3bf15f1473f502ff",
+  "text": "I do not remember anything about other persons.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3cd94144ed9636ff",
+  "text": "You view, correct and delete the entries in My area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3dab9133fa1763d7",
+  "text": "This message is not part of this room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3db65f8c2a7d1861",
+  "text": "Navigation",
+  "kind": "text"
+ },
+ {
+  "key": "text.3dffe76eda60cf63",
+  "text": "Delivered late; it was due {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3edba71c85d8db2d",
+  "text": "A room reminder needs a date and time between one minute and one year from now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f29efa0b9156a3f",
+  "text": "You cannot review your own proposal. Ask a second person with the editor role to review it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f788192c9c862c8",
+  "text": "\"{title}\" is started. Run: {run}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f7f3bc76f4b8ba8",
+  "text": "The account is not complete or not valid.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3fb6f9cdb66ef99f",
+  "text": "Your assistant never learns about other persons and never from foreign content.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3fc3017b367f10bd",
+  "text": "I cannot send this answer in this room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.40327d85f573a89f",
+  "text": "Systems of your organisation",
+  "kind": "text"
+ },
+ {
+  "key": "text.406a32dd7e394d17",
+  "text": "The connections of the platform do not answer right now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4070acda028d9909",
+  "text": "Create tasks for me",
+  "kind": "text"
+ },
+ {
+  "key": "text.40ce91b384657d07",
+  "text": "This setting does not belong to the group.",
+  "kind": "message"
+ },
+ {
+  "key": "text.40defe189be248eb",
+  "text": "Remember? \"{text}\" Applies: {label}. Answer \"Save\", \"Discard\" or \"Change:\" followed by the new text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4117b3b5d2f3dfb3",
+  "text": "The assistant looks things up there with your own sign-in. It only reads; what changes something runs as a workflow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.41ad42dce80d5405",
+  "text": "I have deleted that.",
+  "kind": "message"
+ },
+ {
+  "key": "text.420e51e2f65575e9",
+  "text": "An appointment with an external person has exactly one external attendee.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4221a5ed69d59c59",
+  "text": "Deleting is not possible right now because the erasure journal cannot be written. Please try again later.",
+  "kind": "message"
+ },
+ {
+  "key": "text.424e704dd043cb2e",
+  "text": "No account for this source is connected yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.42aa847d92cc7fa2",
+  "text": "Check references in reminders",
+  "kind": "text"
+ },
+ {
+  "key": "text.42e696a229ff2133",
+  "text": "On its own",
+  "kind": "text"
+ },
+ {
+  "key": "text.43790018a4156355",
+  "text": "Cancel the reminder",
+  "kind": "text"
+ },
+ {
+  "key": "text.43fdb3545a4f95a7",
+  "text": "You are not a member of any room yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4491b47d68d8623f",
+  "text": "This name is reserved for a team or function assistant.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44b8436ab6382d5a",
+  "text": "The wish for the room needs exactly its text and, for a reminder, the time.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44d0b77e6b99d229",
+  "text": "Prepared as a draft.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44d7d81491056ffd",
+  "text": "This room reminder does not exist or is no longer planned.",
+  "kind": "text"
+ },
+ {
+  "key": "text.452d924b2217bb38",
+  "text": "I only read messages in which I am addressed.",
+  "kind": "text"
+ },
+ {
+  "key": "text.45d75c3cc6191c18",
+  "text": "From the message",
+  "kind": "text"
+ },
+ {
+  "key": "text.460b3a7da007b7af",
+  "text": "Chat",
+  "kind": "text"
+ },
+ {
+  "key": "text.463f930603e1ec3f",
+  "text": "Shall I remember this?",
+  "kind": "message"
+ },
+ {
+  "key": "text.4714bccdfd9684dc",
+  "text": "Question from the room {room}: {question}",
+  "kind": "text"
+ },
+ {
+  "key": "text.4758576003ef1ab7",
+  "text": "This is a test message from {name}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4759498ac2a719c6",
+  "text": "Create",
+  "kind": "text"
+ },
+ {
+  "key": "text.486143c4d1f722cd",
+  "text": "What can Assistant do for you?",
+  "kind": "text"
+ },
+ {
+  "key": "text.4877be8cf1025f4a",
+  "text": "The notification was shown to the person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.489bb890ec8214dd",
+  "text": "There is already an active delegation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.48f0d3d397d49f13",
+  "text": "Sign out",
+  "kind": "text"
+ },
+ {
+  "key": "text.491b20df70fc3e6c",
+  "text": "You have just requested several test messages. No further one was sent. Try again in 10 minutes.",
+  "kind": "message"
+ },
+ {
+  "key": "text.492f490132dd2293",
+  "text": "The channel call could not be authenticated.",
+  "kind": "text"
+ },
+ {
+  "key": "text.495c0d8a8987ee38",
+  "text": "Work with my own sign-in",
+  "kind": "text"
+ },
+ {
+  "key": "text.4b03423e1da6f8a2",
+  "text": "When should I remind you? Please name a day and a time, for example \"tomorrow at nine\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.4b4d3ad327823327",
+  "text": "When it is due, the room gets one message and every member a notice by their own notification settings.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4be3f3d6da0d9981",
+  "text": "{n} unread deliveries",
+  "kind": "text"
+ },
+ {
+  "key": "text.4be7729f4c2dd77e",
+  "text": "I will remember that. You see it under 'Memory' in My area; \"forget that\" deletes it.",
+  "kind": "message"
+ },
+ {
+  "key": "text.4c07a3aae0d5ad06",
+  "text": "The person sees a card and decides; nothing is stored or moved yet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.4ecb8904f75b9722",
+  "text": "This person is already a member or cannot be added.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4ee7641c6004f564",
+  "text": "The entry was changed or deleted meanwhile. Please look in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f372e42d2dd0aa1",
+  "text": "Set how far the assistant may go",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f85290d2441473c",
+  "text": "This reminder was changed in the meantime. Please open it again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f877025f84bff78",
+  "text": "The notification of a workflow is outside the time window.",
+  "kind": "text"
+ },
+ {
+  "key": "text.50300785c17f7908",
+  "text": "Move mail to my folders",
+  "kind": "text"
+ },
+ {
+  "key": "text.508f89061a5df7e6",
+  "text": "Done on your instruction.",
+  "kind": "message"
+ },
+ {
+  "key": "text.50dfafe0ef74cef4",
+  "text": "For everyone in the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.51a8d7932bbd11da",
+  "text": "This call to the gate was already made.",
+  "kind": "text"
+ },
+ {
+  "key": "text.51ff3e6c57a53373",
+  "text": "For this there is the workflow \"{title}\". I may not start it; you can start it in Flow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.529ef4c48988f2fb",
+  "text": "Recent conversations",
+  "kind": "text"
+ },
+ {
+  "key": "text.52e6fec86aecbcf5",
+  "text": "A reminder names at most three sources; please write it in your own words.",
+  "kind": "message"
+ },
+ {
+  "key": "text.52f753b09e8f6f85",
+  "text": "Tasks are handed out only after the minutes were approved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.533d2b4503de33d6",
+  "text": "To confirm, enter your password again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5386ea5db81c8579",
+  "text": "Balanced",
+  "kind": "text"
+ },
+ {
+  "key": "text.5388f1ccdfdfa322",
+  "text": "This step would be visible to others and is not allowed in your own area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.541f6a12bd0a4a3a",
+  "text": "A notification of a workflow may only be shown to its person alone.",
+  "kind": "text"
+ },
+ {
+  "key": "text.543066028c7c2de0",
+  "text": "There are no memory entries I use for you here.",
+  "kind": "text"
+ },
+ {
+  "key": "text.54492ffc31b59134",
+  "text": "You may not see the source of this entry, so you cannot change it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5483ffefcf08dc5c",
+  "text": "The app draft could not be prepared.",
+  "kind": "message"
+ },
+ {
+  "key": "text.54ea3b260fb6cbb8",
+  "text": "Prepare private app drafts for me",
+  "kind": "text"
+ },
+ {
+  "key": "text.5591dc3985e8b12b",
+  "text": "A personal assistant acts only with the rights of its person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.56a47464ac133b49",
+  "text": "\"{title}\" keeps waiting for: {fields}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.56eeb14a6bbb64bf",
+  "text": "The list of reminders is shown to the person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5730049ac712e2b9",
+  "text": "Too many summaries of this room in a short time; please try again in a few minutes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5730ec9be4a924e6",
+  "text": "Systems of the platform the assistant may use. You release single functions, for everyone or on request. The assistant always uses the sign-in of the person it works for; a function that changes something runs only after the person confirms a card.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57764c9b86953e99",
+  "text": "Please sign in.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5792f0f65bbea880",
+  "text": "An assistant needs a responsible person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.57ad90ebf8aa8994",
+  "text": "The answer was not sent: it used a source this room may not see.",
+  "kind": "message"
+ },
+ {
+  "key": "text.57b93f24c2cb9409",
+  "text": "I start \"{title}\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.57d1090fd516c0ed",
+  "text": "I could not finish this. Please ask again in smaller steps.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57d7789749d761e1",
+  "text": "Workflows of Flow that you may start and that have a chat trigger. Released ones can be started by the assistant for every person who may start them in Flow, after that person's confirmation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57ea4d07f35d94d8",
+  "text": "Leave the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.581d92a285d65a6d",
+  "text": "You grant the delegation for your workflows in Flow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5833d50afe769fd4",
+  "text": "Applies: {label}",
+  "kind": "text"
+ },
+ {
+  "key": "text.583a62d110b9aabd",
+  "text": "The assistant moves mail only into folders you designated, never into trash, archive or spam.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5889542b48928485",
+  "text": "Ask in your own words, have something remembered or be reminded. Only you see your conversation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.58ae649465a23577",
+  "text": "Silent: your assistant notes patterns itself, marked as derived",
+  "kind": "text"
+ },
+ {
+  "key": "text.58ff081765b15544",
+  "text": "This recipient is not allowed for this step.",
+  "kind": "message"
+ },
+ {
+  "key": "text.595d4276312633db",
+  "text": "Please choose once or every time.",
+  "kind": "text"
+ },
+ {
+  "key": "text.59f03d642b41e22f",
+  "text": "Request",
+  "kind": "text"
+ },
+ {
+  "key": "text.5a03c33e85040066",
+  "text": "Room reminder set for {when}: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.5a0dc54d08963fb7",
+  "text": "Flow does not answer right now.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5abe5411c25195ac",
+  "text": "There is no approved company profile.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5c1eef07cf4ee523",
+  "text": "Noted as derived; it expires unless you confirm it.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5ca7e94ad5ea9ba0",
+  "text": "Done: {action}. Reference: {reference}",
+  "kind": "text"
+ },
+ {
+  "key": "text.5ce37d602fc131eb",
+  "text": "Waiting for approval.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5d24da0cae4afb7c",
+  "text": "The identity provider does not answer as expected.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5e5ca8246638dd28",
+  "text": "The message was handed to the channel.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5ebb8e4ccd446d1e",
+  "text": "To Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.5f80a97b8bbab465",
+  "text": "When a document from {correspondent} with the tag {tag} arrives in the archive",
+  "kind": "text"
+ },
+ {
+  "key": "text.6007db63e18e532c",
+  "text": "Person",
+  "kind": "text"
+ },
+ {
+  "key": "text.62484e22a6a5ade1",
+  "text": "health",
+  "kind": "text"
+ },
+ {
+  "key": "text.62906a9b103d80a0",
+  "text": "This action can only be confirmed in the conversation with you alone. Assistant has sent you a card there.",
+  "kind": "text"
+ },
+ {
+  "key": "text.62ee5c4ac665d822",
+  "text": "1 unread delivery",
+  "kind": "text"
+ },
+ {
+  "key": "text.63e4dc07696f07bb",
+  "text": "The token has expired.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6490f7cddadc8213",
+  "text": "(AI)",
+  "kind": "text"
+ },
+ {
+  "key": "text.64e71167652fb851",
+  "text": "private life",
+  "kind": "text"
+ },
+ {
+  "key": "text.64ff415629abfe3c",
+  "text": "Only an editor of the target can review this change.",
+  "kind": "text"
+ },
+ {
+  "key": "text.652744a2ab28954b",
+  "text": "For example:",
+  "kind": "text"
+ },
+ {
+  "key": "text.653eca410a478eed",
+  "text": "There is no such action for a reminder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.654675bc8bbcaa03",
+  "text": "To let me use your accounts, please confirm the request {code} on the page Connections. Confirm only if it shows this code.",
+  "kind": "text"
+ },
+ {
+  "key": "text.654fa74396b11cb3",
+  "text": "This server is not approved for you.",
+  "kind": "text"
+ },
+ {
+  "key": "text.667919747da02d68",
+  "text": "This level is above the ceiling set by your organisation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.675a431f04107378",
+  "text": "I remember nothing from this conversation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6772cfa33d3a332f",
+  "text": "The other assistant could not prove its identity.",
+  "kind": "text"
+ },
+ {
+  "key": "text.67ae041056d9ea47",
+  "text": "Nothing is deleted in your own area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.67bb2144b2991ed3",
+  "text": "Your entries are kept. Please check them and save.",
+  "kind": "text"
+ },
+ {
+  "key": "text.681ef4076511d18e",
+  "text": "A room has at most 50 planned reminders.",
+  "kind": "text"
+ },
+ {
+  "key": "text.68579e5ee752ce9d",
+  "text": "There is no such version of the mandate.",
+  "kind": "message"
+ },
+ {
+  "key": "text.68eb2e3885eb1347",
+  "text": "Applies: Only for you",
+  "kind": "text"
+ },
+ {
+  "key": "text.6940982576441986",
+  "text": "The settings were changed in another window in the meantime. This page now shows the current values; please make your change again.",
+  "kind": "message"
+ },
+ {
+  "key": "text.696e9e77c2b05dc7",
+  "text": "The event is outside the time window.",
+  "kind": "message"
+ },
+ {
+  "key": "text.69e17db8fea5eba0",
+  "text": "A value does not fit its field.",
+  "kind": "text"
+ },
+ {
+  "key": "text.69f1156edc7b8ef3",
+  "text": "Assist asks for your approval",
+  "kind": "text"
+ },
+ {
+  "key": "text.6a9ea09326176871",
+  "text": "Only the person responsible for the source can grant this role.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6aa923ade4422c75",
+  "text": "A profile sets everything below at once. Afterwards each line can be changed on its own.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6ae980cadf110578",
+  "text": "Added accounts",
+  "kind": "text"
+ },
+ {
+  "key": "text.6b1e6060e381e111",
+  "text": "Release for",
+  "kind": "text"
+ },
+ {
+  "key": "text.6c042d27f9de0036",
+  "text": "Sources read",
+  "kind": "text"
+ },
+ {
+  "key": "text.6cbb69ce7bb6a598",
+  "text": "This draft is only proposed: other content was read in the same step.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6d30f572772294ac",
+  "text": "Switch on",
+  "kind": "text"
+ },
+ {
+  "key": "text.6dbaf03c5c0b78f0",
+  "text": "Too many searches for people in a short time; please try again in a few minutes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6e60288780b5c23e",
+  "text": "This is not a notification of a workflow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6ecc3df6bffdd06c",
+  "text": "Move",
+  "kind": "text"
+ },
+ {
+  "key": "text.6f2ec9254df8d685",
+  "text": "The standing grant for this target is missing or was revoked.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6f67319690674d06",
+  "text": "This is how your assistant works for you. Changes apply at once; you can also simply tell your assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6f93cc702bdf0015",
+  "text": "Assistant is stopped; the reminder is delivered after the stop is lifted.",
+  "kind": "text"
+ },
+ {
+  "key": "text.70231ba056460fe4",
+  "text": "New time",
+  "kind": "text"
+ },
+ {
+  "key": "text.7025d4980e185c08",
+  "text": "tentative: appointment being arranged",
+  "kind": "text"
+ },
+ {
+  "key": "text.7103476775933e09",
+  "text": "This moment has already passed. When should I remind you?",
+  "kind": "text"
+ },
+ {
+  "key": "text.712ce4a71b6c8a46",
+  "text": "Room reminders",
+  "kind": "text"
+ },
+ {
+  "key": "text.713a4a27b13465da",
+  "text": "Your reminders:",
+  "kind": "text"
+ },
+ {
+  "key": "text.719e3d2ea439c5b3",
+  "text": "Part of the content is too confidential for the model in use and was not used. The answer rests only on the other content. Ask the administration if you need this content with Assistant. Source: {sources}",
+  "kind": "text"
+ },
+ {
+  "key": "text.71a8431553659889",
+  "text": "The confirmation belongs to another person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.71d25817245cff2f",
+  "text": "Your reminder \"{text}\" is held: the system it watches is no longer installed. Cancel the reminder in My area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7232773b6aa05d98",
+  "text": "Changes something in the target system. Assistant calls it only after the person confirms a card that names the target, and logs every call.",
+  "kind": "text"
+ },
+ {
+  "key": "text.72ca0dba315cc17f",
+  "text": "What should I remind you of? Please write one line of at most five hundred characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.72cb0c834c8ebbb8",
+  "text": "Delivered via: Chat",
+  "kind": "text"
+ },
+ {
+  "key": "text.7326cf3da4b0a372",
+  "text": "The answer was not sent: its data class is too high for this channel.",
+  "kind": "message"
+ },
+ {
+  "key": "text.736707dc5b20d4e9",
+  "text": "Flow offers no workflow with a chat trigger to you.",
+  "kind": "text"
+ },
+ {
+  "key": "text.744f3407701a609d",
+  "text": "The event names no valid person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.74549cd235662a5e",
+  "text": "A card asks the person; nothing is stored without the answer.",
+  "kind": "message"
+ },
+ {
+  "key": "text.74c4f5f5c38ee785",
+  "text": "{name} cancelled the room reminder: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.74ea530e38f32ec7",
+  "text": "Caught up after a restore; it was due {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.752817de5e732113",
+  "text": "Your data cannot be read right now.",
+  "kind": "message"
+ },
+ {
+  "key": "text.75e862d512c39bcd",
+  "text": "Remove the mark in the mail program.",
+  "kind": "text"
+ },
+ {
+  "key": "text.761613ac2d71bcba",
+  "text": "No entry of yours matches. You find all of them in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.783d95646c045b4c",
+  "text": "This entry does not exist.",
+  "kind": "text"
+ },
+ {
+  "key": "text.784a72084c4e3246",
+  "text": "No role",
+  "kind": "text"
+ },
+ {
+  "key": "text.7881f2c3934b95ea",
+  "text": "Path of the calendar",
+  "kind": "text"
+ },
+ {
+  "key": "text.78b7d0379d5eb3fa",
+  "text": "Grant",
+  "kind": "text"
+ },
+ {
+  "key": "text.78c7f35081178efc",
+  "text": "The review task is unknown or was already decided.",
+  "kind": "text"
+ },
+ {
+  "key": "text.78efe2ab90ff1bf9",
+  "text": "The mandate does not match its schema.",
+  "kind": "message"
+ },
+ {
+  "key": "text.79a2f33d71d903b6",
+  "text": "The parameters changed; a new approval is needed.",
+  "kind": "text"
+ },
+ {
+  "key": "text.79b72c15aed97e78",
+  "text": "Too few persons for an evaluation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7a04845d8a7e3e19",
+  "text": "You can revoke the delegation at any time in My area under “In my name”.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7a0d91593df9293a",
+  "text": "restricted",
+  "kind": "text"
+ },
+ {
+  "key": "text.7a872a9142d4ab60",
+  "text": "The mandate names an unknown kind of action.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7b2a36e115498623",
+  "text": "I also read messages of persons who switched on the attentive mode.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7c466f27b5df32ab",
+  "text": "Assist uses your accounts with your own sign-in. The registry sees that it acts for you, and you can end this at any time.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7c968fb71f50e335",
+  "text": "Member",
+  "kind": "text"
+ },
+ {
+  "key": "text.7cc784c72c0e53b6",
+  "text": "What can you do for me?",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d24517b2a2dc9ee",
+  "text": "What did I miss?",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d297d2a90a3767e",
+  "text": "Only when addressed",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d2a64f5083a7308",
+  "text": "Take back",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d4d0c62df3f8aaf",
+  "text": "Broad roles cannot be granted to an assistant.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7db68afef132ac7c",
+  "text": "The parameters differ from the approved ones.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7dea1d2508b55819",
+  "text": "This message was written by {name}, an AI assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7f0ef4c697207fd8",
+  "text": "This is not possible for the reminder in its current state.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7f86e5f8340d9065",
+  "text": "Check in rooms what you may see",
+  "kind": "text"
+ },
+ {
+  "key": "text.7fc60729786f7a8b",
+  "text": "24 hours, for example 14:05",
+  "kind": "text"
+ },
+ {
+  "key": "text.7fcbcc5dc8af173a",
+  "text": "Connect or change accounts",
+  "kind": "text"
+ },
+ {
+  "key": "text.7ff70b497bf50713",
+  "text": "Rules taken from incoming content are not stored.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8030d97b54ebc6b2",
+  "text": "Too many requests to the language model; please wait a moment.",
+  "kind": "message"
+ },
+ {
+  "key": "text.807d58d20d2350bf",
+  "text": "I start \"{title}\" with: {values}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8086befca7679a62",
+  "text": "The event names a person other than its sender.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8096a7bd9a09e11f",
+  "text": "Remember",
+  "kind": "text"
+ },
+ {
+  "key": "text.81365f8a39725dae",
+  "text": "Room reminder in {room}: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.8160ea3767e639bc",
+  "text": "The tool changed since the organisation released it.",
+  "kind": "message"
+ },
+ {
+  "key": "text.8179975f1c2f8007",
+  "text": "Changed by {name} on {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.81be2681d4683489",
+  "text": "I am a personal assistant and only take work from the person I work for.",
+  "kind": "text"
+ },
+ {
+  "key": "text.82c5001ccbe28463",
+  "text": "Go to the message",
+  "kind": "text"
+ },
+ {
+  "key": "text.8369930758959f33",
+  "text": "Review before publishing: level {tier}, by {approver}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.846b8a859e85371f",
+  "text": "Move the reminder?",
+  "kind": "text"
+ },
+ {
+  "key": "text.84e057f41edb1bde",
+  "text": "I am silent in this room now. The person I work for can lift this with \"{name}, unmute\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.857cbadc036c195f",
+  "text": "A card suggests remembering this.",
+  "kind": "message"
+ },
+ {
+  "key": "text.85a39ab345d672ff",
+  "text": "Yes",
+  "kind": "text"
+ },
+ {
+  "key": "text.85d023896045340f",
+  "text": "{label} ({n} unread)",
+  "kind": "text"
+ },
+ {
+  "key": "text.863e97b51249bdeb",
+  "text": "Write to your assistant. It reads your mail and calendar only with the rights you lent it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.86ff393da67c1d75",
+  "text": "Unknown state.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8700c3b2675432d0",
+  "text": "Please enter the full name or the full e-mail address.",
+  "kind": "text"
+ },
+ {
+  "key": "text.872018cf2d4cca00",
+  "text": "The workflow changed in the meantime. Please ask again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.87a04148651792bf",
+  "text": "No card can be shown for this change here.",
+  "kind": "message"
+ },
+ {
+  "key": "text.87d722fad19311a8",
+  "text": "Edit wiki pages",
+  "kind": "text"
+ },
+ {
+  "key": "text.87e6d00bbf53ec5a",
+  "text": "Revoke",
+  "kind": "text"
+ },
+ {
+  "key": "text.880effc2583baefe",
+  "text": "on request, person by person",
+  "kind": "text"
+ },
+ {
+  "key": "text.88b5ba658b090d96",
+  "text": "I could not start the workflow \"{title}\" ({code}).",
+  "kind": "text"
+ },
+ {
+  "key": "text.88b8116bc5a11465",
+  "text": "The step is unknown to the assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8950bed1603280c4",
+  "text": "From Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.896f60c05aefa828",
+  "text": "Only for you",
+  "kind": "text"
+ },
+ {
+  "key": "text.8a77a3f0683df0ab",
+  "text": "This channel cannot carry an approval; please use the approval page.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8a798890fe938171",
+  "text": "yes",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ad49fcadee37b91",
+  "text": "You do not see this value in the archive. Please choose one of the list.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b22857a03b3838e",
+  "text": "not used yet",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b45bb20e0775c30",
+  "text": "Learning",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b773803e66e0fc2",
+  "text": "Transparency",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ba4621d4593cd5b",
+  "text": "This message was already sent.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8baa0822b756d002",
+  "text": "I will not answer that here. The answer comes as a direct message.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8c06f3418e6455c5",
+  "text": "Invite others to appointments",
+  "kind": "text"
+ },
+ {
+  "key": "text.8c284e48f1efabcd",
+  "text": "In group rooms",
+  "kind": "text"
+ },
+ {
+  "key": "text.8cd418e4770c577c",
+  "text": "A change through a function needs a channel with sign-in.",
+  "kind": "message"
+ },
+ {
+  "key": "text.8d01ffe01290c2b2",
+  "text": "Send mail inside the company",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d151b42baf5d9d5",
+  "text": "The summary is not possible right now because the model cannot be reached. Your reading position stays unchanged. You can read the messages from ‘Unread’ in the room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d4f37beb6bb5801",
+  "text": "Connection: {server}",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d5722002cc04f76",
+  "text": "Which documents in the archive mention the framework contract?",
+  "kind": "text"
+ },
+ {
+  "key": "text.8e37953d23daca5f",
+  "text": "Value",
+  "kind": "text"
+ },
+ {
+  "key": "text.8e6302a2d80d833a",
+  "text": "What your assistant remembers",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ed8617181f6d54a",
+  "text": "When a document from {correspondent} of the type {document_type} arrives in the archive",
+  "kind": "text"
+ },
+ {
+  "key": "text.8eeb603953e33358",
+  "text": "Fixed and not adjustable: your assistant deletes nothing, pays nothing, signs no contracts and changes no rights.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8f087f132b3e8224",
+  "text": "Send mail outside the company",
+  "kind": "text"
+ },
+ {
+  "key": "text.8f654d6f37b2e34e",
+  "text": "Purposes",
+  "kind": "text"
+ },
+ {
+  "key": "text.8feba2cd14652852",
+  "text": "The metrics need their token.",
+  "kind": "text"
+ },
+ {
+  "key": "text.90083f0dd1a0d332",
+  "text": "The approval request is unknown or has expired.",
+  "kind": "text"
+ },
+ {
+  "key": "text.90236f2048682c57",
+  "text": "You are not yet qualified to build private apps.",
+  "kind": "message"
+ },
+ {
+  "key": "text.903ea500e7ccf842",
+  "text": "None.",
+  "kind": "text"
+ },
+ {
+  "key": "text.904d20854273772c",
+  "text": "For everyone in the room {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.912b84d47a99bb4b",
+  "text": "The lifetime of delegations is not set correctly.",
+  "kind": "text"
+ },
+ {
+  "key": "text.913f8493722666c2",
+  "text": "Please confirm on the page Connections that Assist may use your accounts.",
+  "kind": "text"
+ },
+ {
+  "key": "text.91c58feccd4d7492",
+  "text": "{count} further entries are not shown here, for example entries with a source. You find all of them in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.91da9626894c82dd",
+  "text": "Stored",
+  "kind": "text"
+ },
+ {
+  "key": "text.9211276af5bcd80c",
+  "text": "This can no longer be undone here. You can delete the entry in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.92340695899bd2d8",
+  "text": "Active",
+  "kind": "text"
+ },
+ {
+  "key": "text.92fa5608a54ab9fe",
+  "text": "union membership",
+  "kind": "text"
+ },
+ {
+  "key": "text.930ccf431f2c1dd6",
+  "text": "May be used by:",
+  "kind": "text"
+ },
+ {
+  "key": "text.9348c693ce36c998",
+  "text": "Nothing new since you last read this room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.938751c5ba29e5a4",
+  "text": "Open the conversation",
+  "kind": "text"
+ },
+ {
+  "key": "text.9390298f3fb0c5b1",
+  "text": "no",
+  "kind": "text"
+ },
+ {
+  "key": "text.93c98bf40b33f57b",
+  "text": "Not everyone in this room may see the details, so this is a summary only. The details are in the app: {links}",
+  "kind": "text"
+ },
+ {
+  "key": "text.9458c150744226ee",
+  "text": "Delete this entry?",
+  "kind": "text"
+ },
+ {
+  "key": "text.949536ff473d5fb0",
+  "text": "To use the released systems for you, Assistant needs your grant. Grant it on the page Connections.",
+  "kind": "message"
+ },
+ {
+  "key": "text.94c4f1512170402f",
+  "text": "The daily limit of the building block is reached.",
+  "kind": "text"
+ },
+ {
+  "key": "text.94e937aa935af2f8",
+  "text": "Draft agenda",
+  "kind": "text"
+ },
+ {
+  "key": "text.962de4e1ca21e67b",
+  "text": "Cancelled by {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.963aa943b1fc8159",
+  "text": "The organisation has not released this tool for you.",
+  "kind": "message"
+ },
+ {
+  "key": "text.96a7028dd92e769b",
+  "text": "Assistant could not read a time in your message. Please enter date and time.",
+  "kind": "text"
+ },
+ {
+  "key": "text.974fd2a1dee0d39c",
+  "text": "Reminder: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.978354db0c00fc78",
+  "text": "Target",
+  "kind": "text"
+ },
+ {
+  "key": "text.980ccd02fc2aaf05",
+  "text": "The building block is not approved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98b3e770ae1a9025",
+  "text": "A delegation you received cannot be passed on.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98b45e1e984f5f44",
+  "text": "No account yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98bb2de9fff0eb06",
+  "text": "The event comes from an unknown source.",
+  "kind": "text"
+ },
+ {
+  "key": "text.990487463f9e63c6",
+  "text": "The summary is not possible right now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.991133b2aa036e96",
+  "text": "You lack the role for this operation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.997dc06d5a13800f",
+  "text": "Answer \"Execute\" or \"Cancel\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.998cd23782cfa0d7",
+  "text": "Only assistants of this installation can ask.",
+  "kind": "text"
+ },
+ {
+  "key": "text.99af6606ff9d6cd5",
+  "text": "Menu",
+  "kind": "text"
+ },
+ {
+  "key": "text.99c40ab405926cb5",
+  "text": "Date",
+  "kind": "text"
+ },
+ {
+  "key": "text.99ca5e8a6561b6d3",
+  "text": "Cancelled. Nothing was changed.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9a4cf1255f734ea9",
+  "text": "Room conversation",
+  "kind": "text"
+ },
+ {
+  "key": "text.9a9b5892af74a43e",
+  "text": "A delegation lasts at most 90 days.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ab920d613b1c34e",
+  "text": "You have not talked to your assistant yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9b11f6b707d2a03e",
+  "text": "Monthly",
+  "kind": "text"
+ },
+ {
+  "key": "text.9bbb5da8d9bc5012",
+  "text": "Please send the version of the settings you read.",
+  "kind": "message"
+ },
+ {
+  "key": "text.9bfed24c8e4acda7",
+  "text": "Every message says what happened and what you can do next. Give the reference shown with it to your contact person if you need help.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ce0d0497cd52ee6",
+  "text": "The channel refused the message before delivery.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9d852c2d7ef265a3",
+  "text": "Your assistant acts only with the rights you lent it. Each grant can be revoked here; it ends at once.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9dca77d8229a376f",
+  "text": "Deleted. The entry is gone.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9e25f2dae6f91c15",
+  "text": "The line of the erasure journal is written.",
+  "kind": "message"
+ },
+ {
+  "key": "text.9e2e51ab340437fd",
+  "text": "I may not prepare app drafts for you here.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ed916286fdea395",
+  "text": "A room reminder needs one line of at most five hundred characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9edccf628442fb15",
+  "text": "Confirm: {action}",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ef57368b3de13be",
+  "text": "Reference: run {id} in Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.9fd728c66c9a256b",
+  "text": "Add",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ff668c206c19b75",
+  "text": "The exchange between the assistants was stopped because it kept going back and forth.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a0dd53bafe5f6681",
+  "text": "The data class of this case is too high for this channel.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a1484dcf9ed1dd13",
+  "text": "The call to the gate is not valid.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a2d285b352873457",
+  "text": "Decline",
+  "kind": "text"
+ },
+ {
+  "key": "text.a2e7ac3a87461c77",
+  "text": "Ask first: your assistant proposes what to remember",
+  "kind": "text"
+ },
+ {
+  "key": "text.a3d4ac6661c41a09",
+  "text": "The one-time code does not match.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a3d9b3aee247338f",
+  "text": "Attentive: may offer help when its topic comes up",
+  "kind": "text"
+ },
+ {
+  "key": "text.a4706c0fe734ba74",
+  "text": "I checked: this tool only reads.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a610527c7b38b7ba",
+  "text": "Emergency access is confirmed by a second person with a reason.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a676e2e1397ac6d9",
+  "text": "This is not a request for a line of the erasure journal.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a7189cd84b3d2868",
+  "text": "No server is approved for you yet. Ask your administration.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a7d9816d440a93b6",
+  "text": "A room needs a name of at most 80 characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a8283ade31856f71",
+  "text": "Undo",
+  "kind": "text"
+ },
+ {
+  "key": "text.a83886ff9d0b598b",
+  "text": "Sign in again and continue",
+  "kind": "text"
+ },
+ {
+  "key": "text.a855398816859639",
+  "text": "A card to move the reminder follows.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a9994b60d931bc73",
+  "text": "The request between assistants does not match its form.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a9a96896de90ea03",
+  "text": "Your memory is switched off. The assistant remembers nothing and uses no stored entries. You can switch it on under 'Memory' in My area.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a9de7a39a123c109",
+  "text": "The tool server does not answer right now.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aaf58e54eeec663f",
+  "text": "Please sign in again to allow more.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ab9187ef0e50e6da",
+  "text": "Person ID",
+  "kind": "text"
+ },
+ {
+  "key": "text.acfa4f9712a1b280",
+  "text": "Content of a mail can only affect that mail.",
+  "kind": "text"
+ },
+ {
+  "key": "text.acfd94e814e01983",
+  "text": "Assistant holds only its own purposes of a delegation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ae046bcf3b0c67ac",
+  "text": "The token does not carry exactly the target.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ae221886383a6aac",
+  "text": "Delegations cannot be granted right now. Please try again later.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ae6e11fa2496b44d",
+  "text": "A wish about reminders needs exactly its fields: a text and the time as said, or a word of the reminder and the new time.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aee35c49d2b27144",
+  "text": "What was read for this message cannot be referenced in the room, so nothing is kept for it.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aef7de28d52977f1",
+  "text": "Server",
+  "kind": "text"
+ },
+ {
+  "key": "text.af0afb7d4c604261",
+  "text": "The token was not issued to the gate.",
+  "kind": "message"
+ },
+ {
+  "key": "text.af18bcc8e7c47aeb",
+  "text": "Remind me tomorrow at 9 to call the office.",
+  "kind": "text"
+ },
+ {
+  "key": "text.afb2a388b0af848c",
+  "text": "The grant could not be completed. Please start again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.afb30cc5b09ea013",
+  "text": "Talking to your assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.afbeb856e5d21178",
+  "text": "The wish to remember holds exactly one text of 1 to 2000 characters.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b00ccb589bcef337",
+  "text": "Read.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0a7e96d544d7ff6",
+  "text": "One card to remember per message.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0c8b0f5ee1b9cd6",
+  "text": "Assistant needs your delegation to check for you while you are not signed in, and checks only what you may see yourself.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b16bf21df63df8ba",
+  "text": "A card to create the reminder follows.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b20e837691291d34",
+  "text": "This delegation does not exist.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b3633ce276f29d49",
+  "text": "Suggestions to remember are switched off.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b36c2611dcdfa190",
+  "text": "Daily",
+  "kind": "text"
+ },
+ {
+  "key": "text.b3bc3be755094756",
+  "text": "To drop this, write \"cancel\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.b40d06f8118be550",
+  "text": "Name of the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.b4653498f4f30885",
+  "text": "Your assistant answers to this name and introduces itself again in every room after a change.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b48ff39c2e0f5451",
+  "text": "Deleted",
+  "kind": "text"
+ },
+ {
+  "key": "text.b497d80aa64238fa",
+  "text": "The hourly limit for your own area is reached.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b4c4aaa8111f03ac",
+  "text": "The language model service cannot be reached.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b52947c90a6a5b1b",
+  "text": "The reader's result did not match its schema and was dropped.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b54a497e3a39d419",
+  "text": "What your assistant can do for you",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6578ee40ec5026c",
+  "text": "Released on request",
+  "kind": "text"
+ },
+ {
+  "key": "text.b68977dba2ceb371",
+  "text": "The server does not call this tool read-only.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6b7a0065808a62e",
+  "text": "Repeat",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6f6f3ad07b3c05f",
+  "text": "Set",
+  "kind": "text"
+ },
+ {
+  "key": "text.b748a5daaae89a3c",
+  "text": "Notifications of workflows are stopped right now.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b7e5b7f1ab6a7f8a",
+  "text": "The hourly limit for this kind of action is reached.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b82e11da3bc16786",
+  "text": "User name",
+  "kind": "text"
+ },
+ {
+  "key": "text.b8773d75259ed491",
+  "text": "New account",
+  "kind": "text"
+ },
+ {
+  "key": "text.b96b25ba7b416dc1",
+  "text": "Which workflow do you mean? {choices}. Answer with the number.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b98de1f4c03d1664",
+  "text": "A metric label must be a reason code of the module.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bab76a1df4b55c62",
+  "text": "Kept for the room. The entry refers to a source; whoever may not open it sees the entry locked.",
+  "kind": "text"
+ },
+ {
+  "key": "text.baefe62348d29290",
+  "text": "Message to your assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.baf1a22157cfc4cf",
+  "text": "Delete the draft in the drafts folder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bb845b6da6b082a8",
+  "text": "Operations on your memory",
+  "kind": "text"
+ },
+ {
+  "key": "text.bbe0353997ec8346",
+  "text": "Reads your unread mail and today's appointments, marks mail as done and drafts replies for you to send.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc49e72e86d80b9d",
+  "text": "Please give a number that fits.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc82f7f1ebd8d379",
+  "text": "Proactive",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc88e36a75a62cd0",
+  "text": "Reminders (in My area)",
+  "kind": "text"
+ },
+ {
+  "key": "text.bcf95b8f521bc701",
+  "text": "This reminder no longer exists.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bd282bc7a9691aee",
+  "text": "This tool or server is not known, or cannot be offered.",
+  "kind": "message"
+ },
+ {
+  "key": "text.bd9477dabff9c2a0",
+  "text": "This room does not exist.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bdab4dcb617a81cb",
+  "text": "Assistant is stopped; no test message was sent.",
+  "kind": "message"
+ },
+ {
+  "key": "text.bebebc2f4a916413",
+  "text": "Remember or be reminded",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfa9d28f39679f56",
+  "text": "Released for everyone",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfc91984168957d2",
+  "text": "Caught up after a restore on {delivered} via {channel}",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfce1506d49bc6cb",
+  "text": "For \"{title}\" I still need: {fields}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c00397cc84f47290",
+  "text": "Memory (in My area)",
+  "kind": "text"
+ },
+ {
+  "key": "text.c02f0eb93b61ab1b",
+  "text": "From Studio",
+  "kind": "text"
+ },
+ {
+  "key": "text.c07dc5d9a324091b",
+  "text": "This setting is missing.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c0bddc22396c619b",
+  "text": "This answer was written before you joined, for the members at that time, and is not shown to you. Ask the question again to get an answer for the current members.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c0bf75bd78bf9572",
+  "text": "Change",
+  "kind": "text"
+ },
+ {
+  "key": "text.c124ca992492f798",
+  "text": "Too many requests from this assistant; please try again later.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c17ef5aba35555fe",
+  "text": "The assistant must be marked as AI assistant; this cannot be switched off.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c1bad89755615c32",
+  "text": "Cancelled on {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c1e8a54d6b066d02",
+  "text": "Back to {room}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c280e35ae47add70",
+  "text": "The test message is in your conversation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c37e7b2be447de74",
+  "text": "Delivered on {delivered} via {channel}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3812fc4acb861d5",
+  "text": "Remove",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3ad71746ce4505d",
+  "text": "Only your own rights that the deputy also holds can be delegated; the memory never.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c4516269f15dcbce",
+  "text": "switched off",
+  "kind": "text"
+ },
+ {
+  "key": "text.c47023dc64e967ce",
+  "text": "What should I remind you of?",
+  "kind": "text"
+ },
+ {
+  "key": "text.c471cd68be855811",
+  "text": "Your memory entries:",
+  "kind": "text"
+ },
+ {
+  "key": "text.c4f5d6e31794ce3f",
+  "text": "All your settings of the platform in one place: in My area.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c56186f58d20a870",
+  "text": "You have reached the highest number of {n} open reminders. Nothing was saved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c5f0cc79e5a6bfbb",
+  "text": "Remembered. You find it in My area under 'Memory'. \"{text}\" Answer \"Undo\" within 15 seconds or \"Change:\" followed by the new text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c618206cd215a235",
+  "text": "Allow for this person",
+  "kind": "text"
+ },
+ {
+  "key": "text.c656146f34483570",
+  "text": "I do not remember anything on this topic.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c66b7fffb677ae18",
+  "text": "The system this reminder watches is no longer installed.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c6a91ee7f93b091b",
+  "text": "requested",
+  "kind": "text"
+ },
+ {
+  "key": "text.c6f39601b74363db",
+  "text": "No statement of the summary could be backed by a message of this room.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c72b2b84c994cdae",
+  "text": "Some content is left out here because not every member of this room may see it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c74ec0fa3b731f8b",
+  "text": "all entries",
+  "kind": "text"
+ },
+ {
+  "key": "text.c77864c29b18c47c",
+  "text": "The notification of a workflow could not be authenticated.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c78ffe19571018fb",
+  "text": "Platform",
+  "kind": "text"
+ },
+ {
+  "key": "text.c87ac6b7c85d6049",
+  "text": "The entry is stored; it can be changed or undone.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ca5393af302737a7",
+  "text": "You find it in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ca7981b46ecf2c17",
+  "text": "Off",
+  "kind": "text"
+ },
+ {
+  "key": "text.ca88069ec7269e34",
+  "text": "The draft \"{name}\" is prepared. Open it within 24 hours: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.cb0bffe10ff2d6f5",
+  "text": "Delete this entry? \"{text}\" Answer \"Delete\" or \"Keep it\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.cb734fd9bdb74ec8",
+  "text": "manages the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc062ff1277738a2",
+  "text": "Your reminders follow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc13decac44dfdad",
+  "text": "No messages in this room yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc8dcb6836a23841",
+  "text": "This room does not belong to the channel.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ccb9d4cbb33162fb",
+  "text": "Ask Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.ccfd52fd282c8d99",
+  "text": "Start workflows in Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.cd84051fe612c25e",
+  "text": "Voice messages are not available here; please write instead.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cdbf6eec36d6aca8",
+  "text": "More than one entry matches. Please name the entry more precisely.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cdd83efd12c665a3",
+  "text": "App drafts cannot be prepared right now.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ce013c5b63ccb9c4",
+  "text": "Name of your assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.ce7263c8c3df9493",
+  "text": "Release again",
+  "kind": "text"
+ },
+ {
+  "key": "text.ce84039f8be85b5e",
+  "text": "Create a reminder?",
+  "kind": "text"
+ },
+ {
+  "key": "text.ceec8c605fcd73af",
+  "text": "What members write here themselves, all members see.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cf333b7a750a943d",
+  "text": "Do and report",
+  "kind": "text"
+ },
+ {
+  "key": "text.d023be191e2058bc",
+  "text": "The channel event lacks a mandatory field.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d17accd4b3dd83be",
+  "text": "Shall I remember this? \"{text}\" Answer \"Yes\" or \"No\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.d186b0309fb4d9f4",
+  "text": "This kind of action is forbidden and cannot be switched on.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d1ee7a8b1c6c1d6f",
+  "text": "A building block answers only the checked sender.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d21053d06945e7c4",
+  "text": "Several people have this name; please use the e-mail address.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d214dd5f5cb232ac",
+  "text": "A card asks whether to create this reminder.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d30f89107375e24f",
+  "text": "This server offers no tool to you.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d32a6b1ba10960dd",
+  "text": "The model has not passed the fitness check, so level {level} is the highest.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d3cf0df4ca93ce46",
+  "text": "When a document from {correspondent} arrives in the archive",
+  "kind": "text"
+ },
+ {
+  "key": "text.d48f03e7b5c5a166",
+  "text": "A message needs a text of at most 4000 characters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d4d365c06293645c",
+  "text": "Your assistant. Only you see this conversation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5227982b4899041",
+  "text": "Action carried out by {name}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5996381f30cc91d",
+  "text": "Edit shared documents",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5b46b2b59f2564d",
+  "text": "Used on",
+  "kind": "text"
+ },
+ {
+  "key": "text.d68e7e3254852fd5",
+  "text": "I am {name}, an AI assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d6ecfc8212de4e66",
+  "text": "The conversation contains foreign content and private data, so effects on others need approval.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d701cfa573c91d87",
+  "text": "This concerns {topic}, and Assistant remembers nothing about it. Nothing was saved. Note it outside Assistant if you want to keep it.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d7e065b133beacc6",
+  "text": "Undone. The entry is deleted.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d7e6f8bf67c4b679",
+  "text": "Sign-in failed. Please start again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d847ebe7316bb4c8",
+  "text": "Only whoever manages the room can change its members.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d88f6d8372f4d54e",
+  "text": "Once",
+  "kind": "text"
+ },
+ {
+  "key": "text.d8974028cffd7c61",
+  "text": "Mail and calendar",
+  "kind": "text"
+ },
+ {
+  "key": "text.d92462a9f05ae312",
+  "text": "The token is not for the person of the grant.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d94deaadd619a27d",
+  "text": "Repeating reminders are switched off here. Please name one moment.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d95f971516b105c4",
+  "text": "Day, month and year, for example 7 Mar 2026",
+  "kind": "text"
+ },
+ {
+  "key": "text.d970c1cfbaf79ef3",
+  "text": "Please choose a correspondent of the archive; a document type and a tag are optional.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da24811dc22b5d6a",
+  "text": "This comes from what Assistant read, not from you, so Assistant does not remember it. Nothing was saved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da4348fdefb42d06",
+  "text": "The values of the message do not fit its code.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da6c223e925c48d1",
+  "text": "Please name the run by its number in Flow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da9447db295e59a5",
+  "text": "A change to a mandate needs the approval of another person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.db2d7ac4375db3d5",
+  "text": "Your organisation's ceiling for this kind of action is level {level}.",
+  "kind": "message"
+ },
+ {
+  "key": "text.db3763e65416b4dd",
+  "text": "This installation keeps no erasure journal.",
+  "kind": "message"
+ },
+ {
+  "key": "text.dbfd9ef9cb7a3dfb",
+  "text": "Remember that I prefer meetings in the morning.",
+  "kind": "text"
+ },
+ {
+  "key": "text.dcd1d5223f73b3a9",
+  "text": "Name",
+  "kind": "text"
+ },
+ {
+  "key": "text.dcf9d6c4afae88be",
+  "text": "After approval",
+  "kind": "text"
+ },
+ {
+  "key": "text.dd2ac55301229c01",
+  "text": "This function changes something and runs only after you confirm its card.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ddb83bc881830b2a",
+  "text": "a protected topic",
+  "kind": "text"
+ },
+ {
+  "key": "text.ddd9818abacfde7a",
+  "text": "available",
+  "kind": "text"
+ },
+ {
+  "key": "text.de7aa4c400d94e52",
+  "text": "Target: {id}",
+  "kind": "text"
+ },
+ {
+  "key": "text.de7aa7334b43d06f",
+  "text": "This action may only concern an item of the person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.de9abbdc03058470",
+  "text": "Draft replies in my mailbox",
+  "kind": "text"
+ },
+ {
+  "key": "text.de9f19764a4bd11b",
+  "text": "Remove this person",
+  "kind": "text"
+ },
+ {
+  "key": "text.def1c4acaeca8008",
+  "text": "Without papaia Flow, level {level} is the highest.",
+  "kind": "message"
+ },
+ {
+  "key": "text.df4efd9d826e5bda",
+  "text": "A reading function is released only when you confirm that it only reads.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e020e3c67bd0c312",
+  "text": "Release",
+  "kind": "text"
+ },
+ {
+  "key": "text.e02f5dca48cd2f4d",
+  "text": "Delivered; it was due {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e10423af0b03767f",
+  "text": "Only the person asked can decide this approval.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e114708276ce94b6",
+  "text": "The platform names no valid data class for the language model in use, so Assistant does not use it. Please tell the administration.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e12d35949ed6525a",
+  "text": "This webhook was delivered before.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e213c161d5cefa52",
+  "text": "Allow",
+  "kind": "text"
+ },
+ {
+  "key": "text.e23e960793bc6225",
+  "text": "The journal keeps steps for 30 days only.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2b8801975006b48",
+  "text": "Due on {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2c8e1bc9a3216be",
+  "text": "Open in Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2c921e107e3f727",
+  "text": "Emergency access needs the emergency access role.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2d0a54968ead24e",
+  "text": "Delete",
+  "kind": "text"
+ },
+ {
+  "key": "text.e33259f50032e23b",
+  "text": "No room reminders yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e35341a9604478a9",
+  "text": "View, correct and delete in My area",
+  "kind": "text"
+ },
+ {
+  "key": "text.e3a67d9540e9a204",
+  "text": "Execute",
+  "kind": "text"
+ },
+ {
+  "key": "text.e3f00120eb626cc7",
+  "text": "The due event is outside the time window.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e41f8cf8bd05a1a7",
+  "text": "What should Assistant remember?",
+  "kind": "text"
+ },
+ {
+  "key": "text.e4de4231815f55ad",
+  "text": "{name} is working on it …",
+  "kind": "text"
+ },
+ {
+  "key": "text.e55165635c2e40c0",
+  "text": "Switch off for me",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5624b63e77f1049",
+  "text": "To change a value, write for example \"{label}: ...\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5864e4acee6ff11",
+  "text": "Did not happen by {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5aa929f66b0633f",
+  "text": "Only you see this list. It names what happened to your entries and every attempt by someone else to open one, never their content.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5c6978f2f701c55",
+  "text": "A card asks whether to move this reminder.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e5e5dca3c2795c99",
+  "text": "The tool server reported an error.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e69f6d167d8a529f",
+  "text": "Write requests need an idempotency key.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e6f03a125afc282a",
+  "text": "No more tool calls in this turn.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e702bb0957aa2651",
+  "text": "About this room",
+  "kind": "text"
+ },
+ {
+  "key": "text.e79f4efca8587131",
+  "text": "This command is not available in this channel yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e7cf3ef4f17c3999",
+  "text": "Password",
+  "kind": "text"
+ },
+ {
+  "key": "text.e7f5cae83e12423e",
+  "text": "Remembered. You find it in My area under 'Memory'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e8015731d7fd7248",
+  "text": "This card has expired. Nothing was changed. Please ask again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e82348ec95b63360",
+  "text": "When a document from {correspondent} of the type {document_type} with the tag {tag} arrives in the archive",
+  "kind": "text"
+ },
+ {
+  "key": "text.e8ef39bd41d63aba",
+  "text": "This card is unknown or no longer valid. Nothing was changed.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e919be0d69a61cc3",
+  "text": "For a reminder on an occasion, Assistant needs your authorisation for occasions first.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e9332dd8c5036b20",
+  "text": "The answer is more sensitive than this server is allowed for.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e9eb7c25981a5aac",
+  "text": "The approval is unknown or was already decided.",
+  "kind": "text"
+ },
+ {
+  "key": "text.eb1a70e39274bb76",
+  "text": "Discard",
+  "kind": "text"
+ },
+ {
+  "key": "text.eb796f27059832d6",
+  "text": "Grant delegation",
+  "kind": "text"
+ },
+ {
+  "key": "text.ebf12ef47cf575b3",
+  "text": "Draft",
+  "kind": "text"
+ },
+ {
+  "key": "text.ec0312b9b89a348b",
+  "text": "The organisation has not released this workflow.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ed251864987c367e",
+  "text": "Done.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ed9179cec4b41d93",
+  "text": "One entry and one reminder for the room per message.",
+  "kind": "message"
+ },
+ {
+  "key": "text.edeab6e41acaae97",
+  "text": "The tool has changed since the mandate was approved and is blocked until a new approval.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ee7ee5830f091690",
+  "text": "Add account",
+  "kind": "text"
+ },
+ {
+  "key": "text.eebdd24a77d9ad32",
+  "text": "Confirm",
+  "kind": "text"
+ },
+ {
+  "key": "text.ef27efa00c910e94",
+  "text": "This value is not offered here; your organisation has not released it.",
+  "kind": "message"
+ },
+ {
+  "key": "text.efa1f375d76194fa",
+  "text": "public",
+  "kind": "text"
+ },
+ {
+  "key": "text.f015346ae3563d83",
+  "text": "undo",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0205e2d4b67b1c9",
+  "text": "Due: {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.f03c1c5bb6ec953f",
+  "text": "The reminder was delivered.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0cc2b8af88839bd",
+  "text": "Options: {options}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0dfed786e6ddf4b",
+  "text": "Create a room",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0ff75d941f38187",
+  "text": "The request ran out. Please ask again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f18f1f9a7b515727",
+  "text": "Flow refused to start the workflow.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f1d3cdd7da472cbb",
+  "text": "There is nothing to deliver for this job.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f1fb427b5902a45d",
+  "text": "This model may not see data of this class.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f214119a96d9c8ad",
+  "text": "Done on {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.f2e068af7f730367",
+  "text": "Proposed in the conversation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f33deea9b1009db3",
+  "text": "Released",
+  "kind": "text"
+ },
+ {
+  "key": "text.f401aef6c76b3265",
+  "text": "The language model gave an answer that cannot be used.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f4312c8da006bda9",
+  "text": "Done; you can undo it within the undo window.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f4c8970b718a866f",
+  "text": "This is not a due event.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f4db1e48476f6075",
+  "text": "End",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5082a6706a99321",
+  "text": "It runs under your name. Is that right? Answer \"yes\" or \"no\".",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5691ddeb1ba3876",
+  "text": "I answer in this room again.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5f6f2ff6113da3d",
+  "text": "Start profile",
+  "kind": "text"
+ },
+ {
+  "key": "text.f60b953e65120998",
+  "text": "Delete conversation",
+  "kind": "text"
+ },
+ {
+  "key": "text.f69bbe59acc7c5f5",
+  "text": "This model is not configured.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f6e75172b451f723",
+  "text": "Message to the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.f6f4688ff23d50c6",
+  "text": "Send",
+  "kind": "text"
+ },
+ {
+  "key": "text.f74ba9cef0e6a81a",
+  "text": "The mandate of this assistant does not cover this step.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f792babf6a7ce668",
+  "text": "Exchange with other assistants",
+  "kind": "text"
+ },
+ {
+  "key": "text.f7b100b05b0f951c",
+  "text": "A card asks whether to delete this entry.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f8025ae0de64541f",
+  "text": "Which reminder do you mean? Please name a word of its text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f88c5e6d92489b96",
+  "text": "Ask for one in the chat in your own words. The assistant asks for what is missing and starts only after your yes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fa1d59259ce73cbf",
+  "text": "Room reminder: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.fae2ed1cdb616619",
+  "text": "The platform catalog names no tool server.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fb4dfd419df3d52b",
+  "text": "Delegation granted until {date}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fb5456da977186ad",
+  "text": "This answer is not available in this room.",
+  "kind": "message"
+ },
+ {
+  "key": "text.fc01774b55e0718f",
+  "text": "Answer to {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.fc83a9e01a08f78e",
+  "text": "The wish for the room is passed on to the room.",
+  "kind": "message"
+ },
+ {
+  "key": "text.fcf112e964d476f4",
+  "text": "Keep for the room",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd2dcaa9d79805fd",
+  "text": "Release with confirmation",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd35618c19209f10",
+  "text": "Remove account",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd3e45bdd5354a8c",
+  "text": "Someone changed this entry meanwhile; please reload the page.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd47d06b66388087",
+  "text": "Held because the authorisation is missing.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fdce5da2cec2ff02",
+  "text": "Keep it",
+  "kind": "text"
+ },
+ {
+  "key": "text.fe7d99c5aa609790",
+  "text": "No workflow is released for you yet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff1c26d9c00d2720",
+  "text": "Discarded. Nothing was saved.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff6033d6379834fa",
+  "text": "You receive this mail from Assistant because you chose mail as the preferred or fallback channel for notifications. You can change this in My area under 'Notifications'.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff8059dc6752afdd",
+  "text": "Actions",
+  "kind": "text"
+ },
+ {
+  "key": "title.abilities",
+  "text": "Abilities",
+  "kind": "title"
+ },
+ {
+  "key": "title.chat",
+  "text": "Conversation",
+  "kind": "title"
+ },
+ {
+  "key": "title.connections",
+  "text": "Linked accounts",
+  "kind": "title"
+ },
+ {
+  "key": "title.delegation",
+  "text": "Delegation for Assistant",
+  "kind": "title"
+ },
+ {
+  "key": "title.help",
+  "text": "Help",
+  "kind": "title"
+ },
+ {
+  "key": "title.home",
+  "text": "Overview",
+  "kind": "title"
+ },
+ {
+  "key": "title.rooms",
+  "text": "Rooms",
+  "kind": "title"
+ },
+ {
+  "key": "title.settings",
+  "text": "Settings",
+  "kind": "title"
+ },
+ {
+  "key": "title.toolservers",
+  "text": "Integrations",
+  "kind": "title"
+ },
+ {
+  "key": "title.transparency",
+  "text": "Standing grants",
+  "kind": "title"
+ },
+ {
+  "key": "title.workflows",
+  "text": "Workflows",
+  "kind": "title"
+ }
+]

@@ -1,0 +1,3 @@
+flow: papaia-flow fe5c678, packages/flow-definition (copy outside the repo)
+cmd: uv run --no-project --isolated --with 'PyYAML>=6.0.3,<7' --with 'jsonschema>=4.25,<5' --with 'cel-expr-python==0.1.4' python -I scripts/validate_flow_catalog.py src/app/flows COPY
+commit: f75f691 + working tree

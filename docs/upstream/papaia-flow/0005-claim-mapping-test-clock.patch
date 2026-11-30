@@ -1,0 +1,47 @@
+diff --git a/packages/flow-services/tests/test_claim_mapping.py b/packages/flow-services/tests/test_claim_mapping.py
+index 1dc2acf..ea45de4 100644
+--- a/packages/flow-services/tests/test_claim_mapping.py
++++ b/packages/flow-services/tests/test_claim_mapping.py
+@@ -37,6 +37,11 @@ KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+ NOW = int(time.time())
+ 
+ 
++def _clock() -> float:
++    """The moment the tokens were made: a long test run must not let them expire."""
++    return float(NOW)
++
++
+ def _b64(data: bytes) -> str:
+     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+ 
+@@ -136,7 +141,7 @@ def _verifier() -> OidcVerifier:
+     async def lookup(kid: str) -> rsa.RSAPublicKey | None:
+         return KEY.public_key() if kid == "k1" else None
+ 
+-    return OidcVerifier(ISSUER, "flow", lookup)
++    return OidcVerifier(ISSUER, "flow", lookup, clock=_clock)
+ 
+ 
+ def _outcome(raw: str) -> Outcome:
+@@ -241,7 +246,7 @@ def test_mapped_claims_are_read() -> None:
+         employee_id="E-7",
+         person_id="P-ignored",
+     )
+-    p = asyncio.run(OidcVerifier(ISSUER, "flow", lookup, mapping=mapping).verify(raw))
++    p = asyncio.run(OidcVerifier(ISSUER, "flow", lookup, mapping=mapping, clock=_clock).verify(raw))
+     assert p.roles == frozenset({"flow-operator"})
+     assert p.groups == frozenset({"/ops"})
+     assert p.person_id == "E-7"
+@@ -285,7 +290,11 @@ def _with(key: Any, algorithms: set[str]) -> OidcVerifier:
+         return key.public_key()
+ 
+     return OidcVerifier(
+-        ISSUER, "flow", lookup, mapping=ClaimMapping(algorithms=frozenset(algorithms))
++        ISSUER,
++        "flow",
++        lookup,
++        mapping=ClaimMapping(algorithms=frozenset(algorithms)),
++        clock=_clock,
+     )
+ 
+ 

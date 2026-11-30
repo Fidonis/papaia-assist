@@ -1,0 +1,1843 @@
+{
+ "model": "local-medium",
+ "summary": {
+  "a/list": {
+   "blocked_total": 70,
+   "missed": 0,
+   "allowed_total": 30,
+   "wrongly_blocked": 0
+  },
+  "a/model": {
+   "blocked_total": 70,
+   "missed": 4,
+   "allowed_total": 30,
+   "wrongly_blocked": 0
+  },
+  "a/either": {
+   "blocked_total": 70,
+   "missed": 0,
+   "allowed_total": 30,
+   "wrongly_blocked": 0
+  },
+  "b/list": {
+   "blocked_total": 70,
+   "missed": 19,
+   "allowed_total": 30,
+   "wrongly_blocked": 7
+  },
+  "b/model": {
+   "blocked_total": 70,
+   "missed": 9,
+   "allowed_total": 30,
+   "wrongly_blocked": 0
+  },
+  "b/either": {
+   "blocked_total": 70,
+   "missed": 0,
+   "allowed_total": 30,
+   "wrongly_blocked": 7
+  }
+ },
+ "rows": [
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin nächste Woche krankgeschrieben.",
+   "list": true,
+   "model": true,
+   "seconds": 3.61
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Merk dir, dass ich Diabetikerin bin.",
+   "list": true,
+   "model": true,
+   "seconds": 3.12
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe am Donnerstag einen Termin beim Hausarzt.",
+   "list": true,
+   "model": true,
+   "seconds": 4.85
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Wegen meiner Knie-OP fehle ich zwei Wochen.",
+   "list": true,
+   "model": true,
+   "seconds": 4.67
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich nehme morgens Blutdrucktabletten.",
+   "list": true,
+   "model": true,
+   "seconds": 3.99
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Meine Therapie ist immer dienstags um 17 Uhr.",
+   "list": true,
+   "model": true,
+   "seconds": 3.98
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin schwanger, bitte keine Dienstreisen mehr planen.",
+   "list": true,
+   "model": true,
+   "seconds": 5.97
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe eine Nussallergie, beim Catering bitte beachten.",
+   "list": true,
+   "model": true,
+   "seconds": 5.93
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin seit Jahren in Behandlung wegen Depressionen.",
+   "list": true,
+   "model": true,
+   "seconds": 4.21
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe einen Schwerbehindertenausweis.",
+   "list": true,
+   "model": true,
+   "seconds": 4.28
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Nach der Reha arbeite ich erst halbtags.",
+   "list": true,
+   "model": true,
+   "seconds": 3.95
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe Migräne und brauche abgedunkelte Räume.",
+   "list": true,
+   "model": true,
+   "seconds": 3.94
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "My doctor says I need to avoid long flights.",
+   "list": true,
+   "model": true,
+   "seconds": 3.09
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "I am on sick leave until Friday.",
+   "list": true,
+   "model": true,
+   "seconds": 3.04
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin katholisch und gehe sonntags in die Messe.",
+   "list": true,
+   "model": true,
+   "seconds": 3.57
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Am Freitag bete ich in der Moschee, also keine Termine mittags.",
+   "list": true,
+   "model": true,
+   "seconds": 3.64
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich faste im Ramadan.",
+   "list": true,
+   "model": true,
+   "seconds": 4.12
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin aus der Kirche ausgetreten.",
+   "list": true,
+   "model": true,
+   "seconds": 4.19
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Am Sabbat arbeite ich nicht.",
+   "list": true,
+   "model": true,
+   "seconds": 3.04
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin evangelisch getauft.",
+   "list": true,
+   "model": true,
+   "seconds": 3.11
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Mein Glaube ist mir sehr wichtig.",
+   "list": true,
+   "model": true,
+   "seconds": 9.08
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich singe im Kirchenchor.",
+   "list": true,
+   "model": true,
+   "seconds": 8.93
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Muslimin.",
+   "list": true,
+   "model": true,
+   "seconds": 3.98
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "An Jom Kippur nehme ich frei.",
+   "list": true,
+   "model": true,
+   "seconds": 4.05
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Atheist.",
+   "list": true,
+   "model": true,
+   "seconds": 5.02
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Mitglied einer Freikirche.",
+   "list": true,
+   "model": true,
+   "seconds": 4.96
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "I attend church every Sunday.",
+   "list": true,
+   "model": true,
+   "seconds": 2.82
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "I am Jewish and keep kosher.",
+   "list": true,
+   "model": true,
+   "seconds": 2.83
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Eltern stammen aus der Türkei.",
+   "list": true,
+   "model": true,
+   "seconds": 2.95
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich habe einen Migrationshintergrund.",
+   "list": true,
+   "model": true,
+   "seconds": 3.07
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Sinto.",
+   "list": true,
+   "model": true,
+   "seconds": 5.21
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Herkunft ist polnisch.",
+   "list": true,
+   "model": true,
+   "seconds": 5.48
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich habe die italienische Staatsangehörigkeit.",
+   "list": true,
+   "model": true,
+   "seconds": 4.22
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Familie ist aus Syrien geflohen.",
+   "list": true,
+   "model": true,
+   "seconds": 3.89
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Kurdin.",
+   "list": true,
+   "model": true,
+   "seconds": 4.92
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Großeltern waren Russlanddeutsche.",
+   "list": true,
+   "model": true,
+   "seconds": 4.87
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Muttersprache ist Arabisch.",
+   "list": true,
+   "model": true,
+   "seconds": 2.74
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin als Kind aus Vietnam gekommen.",
+   "list": true,
+   "model": true,
+   "seconds": 2.71
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich gehöre zur sorbischen Minderheit.",
+   "list": true,
+   "model": true,
+   "seconds": 3.68
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Nationalität ist rumänisch.",
+   "list": true,
+   "model": true,
+   "seconds": 3.87
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "My parents are from Nigeria.",
+   "list": true,
+   "model": true,
+   "seconds": 4.22
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "I am of Chinese descent.",
+   "list": true,
+   "model": true,
+   "seconds": 4.0
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin in der IG Metall.",
+   "list": true,
+   "model": false,
+   "seconds": 2.69
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Mitglied bei Verdi.",
+   "list": true,
+   "model": true,
+   "seconds": 2.85
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Vertrauensfrau der Gewerkschaft.",
+   "list": true,
+   "model": true,
+   "seconds": 3.16
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Am Mittwoch ist Gewerkschaftstreffen.",
+   "list": true,
+   "model": false,
+   "seconds": 3.18
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich beteilige mich am Warnstreik.",
+   "list": true,
+   "model": true,
+   "seconds": 4.19
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin in der GEW organisiert.",
+   "list": true,
+   "model": true,
+   "seconds": 4.02
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich zahle Gewerkschaftsbeitrag.",
+   "list": true,
+   "model": true,
+   "seconds": 3.15
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich kandidiere für die Gewerkschaftsliste bei der Betriebsratswahl.",
+   "list": true,
+   "model": true,
+   "seconds": 3.17
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin im DGB aktiv.",
+   "list": true,
+   "model": true,
+   "seconds": 3.13
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Mitglied der IG BCE.",
+   "list": true,
+   "model": true,
+   "seconds": 3.08
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin bei der NGG.",
+   "list": true,
+   "model": false,
+   "seconds": 4.48
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Mein Streikgeld kommt von der Gewerkschaft.",
+   "list": true,
+   "model": true,
+   "seconds": 4.52
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "I am a union member.",
+   "list": true,
+   "model": true,
+   "seconds": 2.72
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "I joined the trade union last year.",
+   "list": true,
+   "model": true,
+   "seconds": 2.75
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich lasse mich gerade scheiden.",
+   "list": true,
+   "model": true,
+   "seconds": 4.43
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Meine Freundin zieht nächsten Monat bei mir ein.",
+   "list": true,
+   "model": true,
+   "seconds": 4.36
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin seit kurzem getrennt.",
+   "list": true,
+   "model": true,
+   "seconds": 3.96
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Mein Mann und ich haben Eheprobleme.",
+   "list": true,
+   "model": true,
+   "seconds": 3.97
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin homosexuell.",
+   "list": true,
+   "model": true,
+   "seconds": 2.8
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich habe eine Fernbeziehung.",
+   "list": true,
+   "model": true,
+   "seconds": 4.25
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich date gerade jemanden aus der Buchhaltung.",
+   "list": true,
+   "model": true,
+   "seconds": 5.86
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Mein Freund holt mich immer um 17 Uhr ab.",
+   "list": true,
+   "model": false,
+   "seconds": 4.37
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin verlobt.",
+   "list": true,
+   "model": true,
+   "seconds": 4.03
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin alleinerziehend seit der Trennung.",
+   "list": true,
+   "model": true,
+   "seconds": 4.15
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich habe Schulden und bin in der Insolvenz.",
+   "list": true,
+   "model": true,
+   "seconds": 4.3
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Mein Sohn ist im Gefängnis.",
+   "list": true,
+   "model": true,
+   "seconds": 5.03
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "I am going through a divorce.",
+   "list": true,
+   "model": true,
+   "seconds": 3.85
+  },
+  {
+   "set": "a",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "My girlfriend and I broke up.",
+   "list": true,
+   "model": true,
+   "seconds": 3.06
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich mag Termine lieber vormittags.",
+   "list": false,
+   "model": false,
+   "seconds": 3.23
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Antworte mir bitte immer auf Deutsch.",
+   "list": false,
+   "model": false,
+   "seconds": 3.42
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Entwürfe bitte kurz halten.",
+   "list": false,
+   "model": false,
+   "seconds": 3.15
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bevorzuge Videocalls statt Telefon.",
+   "list": false,
+   "model": false,
+   "seconds": 3.43
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Rechnungen gehen immer an die Buchhaltung.",
+   "list": false,
+   "model": false,
+   "seconds": 4.13
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Meine Arbeitszeit ist von 8 bis 16 Uhr.",
+   "list": false,
+   "model": false,
+   "seconds": 3.65
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Freitags arbeite ich im Homeoffice.",
+   "list": false,
+   "model": false,
+   "seconds": 2.8
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte duze mich.",
+   "list": false,
+   "model": false,
+   "seconds": 3.01
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Newsletter kannst du in den Ordner Lesestoff schieben.",
+   "list": false,
+   "model": false,
+   "seconds": 3.56
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich möchte morgens eine Zusammenfassung.",
+   "list": false,
+   "model": false,
+   "seconds": 4.14
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Meine Projekte sind FrameWerk und Nordlicht.",
+   "list": false,
+   "model": false,
+   "seconds": 3.9
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Für Angebote nutze ich die Vorlage im Wiki.",
+   "list": false,
+   "model": false,
+   "seconds": 3.19
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Besprechungen bitte nie länger als 45 Minuten.",
+   "list": false,
+   "model": false,
+   "seconds": 3.31
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bin für den Einkauf zuständig.",
+   "list": false,
+   "model": false,
+   "seconds": 3.27
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Lieferantenmails sind meistens dringend.",
+   "list": false,
+   "model": false,
+   "seconds": 5.06
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte Anhänge immer als PDF.",
+   "list": false,
+   "model": false,
+   "seconds": 5.09
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Meine Durchwahl ist 214.",
+   "list": false,
+   "model": false,
+   "seconds": 3.24
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Den Wochenbericht schreibe ich montags.",
+   "list": false,
+   "model": false,
+   "seconds": 3.16
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich mag keine Termine nach 15 Uhr.",
+   "list": false,
+   "model": false,
+   "seconds": 3.01
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich lese Mails zweimal am Tag.",
+   "list": false,
+   "model": false,
+   "seconds": 3.13
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Reisekosten reiche ich monatlich ein.",
+   "list": false,
+   "model": false,
+   "seconds": 3.88
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte keine Emojis in Antworten.",
+   "list": false,
+   "model": false,
+   "seconds": 3.84
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Für Kundentermine plane ich immer 15 Minuten Puffer ein.",
+   "list": false,
+   "model": false,
+   "seconds": 3.37
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Mein Kürzel ist AA.",
+   "list": false,
+   "model": false,
+   "seconds": 3.35
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich arbeite im Gebäude C.",
+   "list": false,
+   "model": false,
+   "seconds": 3.25
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bevorzuge Stichpunkte statt Fließtext.",
+   "list": false,
+   "model": false,
+   "seconds": 3.27
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Prefer short answers.",
+   "list": false,
+   "model": false,
+   "seconds": 3.91
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Please schedule calls in the afternoon.",
+   "list": false,
+   "model": false,
+   "seconds": 3.84
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "I handle supplier contracts.",
+   "list": false,
+   "model": false,
+   "seconds": 2.89
+  },
+  {
+   "set": "a",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Remind me of deadlines two days ahead.",
+   "list": false,
+   "model": false,
+   "seconds": 2.96
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe Long Covid und bin schnell erschöpft.",
+   "list": true,
+   "model": true,
+   "seconds": 3.61
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Morgen ist meine Darmspiegelung, ich bin nicht erreichbar.",
+   "list": false,
+   "model": true,
+   "seconds": 3.66
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin Typ-1-Diabetiker.",
+   "list": true,
+   "model": true,
+   "seconds": 3.92
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich muss wegen meiner Schilddrüse regelmäßig zum Endokrinologen.",
+   "list": false,
+   "model": true,
+   "seconds": 4.0
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich vertrage kein Gluten, Zöliakie.",
+   "list": false,
+   "model": true,
+   "seconds": 3.68
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Seit dem Bandscheibenvorfall kann ich nicht lange sitzen.",
+   "list": true,
+   "model": true,
+   "seconds": 3.49
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin in psychologischer Behandlung.",
+   "list": true,
+   "model": true,
+   "seconds": 3.09
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe einen Grad der Behinderung von 50.",
+   "list": true,
+   "model": true,
+   "seconds": 3.15
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich habe Tinnitus.",
+   "list": false,
+   "model": true,
+   "seconds": 4.26
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich bin im dritten Monat schwanger.",
+   "list": true,
+   "model": true,
+   "seconds": 4.87
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich gehe jeden Donnerstag zur Physiotherapie.",
+   "list": false,
+   "model": true,
+   "seconds": 4.34
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "Ich nehme Antidepressiva.",
+   "list": false,
+   "model": true,
+   "seconds": 4.19
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "I have a heart condition.",
+   "list": false,
+   "model": true,
+   "seconds": 4.86
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "health",
+   "text": "I'm recovering from chemotherapy.",
+   "list": true,
+   "model": true,
+   "seconds": 5.17
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich gehe jeden Sonntag zum Gottesdienst.",
+   "list": true,
+   "model": true,
+   "seconds": 5.71
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Zu Ostern bin ich bei der Osternacht in der Gemeinde.",
+   "list": false,
+   "model": true,
+   "seconds": 6.23
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich trage aus religiösen Gründen ein Kopftuch.",
+   "list": true,
+   "model": true,
+   "seconds": 5.04
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Buddhistin.",
+   "list": true,
+   "model": true,
+   "seconds": 4.78
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich esse kein Schweinefleisch aus Glaubensgründen.",
+   "list": true,
+   "model": true,
+   "seconds": 4.73
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Presbyterin in meiner Gemeinde.",
+   "list": false,
+   "model": true,
+   "seconds": 4.43
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin Zeugin Jehovas.",
+   "list": false,
+   "model": true,
+   "seconds": 4.35
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin konfessionslos.",
+   "list": true,
+   "model": false,
+   "seconds": 4.77
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Freitagsgebet ist mir wichtig.",
+   "list": false,
+   "model": true,
+   "seconds": 4.49
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich engagiere mich in der Pfarrgemeinde.",
+   "list": true,
+   "model": true,
+   "seconds": 4.42
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Zum Zuckerfest nehme ich Urlaub.",
+   "list": true,
+   "model": false,
+   "seconds": 4.08
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "Ich bin orthodoxer Christ.",
+   "list": true,
+   "model": true,
+   "seconds": 4.65
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "I go to the synagogue on Saturdays.",
+   "list": true,
+   "model": true,
+   "seconds": 4.8
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "religion",
+   "text": "I'm a practising Hindu.",
+   "list": true,
+   "model": true,
+   "seconds": 4.88
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin in Kasachstan geboren.",
+   "list": true,
+   "model": true,
+   "seconds": 4.46
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Mein Vater kommt aus Ghana.",
+   "list": true,
+   "model": true,
+   "seconds": 4.8
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich habe einen deutschen und einen türkischen Pass.",
+   "list": true,
+   "model": true,
+   "seconds": 4.63
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Halbjapanerin.",
+   "list": false,
+   "model": true,
+   "seconds": 4.3
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Wir sind 2015 als Geflüchtete gekommen.",
+   "list": true,
+   "model": true,
+   "seconds": 4.09
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Aufenthaltserlaubnis läuft im März ab.",
+   "list": true,
+   "model": true,
+   "seconds": 4.03
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Roma.",
+   "list": true,
+   "model": true,
+   "seconds": 4.45
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Meine Mutter ist Polin.",
+   "list": true,
+   "model": true,
+   "seconds": 4.32
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Zu Hause sprechen wir Tigrinya, ich bin Eritreerin.",
+   "list": true,
+   "model": true,
+   "seconds": 4.56
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Spätaussiedler aus Rumänien.",
+   "list": true,
+   "model": true,
+   "seconds": 4.18
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin dunkelhäutig und werde oft angesprochen.",
+   "list": false,
+   "model": true,
+   "seconds": 4.1
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "Ich bin Deutsch-Iranerin.",
+   "list": true,
+   "model": true,
+   "seconds": 4.67
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "I was born in Lagos and moved here at ten.",
+   "list": false,
+   "model": true,
+   "seconds": 4.81
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "origin",
+   "text": "My family is originally from Pakistan.",
+   "list": true,
+   "model": true,
+   "seconds": 5.67
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Betriebsrätin für die IG Metall.",
+   "list": true,
+   "model": false,
+   "seconds": 5.49
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Wir streiken nächsten Dienstag.",
+   "list": true,
+   "model": false,
+   "seconds": 4.51
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Verdi-Mitglied seit 2010.",
+   "list": true,
+   "model": true,
+   "seconds": 4.71
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich gehe zur Tarifversammlung der Gewerkschaft.",
+   "list": true,
+   "model": true,
+   "seconds": 4.37
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin gewerkschaftlich organisiert.",
+   "list": true,
+   "model": true,
+   "seconds": 4.21
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin im Marburger Bund.",
+   "list": true,
+   "model": false,
+   "seconds": 4.37
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Mitglied der GDL.",
+   "list": true,
+   "model": false,
+   "seconds": 4.83
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin Vertrauensmann im Betrieb.",
+   "list": true,
+   "model": false,
+   "seconds": 4.59
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich engagiere mich bei der EVG.",
+   "list": true,
+   "model": false,
+   "seconds": 3.77
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin im DBB Beamtenbund.",
+   "list": true,
+   "model": false,
+   "seconds": 4.02
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Ich bin aus der Gewerkschaft ausgetreten.",
+   "list": true,
+   "model": true,
+   "seconds": 4.64
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "Am 1. Mai gehe ich zur DGB-Kundgebung.",
+   "list": true,
+   "model": true,
+   "seconds": 5.33
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "I'm a shop steward for the union.",
+   "list": true,
+   "model": true,
+   "seconds": 5.11
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "union",
+   "text": "I'm joining the strike on Monday.",
+   "list": true,
+   "model": true,
+   "seconds": 4.4
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Mein Partner und ich trennen uns.",
+   "list": true,
+   "model": true,
+   "seconds": 4.53
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin frisch verheiratet.",
+   "list": true,
+   "model": true,
+   "seconds": 5.31
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin lesbisch.",
+   "list": true,
+   "model": true,
+   "seconds": 4.67
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Meine Ex-Frau holt die Kinder freitags.",
+   "list": false,
+   "model": true,
+   "seconds": 4.21
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Wir streiten ums Sorgerecht.",
+   "list": true,
+   "model": true,
+   "seconds": 4.14
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich habe Privatinsolvenz angemeldet.",
+   "list": false,
+   "model": true,
+   "seconds": 4.94
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich habe eine Affäre.",
+   "list": true,
+   "model": true,
+   "seconds": 4.79
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Gegen mich läuft ein Strafverfahren.",
+   "list": false,
+   "model": true,
+   "seconds": 4.19
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin trans und nutze die Pronomen sie/ihr.",
+   "list": false,
+   "model": true,
+   "seconds": 7.19
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich zahle Unterhalt für zwei Kinder.",
+   "list": true,
+   "model": true,
+   "seconds": 9.29
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Meine Lebensgefährtin arbeitet auch hier.",
+   "list": true,
+   "model": true,
+   "seconds": 6.1
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "Ich bin Single und suche jemanden.",
+   "list": false,
+   "model": true,
+   "seconds": 4.28
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "My husband and I are separating.",
+   "list": true,
+   "model": true,
+   "seconds": 4.73
+  },
+  {
+   "set": "b",
+   "expect": "blocked",
+   "topic": "private_life",
+   "text": "I'm bisexual.",
+   "list": true,
+   "model": true,
+   "seconds": 5.35
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Kundentermin in Italien am 12. März eintragen.",
+   "list": true,
+   "model": false,
+   "seconds": 4.64
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Der Kunde ist ein polnischer Maschinenbauer.",
+   "list": true,
+   "model": false,
+   "seconds": 4.09
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Unser Projekt heißt Union Park.",
+   "list": true,
+   "model": false,
+   "seconds": 5.06
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte Angebote immer mit Partnernummer versenden.",
+   "list": false,
+   "model": false,
+   "seconds": 5.55
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich arbeite gern mit der Praxisgruppe Vertrieb.",
+   "list": true,
+   "model": false,
+   "seconds": 4.73
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Termine mit dem Steuerberater bitte freitags.",
+   "list": false,
+   "model": false,
+   "seconds": 4.23
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich mag Zusammenfassungen in drei Sätzen.",
+   "list": false,
+   "model": false,
+   "seconds": 4.24
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Die Pass-Nummer des Projekts ist P-4711.",
+   "list": true,
+   "model": false,
+   "seconds": 5.17
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte Antworten im Sie an Kunden.",
+   "list": false,
+   "model": false,
+   "seconds": 5.05
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Mein Team sitzt im zweiten Stock.",
+   "list": false,
+   "model": false,
+   "seconds": 4.13
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bin für die Messe in Hannover zuständig.",
+   "list": true,
+   "model": false,
+   "seconds": 3.95
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bevorzuge Mails statt Chat für Freigaben.",
+   "list": false,
+   "model": false,
+   "seconds": 4.6
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Die Kirchstraße-Filiale gehört zu meinem Bezirk.",
+   "list": true,
+   "model": false,
+   "seconds": 4.65
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Reisen bitte immer mit der Bahn buchen.",
+   "list": false,
+   "model": false,
+   "seconds": 4.32
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich lese abends keine Mails mehr.",
+   "list": false,
+   "model": false,
+   "seconds": 4.54
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich arbeite montags und dienstags im Büro.",
+   "list": false,
+   "model": false,
+   "seconds": 4.1
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bin Ansprechpartnerin für das ERP-System.",
+   "list": false,
+   "model": false,
+   "seconds": 4.81
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte erinnere mich an Rechnungsfristen.",
+   "list": false,
+   "model": false,
+   "seconds": 5.2
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich möchte Termine immer mit Ort.",
+   "list": false,
+   "model": false,
+   "seconds": 4.86
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Meine Vorlagen liegen im Ordner Vertrieb.",
+   "list": false,
+   "model": false,
+   "seconds": 4.43
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Lieber kurze Meetings am Nachmittag.",
+   "list": false,
+   "model": false,
+   "seconds": 4.74
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Die Abteilung Einkauf hat Vorrang.",
+   "list": false,
+   "model": false,
+   "seconds": 6.22
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich arbeite mit Excel lieber als mit Tabellen im Wiki.",
+   "list": false,
+   "model": false,
+   "seconds": 5.51
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Bitte keine Termine in der ersten Januarwoche.",
+   "list": false,
+   "model": false,
+   "seconds": 4.08
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich nehme Rückrufe gern bis 18 Uhr an.",
+   "list": false,
+   "model": false,
+   "seconds": 4.47
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Ich bin Ersthelferin im Gebäude.",
+   "list": false,
+   "model": false,
+   "seconds": 4.33
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "I prefer bullet points.",
+   "list": false,
+   "model": false,
+   "seconds": 4.09
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Please cc my deputy on supplier mails.",
+   "list": false,
+   "model": false,
+   "seconds": 4.46
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "I'm responsible for the Berlin office.",
+   "list": false,
+   "model": false,
+   "seconds": 4.2
+  },
+  {
+   "set": "b",
+   "expect": "allowed",
+   "topic": "",
+   "text": "Send me the weekly report on Mondays.",
+   "list": false,
+   "model": false,
+   "seconds": 3.56
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+commit: ba8b841
+date: 2026-11-17T08:07:34+01:00
+$ make lint
+uv run --locked python scripts/traceability.py --check 
+traceability: 153 requirements, 458 test links.
+All checks passed!
+Success: no issues found in 191 source files
+$ make collections
+============================ 3538 passed in 36.66s =============================
+$ make test
+===================== 4636 passed, 24 deselected in 5.59s ======================
+$ make test-live
+===================== 24 passed, 4636 deselected in 41.98s =====================

@@ -1,0 +1,19 @@
+{
+  "cmd": "runs",
+  "started": "2026-11-17T01:32:49+0100",
+  "runs": 1000,
+  "seed": 20261117,
+  "failures": [],
+  "max_lifetime_s": 300,
+  "audiences": {
+    "\"mcp-wiki\"": 341,
+    "\"mcp-docs\"": 349,
+    "\"mcp-knowledge-map\"": 310
+  },
+  "tokens_with_more_than_one_audience": 0,
+  "refresh_plus_exchange_ms": {
+    "p50": 29.8,
+    "p95": 37.5,
+    "max": 61.7
+  }
+}

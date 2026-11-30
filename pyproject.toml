@@ -1,0 +1,107 @@
+# papaia Assist uv project.
+#
+# One code base for the four services (assist-api, assist-reader, assist-core,
+# assist-gate) and the command line `assist`; the container picks the service
+# by its entry point. Spikes under spikes/ have their own projects so that
+# throw-away dependencies never enter this lockfile.
+
+[project]
+name = "papaia-assist"
+version = "0.1.0"
+description = "Team assistant module of the Fidonis AI Plattform"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.30",
+    "babel>=2.17",
+    "cryptography>=45",
+    "fastapi>=0.116",
+    "httpx>=0.28",
+    "jinja2>=3.1.6",
+    "jsonschema>=4.25",
+    # Platform kit: frame, fixed texts and patterns of every page (ASS-44, PLT-24).
+    "papaia-kit==0.1.0",
+    "pydantic>=2.11",
+    "pyjwt>=2.10",
+    "python-multipart>=0.0.20",
+    "pyyaml>=6.0.2",
+    "uvicorn>=0.35",
+]
+
+[project.scripts]
+assist = "app.cli:main"
+
+[tool.uv]
+package = false
+# papaia-kit caps cryptography below 47 for its token and audit clients, which
+# this project does not use (it takes the kit's frame, texts and checks). The
+# override keeps the project's own floor so that the runtime keeps the locked release.
+override-dependencies = ["cryptography>=45"]
+
+[tool.uv.sources]
+# The kit has no public package index yet. Its wheel is kept under
+# vendor/papaia-kit/<version>/ with its SHA-256 in kit.lock (and in uv.lock);
+# it is never resolved from an index.
+papaia-kit = { path = "vendor/papaia-kit/0.1.0/papaia_kit-0.1.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "mypy>=1.17",
+    "pytest>=8.4",
+    "ruff>=0.12",
+    "types-jsonschema>=4.25",
+    "types-pyyaml>=6.0.12",
+    "yamllint>=1.37",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["docs/spec", "spikes"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "N", "RET", "SIM", "ASYNC", "S", "PL"]
+ignore = ["PLR0913", "PLR0911", "PLR0912"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S107", "S311", "S603", "S607", "PLR2004"]
+"scripts/*.py" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.format]
+quote-style = "double"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+explicit_package_bases = true
+mypy_path = ["src", "scripts", "tests"]
+files = ["src/app", "scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["asyncpg", "asyncpg.*", "babel", "babel.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["src", "tests", "scripts"]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config", "-ra"]
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "req(*ids): requirement or test IDs of the specification this test accepts",
+    "sector(*ids): sector scenarios of docs/sectors.yaml this test checks",
+    "live: needs the local development stack (make dev-up)",
+    "model: needs a local model behind LiteLLM",
+    "docker: needs a local container engine (pinned scanner images)",
+    "registry: release round trip on a throwaway registry (make test-images; Docker and buildx)",
+    "image: reads the image of the last make image-build (make test-image-packages)",
+    "roundtrip: install, backup and restore round trip of the add-on (make test-roundtrip; Docker)",
+    "core: rendered by a checkout of the core and Flow's bundle (make test-core-render)",
+]

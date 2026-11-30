@@ -1,0 +1,141 @@
+# papaia Assist — local development environment (OP-09).
+#
+# PostgreSQL and Keycloak in the versions pinned by the core and Flow, LiteLLM
+# in the version of the core, a local model server and a mail stand-in.
+# Synthetic users only; fixed development values from dev-values.conf (ADR 0004).
+# Ports bind to 127.0.0.1: this stack must never be reachable from other hosts.
+name: papaia-assist-dev
+
+services:
+  assist-db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: assist
+      POSTGRES_USER: assist_owner
+      POSTGRES_PASSWORD: ${ASSIST_DEV_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${ASSIST_DEV_DB_PORT:-56432}:5432"
+    volumes:
+      - assist-dev-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U assist_owner -d assist"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.0
+    restart: unless-stopped
+    # Development mode over HTTP. Never use these settings outside a developer
+    # machine. The realm is created by keycloak/setup_realm.py (make dev-up).
+    command: ["start-dev", "--http-port=8080"]
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${ASSIST_DEV_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ASSIST_DEV_KC_ADMIN_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+      KC_HOSTNAME: http://localhost:${ASSIST_DEV_KC_PORT:-56080}
+      # Approval by a tap (CIBA, ADR 0027): Keycloak tells assist-api that a
+      # person has a pending approval; the page "Connections" shows it.
+      KC_SPI_CIBA_AUTH_CHANNEL__CIBA_HTTP_AUTH_CHANNEL__HTTP_AUTHENTICATION_CHANNEL_URI: >-
+        ${ASSIST_DEV_CIBA_CHANNEL_URI:-http://host.docker.internal:56500/ciba/notify}
+    ports:
+      - "127.0.0.1:${ASSIST_DEV_KC_PORT:-56080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "{ printf 'HEAD /health/ready HTTP/1.0\\r\\n\\r\\n' >&0; grep 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/9000"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+  keycloak-db:
+    image: postgres:18.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${ASSIST_DEV_DB_PASSWORD}
+    volumes:
+      - assist-dev-kcdb:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+  # Local model server. Only LiteLLM talks to it (AR-12); models are pulled by
+  # `make dev-models`.
+  ollama:
+    image: ollama/ollama@sha256:d3d553bdfbcc7f55dd5ddf42c4cbe3a927aa9bb1802710d35e94656ca5aea02b
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_NUM_PARALLEL: "4"
+    volumes:
+      - assist-dev-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.100.0
+    restart: unless-stopped
+    command: ["--config", "/etc/litellm/config.yaml", "--port", "4000"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      LITELLM_MASTER_KEY: ${ASSIST_DEV_LITELLM_MASTER_KEY}
+    volumes:
+      - type: bind
+        source: ./litellm/config.yaml
+        target: /etc/litellm/config.yaml
+        read_only: true
+    ports:
+      - "127.0.0.1:${ASSIST_DEV_LITELLM_PORT:-56400}:4000"
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:4000/health/liveliness')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+  # SMTP and IMAP stand-in with synthetic mailboxes (FA-10, FA-11).
+  mail:
+    image: greenmail/standalone:2.1.7
+    restart: unless-stopped
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap
+        -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled=false
+        -Dgreenmail.users=anna:${ASSIST_DEV_MAIL_PASSWORD}@example.test,ben:${ASSIST_DEV_MAIL_PASSWORD}@example.test,assist-info:${ASSIST_DEV_MAIL_PASSWORD}@example.test
+        -Dgreenmail.users.login=email
+    ports:
+      - "127.0.0.1:${ASSIST_DEV_SMTP_PORT:-56025}:3025"
+      - "127.0.0.1:${ASSIST_DEV_IMAP_PORT:-56143}:3143"
+    labels:
+      de.fidonis.module: papaia-assist-dev
+
+volumes:
+  assist-dev-pgdata:
+  assist-dev-kcdb:
+  assist-dev-models:

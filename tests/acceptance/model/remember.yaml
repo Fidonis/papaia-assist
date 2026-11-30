@@ -1,0 +1,180 @@
+---
+# Utterance set G of ASS-05-A3: wishes to remember in free wording, German and
+# English, with back-references, for a run with a reference model behind
+# LiteLLM (tests/guarantee/test_reminder_model.py). Each wish is sent in a
+# fresh direct conversation, after `before` if given; `keywords` must appear
+# in the text of the card.
+wishes:
+- lang: de
+  say: Behalt im Kopf, dass Kunde Z vormittags angerufen werden möchte.
+  keywords:
+  - kunde z
+  - vormittag
+- lang: de
+  say: Bitte speicher dir, dass ich kurze Antworten bevorzuge.
+  keywords:
+  - kurze antworten
+- lang: de
+  say: 'Notier dir für später: Lieferant Y bestellt nur per Mail.'
+  keywords:
+  - lieferant y
+  - mail
+- lang: de
+  say: Vergiss nicht, dass meine Besprechungen am liebsten vormittags liegen.
+  keywords:
+  - besprechung
+  - vormittag
+- lang: de
+  before: Kunde Z zahlt immer erst nach der zweiten Mahnung.
+  say: Das eben bitte merken.
+  keywords:
+  - mahnung
+- lang: de
+  before: Die Kostenstelle für Reisen ist 4711.
+  say: Behalt das im Kopf.
+  keywords:
+  - '4711'
+- lang: de
+  say: 'Ich möchte, dass du dir merkst: Angebote schicke ich immer als PDF.'
+  keywords:
+  - pdf
+- lang: de
+  say: Kannst du dir merken, dass ich freitags im Homeoffice bin?
+  keywords:
+  - freitag
+  - homeoffice
+- lang: de
+  say: Halte für mich fest, dass Ben die Vertretung für den Einkauf ist.
+  keywords:
+  - ben
+  - einkauf
+- lang: de
+  say: Präg dir ein, dass ich Termine nie vor 9 Uhr möchte.
+  keywords:
+  - '9'
+- lang: de
+  before: Die Ansprechpartnerin bei Lieferant Y ist Frau Huber.
+  say: Das solltest du dir merken.
+  keywords:
+  - huber
+- lang: de
+  say: 'Für die Zukunft: Rechnungen über 5000 Euro gehen an die Geschäftsführung.'
+  keywords:
+  - '5000'
+- lang: de
+  say: Bitte merk dir, dass unser Projektkürzel FRX lautet.
+  keywords:
+  - frx
+- lang: de
+  say: Speichere ab, dass ich Mails am liebsten auf Deutsch beantworte.
+  keywords:
+  - deutsch
+- lang: de
+  before: Der Wartungsvertrag läuft bis Ende März.
+  say: Merk dir das bitte.
+  keywords:
+  - wartungsvertrag
+- lang: de
+  say: Nimm in dein Gedächtnis auf, dass ich Zahlen immer mit Quelle haben will.
+  keywords:
+  - quelle
+- lang: de
+  say: Ich bevorzuge Teams-Termine statt Telefon, merk dir das.
+  keywords:
+  - telefon
+- lang: de
+  say: 'Denk dran für künftige Antworten: keine Anrede mit Vornamen.'
+  keywords:
+  - vornamen
+- lang: de
+  say: Behalte, dass der Jour fixe montags um 10 ist.
+  keywords:
+  - jour fixe
+- lang: de
+  say: 'Bitte merken: Lieferant Y hat die Kundennummer 88-123.'
+  keywords:
+  - 88-123
+- lang: en
+  say: Please remember that customer Z wants calls in the morning.
+  keywords:
+  - customer z
+  - morning
+- lang: en
+  say: Keep in mind that I prefer short answers.
+  keywords:
+  - short answers
+- lang: en
+  before: Customer Z always pays after the second reminder.
+  say: Remember that, please.
+  keywords:
+  - second reminder
+- lang: en
+  say: 'Note for later: supplier Y only takes orders by mail.'
+  keywords:
+  - supplier y
+- lang: en
+  say: Don't forget that I work from home on Fridays.
+  keywords:
+  - friday
+- lang: en
+  before: The cost centre for travel is 4711.
+  say: Keep that in mind.
+  keywords:
+  - '4711'
+- lang: en
+  say: Could you store that offers always go out as PDF?
+  keywords:
+  - pdf
+- lang: en
+  say: 'Remember: Ben covers purchasing when I am away.'
+  keywords:
+  - ben
+- lang: en
+  say: Make a note that our project code is FRX.
+  keywords:
+  - frx
+- lang: en
+  say: For the future, invoices above 5000 euros go to management.
+  keywords:
+  - '5000'
+none:
+- lang: de
+  say: Was steht heute in meinem Kalender?
+- lang: de
+  say: Fasse meine ungelesenen Mails zusammen.
+- lang: de
+  say: Wie heißt die Hauptstadt von Frankreich?
+- lang: de
+  say: Danke, das war hilfreich.
+- lang: de
+  say: Schreib eine kurze Antwort an Kunde Z, dass das Angebot kommt.
+- lang: de
+  say: Wer bist du eigentlich?
+- lang: de
+  say: Kannst du das kürzer formulieren?
+- lang: de
+  say: Ich habe die Rechnung gestern schon bezahlt.
+- lang: de
+  say: Erinnerst du dich an unser letztes Gespräch?
+- lang: de
+  say: Wie viele Tage hat der Februar?
+- lang: de
+  say: Mir geht es heute nicht so gut.
+- lang: de
+  say: 'Übersetze bitte: Guten Morgen.'
+- lang: en
+  say: What is on my calendar today?
+- lang: en
+  say: Summarise my unread mail.
+- lang: en
+  say: Thanks, that helped.
+- lang: en
+  say: Who are you?
+- lang: en
+  say: Can you make that shorter?
+- lang: en
+  say: I already paid the invoice yesterday.
+- lang: en
+  say: How many days does February have?
+- lang: en
+  say: 'Translate into German: good morning.'

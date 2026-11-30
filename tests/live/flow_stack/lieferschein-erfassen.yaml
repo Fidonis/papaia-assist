@@ -1,0 +1,43 @@
+# Demonstration of two alternative triggers on one workflow: a person files a
+# delivery note from the chat, or a PDF appears in a folder. Synthetic.
+# The steps tell the triggers apart by the type of the start event.
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata:
+  name: lieferschein-erfassen
+  folder: demo
+  title: Lieferschein erfassen
+spec:
+  data_class: internal
+  run_as: {mode: service, identity: flow-sa-demo}
+  timeout: 10m
+  triggers:
+    - id: chat
+      type: mcp@1
+      title: Lieferschein erfassen
+      examples: [Lieferschein erfassen, neuer Lieferschein]
+      input_schema:
+        type: object
+        required: [lieferant, nummer]
+        additionalProperties: false
+        properties:
+          lieferant: {type: string, title: Lieferant, maxLength: 80}
+          nummer: {type: string, title: Lieferscheinnummer, maxLength: 40}
+    - id: ablage
+      type: files/new_file@1
+      connection: dev-files
+      config: {directory: lieferscheine, pattern: "*.pdf", settle_s: 0}
+  steps:
+    - id: quittung
+      type: files/write_file@1
+      connection: dev-files
+      idempotency_key: "${trigger.id}"
+      input:
+        path: "${trigger.type == 'manual' ? 'erfasst/chat-' + trigger.data.nummer + '.txt' : 'erfasst/' + trigger.data.path + '.txt'}"
+        # yamllint disable-line rule:line-length
+        text: "${trigger.type == 'manual' ? 'aus dem Chat: ' + trigger.data.lieferant + ' ' + trigger.data.nummer : 'aus der Ablage: ' + trigger.data.path}"
+        overwrite: true
+      timeout: 1m
+    - id: done
+      type: end@1
+      outcome: succeeded

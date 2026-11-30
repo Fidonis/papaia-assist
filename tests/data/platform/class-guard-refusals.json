@@ -1,0 +1,74 @@
+{
+  "format": "papaia-assist.recorded-gateway-answers/1",
+  "answers": [
+    {
+      "code": "class_exceeded",
+      "status": 403,
+      "headers": {
+        "content-type": "application/json",
+        "x-papaia-error-code": "class_exceeded",
+        "x-papaia-correlation-id": "c0ffee00-1111-4222-8333-444455556666"
+      },
+      "body": {
+        "error": {
+          "message": "Die Datenklasse der Anfrage liegt über der Klasse der Modell-Route. The data class of the request is above the class of the model route.",
+          "type": "None",
+          "param": "None",
+          "code": "403",
+          "provider_specific_fields": {
+            "error": {
+              "code": "class_exceeded",
+              "message": "Die Datenklasse der Anfrage liegt über der Klasse der Modell-Route. The data class of the request is above the class of the model route."
+            }
+          }
+        }
+      }
+    },
+    {
+      "code": "invalid_data_class",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-papaia-error-code": "invalid_data_class",
+        "x-papaia-correlation-id": "c0ffee00-1111-4222-8333-444455556666"
+      },
+      "body": {
+        "error": {
+          "message": "Der Kopf x-papaia-data-class ist ungültig. The header x-papaia-data-class is invalid.",
+          "type": "None",
+          "param": "None",
+          "code": "400",
+          "provider_specific_fields": {
+            "error": {
+              "code": "invalid_data_class",
+              "message": "Der Kopf x-papaia-data-class ist ungültig. The header x-papaia-data-class is invalid."
+            }
+          }
+        }
+      }
+    },
+    {
+      "code": "route_class_unknown",
+      "status": 503,
+      "headers": {
+        "content-type": "application/json",
+        "x-papaia-error-code": "route_class_unknown",
+        "x-papaia-correlation-id": "c0ffee00-1111-4222-8333-444455556666"
+      },
+      "body": {
+        "error": {
+          "message": "Die Datenklasse der Modell-Route ist unbekannt. The data class of the model route is unknown.",
+          "type": "None",
+          "param": "None",
+          "code": "503",
+          "provider_specific_fields": {
+            "error": {
+              "code": "route_class_unknown",
+              "message": "Die Datenklasse der Modell-Route ist unbekannt. The data class of the model route is unknown."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

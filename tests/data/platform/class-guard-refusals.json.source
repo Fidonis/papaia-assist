@@ -1,0 +1,14 @@
+# Source of class-guard-refusals.json (test fixture).
+#
+# The answers of the platform's model gateway when its class guard refuses a
+# request, one per code: status, the headers x-papaia-error-code and
+# x-papaia-correlation-id, and the body of the pinned LiteLLM, which sets
+# error.code to the HTTP status and keeps the guard's code in
+# error.provider_specific_fields.error.code. Shape and texts as documented in
+# docs/model-gateway.md ("Refusal above the route class") and raised by
+# src/ai/litellm/papaia_hooks.py of the platform repository at the commit that
+# added the guard; the gateway's live test checks the same fields.
+repository: Fidonis/papaia
+paths: docs/model-gateway.md, src/ai/litellm/papaia_hooks.py
+commit: 550e789074d315832a1c66ecdb193e6e52878875
+litellm: v1.108.3

@@ -1,0 +1,18 @@
+{
+ "cmd": "classify",
+ "facts": false,
+ "seed": 20261117,
+ "started": "2026-11-17T06:12:07+0100",
+ "wall_s": 2114,
+ "model": "local-granite-medium",
+ "mails": 120,
+ "discarded": 0,
+ "kind": 0.833,
+ "urgency": 0.967,
+ "waits_on_me": 0.858,
+ "kind_and_urgency": 0.8,
+ "sample50_kind": 0.8,
+ "sample50_kind_and_urgency": 0.78,
+ "seconds_p50": 25.8,
+ "seconds_p95": 35.0
+}

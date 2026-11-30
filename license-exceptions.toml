@@ -1,0 +1,33 @@
+# License exceptions of this repository, read by `papaia-kit licenses check`
+# (`make check-license-policy`) against the policy of the platform kit. The
+# entry format is described in the kit README ("License policy"); the decision
+# in ADR 0038. An exception never lifts a denied class.
+
+version = 1
+
+# The Mozilla CA bundle, shipped as data and installed unmodified by the
+# package manager; httpx reads it as a separate file.
+[[exception]]
+package = "certifi"
+version = "2026.10.23"
+license = "MPL-2.0"
+scope = "runtime"
+reason = "CA bundle as an unmodified separate data file, installed by the package manager; no permissive bundle with the same coverage exists."
+adr = "0038"
+expires = 2027-05-20
+approved_by = "module owner (security officer countersignature pending)"
+
+# Installed by pytest on Windows only (environment marker), so its metadata is
+# absent from the Linux and macOS environments the check runs in.
+[[verified]]
+package = "colorama"
+version = "0.4.6"
+license = "BSD-3-Clause"
+source = "https://github.com/tartley/colorama/blob/0.4.6/LICENSE.txt"
+
+# The metadata names only the classifier "BSD License" without a variant.
+[[verified]]
+package = "jinja2"
+version = "3.1.6"
+license = "BSD-3-Clause"
+source = "https://github.com/pallets/jinja/blob/3.1.6/LICENSE.txt"

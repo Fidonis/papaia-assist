@@ -1,0 +1,11 @@
+{#- Pattern 8: what happened with its consequence, one next step, the reference.
+    The next step is the todo sentence; where its target exists, the kit's button
+    leads there (ASS-46-A3). Values are text, escaped like every other. -#}
+{% import "pk/components.html" as ui with context %}
+<div class="pk-error" role="alert" data-as-code="{{ m.code }}">
+  <svg class="pk-icon" aria-hidden="true" focusable="false" data-pk-symbol="circle-x"><use href="{{ pk_ui.symbol("circle-x") }}"></use></svg>
+  <p data-pk-part="what">{{ m.what }}{% if m.consequence %} <span data-pk-part="consequence">{{ m.consequence }}</span>{% endif %}</p>
+  <p data-pk-part="todo">{{ m.todo }}{% if m.action %} {{ ui.button(m.action[0], href=m.action[1], size="sm") }}{% endif %}</p>
+  <p data-pk-part="id">{{ m.reference_label }}: <code>{{ m.correlation_id }}</code></p>
+</div>
+{% if m.note %}<div class="pk-alert" role="status" data-pk-tone="info"><svg class="pk-icon" aria-hidden="true" focusable="false" data-pk-symbol="info"><use href="{{ pk_ui.symbol("info") }}"></use></svg><p class="pk-message-text">{{ m.note }}</p></div>{% endif %}

@@ -1,0 +1,22 @@
+{
+  "cmd": "revoke",
+  "started": "2026-11-17T01:48:56+0100",
+  "token_revocation": {
+    "refresh": 0.0,
+    "exchange_old_subject": 0.0,
+    "issued_step_token_last_valid_s": 298.86,
+    "issued_step_token_remaining_at_revoke_s": 300
+  },
+  "consent_removal": {
+    "refresh": 0.0,
+    "exchange_old_subject": 0.0,
+    "issued_step_token_last_valid_s": 298.76,
+    "issued_step_token_remaining_at_revoke_s": 300
+  },
+  "offline_session_removal": {
+    "refresh": 0.0,
+    "exchange_old_subject": 0.0,
+    "issued_step_token_last_valid_s": 298.9,
+    "issued_step_token_remaining_at_revoke_s": 300
+  }
+}

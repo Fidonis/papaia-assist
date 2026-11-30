@@ -1,0 +1,9 @@
+# Build context of the images: the declared inputs of docker/images.toml (the
+# service image), nothing else.
+**
+!docker/assist/requirements.txt
+!src/app
+!vendor/papaia-kit/0.1.0
+**/__pycache__
+**/*.pyc
+**/.DS_Store

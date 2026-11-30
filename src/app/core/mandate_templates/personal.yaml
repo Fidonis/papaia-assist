@@ -1,0 +1,21 @@
+apiVersion: assist.papaia/v1
+kind: Mandate
+metadata:
+  name: $name
+  principal: person:$person
+  responsible: $person
+spec:
+  displayName: $display
+  disclosure: true
+  instruction: >-
+    You support $display_person in daily office work: sort incoming mail, propose
+    replies as drafts, keep the calendar tidy and answer questions from the company
+    knowledge with references. You act only within the rights of $display_person.
+  companyProfile: $profile
+  sources: []
+  channels: [web]
+  levels:
+    mail.mark: 2
+    mail.move: 2
+    mail.draft: 2
+    calendar.tentative: 1

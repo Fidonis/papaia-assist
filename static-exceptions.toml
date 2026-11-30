@@ -1,0 +1,35 @@
+# Exceptions of the static conformance suite of papaia-kit (`make check-static`).
+#
+# One entry per place: rule, file, enclosing function or class, subject and
+# count. Only places whose input is fixed in the code or comes from the
+# configuration of the installation may be listed; a value that a person, an
+# event or a model can feed is never an exception. Entries expire and an entry
+# that no longer matches fails the check. The format is described in the
+# kit (contract/conformance.md, "Exception list"); the decision in ADR 0038.
+
+version = 1
+
+# --- scope-build: default scopes of operator-configured audiences
+
+[[exception]]
+rule = "scope-build"
+path = "src/app/services/gate_flow.py"
+within = "FlowLink.__init__"
+subject = "aud-"
+input = "operator-config"
+reason = "Default scope of the Flow audience, which is the literal default or ASSIST_FLOW_AUDIENCE of the installation, set once at start."
+expires = 2027-05-20
+approved_by = "module owner (security officer countersignature pending)"
+
+# --- query-build: utility statements that take no bind parameters
+
+[[exception]]
+rule = "query-build"
+path = "src/app/db/migrate.py"
+within = "ensure_roles"
+subject = "query"
+count = 2
+input = "operator-config"
+reason = "CREATE ROLE and ALTER ROLE take no parameters; the role names are the fixed ROLES and the password comes from the installation's secrets with quotes doubled. Doubling is a complete escape only while standard_conforming_strings is on (the PostgreSQL default since 9.1); follow-up: assert that setting or send a client-side SCRAM verifier, which also keeps the plaintext out of server logs."
+expires = 2027-05-20
+approved_by = "module owner (security officer countersignature pending)"

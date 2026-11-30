@@ -1,0 +1,68 @@
+{#- Every redraw is a new element; the page script asks again at the given interval.
+    Notices are the kit's alert, errors its pattern 8, cards its card; the
+    lines of the person and the assistant stay speech bubbles. -#}
+{% import "pk/components.html" as ui with context %}
+{% from "partials/memory_card.html" import memory_card with context %}
+{% from "partials/write_card.html" import write_card with context %}
+{% from "partials/reminder_card.html" import reminder_card with context %}
+<div id="lines" class="as-lines" data-as-poll="/chat/lines?have={{ mark }}" data-as-every="{{ 2 if waiting else 20 }}" data-as-last="{{ last }}" aria-live="polite">
+  {#- ASS-42-A1: deliveries she has not seen stand as unread, the count at the top. -#}
+  {% if unread_count %}
+  <p class="as-unread-count"><a href="#as-unread">{{ unread_count }}</a></p>
+  {% endif %}
+  {% for line in lines %}
+    {% if unread_first and line.seq == unread_first %}
+    <p class="as-unread" id="as-unread">{{ _("Unread") }}</p>
+    {% endif %}
+    {% if line.sender == "person" %}
+    <div class="as-bubble" data-as-from="person">{{ line.text }}</div>
+    {% elif line.sender == "notice" and line.key.startswith("studio:") %}
+    {# Written by code from a notice of Studio (ADR 0069): first line the module, the title is text. #}
+    <div class="pk-alert" role="note" data-pk-tone="info" data-notice data-as-origin="studio"{% if line.seq in unread %} data-as-unread{% endif %}>
+      {{ ui.icon("studio") }}
+      <p class="pk-message-text"><strong>{{ _("From Studio") }}</strong><br>
+      {{ line.text }}{% if line.link %} <a href="{{ line.link }}" rel="noopener noreferrer">{{ _("Open in Studio") }}</a>{% endif %}</p>
+    </div>
+    {% elif line.sender == "notice" %}
+    {# Written by code from a notification of a workflow: the title is text, never markup. #}
+    <div class="pk-alert" role="note" data-pk-tone="info" data-notice{% if line.seq in unread %} data-as-unread{% endif %}>
+      {{ ui.icon("flow") }}
+      <p class="pk-message-text">{{ _("Note from a workflow: {title}").replace("{title}", line.text) }}{% if line.link %} <a href="{{ line.link }}" rel="noopener noreferrer">{{ _("Open in Flow") }}</a>{% endif %}</p>
+    </div>
+    {% elif line.sender == "card" and line.kind.startswith("reminder-") %}
+    {{ reminder_card(line, loop.last and buttons != "none") }}
+    {% elif line.sender == "card" and line.kind == "write" %}
+    {{ write_card(line, loop.last and buttons != "none") }}
+    {% elif line.sender == "card" %}
+    {{ memory_card(line, loop.last and buttons != "none") }}
+    {% elif line.sender == "error" %}
+    {% set m = line.message %}{% include "partials/error.html" %}
+    {% else %}
+    <div class="as-bubble" data-as-from="assistant"{% if line.seq in unread %} data-as-unread{% endif %}>
+      <p class="as-muted">{{ name }} {{ _("(AI)") }}</p>
+      <p class="as-pre">{{ line.text }}</p>
+    </div>
+    {% endif %}
+  {% else %}
+    {#- First use (F-ASS-05, ASS-46-A1): example sentences; a click puts one into the field, nothing is sent. -#}
+    {% call ui.section(_("What can Assistant do for you?"), "as-first-title") %}
+      <ul class="as-examples">
+        {% for text in examples %}
+        <li><button type="button" class="pk-btn" data-pk-variant="secondary" data-as-example="{{ text }}">{{ ui.icon("chat") }}{{ text }}</button></li>
+        {% endfor %}
+      </ul>
+    {% endcall %}
+  {% endfor %}
+  {% if waiting %}
+    {#- Pattern 7: loading, second stage after 10 s; after 30 s the window shows a message. -#}
+    <div class="pk-loading" data-pk-state="loading" aria-busy="true" data-waiting>
+      {{ ui.icon("loader", spin=true) }}
+      <p>{{ _("{name} is working on it …").replace("{name}", name) }}</p>
+      {% if slow %}<p>{{ slow }}</p>{% endif %}
+    </div>
+  {% endif %}
+</div>
+{#- The form card of remembering or a reminder (ASS-47) stands below the lines,
+    outside their scrolling box and its live region: inside, the box scrolled to
+    its end and cut the first bubble, and every keystroke's form was announced. -#}
+<div id="as-cards">{% if card %}{% include "partials/card.html" %}{% endif %}</div>

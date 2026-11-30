@@ -1,0 +1,132 @@
+# Pages of the assistant for the page list of the consistency audit
+# (papaia.pages-part/1, contract/pages.md of the kit; ASS-44, PLT-83).
+#
+# Check with: uv run --locked papaia-kit pages union ui/pages.yaml --out <file>,
+# or through tests/api/test_kit_design.py, which also serves every path below
+# (tests/design_serve.py). The design check (make design) runs pk-conform
+# --design over every row with a path. `target` names the catalog target of
+# deploy/papaia-addon/papaia-app.yaml; `title_key` and `nav_group` name the
+# page in the platform's page list, not a text of the gettext catalogue.
+#
+# signed_off_by: the product owner of the assistant replaces this entry with
+# name and date when signing the list off; until then it names the open
+# sign-off instead of a person.
+format: papaia.pages-part/1
+module: assistant
+signed_off_by: {name: Sign-off by the product owner pending, date: "2026-11-23"}
+pages:
+  - module: assistant
+    path: /
+    target: home
+    title_key: assistant.overview
+    kinds: [liste, zustand]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /chat
+    target: conversation
+    title_key: assistant.chat
+    nav_group: assistant.own
+    kinds: [liste, formular, zustand]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /rooms
+    title_key: assistant.rooms
+    nav_group: assistant.own
+    kinds: [liste, formular]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: "/rooms/{room_id}"
+    title_key: assistant.room
+    kinds: [liste, formular]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /abilities
+    title_key: assistant.abilities
+    nav_group: assistant.own
+    kinds: [liste, formular]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /connections
+    title_key: assistant.connections
+    nav_group: assistant.own
+    kinds: [liste, formular, zerstörend]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /settings
+    target: settings
+    title_key: assistant.settings
+    nav_group: assistant.own
+    kinds: [formular]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /transparency
+    target: transparency
+    title_key: assistant.transparency
+    nav_group: assistant.own
+    kinds: [tabelle, zerstörend]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /delegation
+    target: delegation
+    title_key: assistant.delegation
+    kinds: [formular]
+    needs_neighbours: true
+    person: anna
+  - module: assistant
+    path: /workflows
+    title_key: assistant.workflows
+    nav_group: assistant.admin
+    kinds: [liste, formular]
+    needs_neighbours: true
+    person: adam
+  - module: assistant
+    path: /toolservers
+    title_key: assistant.toolservers
+    nav_group: assistant.admin
+    kinds: [liste, formular]
+    needs_neighbours: true
+    person: adam
+  - module: assistant
+    path: /help
+    title_key: assistant.help
+    kinds: [liste]
+    needs_neighbours: false
+    person: anna
+  - module: assistant
+    path: /_kit/specimen
+    title_key: pk.specimen
+    kinds: [tabelle, liste, formular]
+    needs_neighbours: false
+    person: anna
+  - module: assistant
+    state: no_access
+    title_key: pk.states.no_access.title
+    kinds: [zustand]
+    needs_neighbours: false
+    person: carla
+leitweg:
+  - name: ask_the_assistant
+    steps:
+      - {step: 1, action: „Gespräch“ in der Navigation öffnen, path: /}
+      - {step: 2, action: Frage eingeben und „Senden“ wählen, path: /chat}
+  - name: change_a_level
+    steps:
+      - {step: 1, action: „Einstellungen“ in der Navigation öffnen, path: /chat}
+      - {step: 2, action: Stufe einer Aktionsart wählen und „Speichern“ (303 zurück), path: /settings}
+  - name: open_a_room
+    steps:
+      - {step: 1, action: „Räume“ in der Navigation öffnen, path: /}
+      - {step: 2, action: Namen eingeben und „Anlegen“ wählen, path: /rooms}
+      - {step: 3, action: Person eingeben und „Hinzufügen“ wählen, path: "/rooms/{room_id}"}
+  - name: revoke_a_standing_grant
+    steps:
+      - {step: 1, action: „Vollmachten“ in der Navigation öffnen, path: /}
+      - {step: 2, action: „Widerrufen“ bei der Vollmacht wählen, path: /transparency}

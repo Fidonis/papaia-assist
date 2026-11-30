@@ -1,0 +1,46 @@
+# Demonstration of the workflow start from the conversation (ADR 0029): a
+# person files an order with a chat client. Synthetic; it only records what
+# was asked for.
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata:
+  name: bestellung-anlegen
+  folder: demo
+  title: Bestellung anlegen
+  description: Legt eine Bestellung an
+spec:
+  data_class: internal
+  run_as: {mode: caller}
+  timeout: 5m
+  # Offered to the assistant on Flow's conversation channel (Flow ADR 0150).
+  conversation:
+    startable: true
+    reply:
+      subject: Bestellung angelegt
+      text: Die Bestellung ist angelegt.
+  triggers:
+    - id: chat
+      type: mcp@1
+      title: Bestellung anlegen
+      examples:
+        - neue Bestellung
+        - Bestellung auslösen
+        - Bestellung anlegen
+        - etwas bestellen
+      input_schema:
+        type: object
+        required: [artikel, menge]
+        additionalProperties: false
+        properties:
+          artikel: {type: string, title: Artikel, minLength: 1, maxLength: 80}
+          menge: {type: integer, title: Menge, minimum: 1, maximum: 1000}
+          lieferant: {type: string, title: Lieferant, maxLength: 80}
+  steps:
+    - id: bestellung
+      type: set@1
+      values:
+        artikel: "${trigger.data.artikel}"
+        menge: "${trigger.data.menge}"
+    - id: done
+      type: end@1
+      outcome: succeeded

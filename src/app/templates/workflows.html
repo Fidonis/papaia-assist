@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+{{ ui.lead(_("Workflows of Flow that you may start and that have a chat trigger. Released ones can be started by the assistant for every person who may start them in Flow, after that person's confirmation.")) }}
+
+{% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+
+{% if not rows %}
+{{ ui.empty(_("Flow offers no workflow with a chat trigger to you."), symbol="flow") }}
+{% else %}
+{% call ui.list(_("Workflows")) %}
+  {% for w in rows %}
+  {%- set trail -%}
+  {%- if w.released %}{{ ui.badge(_("Released"), tone="success", symbol="circle-check") }}{% endif -%}
+  {%- if w.changed %}{{ ui.badge(_("changed since its release"), tone="warning", symbol="warning") }}{% endif -%}
+  {%- if not w.offerable %}
+  {%- elif w.released %}{{ f.menu(pk_ui.fixed(pk_lang, "patterns", "row_actions"), [{"label": _("Withdraw"), "href": "/workflows/" ~ w.workflow ~ "/release", "post": true, "fields": [("on", "0")], "destructive": true}], csrf) }}
+  {%- else %}
+  <form method="post" action="/workflows/{{ w.workflow }}/release">
+    {{ f.token(csrf) }}
+    <input type="hidden" name="on" value="1">
+    {{ ui.button(_("Release") if not w.changed else _("Release again"), variant="primary", size="sm", type="submit") }}
+  </form>
+  {%- endif -%}
+  {%- endset -%}
+  {%- set meta = w.workflow if w.offerable else w.workflow ~ " · " ~ _("Cannot be offered: the assistant only fills flat inputs of plain values.") %}
+  {{ ui.list_row(w.title | shown, symbol="flow", meta=meta | shown, trail=trail if trail | trim else none) }}
+  {% endfor %}
+{% endcall %}
+{% endif %}
+</div>
+{% endblock %}

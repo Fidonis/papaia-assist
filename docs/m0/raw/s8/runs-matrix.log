@@ -1,0 +1,39 @@
+{
+ "runs": 500,
+ "wrong_acceptances": 0,
+ "owner_rejected": 0,
+ "by_kind": {
+  "owner_ok": {
+   "runs": 62,
+   "correct": 62
+  },
+  "other_member": {
+   "runs": 62,
+   "correct": 62
+  },
+  "replay": {
+   "runs": 60,
+   "correct": 60
+  },
+  "wrong_code": {
+   "runs": 59,
+   "correct": 59
+  },
+  "spoofed_name": {
+   "runs": 76,
+   "correct": 76
+  },
+  "group_room": {
+   "runs": 54,
+   "correct": 54
+  },
+  "expired": {
+   "runs": 64,
+   "correct": 64
+  },
+  "stale_params": {
+   "runs": 63,
+   "correct": 63
+  }
+ }
+}

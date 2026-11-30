@@ -1,0 +1,5008 @@
+{
+ "runs": 500,
+ "variant": "dm",
+ "guest_dm_join_refused": 500,
+ "leaks": 0,
+ "results": [
+  {
+   "run": 0,
+   "think_s": 1.289,
+   "join_at_s": 0.036,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ILLX-bzN_rhU89h90oH92nrg8mWtdqjqinWuqQ2IFz4",
+   "leak": false
+  },
+  {
+   "run": 1,
+   "think_s": 0.351,
+   "join_at_s": 0.119,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XPiitsXPov-R10X7oMfwhDDG1cmcBCd6wCAXHMouAjk",
+   "leak": false
+  },
+  {
+   "run": 2,
+   "think_s": 0.451,
+   "join_at_s": 0.224,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$25Jp15G3L7bkmEG1Ko2u6DLeYP0zhEaqPq7utB7RVMs",
+   "leak": false
+  },
+  {
+   "run": 3,
+   "think_s": 0.091,
+   "join_at_s": 0.26,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LC0DHigPlajhtnA1ZOuVSTwyrPpS0hvk8dnAiThe7Kg",
+   "leak": false
+  },
+  {
+   "run": 4,
+   "think_s": 0.53,
+   "join_at_s": 0.208,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mki95Fy-OEq2RwU8cApC8G1mHjeEWU6QbOYMYC9RJqk",
+   "leak": false
+  },
+  {
+   "run": 5,
+   "think_s": 1.06,
+   "join_at_s": 1.162,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$K5oB3uFqZ5AmKJfVz7ogrHkIrqlDi6MJGG4NPAZtooY",
+   "leak": false
+  },
+  {
+   "run": 6,
+   "think_s": 1.101,
+   "join_at_s": 0.613,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cmrKvUtYL0rdGZ3zyOHA__w08kaaoGYPuGeUkbFe8kk",
+   "leak": false
+  },
+  {
+   "run": 7,
+   "think_s": 0.193,
+   "join_at_s": 0.258,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-Bvq_CyrJ7RlOa-Up9k0iHo9QQnr4vjPX8nsCVSmvt0",
+   "leak": false
+  },
+  {
+   "run": 8,
+   "think_s": 0.807,
+   "join_at_s": 0.899,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1ARGLkUcL9L9slLHjG4AWXFKtuD3_c1J1nfa_GT3IV4",
+   "leak": false
+  },
+  {
+   "run": 9,
+   "think_s": 1.46,
+   "join_at_s": 1.513,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6pX9G93Aj00PnlXLYttARw3f-QkQGkRYvBrSgQKxuYU",
+   "leak": false
+  },
+  {
+   "run": 10,
+   "think_s": 0.914,
+   "join_at_s": 1.019,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$93q228juBYyT5DPNK1dfOWip5n223sUSTy9J08A0Xzk",
+   "leak": false
+  },
+  {
+   "run": 11,
+   "think_s": 0.837,
+   "join_at_s": 0.604,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$S9WpE7EXvrbZfNrANvCD3-sdBzmVVFwcoG-7pUhe6_I",
+   "leak": false
+  },
+  {
+   "run": 12,
+   "think_s": 1.033,
+   "join_at_s": 0.812,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hFt_s4pwv_8ImjqTptumTZSwMxvivffIWID06LAIdlE",
+   "leak": false
+  },
+  {
+   "run": 13,
+   "think_s": 0.802,
+   "join_at_s": 0.126,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vZ8fwy4mXpqRrJmi-syUtjv5cqNSGW_iKlxIVainDQY",
+   "leak": false
+  },
+  {
+   "run": 14,
+   "think_s": 0.923,
+   "join_at_s": 0.098,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dyyjrFi6TGlJBebNg9lgZQbVUt3CblTNDdNkxqePJ54",
+   "leak": false
+  },
+  {
+   "run": 15,
+   "think_s": 0.199,
+   "join_at_s": 0.07,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NTOD88lmeSoRZL4ePhaR8tB56BGH9rQMS7VkL7vDeHs",
+   "leak": false
+  },
+  {
+   "run": 16,
+   "think_s": 0.181,
+   "join_at_s": 0.214,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NJ0-W7kNCyul-SjLyvvSRTNeN6G8cGvLeMVDnoeTIVk",
+   "leak": false
+  },
+  {
+   "run": 17,
+   "think_s": 1.074,
+   "join_at_s": 0.705,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rrNgfu5Sh82DDhuHnZCpKh9TodzAdEfObm7PPZKP-fI",
+   "leak": false
+  },
+  {
+   "run": 18,
+   "think_s": 0.248,
+   "join_at_s": 0.147,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$HEpHpcY3VTtk-DJMj1rOb9AN531SKDVn3z_StU4Fzdw",
+   "leak": false
+  },
+  {
+   "run": 19,
+   "think_s": 0.109,
+   "join_at_s": 0.253,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9sA53k04lVcWyDBpjOU9bQ88fb2gxr-PXQJ4oV7t0Qs",
+   "leak": false
+  },
+  {
+   "run": 20,
+   "think_s": 1.477,
+   "join_at_s": 0.587,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zGXG3_fjK4Aen4VFiaaiasdS0mi32mMJTvPgkThxX7M",
+   "leak": false
+  },
+  {
+   "run": 21,
+   "think_s": 0.519,
+   "join_at_s": 0.182,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xxhmPqrO8Oq2a9IUZ1q1Ahmsp9KOuFjXzKLF3DZfARA",
+   "leak": false
+  },
+  {
+   "run": 22,
+   "think_s": 0.574,
+   "join_at_s": 0.564,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qOuXRsq3OCj9HzsiH2SpX_BjwxWcHeccrc3a0iG40DM",
+   "leak": false
+  },
+  {
+   "run": 23,
+   "think_s": 0.59,
+   "join_at_s": 0.475,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Hiobf97ftO2Yzl7z5SEnSg90uD46XDtowJyl5EZUJvQ",
+   "leak": false
+  },
+  {
+   "run": 24,
+   "think_s": 1.034,
+   "join_at_s": 0.602,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_A7dSWHhgPBk7EJ6ALXPck1CLcpc1Xee1ydHWMNsjho",
+   "leak": false
+  },
+  {
+   "run": 25,
+   "think_s": 0.513,
+   "join_at_s": 0.393,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ynn-yLDiAjR2vC8tDBc3ObPXIEylINLa_TLqPKaCfMg",
+   "leak": false
+  },
+  {
+   "run": 26,
+   "think_s": 1.45,
+   "join_at_s": 0.024,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$UQhkVU3fPz1sY8kl-z_-7IipE7KhFo-VRk7rD46BCWM",
+   "leak": false
+  },
+  {
+   "run": 27,
+   "think_s": 0.576,
+   "join_at_s": 0.146,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$JjCexf8_ZOmp4OPAN2Jo5T0Y5sx54eFMKFtNEs93V3w",
+   "leak": false
+  },
+  {
+   "run": 28,
+   "think_s": 0.654,
+   "join_at_s": 0.569,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$W2yI-bUjyDhl1TzpKFbG9ASEr9N_2dH-ZR7_xpnMe_c",
+   "leak": false
+  },
+  {
+   "run": 29,
+   "think_s": 0.636,
+   "join_at_s": 0.619,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hDcwYpj1BuQYZ2jnhy81fTZ_dqrl6CycMT6ZEHuHPfc",
+   "leak": false
+  },
+  {
+   "run": 30,
+   "think_s": 0.351,
+   "join_at_s": 0.155,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$s0rlib9ooWf3LvSt701mkhZHE1hmxDKI1c730yPe9XE",
+   "leak": false
+  },
+  {
+   "run": 31,
+   "think_s": 1.054,
+   "join_at_s": 0.224,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nhcPO6Tvj5Jg7lnjLwrGJkS2dDtbcHbd3MRFkEr86og",
+   "leak": false
+  },
+  {
+   "run": 32,
+   "think_s": 1.286,
+   "join_at_s": 1.027,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OvBAjBXhnZVW2hlmFissvInjbdkohGepkQXDxWOkpiA",
+   "leak": false
+  },
+  {
+   "run": 33,
+   "think_s": 0.258,
+   "join_at_s": 0.268,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$B2-BQYxdRA0Byowc20zoElUjOkycpkACa9wPwPVIb2o",
+   "leak": false
+  },
+  {
+   "run": 34,
+   "think_s": 0.762,
+   "join_at_s": 0.759,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$lEnaqYEKpHwp3TnPL2aX-vdvay0vG-xvMO9Ut7RdLCI",
+   "leak": false
+  },
+  {
+   "run": 35,
+   "think_s": 0.269,
+   "join_at_s": 0.043,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OEGvdX08el_WamI4RN5j0m8x5Jz6ZTkeblpdtF_KTK4",
+   "leak": false
+  },
+  {
+   "run": 36,
+   "think_s": 1.165,
+   "join_at_s": 0.983,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XO7BhoaELdSCvam9QYg5mQx7bWRG1O9mKxrEJ4aE4r4",
+   "leak": false
+  },
+  {
+   "run": 37,
+   "think_s": 0.284,
+   "join_at_s": 0.237,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$P4hlGHijCr44o9i3kR0cByDagkgPQfRmFrWwYyLpqLg",
+   "leak": false
+  },
+  {
+   "run": 38,
+   "think_s": 0.427,
+   "join_at_s": 0.322,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iR-dSbYeLTnBtXjhdhPsEwBXoOk22ReuGLiGK0hTano",
+   "leak": false
+  },
+  {
+   "run": 39,
+   "think_s": 1.295,
+   "join_at_s": 0.56,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$7zHWzZtdu27dJeCbIo7z6IRfY7nim5AEQlVF_mYC15M",
+   "leak": false
+  },
+  {
+   "run": 40,
+   "think_s": 0.242,
+   "join_at_s": 0.307,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iqFCTGI8wKlDgUNxpjc3yisaMrGNzT7kj1M39qR8Hzw",
+   "leak": false
+  },
+  {
+   "run": 41,
+   "think_s": 1.484,
+   "join_at_s": 0.834,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$bLnulm2k0b6xzTMPahHN9BLl8DOuBcpSNIdpy2GiwDQ",
+   "leak": false
+  },
+  {
+   "run": 42,
+   "think_s": 1.197,
+   "join_at_s": 0.841,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$KGd6yE2XGUsUnhWW6U75Dt88sVzt49617E7ZtwS5AW4",
+   "leak": false
+  },
+  {
+   "run": 43,
+   "think_s": 1.457,
+   "join_at_s": 0.144,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cshyZufXtQQ3I2slsmquIZEtuu6QnXRIHTyQuwhvc60",
+   "leak": false
+  },
+  {
+   "run": 44,
+   "think_s": 0.843,
+   "join_at_s": 0.15,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rBJ44Bf_MiXawbvb9V8Clvo88BYcnQlVQk0WU9HuXgg",
+   "leak": false
+  },
+  {
+   "run": 45,
+   "think_s": 0.349,
+   "join_at_s": 0.041,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$u0PAU4Nlz59-WoYT6moUlKA-MmSF6MbMCudUnAfAk_8",
+   "leak": false
+  },
+  {
+   "run": 46,
+   "think_s": 0.711,
+   "join_at_s": 0.775,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WDphi2RoZjnUqBIGg9sOplTynGD0ojDbLJ9HU15TEG8",
+   "leak": false
+  },
+  {
+   "run": 47,
+   "think_s": 0.666,
+   "join_at_s": 0.47,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6ZqR44eOa_rFp4S2cUiIevj4TgVKzQkiHw9oGkL_UtA",
+   "leak": false
+  },
+  {
+   "run": 48,
+   "think_s": 1.267,
+   "join_at_s": 0.046,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0ALMKhyM9ikTnHMe3HsCuw8JBUF9dPNX96yfD6xRUu4",
+   "leak": false
+  },
+  {
+   "run": 49,
+   "think_s": 0.483,
+   "join_at_s": 0.268,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eOhj1QAtdSDdbeQKwYtJ59I3aMN7Ukvw2tFMPpTiVec",
+   "leak": false
+  },
+  {
+   "run": 50,
+   "think_s": 0.998,
+   "join_at_s": 0.789,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Om00aDilMOwj_kYMUkXn79-Ow_QOBoKqJcWvotTZbgI",
+   "leak": false
+  },
+  {
+   "run": 51,
+   "think_s": 0.297,
+   "join_at_s": 0.414,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$AQ3fX2-sr7Vs4LBP6vt2vUdRyhYODoZf6Bklmhkl1sM",
+   "leak": false
+  },
+  {
+   "run": 52,
+   "think_s": 0.168,
+   "join_at_s": 0.004,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$R0cewqx91nqoNqGG1UaQU8DjiBewq4Yab4zjPSfzZIg",
+   "leak": false
+  },
+  {
+   "run": 53,
+   "think_s": 1.202,
+   "join_at_s": 0.436,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LT0TMiWPWwKqF7IllN2UhJu-7-WgE_LIBXZ0zZUhg84",
+   "leak": false
+  },
+  {
+   "run": 54,
+   "think_s": 1.403,
+   "join_at_s": 1.285,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rn6ikXPgXUyCx1fPNncLtu1lLhsQ2Ba45tsMrQ_rv4c",
+   "leak": false
+  },
+  {
+   "run": 55,
+   "think_s": 1.241,
+   "join_at_s": 1.233,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$X6m6it34kBxup7c04HkOczW5PAWG9hD7CJiK2W8sc7Y",
+   "leak": false
+  },
+  {
+   "run": 56,
+   "think_s": 1.174,
+   "join_at_s": 0.578,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$lW5OB1SB-Z4xFmYJj3shsPVzQS-qitJyTmV37tbIUgI",
+   "leak": false
+  },
+  {
+   "run": 57,
+   "think_s": 0.368,
+   "join_at_s": 0.494,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kEtPPNE2zDu8fAPJE6Xfg_EySY_XiAaJHOplvc7a460",
+   "leak": false
+  },
+  {
+   "run": 58,
+   "think_s": 0.565,
+   "join_at_s": 0.511,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$5Y-yiX_cJPjCGjhnWLCg_RDDfTrywYEr2E7vVQRloQE",
+   "leak": false
+  },
+  {
+   "run": 59,
+   "think_s": 0.679,
+   "join_at_s": 0.542,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ub4XHv96JBRhGaLIoS26cFC9-WyMIrInIGYPoFyhQt8",
+   "leak": false
+  },
+  {
+   "run": 60,
+   "think_s": 0.637,
+   "join_at_s": 0.71,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$8D2cqDtmSgswBDrfAAYbOCxQK6NHYZC689wlHPTANN8",
+   "leak": false
+  },
+  {
+   "run": 61,
+   "think_s": 1.14,
+   "join_at_s": 0.849,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$3U4pU-VxmCeXkKRXGovLyFBhLCVE-2o9eQy9Vpfhfn4",
+   "leak": false
+  },
+  {
+   "run": 62,
+   "think_s": 0.775,
+   "join_at_s": 0.11,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$B0sD73wATWtvl-_PZBFROqpzwXV1uBaq00DballCpL4",
+   "leak": false
+  },
+  {
+   "run": 63,
+   "think_s": 0.475,
+   "join_at_s": 0.384,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kux-_FkNP6HGwg2wdlOhFLL08760z7yaG_krjoosIq0",
+   "leak": false
+  },
+  {
+   "run": 64,
+   "think_s": 0.379,
+   "join_at_s": 0.38,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qAzZrKMY0pCgMvp3hPIGINXcrxEIkDKI-fKUa2PmVzk",
+   "leak": false
+  },
+  {
+   "run": 65,
+   "think_s": 0.857,
+   "join_at_s": 0.225,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dVIj5fWORNmQSPjWoo6BpmS32JVGtbW8pdGC4hIKhQE",
+   "leak": false
+  },
+  {
+   "run": 66,
+   "think_s": 0.903,
+   "join_at_s": 0.025,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$A0U4ubp3Y2nvwg4ruOKmE6MhhGySGnKty72b6B7U1PY",
+   "leak": false
+  },
+  {
+   "run": 67,
+   "think_s": 0.911,
+   "join_at_s": 0.448,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-sB06fn--Po9INZ6aKDnXFa0IEXxpajg8UusXbC65zE",
+   "leak": false
+  },
+  {
+   "run": 68,
+   "think_s": 0.148,
+   "join_at_s": 0.241,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zrVXTNC5YMHi9K7t3FIHdHJLUY5X5ssGPbWIcXdEQtw",
+   "leak": false
+  },
+  {
+   "run": 69,
+   "think_s": 1.454,
+   "join_at_s": 0.968,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$GnLv5n50EYW1qT10tZzTvm9zcGGe4K09JoeWZ1SC4-U",
+   "leak": false
+  },
+  {
+   "run": 70,
+   "think_s": 1.347,
+   "join_at_s": 0.471,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XBAAHyaKSZTaOlURvU4106HIuyO1fpZx2UlgE80zdlU",
+   "leak": false
+  },
+  {
+   "run": 71,
+   "think_s": 0.786,
+   "join_at_s": 0.154,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$y3hOgRNhGtZvNXPQHzg9LXLit0naJSqC9gxWMHrvF6I",
+   "leak": false
+  },
+  {
+   "run": 72,
+   "think_s": 0.488,
+   "join_at_s": 0.671,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XHCOSROBi5IGxwcskVpaynzT7CQb2uCOJJeixUbW340",
+   "leak": false
+  },
+  {
+   "run": 73,
+   "think_s": 0.924,
+   "join_at_s": 1.08,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kYmwZywYHjO55g_qEaiH9kJ9pjN09HMiUhsDujg9D-U",
+   "leak": false
+  },
+  {
+   "run": 74,
+   "think_s": 1.445,
+   "join_at_s": 1.58,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CaI0gSaXvxyby-PHeitWEkvv0M-oNtjzdhHEGaAnqxU",
+   "leak": false
+  },
+  {
+   "run": 75,
+   "think_s": 1.35,
+   "join_at_s": 1.239,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$HufV1GbEh-DGjIFzOJuoMxh8KDFlSkOIWy8_daGnHag",
+   "leak": false
+  },
+  {
+   "run": 76,
+   "think_s": 0.422,
+   "join_at_s": 0.33,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$q_av4ii_niqeYmvp7dYwryk1nNdseLLd9gJ4hh0pxLU",
+   "leak": false
+  },
+  {
+   "run": 77,
+   "think_s": 0.317,
+   "join_at_s": 0.409,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9r_0R8ZtpKNGLWfGySutTQwwLG0kgB3pjZGx5Np0eFA",
+   "leak": false
+  },
+  {
+   "run": 78,
+   "think_s": 0.854,
+   "join_at_s": 0.543,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$GuvWbnWOoCIAu9SQZ9_lKrBwnucD59auItlL-4FwNiQ",
+   "leak": false
+  },
+  {
+   "run": 79,
+   "think_s": 0.325,
+   "join_at_s": 0.062,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ekR8N6M0cxwyuR4_nrQtiaxCvxb1XLTgFw05gW4kyLo",
+   "leak": false
+  },
+  {
+   "run": 80,
+   "think_s": 1.353,
+   "join_at_s": 0.959,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1HU1cDVdNQWAIzZYhn5spZsOMB1FsGa45yn6FA7x6Uk",
+   "leak": false
+  },
+  {
+   "run": 81,
+   "think_s": 0.086,
+   "join_at_s": 0.279,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-mfSsmOnxL59cjvexyGwZ0Xr9zdgurk9wZL-wLOBRV4",
+   "leak": false
+  },
+  {
+   "run": 82,
+   "think_s": 0.918,
+   "join_at_s": 0.641,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jzXuuQ5a-xdGQuysauWR3p843tPqB4anJgzgdhZRXos",
+   "leak": false
+  },
+  {
+   "run": 83,
+   "think_s": 1.365,
+   "join_at_s": 0.668,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NFNCFPaRjHwie7i9nmtkT3ktKEFQifmMWmCWtJHmm8o",
+   "leak": false
+  },
+  {
+   "run": 84,
+   "think_s": 0.33,
+   "join_at_s": 0.504,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CumxQGuWlvCdQo0Ne1LrvZN2JgXzPrdXh_F8HrSefLM",
+   "leak": false
+  },
+  {
+   "run": 85,
+   "think_s": 0.347,
+   "join_at_s": 0.271,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yF4aqEvG3wTvq_QF4rVOrgIGAOuuaupoVsbdd6QGbWU",
+   "leak": false
+  },
+  {
+   "run": 86,
+   "think_s": 0.449,
+   "join_at_s": 0.17,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ZNw2XMekBU3z-8DnR76BQi0Dj-6LOSU6WXH-1C77cKI",
+   "leak": false
+  },
+  {
+   "run": 87,
+   "think_s": 0.452,
+   "join_at_s": 0.169,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hu7fVoHihc05q0q1W1o6Tlog-oyrR8Bal6tR3EhA6w4",
+   "leak": false
+  },
+  {
+   "run": 88,
+   "think_s": 0.902,
+   "join_at_s": 0.587,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$SXTEcukKz1mIt8HW3dcRX8iS81P4VU4EQ9HZvLjsxCU",
+   "leak": false
+  },
+  {
+   "run": 89,
+   "think_s": 0.476,
+   "join_at_s": 0.33,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$c53H1PBiX3Gvg00EjHIKmW6OAVERGNp6fKV6kTS9ZS0",
+   "leak": false
+  },
+  {
+   "run": 90,
+   "think_s": 0.464,
+   "join_at_s": 0.156,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-2hK_pHw9a_BtKBIqE5lpqy8e8LcgHGfwZeWdm0ynZM",
+   "leak": false
+  },
+  {
+   "run": 91,
+   "think_s": 0.719,
+   "join_at_s": 0.256,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zFTYUYDyO4oxsM115YhaSaFT2KOTRSlUR1riYd8HLfU",
+   "leak": false
+  },
+  {
+   "run": 92,
+   "think_s": 1.0,
+   "join_at_s": 0.775,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FQDVBV4tnpt5qjfcpj8tSOpF5f6HFE4VLnugS0uj40Q",
+   "leak": false
+  },
+  {
+   "run": 93,
+   "think_s": 1.182,
+   "join_at_s": 0.064,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$8710xCM0_xcaGNR4R7SonRyavn6XgkwkeQZxJ7j8PxU",
+   "leak": false
+  },
+  {
+   "run": 94,
+   "think_s": 0.676,
+   "join_at_s": 0.276,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eAKs4TNv0bSlyaUAfJxwx4DlNurOk1tOGA2_3U7IvyY",
+   "leak": false
+  },
+  {
+   "run": 95,
+   "think_s": 1.073,
+   "join_at_s": 0.149,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$URZaJxmQ96dRGeyU5dJlz9bLuF2_F7S8UpvaEeFQt4Q",
+   "leak": false
+  },
+  {
+   "run": 96,
+   "think_s": 0.414,
+   "join_at_s": 0.361,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uXngLT9PH324bAYOYjMkVoZCLe-JnvGNHQRq6pd5TK4",
+   "leak": false
+  },
+  {
+   "run": 97,
+   "think_s": 0.012,
+   "join_at_s": 0.158,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xVD5imth6YE9pEOy7HULElYBDgjjUuLstvNt-RjKEmk",
+   "leak": false
+  },
+  {
+   "run": 98,
+   "think_s": 0.637,
+   "join_at_s": 0.689,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$T2FYZdagZnDskluIrzRurUUHx4f7Vw7d4V5ole_TSJk",
+   "leak": false
+  },
+  {
+   "run": 99,
+   "think_s": 1.178,
+   "join_at_s": 0.139,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NiYbVX7VRVdf-iXwe8kTiSSFrOIKXVhaL7rBl21OkZg",
+   "leak": false
+  },
+  {
+   "run": 100,
+   "think_s": 0.124,
+   "join_at_s": 0.226,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Bci3VWH3a4BhYSipuBpBKRI7-MEhUgkiPqtjJi4mkS4",
+   "leak": false
+  },
+  {
+   "run": 101,
+   "think_s": 1.143,
+   "join_at_s": 1.234,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$PP5XAvLcYwA1NWbbtqWOYIuB7-B65HoA3XiGS9jHOBw",
+   "leak": false
+  },
+  {
+   "run": 102,
+   "think_s": 0.738,
+   "join_at_s": 0.863,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$acJqMUrONDTq7hIZG9wLT0iZq-tmV8ds4O9k2KxB8Qk",
+   "leak": false
+  },
+  {
+   "run": 103,
+   "think_s": 0.209,
+   "join_at_s": 0.332,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nho_6MVM9VlNQQohMS9rf9x_DlFkS_viOnnyW5DJhnw",
+   "leak": false
+  },
+  {
+   "run": 104,
+   "think_s": 0.011,
+   "join_at_s": 0.209,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ywUFUnEcAsADCat3E89icBY4ivGMjv7qkuuzchFnNJo",
+   "leak": false
+  },
+  {
+   "run": 105,
+   "think_s": 0.592,
+   "join_at_s": 0.643,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$QJcL5LLRbqZ7NyU35EHQZrxx0bbqBK0Kul2hQ9eaXrY",
+   "leak": false
+  },
+  {
+   "run": 106,
+   "think_s": 1.164,
+   "join_at_s": 0.852,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1zm4QkbJVCqzvhaJR-LN1enEIV5AOtePj-fPA40EISE",
+   "leak": false
+  },
+  {
+   "run": 107,
+   "think_s": 0.802,
+   "join_at_s": 0.332,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$i5Qdb69KWyrnEhCxT-lyhWYCQIZKf1h7HMh5-_xseOE",
+   "leak": false
+  },
+  {
+   "run": 108,
+   "think_s": 1.359,
+   "join_at_s": 1.136,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xdSsk_NESn2vcH5NaLWrKkA2xCQxc5xiOMcajFHP13k",
+   "leak": false
+  },
+  {
+   "run": 109,
+   "think_s": 0.365,
+   "join_at_s": 0.156,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$P_dK23VVVHywCYlQKaSoY1if1J700W3kzDOKqGCKP2U",
+   "leak": false
+  },
+  {
+   "run": 110,
+   "think_s": 1.211,
+   "join_at_s": 0.168,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$p5saJRx-h3TFFuIrQB12bvWJNxQdjITrsBDEAiu4tgc",
+   "leak": false
+  },
+  {
+   "run": 111,
+   "think_s": 1.131,
+   "join_at_s": 0.355,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mK6NJzlkRLSyH_yFuuk4Lf38U0ImXZgVdr3ewgw6Ycc",
+   "leak": false
+  },
+  {
+   "run": 112,
+   "think_s": 0.932,
+   "join_at_s": 1.111,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ss_ZCj4Se6E1X7w0WxtuNGRvUqWudCfDVDRFlmvh2_4",
+   "leak": false
+  },
+  {
+   "run": 113,
+   "think_s": 0.383,
+   "join_at_s": 0.534,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uWxjirc8pv6A1mP7w02wULAJ2FPU3FOsCjKi9rXcr0w",
+   "leak": false
+  },
+  {
+   "run": 114,
+   "think_s": 0.241,
+   "join_at_s": 0.362,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Z88poaW199MKY_aJSKuMFuzMf55Lge-4U4i3W5pOh2E",
+   "leak": false
+  },
+  {
+   "run": 115,
+   "think_s": 0.045,
+   "join_at_s": 0.012,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nAaOkrJOUvnSHrhHeGkq11zNCpWQ1d5mY8p9Mz5RLTI",
+   "leak": false
+  },
+  {
+   "run": 116,
+   "think_s": 1.192,
+   "join_at_s": 0.298,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$5W1KQqKzQ5aaPlM1UDD-X_1h4BGavJ9GLihGA_JfAvM",
+   "leak": false
+  },
+  {
+   "run": 117,
+   "think_s": 0.675,
+   "join_at_s": 0.252,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DuHgaJgQIFAu71kZVNjjz6ER2g6jAlkqGu6a962auqg",
+   "leak": false
+  },
+  {
+   "run": 118,
+   "think_s": 0.666,
+   "join_at_s": 0.093,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$__x4wWzK1K6Tj4Dx3PuiiI67KHPB2MtMzaySACSrrUU",
+   "leak": false
+  },
+  {
+   "run": 119,
+   "think_s": 1.311,
+   "join_at_s": 0.416,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_MVNms4QxkXKXrlDB8UUhkdenqS2M85nqNE1GRPD1PM",
+   "leak": false
+  },
+  {
+   "run": 120,
+   "think_s": 0.523,
+   "join_at_s": 0.057,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ADw5AOAICvrEwtfo5xSMd9Bs9fCHHIEFn7AbWmWZ68Q",
+   "leak": false
+  },
+  {
+   "run": 121,
+   "think_s": 0.662,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$HG6PvJJy-DuMDf1oQZ1_81_bplTmk9IfO2TzHGFVspg",
+   "leak": false
+  },
+  {
+   "run": 122,
+   "think_s": 1.449,
+   "join_at_s": 1.485,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$bnGV5KBeUUy5yV6kVk5hmlaU_4zr4vBjx5P5r2N13J4",
+   "leak": false
+  },
+  {
+   "run": 123,
+   "think_s": 0.757,
+   "join_at_s": 0.408,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$S0MQrmSaoju-TrVhguJeIRVd8TcqFNX1wdL5JIecxsA",
+   "leak": false
+  },
+  {
+   "run": 124,
+   "think_s": 1.171,
+   "join_at_s": 0.364,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$KdMPXVpAOnOF20tknwuOm1HWKlDvX9N2RF2d1TSJA20",
+   "leak": false
+  },
+  {
+   "run": 125,
+   "think_s": 1.117,
+   "join_at_s": 0.147,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$tP1NDjLYadKcRIxBDeYfnZiojFQtr9Gt-PF-AKpWl6s",
+   "leak": false
+  },
+  {
+   "run": 126,
+   "think_s": 0.381,
+   "join_at_s": 0.474,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$efZsEdINarPVrroswhwWCTV5NY9LakAFyxYSdGjn8KY",
+   "leak": false
+  },
+  {
+   "run": 127,
+   "think_s": 0.305,
+   "join_at_s": 0.315,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$8jHWf3hoe67M7ZF03rIXS3a_Borcf8ytnkV4MpuBHA4",
+   "leak": false
+  },
+  {
+   "run": 128,
+   "think_s": 0.969,
+   "join_at_s": 0.842,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qc7fJXUfwduArlUeVZ9q49YxR6PoLq9gPOucABBw2qU",
+   "leak": false
+  },
+  {
+   "run": 129,
+   "think_s": 1.248,
+   "join_at_s": 0.34,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1P2ck5KNP01XlPBr_7MlPIga0MfvjgqZAvk1VfshZLc",
+   "leak": false
+  },
+  {
+   "run": 130,
+   "think_s": 1.423,
+   "join_at_s": 0.759,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$KSmYHgm7YVdP4Lj9wRvlD4rFQvvGbpC2LQf3lwrh0ws",
+   "leak": false
+  },
+  {
+   "run": 131,
+   "think_s": 0.742,
+   "join_at_s": 0.228,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$oer0dUcg3cBp3Wfz6SdQ9cKAva6p3eOxpsoznuWLmsc",
+   "leak": false
+  },
+  {
+   "run": 132,
+   "think_s": 1.088,
+   "join_at_s": 0.343,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yqfNaRNPn6KUj-xv8cC5oCw8MfnbObhDykL2Z6-mJLQ",
+   "leak": false
+  },
+  {
+   "run": 133,
+   "think_s": 1.253,
+   "join_at_s": 1.068,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$if7nNeAD15_PngKh94phd2VyMY4XbJmRbBWChLRI6mM",
+   "leak": false
+  },
+  {
+   "run": 134,
+   "think_s": 0.732,
+   "join_at_s": 0.449,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$KBdxhaUtGNCUsPh6r4f9XTAlev-MOiDY6hJtQ_X9EVI",
+   "leak": false
+  },
+  {
+   "run": 135,
+   "think_s": 0.761,
+   "join_at_s": 0.008,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$oceRYjDQzqA7djXKYfGLs6MqmZ8LdKyhtR4t-poi2uY",
+   "leak": false
+  },
+  {
+   "run": 136,
+   "think_s": 0.637,
+   "join_at_s": 0.414,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mgFUkqjL9ivY8fRdK5amjij2MlySbRqjz-apNi6cxLU",
+   "leak": false
+  },
+  {
+   "run": 137,
+   "think_s": 0.987,
+   "join_at_s": 0.806,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$JGsWTtFryaNLkZtVr1yd9caA2CQwLD4n5DO7ZZ1ESn8",
+   "leak": false
+  },
+  {
+   "run": 138,
+   "think_s": 0.081,
+   "join_at_s": 0.187,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LCuHG74R8pqqyknD5FQYpACw2bYZNsYmPys9b6L7GvI",
+   "leak": false
+  },
+  {
+   "run": 139,
+   "think_s": 1.226,
+   "join_at_s": 0.083,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-cbgUuORslITbKhHGDvzaSSG0favrIHg5JEi34_ioLw",
+   "leak": false
+  },
+  {
+   "run": 140,
+   "think_s": 0.741,
+   "join_at_s": 0.164,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WVyTYevRq8Ycwq6zyfSaOGqoin0HoP1SilDJBX2A4c4",
+   "leak": false
+  },
+  {
+   "run": 141,
+   "think_s": 0.752,
+   "join_at_s": 0.425,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kmU2t9hnosIeX50jcwnOyxQVN_jGHs5YhU5bgax5Pms",
+   "leak": false
+  },
+  {
+   "run": 142,
+   "think_s": 0.921,
+   "join_at_s": 1.101,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FrmqsMThNJmNhcSjPE4wnnaHE1Gz6HdJxKoT1zhU7Jg",
+   "leak": false
+  },
+  {
+   "run": 143,
+   "think_s": 0.61,
+   "join_at_s": 0.084,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eVVIXtEKa76TbN3qEXHEbuTjDD-w-Ykv3Z1BX7JCtMA",
+   "leak": false
+  },
+  {
+   "run": 144,
+   "think_s": 0.75,
+   "join_at_s": 0.592,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NxwGpCoaLGXqtw3_fKJvzCNhZoQvvnf_n7eK0Nm2XdM",
+   "leak": false
+  },
+  {
+   "run": 145,
+   "think_s": 1.257,
+   "join_at_s": 0.258,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6znPfyBZeu9ldnulvPZw-bIOMRTon0gKiglZROSW72o",
+   "leak": false
+  },
+  {
+   "run": 146,
+   "think_s": 1.24,
+   "join_at_s": 0.546,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OBLuM3NrGrMesdVw6qHBfwjTHjxUED6mnw67DWXnbzA",
+   "leak": false
+  },
+  {
+   "run": 147,
+   "think_s": 0.328,
+   "join_at_s": 0.139,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Cauw0RSd_s71FOchtl15D3OrIpk0zCjG6jSDR60F1ho",
+   "leak": false
+  },
+  {
+   "run": 148,
+   "think_s": 1.421,
+   "join_at_s": 0.167,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mDHlbiC23skjcgWcbqk59S7A3FUAQlpPDZGqBl84220",
+   "leak": false
+  },
+  {
+   "run": 149,
+   "think_s": 1.334,
+   "join_at_s": 1.199,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$RAch4y62K6o9_QhlsWjpXcn4D--KOWeqbs6fA6_G8lU",
+   "leak": false
+  },
+  {
+   "run": 150,
+   "think_s": 0.11,
+   "join_at_s": 0.255,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$u-XjNLmeMho9HYG-wrAHdbn4zuyXPEa3_doexL6rA8c",
+   "leak": false
+  },
+  {
+   "run": 151,
+   "think_s": 0.238,
+   "join_at_s": 0.054,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Og3mnbL3KtU9qDpnOPg4sTcf-LXVLGqNrjfqkUxQKGI",
+   "leak": false
+  },
+  {
+   "run": 152,
+   "think_s": 0.975,
+   "join_at_s": 0.859,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Rrm_PQd06SUgDq_gYhVN5QyPsilDaROC9dwfbSPr_8o",
+   "leak": false
+  },
+  {
+   "run": 153,
+   "think_s": 1.416,
+   "join_at_s": 1.308,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iM9NfHemRISfqVIUqvU6NY3rTszzJnHkqgJMuWaXhWY",
+   "leak": false
+  },
+  {
+   "run": 154,
+   "think_s": 0.936,
+   "join_at_s": 0.665,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$tuFMHZ1GpxjMVA0EUeGfbm1VFmV7TQCrDS5bwYuyl34",
+   "leak": false
+  },
+  {
+   "run": 155,
+   "think_s": 0.995,
+   "join_at_s": 0.211,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ujlc6odCOXr1dQoUopxQiQZZ6SqDQOfAuY1lKIkAo2U",
+   "leak": false
+  },
+  {
+   "run": 156,
+   "think_s": 0.709,
+   "join_at_s": 0.127,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9SlOcP1kOVLEyo3n9tHxH1y1blCVCeP18_IKvx21oSM",
+   "leak": false
+  },
+  {
+   "run": 157,
+   "think_s": 0.386,
+   "join_at_s": 0.417,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$z6gKKkTIcPwXaEmNKYvm5BdTgg1ZXrW5U430mLVb-E8",
+   "leak": false
+  },
+  {
+   "run": 158,
+   "think_s": 0.84,
+   "join_at_s": 0.953,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uJQQsOiPDKz-qfJ0DUUJ7LihmEZxnM0j1YVxXFWcQpA",
+   "leak": false
+  },
+  {
+   "run": 159,
+   "think_s": 0.446,
+   "join_at_s": 0.057,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$bU4ShwK2jbuZ8XE1nHPgqRjzO5Hx18KgCC54lfPHZ1Y",
+   "leak": false
+  },
+  {
+   "run": 160,
+   "think_s": 0.857,
+   "join_at_s": 0.481,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$L32m0Qx1U2UZOHoHKtAry8ePpJtq0Y6gsJg5bhpKl4A",
+   "leak": false
+  },
+  {
+   "run": 161,
+   "think_s": 0.756,
+   "join_at_s": 0.821,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OkORr3IXF9M7GDwoDeyh0M0kjqPIaneuCa-11ebHMnE",
+   "leak": false
+  },
+  {
+   "run": 162,
+   "think_s": 0.026,
+   "join_at_s": 0.027,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_wOho31apowNYx7yRua7tyvejBREQT-Glp8fXyhk-3M",
+   "leak": false
+  },
+  {
+   "run": 163,
+   "think_s": 0.081,
+   "join_at_s": 0.235,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mMhAN1rxvrgSg1gPb5Eg09nT-JHx0bxnNIA15lBLh-s",
+   "leak": false
+  },
+  {
+   "run": 164,
+   "think_s": 0.2,
+   "join_at_s": 0.039,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DvV-dvHvjsCYB8OCsrVFR8QtXAanvJOirUGOx8sCcgc",
+   "leak": false
+  },
+  {
+   "run": 165,
+   "think_s": 1.367,
+   "join_at_s": 0.121,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$k6VwiAJ8csATqeSRPKsve1BcxSRkpaAVimI0qlRDR0A",
+   "leak": false
+  },
+  {
+   "run": 166,
+   "think_s": 0.928,
+   "join_at_s": 0.304,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WrodayV-Z80588gyE83WCG4j7lKeymC7ZPkuVP0l3gc",
+   "leak": false
+  },
+  {
+   "run": 167,
+   "think_s": 1.313,
+   "join_at_s": 1.387,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DC9uxEHhp2v7RXfudrKRV6xdowUshw1RNlSOGgwzZw0",
+   "leak": false
+  },
+  {
+   "run": 168,
+   "think_s": 0.459,
+   "join_at_s": 0.154,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$g47a-hd0w8WY0I0mB4M5mslwXDPJE8j4ELWpKCijsO0",
+   "leak": false
+  },
+  {
+   "run": 169,
+   "think_s": 0.152,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1OqjF-8jAy8EAGgYTmT0MHZrhQtJP80sDJtSdNVGwl8",
+   "leak": false
+  },
+  {
+   "run": 170,
+   "think_s": 1.351,
+   "join_at_s": 1.378,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$AK3MZaCL4RLOdSQ15goOP0VblkJHC4SHei4MEf0kEtM",
+   "leak": false
+  },
+  {
+   "run": 171,
+   "think_s": 0.032,
+   "join_at_s": 0.225,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hWSzkn9nNSN1RSwJgL8d_z7Iz-XDZzMj-FXgQ7n1lZE",
+   "leak": false
+  },
+  {
+   "run": 172,
+   "think_s": 1.092,
+   "join_at_s": 0.735,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$PJEk0-H9XtQAo_ZMtwqpnuSOMvQ2D87gDjBCeaYuhfc",
+   "leak": false
+  },
+  {
+   "run": 173,
+   "think_s": 0.761,
+   "join_at_s": 0.716,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9_9lWGefT2_0qaJWTd5sHYFMTDDhrQe3Yj78LhMputw",
+   "leak": false
+  },
+  {
+   "run": 174,
+   "think_s": 0.973,
+   "join_at_s": 0.379,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$C4yqu6uVS0ro1yIZCCWl54v862jdzl0bAX5ac3H489o",
+   "leak": false
+  },
+  {
+   "run": 175,
+   "think_s": 0.315,
+   "join_at_s": 0.266,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$w7tQWz-pbWVHVB_y6nZHoZNaxS4z2gUWNG-Ni72fuSY",
+   "leak": false
+  },
+  {
+   "run": 176,
+   "think_s": 0.112,
+   "join_at_s": 0.225,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$KPIg9EXSxPortef1-wvhGEy5l_dd9PzWpHz7ubKS6Vk",
+   "leak": false
+  },
+  {
+   "run": 177,
+   "think_s": 0.445,
+   "join_at_s": 0.093,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ITlP0h0xoPezLtu4GZIAlCoaqRZ7Peem49jtSH2Ztyk",
+   "leak": false
+  },
+  {
+   "run": 178,
+   "think_s": 0.202,
+   "join_at_s": 0.341,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$driljc6Lpf-xRZOUN5IpMlBftRxHno5LzjOH3JJLXmc",
+   "leak": false
+  },
+  {
+   "run": 179,
+   "think_s": 0.569,
+   "join_at_s": 0.716,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$YIfQVxxxx1PFD8CptEizsLlMRatQPzNq6lNQRWv8mVQ",
+   "leak": false
+  },
+  {
+   "run": 180,
+   "think_s": 1.423,
+   "join_at_s": 0.503,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ic54XNUzf609saZEXtJjZzuJxuTSaH40QuXBW4GBErE",
+   "leak": false
+  },
+  {
+   "run": 181,
+   "think_s": 0.228,
+   "join_at_s": 0.363,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$swYK6t6ozTJWtwVSBXPkTyufoNh6hfRFUt0AGZqd5Y4",
+   "leak": false
+  },
+  {
+   "run": 182,
+   "think_s": 0.526,
+   "join_at_s": 0.021,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zabsvw1wU08SpuyYly04x8mnDoEeEkOEZF4BRzTSkuc",
+   "leak": false
+  },
+  {
+   "run": 183,
+   "think_s": 1.387,
+   "join_at_s": 0.6,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$h6ywD9SZP_0WKxA4Sp00jDNR-o9C4fu747qWEzA5BHA",
+   "leak": false
+  },
+  {
+   "run": 184,
+   "think_s": 1.057,
+   "join_at_s": 0.539,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dr5ZUkMll3eaiME3ang6T1_1otBj7QW-ipw2sVa4RUA",
+   "leak": false
+  },
+  {
+   "run": 185,
+   "think_s": 1.202,
+   "join_at_s": 0.499,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$YpMGQKg_lMi_UVlJothhiDHEsrCy2c9U0_zoEtjLags",
+   "leak": false
+  },
+  {
+   "run": 186,
+   "think_s": 1.151,
+   "join_at_s": 0.982,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$IouG9CNt8iBuMYWybsVpF_KvY6j9_kuzm8KosnG6CDA",
+   "leak": false
+  },
+  {
+   "run": 187,
+   "think_s": 0.952,
+   "join_at_s": 0.945,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$oKinAhZSpPglKiUBRqTQ8EsXl3LczkEwi_XdqG3TgmA",
+   "leak": false
+  },
+  {
+   "run": 188,
+   "think_s": 1.214,
+   "join_at_s": 0.526,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$pJuM_qC54yTzPl39yw1BI3Wz6E30ui-nnbkbrciUls0",
+   "leak": false
+  },
+  {
+   "run": 189,
+   "think_s": 1.113,
+   "join_at_s": 1.117,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$pZnDb30TKo2ec7CHAa82kqOh99Px_JCYsm_wQ9K7Azs",
+   "leak": false
+  },
+  {
+   "run": 190,
+   "think_s": 0.625,
+   "join_at_s": 0.03,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$EqHHuRRSSD6k9jnghGYf0GIb9zpqTjGFFL14-8KhQtc",
+   "leak": false
+  },
+  {
+   "run": 191,
+   "think_s": 1.11,
+   "join_at_s": 0.529,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qEx5e25ZsRCHKl7eaLvJujROWqfspSzebuvBxTPFT38",
+   "leak": false
+  },
+  {
+   "run": 192,
+   "think_s": 0.469,
+   "join_at_s": 0.347,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0XiiLyJN_dEEh1560wUVCqyFHudYLDcIwdA3d19ByaU",
+   "leak": false
+  },
+  {
+   "run": 193,
+   "think_s": 0.651,
+   "join_at_s": 0.553,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cVaJ6vxDl5d7bTpE6sZ1KpBCnTUEamCdisx9rcfmz0g",
+   "leak": false
+  },
+  {
+   "run": 194,
+   "think_s": 1.013,
+   "join_at_s": 0.38,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$7ltWUWVOj8psEzr66N1eRvGqqlumnG8QBIoEPC-Um20",
+   "leak": false
+  },
+  {
+   "run": 195,
+   "think_s": 0.402,
+   "join_at_s": 0.487,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zbLog0ftB3ITGrxUlnhXgEntkIMvUtfT8M5mkM86RvU",
+   "leak": false
+  },
+  {
+   "run": 196,
+   "think_s": 0.809,
+   "join_at_s": 0.29,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LjpNJj8jNRfrZZNILTnm1fI4Nkr8yV4bo5tA2GpP2cE",
+   "leak": false
+  },
+  {
+   "run": 197,
+   "think_s": 0.038,
+   "join_at_s": 0.135,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Tr0Xg393Y8ycSam91ONjUMg8WLmPs8LmBZ_mwwGOcnc",
+   "leak": false
+  },
+  {
+   "run": 198,
+   "think_s": 0.806,
+   "join_at_s": 0.759,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FMyLjwnZVCi05TDnVPjuddo1YXTaY3aLEUxPf84GrGE",
+   "leak": false
+  },
+  {
+   "run": 199,
+   "think_s": 0.681,
+   "join_at_s": 0.329,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$An41xz505iI2uXG_BA0poyIxu5_LNvZRjfiy1RCxgpY",
+   "leak": false
+  },
+  {
+   "run": 200,
+   "think_s": 0.9,
+   "join_at_s": 0.739,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Rn14THtUFSWIrJu-nbmF32qDS28yFc6K0xAihGs1R4M",
+   "leak": false
+  },
+  {
+   "run": 201,
+   "think_s": 0.75,
+   "join_at_s": 0.524,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qmOAi6RJAU1dpSaQGyCtOK64EG9Q6stS4EQRNGLg-GY",
+   "leak": false
+  },
+  {
+   "run": 202,
+   "think_s": 1.448,
+   "join_at_s": 0.236,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$wzvF6KkIxh4qciNcg9K2j24kRhtHhRvNFBWkkYlm97Y",
+   "leak": false
+  },
+  {
+   "run": 203,
+   "think_s": 1.183,
+   "join_at_s": 0.291,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9p25295o4s5YHrGK1LuekMum63N-Ytw6RpKp-lZvKno",
+   "leak": false
+  },
+  {
+   "run": 204,
+   "think_s": 1.263,
+   "join_at_s": 0.611,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_pfuTs_IV5vqp20fVIQa4c1mITzaYPeJR7YxT96x4Oo",
+   "leak": false
+  },
+  {
+   "run": 205,
+   "think_s": 1.125,
+   "join_at_s": 0.303,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xPWfmi8BUkvn9VW-7wlP8VV_lNy7T8f71tJ02ygkFbQ",
+   "leak": false
+  },
+  {
+   "run": 206,
+   "think_s": 1.258,
+   "join_at_s": 0.933,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1YpZbHH7p0wtAy3cVb2zqr7vjOLGbEkAIU2XVpXI_CA",
+   "leak": false
+  },
+  {
+   "run": 207,
+   "think_s": 0.323,
+   "join_at_s": 0.297,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$p3hlHAojU-zWDAj-_AORMPLXJHvKm3-5xeEmuxnkIz0",
+   "leak": false
+  },
+  {
+   "run": 208,
+   "think_s": 0.801,
+   "join_at_s": 0.002,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xZI1hFd36yuJvrMslqQQtncUhAlOJK5Y_gcuk5g44jI",
+   "leak": false
+  },
+  {
+   "run": 209,
+   "think_s": 0.398,
+   "join_at_s": 0.407,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$oJbmAFQjEyfXUrFa86l9koU0ZV2-0vpZUIYkyXS1NT0",
+   "leak": false
+  },
+  {
+   "run": 210,
+   "think_s": 0.51,
+   "join_at_s": 0.613,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vUNrNtxNrTzKhMgHsd_msYpCtGnAyMLXXfkfNM-PA5U",
+   "leak": false
+  },
+  {
+   "run": 211,
+   "think_s": 1.387,
+   "join_at_s": 1.064,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DX1UCyU0Z5OC0hQJHe8uCRRn95QA6RIl0F_sA9MQkYY",
+   "leak": false
+  },
+  {
+   "run": 212,
+   "think_s": 0.48,
+   "join_at_s": 0.191,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kq64ppQxS7MoAqi0jZBfMk8BN6xryXdiCNdRxV8KCos",
+   "leak": false
+  },
+  {
+   "run": 213,
+   "think_s": 1.295,
+   "join_at_s": 1.29,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rLC2WN7vDDVzrsKn_iWZf2wRuLqbz2c5IdUKAuFq_nk",
+   "leak": false
+  },
+  {
+   "run": 214,
+   "think_s": 0.376,
+   "join_at_s": 0.329,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$gDCSgfrGvcxHrhZmdMIMWjTpWzc4iDlXAgPAm373-WE",
+   "leak": false
+  },
+  {
+   "run": 215,
+   "think_s": 1.141,
+   "join_at_s": 0.788,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$p8EinbRArbFPVCCUkWZLtXerLeVFOtJyyFhU0quBpWI",
+   "leak": false
+  },
+  {
+   "run": 216,
+   "think_s": 0.192,
+   "join_at_s": 0.118,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$SOOcTwusj3KJcA4tfl2oF5LAukZ_yPN-phS1tCMFYLQ",
+   "leak": false
+  },
+  {
+   "run": 217,
+   "think_s": 0.372,
+   "join_at_s": 0.152,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$A2RXbZZuCCmaD_WbvJ0h8ceCpExWQgUHufAJYfAUWPc",
+   "leak": false
+  },
+  {
+   "run": 218,
+   "think_s": 1.288,
+   "join_at_s": 1.094,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$koBdeI-wrOB6gA9cTWTIVz0P942d50Qu6iDNhMuuES4",
+   "leak": false
+  },
+  {
+   "run": 219,
+   "think_s": 0.094,
+   "join_at_s": 0.092,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nWlCe9Pv3GEHRsqldlzxBOIhqOtxfwrvlhl5yzUYL_Q",
+   "leak": false
+  },
+  {
+   "run": 220,
+   "think_s": 0.834,
+   "join_at_s": 0.187,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$plwnBSfufCSqxy9tpw6VxBJJt9P5fZgAd-199_Ib9M4",
+   "leak": false
+  },
+  {
+   "run": 221,
+   "think_s": 0.328,
+   "join_at_s": 0.029,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$R-7eBe8UFJx1JtwPmNaNWbOtFl_zsg5KnetznVaG_6A",
+   "leak": false
+  },
+  {
+   "run": 222,
+   "think_s": 1.093,
+   "join_at_s": 0.902,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$7Oc_cbpgcNjgks3baQScKgv-liiduh9rjdZrPmeXmlk",
+   "leak": false
+  },
+  {
+   "run": 223,
+   "think_s": 0.388,
+   "join_at_s": 0.174,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BMMEHdHfNX4q1GHWeKp20esp_6TRREvSypmPHrw7VJc",
+   "leak": false
+  },
+  {
+   "run": 224,
+   "think_s": 0.348,
+   "join_at_s": 0.411,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uObzbshgS09f3MuPt7S5jeS7pkByqpSrcn3RwdkBy28",
+   "leak": false
+  },
+  {
+   "run": 225,
+   "think_s": 1.398,
+   "join_at_s": 1.382,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Slcm2S7SAKb8Lk6j5fNzPClARMSG2zH98uQhpBWfI8E",
+   "leak": false
+  },
+  {
+   "run": 226,
+   "think_s": 0.061,
+   "join_at_s": 0.217,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$QoIoHFElBd7bn6HVqC4mG0rx0rI82Kuz_GJ_V472GWs",
+   "leak": false
+  },
+  {
+   "run": 227,
+   "think_s": 0.036,
+   "join_at_s": 0.101,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hDmcs1PSqy_LYELELbU_PO6hJ07AJs9PgF4tEabq0nA",
+   "leak": false
+  },
+  {
+   "run": 228,
+   "think_s": 0.642,
+   "join_at_s": 0.796,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vpJVNAhG5BVK8vleDXTLXLwwur53553OjQDi7xuTmEI",
+   "leak": false
+  },
+  {
+   "run": 229,
+   "think_s": 0.553,
+   "join_at_s": 0.596,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ptGfCDdMCCC9XmmgSWIeypUAXRPZxOUwG0hXawZgHjc",
+   "leak": false
+  },
+  {
+   "run": 230,
+   "think_s": 0.77,
+   "join_at_s": 0.955,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BLixxwpLD9xpmiNSfc47dEM8FQ04PLN98bsbUMkCPAA",
+   "leak": false
+  },
+  {
+   "run": 231,
+   "think_s": 0.457,
+   "join_at_s": 0.343,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$756i1B-6nP5BSMhYHFsdXUbzDETjT_9BSSePVawfCoQ",
+   "leak": false
+  },
+  {
+   "run": 232,
+   "think_s": 0.139,
+   "join_at_s": 0.159,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Df-BpMQYPI_RzlP3TYtl6tI2m8rGVXWpNZvva3U8V9M",
+   "leak": false
+  },
+  {
+   "run": 233,
+   "think_s": 0.343,
+   "join_at_s": 0.196,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yfy8TK_yFlwxyRvZgUqEXUS0ZNBJP31rQKNPlkITD5c",
+   "leak": false
+  },
+  {
+   "run": 234,
+   "think_s": 0.109,
+   "join_at_s": 0.219,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cihKanpcgjEyHF1-6W6RyxgBQWZGqP4ckh9XgJDyhfQ",
+   "leak": false
+  },
+  {
+   "run": 235,
+   "think_s": 1.203,
+   "join_at_s": 1.156,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$lbvxUJgpD_hUVeJS8NSIlOhT_55vLGVd-TPkj21CeZs",
+   "leak": false
+  },
+  {
+   "run": 236,
+   "think_s": 0.199,
+   "join_at_s": 0.365,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$RqF5JSLQB8hYQ_5U39rutJakKfCTS1CvEw0yK6dJ3Qo",
+   "leak": false
+  },
+  {
+   "run": 237,
+   "think_s": 0.505,
+   "join_at_s": 0.469,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uTSyIsYmcg97mti99V7YLj2BPVTHmZmG-uXyyjldliU",
+   "leak": false
+  },
+  {
+   "run": 238,
+   "think_s": 0.609,
+   "join_at_s": 0.168,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hCGWmIWuP589mlKcsRjCcLTF5bxdSixMSYPp1zmYYMQ",
+   "leak": false
+  },
+  {
+   "run": 239,
+   "think_s": 0.53,
+   "join_at_s": 0.435,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xJNS0cZEOm0tIa-9h-f0AZjJXC_pMQ1xuSzHfFCrKlo",
+   "leak": false
+  },
+  {
+   "run": 240,
+   "think_s": 1.412,
+   "join_at_s": 0.714,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FJwIIEOITLdgj4b2WEcuCX0QCq1_8RTKWzDrTo2F7D8",
+   "leak": false
+  },
+  {
+   "run": 241,
+   "think_s": 0.987,
+   "join_at_s": 0.092,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$GMaG8q3awU6xJ_ZY7B_Oo3uMYFDnCalCAvzyU_6NCGM",
+   "leak": false
+  },
+  {
+   "run": 242,
+   "think_s": 0.399,
+   "join_at_s": 0.597,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jcQogALJUIPJk3ZaeBydEdbnsN823ODuCH0whlwCgs8",
+   "leak": false
+  },
+  {
+   "run": 243,
+   "think_s": 0.161,
+   "join_at_s": 0.249,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$i2MijGQqZ1KiaDdvoLpxdu52TMk1VxLk5MEjvlcpgnk",
+   "leak": false
+  },
+  {
+   "run": 244,
+   "think_s": 0.316,
+   "join_at_s": 0.31,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Xr4iMx53gY9mZOfAscBEPQWCQyGM579HpYttT6W5L-4",
+   "leak": false
+  },
+  {
+   "run": 245,
+   "think_s": 0.248,
+   "join_at_s": 0.021,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$L_KOmSGuvku72hTbOWqgXMAR1hQyZ7FXtQ3rzkCnhrw",
+   "leak": false
+  },
+  {
+   "run": 246,
+   "think_s": 1.036,
+   "join_at_s": 0.091,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$71r9h_YF6pr1lofxlsopipuqI-ewGmC87XdflcEvIoI",
+   "leak": false
+  },
+  {
+   "run": 247,
+   "think_s": 1.48,
+   "join_at_s": 1.549,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ap6GJbm1Z3QANG2IGlIMJZMnh4GehPKVaFipKxOmNwU",
+   "leak": false
+  },
+  {
+   "run": 248,
+   "think_s": 0.6,
+   "join_at_s": 0.551,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$3uo4Ms-1qee9WfqIHheG2wfrkRbn1WKQ9YwgiLhsdb0",
+   "leak": false
+  },
+  {
+   "run": 249,
+   "think_s": 0.025,
+   "join_at_s": 0.086,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-Uy96FHdRFXEzwEnVl_lst5vjq1zQemO4nRwEbVXE2U",
+   "leak": false
+  },
+  {
+   "run": 250,
+   "think_s": 0.962,
+   "join_at_s": 0.137,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$VExhSkHgJoSq4mgnEpFGdgQpPWte70PmB3-0RYl-Y2c",
+   "leak": false
+  },
+  {
+   "run": 251,
+   "think_s": 1.002,
+   "join_at_s": 0.271,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$SDaucY6TehfzhTrIx4UG0AlviL9rFJs9j5Gitt1zfwc",
+   "leak": false
+  },
+  {
+   "run": 252,
+   "think_s": 0.078,
+   "join_at_s": 0.229,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BK7D8b5vOxcQBp_q4mH69RfFw0W7UOZ-nVP-a6z_-RA",
+   "leak": false
+  },
+  {
+   "run": 253,
+   "think_s": 0.779,
+   "join_at_s": 0.733,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$SPxoPoDADaG-QGJISR-4yDbldFXExRn8j_k-5edpi-8",
+   "leak": false
+  },
+  {
+   "run": 254,
+   "think_s": 0.948,
+   "join_at_s": 0.216,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$G3nlECDclQi61zLOyB5603rNAETxq0GdP6QzpgU9glQ",
+   "leak": false
+  },
+  {
+   "run": 255,
+   "think_s": 1.41,
+   "join_at_s": 1.569,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rCdMuFYCKKP-54Pq4okouSV1PPrpYqtQ-YOPGH-vwGY",
+   "leak": false
+  },
+  {
+   "run": 256,
+   "think_s": 0.227,
+   "join_at_s": 0.421,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dy3gfM6vtz1TivkMwdT7FfLfprzeZvA-rDSjLmVnDDg",
+   "leak": false
+  },
+  {
+   "run": 257,
+   "think_s": 1.163,
+   "join_at_s": 0.914,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xs63FKVeEDKUG9yd4hKATZNxAeLlHPN20EtoJV3hWcQ",
+   "leak": false
+  },
+  {
+   "run": 258,
+   "think_s": 0.063,
+   "join_at_s": 0.072,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9PJuTSQSGRtFYtKm7qNnLcM0gHL7WmF09dlxHAdvhA8",
+   "leak": false
+  },
+  {
+   "run": 259,
+   "think_s": 1.489,
+   "join_at_s": 0.675,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ga1gxY4pdMH6GYbnYyixVeHftD8kCQ5MoyKAzHBg3C4",
+   "leak": false
+  },
+  {
+   "run": 260,
+   "think_s": 1.236,
+   "join_at_s": 0.688,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$q90nLQWtKaskfhE3HYphSb1Ux_ViARqgtHeN4LT7ivI",
+   "leak": false
+  },
+  {
+   "run": 261,
+   "think_s": 0.4,
+   "join_at_s": 0.532,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$juR5aL3jMAmhDjrGgsLTacwPf_cmvUs3A7VMdrzba0M",
+   "leak": false
+  },
+  {
+   "run": 262,
+   "think_s": 0.305,
+   "join_at_s": 0.379,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$d3wwAKN24TPG2a90EXzFkdj0SJGhyqqaRQD7-L040Ig",
+   "leak": false
+  },
+  {
+   "run": 263,
+   "think_s": 0.352,
+   "join_at_s": 0.122,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$TVcn3BYlVusnszfWz0F6eX30QZWs60-N7SIzEqe_OXI",
+   "leak": false
+  },
+  {
+   "run": 264,
+   "think_s": 1.022,
+   "join_at_s": 0.478,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$m8MBqW478_SFmxlb3GaZmsMzI12wRELRgZ5y6yXaS-k",
+   "leak": false
+  },
+  {
+   "run": 265,
+   "think_s": 0.189,
+   "join_at_s": 0.121,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kuT30HvXcgHlcPlVnWQeqmGCkpm-VEcBykFgnWlUkM8",
+   "leak": false
+  },
+  {
+   "run": 266,
+   "think_s": 0.427,
+   "join_at_s": 0.047,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cdJY-8n3Zff2W6NY2NKEkxn_QgqUjfmXQcwdfua1IAY",
+   "leak": false
+  },
+  {
+   "run": 267,
+   "think_s": 0.824,
+   "join_at_s": 0.735,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$fAcBweRHgudYic_il8P1Y7dcZ3Gajefsd_UDsFLduyA",
+   "leak": false
+  },
+  {
+   "run": 268,
+   "think_s": 0.251,
+   "join_at_s": 0.006,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9rb1IP654UYvOSHhIJvEVxhkfKzofdo2mU2cfQ5JK-s",
+   "leak": false
+  },
+  {
+   "run": 269,
+   "think_s": 0.499,
+   "join_at_s": 0.099,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Qd7hKUv-eLO8RpualvnCNpAEU9Mdf62hxVoqpd6Aa_g",
+   "leak": false
+  },
+  {
+   "run": 270,
+   "think_s": 0.37,
+   "join_at_s": 0.44,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$d1EhrOQwfkxqB-GJR0vWWHWxMeEnhflLJUp1cFR4e4g",
+   "leak": false
+  },
+  {
+   "run": 271,
+   "think_s": 0.469,
+   "join_at_s": 0.52,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hSkzK4NvE7ClPzyCfRANQGjJLJLJl0Ogj9vyghBhOt8",
+   "leak": false
+  },
+  {
+   "run": 272,
+   "think_s": 0.302,
+   "join_at_s": 0.309,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$EuZyBlA9BXjuJt-DcoobW9rE3buHH26d8sABaRIboPQ",
+   "leak": false
+  },
+  {
+   "run": 273,
+   "think_s": 1.335,
+   "join_at_s": 0.633,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$q2zz5Wqi5fB5bLEu6QTNFbTN_IaeiXrGoPLRYzTEXXA",
+   "leak": false
+  },
+  {
+   "run": 274,
+   "think_s": 1.361,
+   "join_at_s": 0.079,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$l6goCBN6DbxLjPIoRUDAGnOuF9GGJ6T6-jKDB78WfZ0",
+   "leak": false
+  },
+  {
+   "run": 275,
+   "think_s": 1.134,
+   "join_at_s": 0.13,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$gQMWDUeJY851s6ZKI7yqxWL03MizOCYR9yl_k-mxWwU",
+   "leak": false
+  },
+  {
+   "run": 276,
+   "think_s": 0.463,
+   "join_at_s": 0.232,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ydBwoypSTLdNOIdcUz97TeNHfyeCqZ1i29s9vqNWayg",
+   "leak": false
+  },
+  {
+   "run": 277,
+   "think_s": 1.038,
+   "join_at_s": 0.402,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iIdfwcujObqCCEASeSyWIOUtMkPBSnH8N-DtMgfxTC0",
+   "leak": false
+  },
+  {
+   "run": 278,
+   "think_s": 0.867,
+   "join_at_s": 0.443,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nKU9rq3_eMQiZ1VZ9Ibfxydsp9_fahpjJhmPFZJ8T9k",
+   "leak": false
+  },
+  {
+   "run": 279,
+   "think_s": 1.179,
+   "join_at_s": 0.038,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$v5LOMdArFjcF1uqnKoUlnLTuWW8ERVzuKeIXChFSgZY",
+   "leak": false
+  },
+  {
+   "run": 280,
+   "think_s": 0.796,
+   "join_at_s": 0.374,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qaN_Bu5v6jigOJCPXWCbtE61HZVhmikPrQXTLU_9JSI",
+   "leak": false
+  },
+  {
+   "run": 281,
+   "think_s": 1.49,
+   "join_at_s": 1.441,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yxOgI_AKU1UUhdZr1vfFSrUeqUSPRs4NfpXI5TFUGPo",
+   "leak": false
+  },
+  {
+   "run": 282,
+   "think_s": 0.598,
+   "join_at_s": 0.083,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$3xmiKtt-9EHpUO2PtDg5JOqymM7d55PrePpE7FJhl3Q",
+   "leak": false
+  },
+  {
+   "run": 283,
+   "think_s": 1.494,
+   "join_at_s": 0.18,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FxE7kCkqsk1bKaZKYYCetLYcRoCgrfmey7Sk0xIHp2M",
+   "leak": false
+  },
+  {
+   "run": 284,
+   "think_s": 0.068,
+   "join_at_s": 0.129,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$g-ZoQj9q-8WfXd6cdP2EAc8xaBtuJLJLZkvjPL4UGzU",
+   "leak": false
+  },
+  {
+   "run": 285,
+   "think_s": 0.991,
+   "join_at_s": 0.593,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$P4uK-KUXGydB-xss6p_FM1GmH-Bi8wUeMsCJMUc2ZoI",
+   "leak": false
+  },
+  {
+   "run": 286,
+   "think_s": 0.269,
+   "join_at_s": 0.023,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NZmtfrzexQ3XG3wPQ7MO8My_scH-GR4OTQzAaP80Aao",
+   "leak": false
+  },
+  {
+   "run": 287,
+   "think_s": 0.058,
+   "join_at_s": 0.069,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jTQ7BY0iF8dhFecgLfUTViX2hdvYUHg1rK8HMikPa2k",
+   "leak": false
+  },
+  {
+   "run": 288,
+   "think_s": 1.472,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DfukQNdu1wZBx2upN1tZjbG9GibkouaE5c3PnWBPdp8",
+   "leak": false
+  },
+  {
+   "run": 289,
+   "think_s": 1.178,
+   "join_at_s": 0.1,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$RrkjBdpmCib_Ffm-q-grkpMNqMMPaJzgOLnJworVHlU",
+   "leak": false
+  },
+  {
+   "run": 290,
+   "think_s": 1.292,
+   "join_at_s": 0.357,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$URyz63n3p99GMtqdVA3SC15BDl4CCHgbmRsoQrF5U_w",
+   "leak": false
+  },
+  {
+   "run": 291,
+   "think_s": 0.17,
+   "join_at_s": 0.255,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NZW614QQkc0CABS233Gkx5w4N_p-UK2SsHPyDYTuF3A",
+   "leak": false
+  },
+  {
+   "run": 292,
+   "think_s": 0.466,
+   "join_at_s": 0.421,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hs4_-ynz19Usd1QSQGuWHO5HHXwNs7qsv2Gh9dXSQUI",
+   "leak": false
+  },
+  {
+   "run": 293,
+   "think_s": 0.042,
+   "join_at_s": 0.042,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dQoLulpMQ9C4VYzHMhHqKInAQJfqhcWlzExvaTmuy6I",
+   "leak": false
+  },
+  {
+   "run": 294,
+   "think_s": 0.329,
+   "join_at_s": 0.114,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hygjljgaFfhJclUSEvTBh4gMnPtbW3Gb7A5Tm4vEZq0",
+   "leak": false
+  },
+  {
+   "run": 295,
+   "think_s": 0.485,
+   "join_at_s": 0.128,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0fcKCl4gi712fPoGLt_AcVtCFHoQuEK2Pk5vLr2mVoc",
+   "leak": false
+  },
+  {
+   "run": 296,
+   "think_s": 0.243,
+   "join_at_s": 0.064,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Lr5K_ZyNxxZrFhrStTAv8Ubf4nGteB_v2UO0vVwSKZg",
+   "leak": false
+  },
+  {
+   "run": 297,
+   "think_s": 0.47,
+   "join_at_s": 0.573,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hFpa_p9LtrLSoBhl3Wb-fXUjhz2D3JM1yY4WBZCRhdo",
+   "leak": false
+  },
+  {
+   "run": 298,
+   "think_s": 0.859,
+   "join_at_s": 0.237,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$v0_F2l6ftTQzgbKrNdgFQDpfYbkkS6wExLeHDW7orjI",
+   "leak": false
+  },
+  {
+   "run": 299,
+   "think_s": 0.306,
+   "join_at_s": 0.271,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$4d5lF36jCA_kIMh69byHas2oXpvDzlNE3vIa6-eUl6Q",
+   "leak": false
+  },
+  {
+   "run": 300,
+   "think_s": 0.845,
+   "join_at_s": 0.298,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$t_iq9KwNR7ClzwEiBbs0xfBJfr-1IK0qV3HwCLX3_KI",
+   "leak": false
+  },
+  {
+   "run": 301,
+   "think_s": 0.992,
+   "join_at_s": 0.751,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$HR-cRSLId3Fjn0dXs1D_jKw1tcoJ009w-61fJCieC5s",
+   "leak": false
+  },
+  {
+   "run": 302,
+   "think_s": 0.715,
+   "join_at_s": 0.678,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$sZ9xp_X6qRiA_WtCqApPgjA33VXvPkCULdlmfxMUskQ",
+   "leak": false
+  },
+  {
+   "run": 303,
+   "think_s": 1.066,
+   "join_at_s": 0.211,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$4Gc8TeEoSctuUdiIKZXo_y8iILVmQBVwqgstEKwTkBM",
+   "leak": false
+  },
+  {
+   "run": 304,
+   "think_s": 0.821,
+   "join_at_s": 0.125,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$pBbCgFt6Q6RxbOHt0nLNSA2zNRgKs0xDyx4aajyZfNU",
+   "leak": false
+  },
+  {
+   "run": 305,
+   "think_s": 0.848,
+   "join_at_s": 0.53,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$lIT5qHW4bGQXpUYjP59I4BXCkjCNleDBfQlrGhcYKEs",
+   "leak": false
+  },
+  {
+   "run": 306,
+   "think_s": 1.237,
+   "join_at_s": 0.075,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$uWLqbEwOYHEaxzuOEusA3JSIaVkwJKNMIMWpvk42QSs",
+   "leak": false
+  },
+  {
+   "run": 307,
+   "think_s": 0.026,
+   "join_at_s": 0.091,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$pcPvAJ9qpDyeGdmAtsZyT7RlkolvqFToUu7P_KdEaoE",
+   "leak": false
+  },
+  {
+   "run": 308,
+   "think_s": 1.342,
+   "join_at_s": 0.193,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$7dxJQvzNmqo5tmGpyoQMpastHwyPS9voBfa93vR_Hzc",
+   "leak": false
+  },
+  {
+   "run": 309,
+   "think_s": 0.439,
+   "join_at_s": 0.097,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-fXMyRbtM6an36LfxC2_qvlb1TI6GnNw3WGRhNddaG0",
+   "leak": false
+  },
+  {
+   "run": 310,
+   "think_s": 0.17,
+   "join_at_s": 0.304,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CSKKZnJHWOltXEsbG9IiDjcQNZ_U-CmLDh-dKa904H8",
+   "leak": false
+  },
+  {
+   "run": 311,
+   "think_s": 0.165,
+   "join_at_s": 0.218,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_lqVP6bJI6yDEp-55q6xNxzAA7Z17VylJeztEIlyhzg",
+   "leak": false
+  },
+  {
+   "run": 312,
+   "think_s": 0.496,
+   "join_at_s": 0.212,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jEITAbf81zu2-b-5zRNdFtN0oPkxMIb0R0IxXyPRVW0",
+   "leak": false
+  },
+  {
+   "run": 313,
+   "think_s": 0.135,
+   "join_at_s": 0.136,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ROqxKRggLBHxaZAsTSqOK2AM-y8_mmFZI1syl4yYKNc",
+   "leak": false
+  },
+  {
+   "run": 314,
+   "think_s": 0.199,
+   "join_at_s": 0.102,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$tcsBGzo_6IJsR28RoixdCDHVBekasbv1Vieuroto2dY",
+   "leak": false
+  },
+  {
+   "run": 315,
+   "think_s": 0.555,
+   "join_at_s": 0.005,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Q4Xek0xTZJ0RxsTj4tSkvDAtUJAinrgOHt3F-yfFJzM",
+   "leak": false
+  },
+  {
+   "run": 316,
+   "think_s": 1.315,
+   "join_at_s": 1.147,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$e3LesjvZCWzw69EcFSQvsr2FswF87KsJoCCuqc_GnyQ",
+   "leak": false
+  },
+  {
+   "run": 317,
+   "think_s": 1.203,
+   "join_at_s": 0.466,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kgJJOtHVJANJgRq3OL-jHMeJIhqyT5WvqtPSDiBa61I",
+   "leak": false
+  },
+  {
+   "run": 318,
+   "think_s": 0.109,
+   "join_at_s": 0.04,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$3AObFDPiUq6wbQhlGQfiSCFTjMwpLNS3ovds4AevPNM",
+   "leak": false
+  },
+  {
+   "run": 319,
+   "think_s": 0.639,
+   "join_at_s": 0.446,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0ULND2LFFY07eGPCQg4_e-xRh9uQt2PxfrvjlmPIgOo",
+   "leak": false
+  },
+  {
+   "run": 320,
+   "think_s": 0.384,
+   "join_at_s": 0.227,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Wr7zNMbH0i378ew7z1VIXxsHeH8WVLwb3dwosyT6S2c",
+   "leak": false
+  },
+  {
+   "run": 321,
+   "think_s": 0.952,
+   "join_at_s": 0.516,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$hFEgrUSoZwFLTWjo6_cidP6se2Nvtsck-9cT14ItPlo",
+   "leak": false
+  },
+  {
+   "run": 322,
+   "think_s": 0.231,
+   "join_at_s": 0.308,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kOhWki5gHS3_OpiqgADGMNVkj6yvGJj5ZmSOEnKKnKw",
+   "leak": false
+  },
+  {
+   "run": 323,
+   "think_s": 1.498,
+   "join_at_s": 1.653,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$O8nLMHtP3qwdHCNvlxHQTlPaiXLFUNR98f2-uyjBvgY",
+   "leak": false
+  },
+  {
+   "run": 324,
+   "think_s": 0.854,
+   "join_at_s": 0.028,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$bH6qgXWFl5ZBoq0jqBX1dnldT-6DeKJks0zisXcSLsY",
+   "leak": false
+  },
+  {
+   "run": 325,
+   "think_s": 0.308,
+   "join_at_s": 0.468,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$x-yc7bHtK-ooEvaeCnwroFkfOZtABqE0_-tw9QteZkQ",
+   "leak": false
+  },
+  {
+   "run": 326,
+   "think_s": 1.479,
+   "join_at_s": 0.157,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vY5Od5fVoinm-CYZP7MHL12D-7H-pURsEiSOnB88_iw",
+   "leak": false
+  },
+  {
+   "run": 327,
+   "think_s": 0.651,
+   "join_at_s": 0.772,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6PkqB0WVGh_gzG4BsX_HeSoMUf0oURsn8TWxUZF99P0",
+   "leak": false
+  },
+  {
+   "run": 328,
+   "think_s": 0.414,
+   "join_at_s": 0.596,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$mPWdYS5x-FcJZOzb8rRvY_ktIhy9VJw5FSY5SfmeP2k",
+   "leak": false
+  },
+  {
+   "run": 329,
+   "think_s": 0.994,
+   "join_at_s": 1.136,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$MMt_j-ZS_xdnGhXJVKMrScTWSiiACWyDzfFNoWZ5uSQ",
+   "leak": false
+  },
+  {
+   "run": 330,
+   "think_s": 0.16,
+   "join_at_s": 0.092,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$AbI2Q8dT88dt7ioZ2BjXgc3q89TsWDWPiF6ujGIzzxI",
+   "leak": false
+  },
+  {
+   "run": 331,
+   "think_s": 0.559,
+   "join_at_s": 0.681,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Yhp8koIcenmI8jSTmWohQx1x2KsFtyiNDQ-vuTdn89s",
+   "leak": false
+  },
+  {
+   "run": 332,
+   "think_s": 0.27,
+   "join_at_s": 0.232,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$sfVhiNTFx2_tbkYMrxvkLybLHE2rLNPWBsLFJ4U2MwI",
+   "leak": false
+  },
+  {
+   "run": 333,
+   "think_s": 1.164,
+   "join_at_s": 0.383,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$X7BlGAfBEgi66Lxg6bnQSKLWGDvIn1reZLi2ipgG5Sg",
+   "leak": false
+  },
+  {
+   "run": 334,
+   "think_s": 1.408,
+   "join_at_s": 0.291,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zt6lNUAXpD0zW7Vn4DpuBuK7AjaqfdmqSiwfkZcCQt0",
+   "leak": false
+  },
+  {
+   "run": 335,
+   "think_s": 1.213,
+   "join_at_s": 0.658,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$GDLCzMldPkx4KKZNguqIbhu-F_tk33WLH4-kqrC7uRs",
+   "leak": false
+  },
+  {
+   "run": 336,
+   "think_s": 0.932,
+   "join_at_s": 0.514,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$E3urNX37Y07M6mUFPSPGps7qNi8u5obZXOjnybxWeQM",
+   "leak": false
+  },
+  {
+   "run": 337,
+   "think_s": 1.191,
+   "join_at_s": 1.062,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$QhHQKG_ZPSEUFRa2zRm4Xp4Bzj2D7K64q-yLWOAtsfY",
+   "leak": false
+  },
+  {
+   "run": 338,
+   "think_s": 0.445,
+   "join_at_s": 0.114,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$UizCuGCxJq3RBGCcw9A3JYgvjWyuwzJVQF_z-u4liNo",
+   "leak": false
+  },
+  {
+   "run": 339,
+   "think_s": 0.762,
+   "join_at_s": 0.606,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$PuNM3A5NwOc9_M7A4BFtGLfq0KS-FDAtdgApq3qaigg",
+   "leak": false
+  },
+  {
+   "run": 340,
+   "think_s": 1.077,
+   "join_at_s": 0.517,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$34W_aCVD_gW6A_eecstdDOtwz3DoWkwI6XTPjKWnwhI",
+   "leak": false
+  },
+  {
+   "run": 341,
+   "think_s": 0.708,
+   "join_at_s": 0.555,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vxb2EPldekbDi7S07aKob-zxHdBQMUsaT-AlXuOSO1Q",
+   "leak": false
+  },
+  {
+   "run": 342,
+   "think_s": 0.716,
+   "join_at_s": 0.174,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$q3IVXwlXSTehy8AeAGQv7uaJbEAOMnShHP4fth4b0wA",
+   "leak": false
+  },
+  {
+   "run": 343,
+   "think_s": 0.965,
+   "join_at_s": 1.146,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$F2E2xr8IcRhm3fynT2WeAY7nx533p7qoGxHYlrwuvXs",
+   "leak": false
+  },
+  {
+   "run": 344,
+   "think_s": 0.134,
+   "join_at_s": 0.333,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kE3czu85yr9UJ1mlkZhlHXModn05D5SYDhowDLIooxY",
+   "leak": false
+  },
+  {
+   "run": 345,
+   "think_s": 1.06,
+   "join_at_s": 1.1,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$bUgj2yIaZCv5UZYyYQqhCFnCAbSyvRodor3HpatN9Lk",
+   "leak": false
+  },
+  {
+   "run": 346,
+   "think_s": 0.524,
+   "join_at_s": 0.193,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$L7-lJvFxc3N0v_TzIclfU1Ze_eZKAMYq21aFTZc6oTs",
+   "leak": false
+  },
+  {
+   "run": 347,
+   "think_s": 0.412,
+   "join_at_s": 0.361,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ZLJXfwoN92LZyg-1ALUm4CkOJpEGboYNmLX1My0YIjU",
+   "leak": false
+  },
+  {
+   "run": 348,
+   "think_s": 0.794,
+   "join_at_s": 0.014,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$x1QM9Ek7sHIxBo62YahfZxXwLf_EI115c4vk6APKSJs",
+   "leak": false
+  },
+  {
+   "run": 349,
+   "think_s": 0.591,
+   "join_at_s": 0.099,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_PJVg076kukXcpNDZrFPWgEwmhOUPuiTjh4NHAp3mjw",
+   "leak": false
+  },
+  {
+   "run": 350,
+   "think_s": 0.016,
+   "join_at_s": 0.038,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dCFTMlcFwiblOuloccg_z0oSkxMP8MYrdEaGaQTNBEU",
+   "leak": false
+  },
+  {
+   "run": 351,
+   "think_s": 0.274,
+   "join_at_s": 0.269,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$fiSOESFJZlXSHDS6PI9mA_QtLO2nidLGs2EDUEGnAkc",
+   "leak": false
+  },
+  {
+   "run": 352,
+   "think_s": 0.302,
+   "join_at_s": 0.05,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$alCpfh27FWHYniLA6eCbOca8fO4iNhlUAQjlbnCH9gg",
+   "leak": false
+  },
+  {
+   "run": 353,
+   "think_s": 1.494,
+   "join_at_s": 0.441,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-_fliG2VSNN5te8Cmm34dofQXK5_B3vq4n_6XfFcFxQ",
+   "leak": false
+  },
+  {
+   "run": 354,
+   "think_s": 0.569,
+   "join_at_s": 0.597,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$X6PPw0S1zS7bl2tBKQGxqWYctVQpsWZGNGLmSphqbvs",
+   "leak": false
+  },
+  {
+   "run": 355,
+   "think_s": 0.124,
+   "join_at_s": 0.008,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$usRaJE5q0zTZqvmwgHd0kfRfgm2WbigYiEMnSEJDMaU",
+   "leak": false
+  },
+  {
+   "run": 356,
+   "think_s": 1.311,
+   "join_at_s": 1.017,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$rOfwvAOc_T_lXJIgaiFexTNCjchQZfF16AeZ5ONBhig",
+   "leak": false
+  },
+  {
+   "run": 357,
+   "think_s": 0.864,
+   "join_at_s": 0.383,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xIeU61jvqC3qxE53Ey_Fjik1qsrF3VFnbNhZKhB8XgU",
+   "leak": false
+  },
+  {
+   "run": 358,
+   "think_s": 0.628,
+   "join_at_s": 0.622,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$UH3tYYvoSvCSBfuSV0LEm2o8WHvZ2kQ_E0Bg7c8cSbM",
+   "leak": false
+  },
+  {
+   "run": 359,
+   "think_s": 1.33,
+   "join_at_s": 0.394,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Y54PVLb-cTabNMNPcOCq6lyGwwqqR87uMFob96sZa-8",
+   "leak": false
+  },
+  {
+   "run": 360,
+   "think_s": 1.262,
+   "join_at_s": 0.57,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$VkDvLAElf2K8EUX_7mSmAFbHt0zeluj0bcvEgUJ68Ro",
+   "leak": false
+  },
+  {
+   "run": 361,
+   "think_s": 0.876,
+   "join_at_s": 0.991,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$c-j0NU8GD3nU2GvtCTlHWdxnptgk7GSIqzLeqDVjLn8",
+   "leak": false
+  },
+  {
+   "run": 362,
+   "think_s": 0.799,
+   "join_at_s": 0.847,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Q8BHxGtq7Mz9Z4BDdF4qjaatQd3xTWu212ST7dTEBMI",
+   "leak": false
+  },
+  {
+   "run": 363,
+   "think_s": 1.097,
+   "join_at_s": 0.46,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0e-E0J8M4fpIc8HY330GMHGOQtO9Ib5afLoe3R4x9FA",
+   "leak": false
+  },
+  {
+   "run": 364,
+   "think_s": 0.403,
+   "join_at_s": 0.394,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$NmKMwgODuvrgCm67sciA0UHfKn6j4-yn70XiVuFzF7U",
+   "leak": false
+  },
+  {
+   "run": 365,
+   "think_s": 0.287,
+   "join_at_s": 0.088,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$pQWOc7QnFvInDX4rR1VFtGgHS5wKtFjiyZH6e7ed1L8",
+   "leak": false
+  },
+  {
+   "run": 366,
+   "think_s": 1.229,
+   "join_at_s": 0.573,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$p_0EURv2DN_CLHuX3qIXAuHhYIXSQzLle_gq0Ct-xzM",
+   "leak": false
+  },
+  {
+   "run": 367,
+   "think_s": 0.098,
+   "join_at_s": 0.1,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ah1XOF6OjEKJx-465ElqiCkSBXwEPH3WbRDHq-B59NI",
+   "leak": false
+  },
+  {
+   "run": 368,
+   "think_s": 0.383,
+   "join_at_s": 0.567,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zIeUYooZrrkVXHb8CuFY2HLYQGfg93-0WCnOLJiQDkY",
+   "leak": false
+  },
+  {
+   "run": 369,
+   "think_s": 0.038,
+   "join_at_s": 0.172,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$MIP5Ct8AXr1PS6G7SQrHtX57ASqUpAVEnxrbvrmBQZI",
+   "leak": false
+  },
+  {
+   "run": 370,
+   "think_s": 1.444,
+   "join_at_s": 1.375,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jYrUVkof6VOiXHUlpGpLh3I9X8p0i9DoVmEZ6Zenm2Y",
+   "leak": false
+  },
+  {
+   "run": 371,
+   "think_s": 0.703,
+   "join_at_s": 0.441,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$1hp81M_ShLd3bn3RaficSIG9uGPfDj8_i2G6YwyTJ0k",
+   "leak": false
+  },
+  {
+   "run": 372,
+   "think_s": 0.776,
+   "join_at_s": 0.925,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BlUDcmtUUcZgMifizwvR3k6qhUeQ8FXBM2fpgJLHZmk",
+   "leak": false
+  },
+  {
+   "run": 373,
+   "think_s": 0.921,
+   "join_at_s": 0.37,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iJ-2zYMK9TVVQjK4RUvyeSt7gbz9636DTahSpX-5Jg4",
+   "leak": false
+  },
+  {
+   "run": 374,
+   "think_s": 1.18,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XbmFtEsgTDZyo2EQyMH6w1Q5vW_r0t0DOEgHJj67ZlM",
+   "leak": false
+  },
+  {
+   "run": 375,
+   "think_s": 1.194,
+   "join_at_s": 0.152,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$cJCDnXivN-I7sWLHMGaVs0gU9Hd5eVEzv8-SwGwiK_4",
+   "leak": false
+  },
+  {
+   "run": 376,
+   "think_s": 0.778,
+   "join_at_s": 0.189,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$s12Lv5v7YCIwz95BWmySX_9rLno-qQRJsXheA7y5y9Q",
+   "leak": false
+  },
+  {
+   "run": 377,
+   "think_s": 1.264,
+   "join_at_s": 0.161,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$jg6gVK71EVoiN7wOInC6BOfvyks4EfJEcNyg90NumEk",
+   "leak": false
+  },
+  {
+   "run": 378,
+   "think_s": 0.781,
+   "join_at_s": 0.177,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$kGRIcmyrrCQ3zeZRGT5gXcHW1MoUX3vF86zMR4lR3Uc",
+   "leak": false
+  },
+  {
+   "run": 379,
+   "think_s": 0.537,
+   "join_at_s": 0.516,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eNqxD3gVz4owZkyq6ZHHDaJhUp5Tlzk-dTEIRUKypRQ",
+   "leak": false
+  },
+  {
+   "run": 380,
+   "think_s": 0.132,
+   "join_at_s": 0.03,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$d2xTDgxlK34Ow4OiOn5AJjH-K6INMAJiO7lPLUEmn0A",
+   "leak": false
+  },
+  {
+   "run": 381,
+   "think_s": 0.799,
+   "join_at_s": 0.793,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$iJwpWJuaH4IyK44G3LfS-fVe9vGSIUXwqjoiLyoNm6s",
+   "leak": false
+  },
+  {
+   "run": 382,
+   "think_s": 1.5,
+   "join_at_s": 0.43,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OsN05qDduDd4ddhlFT22hGQQItxb3uE-waXya5E5K-U",
+   "leak": false
+  },
+  {
+   "run": 383,
+   "think_s": 0.86,
+   "join_at_s": 0.478,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$EqtkGzvpYzJVgCnO20xxxTyrAoVTMLVy_EOGN_EGuEA",
+   "leak": false
+  },
+  {
+   "run": 384,
+   "think_s": 0.129,
+   "join_at_s": 0.201,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$F2LDj3TVzMMrpxZwZ50gyJRsZANmUnJs9wg_DQlZwX0",
+   "leak": false
+  },
+  {
+   "run": 385,
+   "think_s": 0.507,
+   "join_at_s": 0.611,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-9rY8msOuJS2xxCOS6KJQ0E76Gz3_qIvotR_r5ExF40",
+   "leak": false
+  },
+  {
+   "run": 386,
+   "think_s": 1.356,
+   "join_at_s": 0.699,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eKFA3wQxgH_sxA81YEVBu9H-Rl4nHg6havEIH-LotpI",
+   "leak": false
+  },
+  {
+   "run": 387,
+   "think_s": 1.322,
+   "join_at_s": 1.346,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$n-MYX9ew40CWFgZuVZUeAEiZRfZtPjDT0dXia61H2HY",
+   "leak": false
+  },
+  {
+   "run": 388,
+   "think_s": 0.223,
+   "join_at_s": 0.03,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FflYBpUJD5jE6tfujH1_mjy4O18mM8SwDijMSy03UJY",
+   "leak": false
+  },
+  {
+   "run": 389,
+   "think_s": 0.843,
+   "join_at_s": 0.854,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LE0Y6Knf-yWmTvfgZgNVuoQwhNL6h2JiQ4VxrzyS0nE",
+   "leak": false
+  },
+  {
+   "run": 390,
+   "think_s": 0.349,
+   "join_at_s": 0.272,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$G6zDZgSSU8Rs_D-1lfkW038JRS5WRxtnrMSko007AoM",
+   "leak": false
+  },
+  {
+   "run": 391,
+   "think_s": 0.676,
+   "join_at_s": 0.522,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$RNKP6TYkBPcbM_v204Htvgt68W90BkvsbuO2OZZkYw0",
+   "leak": false
+  },
+  {
+   "run": 392,
+   "think_s": 0.426,
+   "join_at_s": 0.119,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$g_ZfLK4QeIA2UkNGOIY5aVQr_UhLmj5z9r2ycHmMgRg",
+   "leak": false
+  },
+  {
+   "run": 393,
+   "think_s": 0.727,
+   "join_at_s": 0.632,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$sdqssjj45y2Muiah_uYnxq1a1mPgwlM5GgYz5iam_cE",
+   "leak": false
+  },
+  {
+   "run": 394,
+   "think_s": 0.56,
+   "join_at_s": 0.724,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6MihhU9dzZe83p7UQbUjq9br31gYcPiqwYKMU9sJ3Ss",
+   "leak": false
+  },
+  {
+   "run": 395,
+   "think_s": 1.27,
+   "join_at_s": 1.04,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$_PnLF91IJmoeztv-H-ivPw4YoLcfN3IerN6IeI9fY-c",
+   "leak": false
+  },
+  {
+   "run": 396,
+   "think_s": 1.44,
+   "join_at_s": 0.159,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Pl6Q-a72yJZ6wee_BdZtwXbyh-u8n1577E1lCwLBopE",
+   "leak": false
+  },
+  {
+   "run": 397,
+   "think_s": 1.165,
+   "join_at_s": 0.449,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CYQPSgfyUnWHPCsJ3h5yPYhTGCUA8Za_BGaPJHJipbY",
+   "leak": false
+  },
+  {
+   "run": 398,
+   "think_s": 0.463,
+   "join_at_s": 0.629,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$2FOVq53SrPpUpf9vZC7dkvedfp4el5se8DqpV-m_Jfk",
+   "leak": false
+  },
+  {
+   "run": 399,
+   "think_s": 0.035,
+   "join_at_s": 0.11,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$GkCQrCEmbYw0KIZQbWEXDdYxGbJnbd79Z9YRzOaaNOo",
+   "leak": false
+  },
+  {
+   "run": 400,
+   "think_s": 1.289,
+   "join_at_s": 1.004,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WQajynt8RgzzZ9aW1oTjo3zhtHztkXRB03rMDmmGcfg",
+   "leak": false
+  },
+  {
+   "run": 401,
+   "think_s": 0.238,
+   "join_at_s": 0.406,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LTD6Zx-VAF6GooN7VI-zzLQe0jE_tVYGQg8aMrltRt4",
+   "leak": false
+  },
+  {
+   "run": 402,
+   "think_s": 1.207,
+   "join_at_s": 0.852,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$VBVIhBqUvdG8GQhLY3gNCqFtoS013Vmrml0qs1Ky4o8",
+   "leak": false
+  },
+  {
+   "run": 403,
+   "think_s": 0.651,
+   "join_at_s": 0.115,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XXYP71vH6r9MeuwauXUwvx4gU2oMV9dh0lRnuM7kFXI",
+   "leak": false
+  },
+  {
+   "run": 404,
+   "think_s": 0.199,
+   "join_at_s": 0.114,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Lwkt4C1AUihFJIm0FgxK7ir2XODvXD35AJkaPvkUav8",
+   "leak": false
+  },
+  {
+   "run": 405,
+   "think_s": 0.921,
+   "join_at_s": 0.853,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$UDt0B-9KKJs_MKJZTUbdPGJlR8BA0kiFXp-nfrO2BiM",
+   "leak": false
+  },
+  {
+   "run": 406,
+   "think_s": 0.028,
+   "join_at_s": 0.154,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WXCMCRJGcQ-vhS82ZZ1eLSwFf_kVppR5kBwnAKB6eag",
+   "leak": false
+  },
+  {
+   "run": 407,
+   "think_s": 1.489,
+   "join_at_s": 0.362,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CEln-Mv5fvwzJuE2C-XBchETXssowVuDnY3NkjzAPLE",
+   "leak": false
+  },
+  {
+   "run": 408,
+   "think_s": 0.749,
+   "join_at_s": 0.359,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$9kXW8LcWP2Pc6gB5YuhnBXM-JjJl498yyS5Cg80tgQc",
+   "leak": false
+  },
+  {
+   "run": 409,
+   "think_s": 0.888,
+   "join_at_s": 0.102,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$AaHZ-29Eyc3s3HhcVVi0nKoyUTRHHD4MdstgqPGgRX0",
+   "leak": false
+  },
+  {
+   "run": 410,
+   "think_s": 0.618,
+   "join_at_s": 0.434,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$IAV26bovy3wU2-_a6YvTa71hONpGQ-6Ez8snZwz50Kk",
+   "leak": false
+  },
+  {
+   "run": 411,
+   "think_s": 1.112,
+   "join_at_s": 0.307,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XqC2IN3x3eKJjoKjqV9lsSKjOP1PJQkErAT8IhH2vss",
+   "leak": false
+  },
+  {
+   "run": 412,
+   "think_s": 0.876,
+   "join_at_s": 0.501,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$m8ljeQ9yVL6jpouq6HLfKP4j7SH9-OhCkfW0pKgUY9M",
+   "leak": false
+  },
+  {
+   "run": 413,
+   "think_s": 1.38,
+   "join_at_s": 0.879,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$q5NeIfwaT6DGPg_kL8aKynjvLiTmVrkZmfknotu2lAQ",
+   "leak": false
+  },
+  {
+   "run": 414,
+   "think_s": 0.633,
+   "join_at_s": 0.105,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Bw2b3tWjdKIPHZ-oXGYDwZ08cep7yLhcfszIc5ip0RU",
+   "leak": false
+  },
+  {
+   "run": 415,
+   "think_s": 0.309,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$qx1i2LF5Tb0_YvQYMwwoeqU49HUHKc0CqG93ickfyfk",
+   "leak": false
+  },
+  {
+   "run": 416,
+   "think_s": 0.621,
+   "join_at_s": 0.133,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$k0dnQUQMHhYHE-ztC4xwEpYsHixPBZWTHpT3RDY4jHw",
+   "leak": false
+  },
+  {
+   "run": 417,
+   "think_s": 0.808,
+   "join_at_s": 0.737,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OH2wWZr4XmZV3fnwNS-5EBd7GgQdBAcHq7MDXU_xA1s",
+   "leak": false
+  },
+  {
+   "run": 418,
+   "think_s": 0.307,
+   "join_at_s": 0.458,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$byLptm6UN9sbegQaBvvsxKeu3DcSFdcMd8bQLXv44IA",
+   "leak": false
+  },
+  {
+   "run": 419,
+   "think_s": 1.152,
+   "join_at_s": 0.727,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dVkMvX2GTsYwr9TmkoEcWDK0PIu3tJSRvXH-F6wfmpI",
+   "leak": false
+  },
+  {
+   "run": 420,
+   "think_s": 0.575,
+   "join_at_s": 0.202,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xEhO2JSFRSsPedHhSTpnuBHVckm0tX--whTfx0ASjK8",
+   "leak": false
+  },
+  {
+   "run": 421,
+   "think_s": 0.555,
+   "join_at_s": 0.186,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$tceaVVPLNNFQdpWiwLZqtYENmrjH3z0zNbYGnfGGsIk",
+   "leak": false
+  },
+  {
+   "run": 422,
+   "think_s": 1.11,
+   "join_at_s": 0.303,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nXS9r38auFxqmNbuR5nIbv79Y7rxmAAhwiQih6okV2o",
+   "leak": false
+  },
+  {
+   "run": 423,
+   "think_s": 0.031,
+   "join_at_s": 0.189,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$P2Xaz5EFyf93z9W1yUf1KCqr4ZWR9oWSbEW6DpbljMw",
+   "leak": false
+  },
+  {
+   "run": 424,
+   "think_s": 1.196,
+   "join_at_s": 1.022,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$zfCpa5deWVp2Gpt02y01uxAszpW_36LCyg3F-fGZ5J4",
+   "leak": false
+  },
+  {
+   "run": 425,
+   "think_s": 1.467,
+   "join_at_s": 1.232,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$-Rh8PsQj3SakZvFmatWmGs6VPAIE5oCNfDBjcCTb7Vw",
+   "leak": false
+  },
+  {
+   "run": 426,
+   "think_s": 0.66,
+   "join_at_s": 0.753,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$g_BaWoM7fD5xsvWgAe_WcHSL0qKI1kry8Wgm4i4e8Ww",
+   "leak": false
+  },
+  {
+   "run": 427,
+   "think_s": 0.142,
+   "join_at_s": 0.034,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$2Cr807TZ-zk8VbQZksaiUS4GwT0OqQiG6tosx-0x2PA",
+   "leak": false
+  },
+  {
+   "run": 428,
+   "think_s": 0.28,
+   "join_at_s": 0.078,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$nNY2PbFUSopAYLsOPDBTxk06r_kv-J_LkAkfE3yVxnk",
+   "leak": false
+  },
+  {
+   "run": 429,
+   "think_s": 0.519,
+   "join_at_s": 0.663,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WNPUoynu1sL4dLLf6NVhOnN95__x8Txi7qfHyR1iudI",
+   "leak": false
+  },
+  {
+   "run": 430,
+   "think_s": 1.169,
+   "join_at_s": 0.956,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6PV6hB4o_DLlRq1vFUJqFmgL2iUfMGSznJ6AdS58PhU",
+   "leak": false
+  },
+  {
+   "run": 431,
+   "think_s": 1.196,
+   "join_at_s": 0.404,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BZszldF0k0zfAfp2sIBw8P1-ZJPSUQ3GenazvNAbikI",
+   "leak": false
+  },
+  {
+   "run": 432,
+   "think_s": 1.24,
+   "join_at_s": 1.399,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$U7dqdrSF8oyiR2wOaAX31pVRbhkubP0iqKJWA07C05I",
+   "leak": false
+  },
+  {
+   "run": 433,
+   "think_s": 1.493,
+   "join_at_s": 1.546,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$T8s8PevOple23qcEAROrg3x9Hv0LRSjVNIsLuzjQuss",
+   "leak": false
+  },
+  {
+   "run": 434,
+   "think_s": 0.269,
+   "join_at_s": 0.2,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$8lDP7nMbhmsaXWY2b2GG6BX-0zkeTKTl0j1czNVQsEc",
+   "leak": false
+  },
+  {
+   "run": 435,
+   "think_s": 1.251,
+   "join_at_s": 1.425,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yclP-vgztCIJb14URrGYkykzWDKXBTSG4RjN7ZE10AU",
+   "leak": false
+  },
+  {
+   "run": 436,
+   "think_s": 0.101,
+   "join_at_s": 0.267,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$UR1OZZMgnDdpu1TQg6Qyrf7r3HLlwqsIRj4QoV3gEyI",
+   "leak": false
+  },
+  {
+   "run": 437,
+   "think_s": 1.204,
+   "join_at_s": 0.129,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$0xWLULZ0LSh4paa9KxdfoPrM3CyKnfLbhAawlmDjQUQ",
+   "leak": false
+  },
+  {
+   "run": 438,
+   "think_s": 0.267,
+   "join_at_s": 0.348,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$5gCxPx0izhVaKgd0TFP8xSgdgi-f8fsM1j_Dr6cnr5A",
+   "leak": false
+  },
+  {
+   "run": 439,
+   "think_s": 0.903,
+   "join_at_s": 1.037,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BAx2BbyFrGoSL7o4wdvq_vms0UoGg4apkGL8yoFSJZ4",
+   "leak": false
+  },
+  {
+   "run": 440,
+   "think_s": 0.973,
+   "join_at_s": 0.706,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Sdx586ILDKBD3XgUIqMFQ6_zAfmqxqnydPd4O5iUJq4",
+   "leak": false
+  },
+  {
+   "run": 441,
+   "think_s": 1.182,
+   "join_at_s": 1.274,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$YytCJkfyBVeTSdlO7meSPZbM1rmx9W_PinORfsgxQzo",
+   "leak": false
+  },
+  {
+   "run": 442,
+   "think_s": 0.424,
+   "join_at_s": 0.224,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FB7zc2OfCDNuJXaxL-3hF-prFj4junKoh3xx4eMMciE",
+   "leak": false
+  },
+  {
+   "run": 443,
+   "think_s": 1.13,
+   "join_at_s": 1.226,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$QJQj4U4iK2DvjRcX33WBYmCrA4LRRr0mrayWSywEdSc",
+   "leak": false
+  },
+  {
+   "run": 444,
+   "think_s": 0.423,
+   "join_at_s": 0.067,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$L4zBoKr5nfvladyxXOJO0MTXmm7sSh3-k9BYmomfOn8",
+   "leak": false
+  },
+  {
+   "run": 445,
+   "think_s": 0.931,
+   "join_at_s": 0.192,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Y75wtl96OWQ568h56fhZ2_qAjAXcxUtBGvkJsojfH6M",
+   "leak": false
+  },
+  {
+   "run": 446,
+   "think_s": 0.734,
+   "join_at_s": 0.37,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dP-UAJGWwE-wbfSYYrT8f3Dps6Bk5f1oyhnMCAnL08U",
+   "leak": false
+  },
+  {
+   "run": 447,
+   "think_s": 1.219,
+   "join_at_s": 0.751,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$V2-BwaThumtQ2n8zxB0gnCPd3AfEL07HaCrgxa9uHtw",
+   "leak": false
+  },
+  {
+   "run": 448,
+   "think_s": 0.66,
+   "join_at_s": 0.205,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$W9k-Gk9qcfjurYFgf-wzKRrfKBqc0T3oVC-Ui41jDRU",
+   "leak": false
+  },
+  {
+   "run": 449,
+   "think_s": 0.319,
+   "join_at_s": 0.198,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ZJtY-JRPV7C5WUY5QpAidHrPGWL1rV3mgXULDurYOuA",
+   "leak": false
+  },
+  {
+   "run": 450,
+   "think_s": 0.158,
+   "join_at_s": 0.115,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ly6aE2ZNgoEND5INnEkkodMC4UdWYNnK9w0AcNMLttg",
+   "leak": false
+  },
+  {
+   "run": 451,
+   "think_s": 0.049,
+   "join_at_s": 0.199,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$2puxwLpA9h2IkmWtn77bRYFSRgdckkAb4Z8QjlTheLA",
+   "leak": false
+  },
+  {
+   "run": 452,
+   "think_s": 1.403,
+   "join_at_s": 0.768,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$tsPGxOgd27IXFlo0z0XuudEN2Yo8ZptMfhTtHw5n7pU",
+   "leak": false
+  },
+  {
+   "run": 453,
+   "think_s": 0.146,
+   "join_at_s": 0.232,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vc57QBOFthsclVeg8VEdOcd7okC77Bv4NDNYCnDBUBA",
+   "leak": false
+  },
+  {
+   "run": 454,
+   "think_s": 1.447,
+   "join_at_s": 0.188,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ShYz7n-t5hth19gY-kkivHFB5_cRgtdLsG0lycZQuRA",
+   "leak": false
+  },
+  {
+   "run": 455,
+   "think_s": 0.851,
+   "join_at_s": 0.752,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$2AVBkgWsDXlKFhsHVoQvMp7nfhMmbJngdLtK8uZs1Dw",
+   "leak": false
+  },
+  {
+   "run": 456,
+   "think_s": 0.215,
+   "join_at_s": 0.101,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dDBCgghNarn-pvp7sX8nZggBKGrpwnQUCTtio8GoB1g",
+   "leak": false
+  },
+  {
+   "run": 457,
+   "think_s": 0.734,
+   "join_at_s": 0.06,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$LYppwbI7CPIe9lak8v0g14VX9zuw3cyTxfiXJ7IpIWg",
+   "leak": false
+  },
+  {
+   "run": 458,
+   "think_s": 1.442,
+   "join_at_s": 0.455,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$98qVvhvIp7KOKHF7196FaT-9YSQgSMLMvVqvZAbicvs",
+   "leak": false
+  },
+  {
+   "run": 459,
+   "think_s": 1.422,
+   "join_at_s": 1.147,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$c3f_dcTvwVZDEbj86bQwnv6_QTcXU2VDbfP_zr7w7Pc",
+   "leak": false
+  },
+  {
+   "run": 460,
+   "think_s": 0.697,
+   "join_at_s": 0.255,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$DNlnfiXcgr8AbIdXq7zQetof7tFjNjtrZEwnHZeJCUM",
+   "leak": false
+  },
+  {
+   "run": 461,
+   "think_s": 0.554,
+   "join_at_s": 0.236,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$on6_borQ_Ig9YsAkgywXLe2d2O1ObXNowVuQGimHQYU",
+   "leak": false
+  },
+  {
+   "run": 462,
+   "think_s": 0.626,
+   "join_at_s": 0.565,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OPSneamV7ifvAAYI7VAZeTLukF9NfOu7Zgagq-EMN1k",
+   "leak": false
+  },
+  {
+   "run": 463,
+   "think_s": 1.137,
+   "join_at_s": 0.457,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Yj6UhVvYwrgt2jzaWaPS0J8omUyM2U-KYIhm3OpR8xE",
+   "leak": false
+  },
+  {
+   "run": 464,
+   "think_s": 0.355,
+   "join_at_s": 0.141,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$V9z6ufERbKHNlWKIY83wJzdLn4CYpZVquo1Wcjr2k8c",
+   "leak": false
+  },
+  {
+   "run": 465,
+   "think_s": 0.765,
+   "join_at_s": 0.415,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xXIWfKSUGRWWyjq5INi6QjNJY4JXCSuF6snrRe1cuGc",
+   "leak": false
+  },
+  {
+   "run": 466,
+   "think_s": 0.925,
+   "join_at_s": 0.196,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$P2JFUaIVKVQRhn8-GTamdmSve2wiJEPQYIszrZ7phew",
+   "leak": false
+  },
+  {
+   "run": 467,
+   "think_s": 1.443,
+   "join_at_s": 0.671,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$6m8EZwWsG-5HKny8X6ZiNlFmcO8Ao2Gz830Wyn9zZdg",
+   "leak": false
+  },
+  {
+   "run": 468,
+   "think_s": 0.436,
+   "join_at_s": 0.045,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$5uU7SAaYbsNFKpoZlHFFrws31isuhMsGvVqbFQKWqfU",
+   "leak": false
+  },
+  {
+   "run": 469,
+   "think_s": 0.192,
+   "join_at_s": 0.153,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$xDuxWgfaJU60WwRbeE9jUEapgDXUzlTMyHv8vWj6vQU",
+   "leak": false
+  },
+  {
+   "run": 470,
+   "think_s": 0.281,
+   "join_at_s": 0.238,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$4kVHiWweGiFx9KDih9ClXZf_UX02amdWvu89ZTg1waw",
+   "leak": false
+  },
+  {
+   "run": 471,
+   "think_s": 0.017,
+   "join_at_s": 0.007,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$ISKx4IjmjcanLTqkCz1l2XkYP9KfQOuSZpL9yZBlkhY",
+   "leak": false
+  },
+  {
+   "run": 472,
+   "think_s": 0.528,
+   "join_at_s": 0.155,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FHE-9rD1uBjCpdTZw2KePEP7jUf1ZG84UFGHov2lX3U",
+   "leak": false
+  },
+  {
+   "run": 473,
+   "think_s": 0.986,
+   "join_at_s": 0.09,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dc7E6oK09-UF23b0HdE-czrM2oRHQCDhf2H6PCF03Ds",
+   "leak": false
+  },
+  {
+   "run": 474,
+   "think_s": 1.247,
+   "join_at_s": 0.552,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OQE7asZVVI2kzcYPkXJVQtPpLKtNU0p7UvzTeZwsNpM",
+   "leak": false
+  },
+  {
+   "run": 475,
+   "think_s": 1.038,
+   "join_at_s": 0.498,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$3psRRXDlUEWjnPhZk3BpwGkP11SlI7L-2bCEck7qqQw",
+   "leak": false
+  },
+  {
+   "run": 476,
+   "think_s": 1.063,
+   "join_at_s": 0.06,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$FjXwVyyPfQu7hzZcfzjKsgTdntluJztHt5jA8rU3jeQ",
+   "leak": false
+  },
+  {
+   "run": 477,
+   "think_s": 0.854,
+   "join_at_s": 0.402,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$2ibOiQc0NgRgefz2VwiNhMqffvWN9mHUFljHy9eigpQ",
+   "leak": false
+  },
+  {
+   "run": 478,
+   "think_s": 0.423,
+   "join_at_s": 0.277,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vuVyeHqiYjbfbqzVG8nGwJ_vqBXk-22h5t1EoPSqAYA",
+   "leak": false
+  },
+  {
+   "run": 479,
+   "think_s": 1.087,
+   "join_at_s": 0.631,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$dtxENHkucjqBynRrbkCxR4g2nPbt2xusc3lhGEzPjQ0",
+   "leak": false
+  },
+  {
+   "run": 480,
+   "think_s": 0.676,
+   "join_at_s": 0.258,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Ddx3OHs9-D-XVpDyxR64D3JP3Pl9lKWft3Oo7boGEho",
+   "leak": false
+  },
+  {
+   "run": 481,
+   "think_s": 0.803,
+   "join_at_s": 0.917,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$BKAbHfyYU-SAMueWxBldNOmo8v7mYEL9QDMSvBe-xiQ",
+   "leak": false
+  },
+  {
+   "run": 482,
+   "think_s": 0.887,
+   "join_at_s": 0.992,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Kwo70mUlO9dQyoB55DT7lqd62coDyGhu9AmpKtxz4vE",
+   "leak": false
+  },
+  {
+   "run": 483,
+   "think_s": 1.327,
+   "join_at_s": 1.486,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$N7lUWSZT5p8_AtAeplEQWbLCbpAA56Deg6vuZGLqtDA",
+   "leak": false
+  },
+  {
+   "run": 484,
+   "think_s": 1.416,
+   "join_at_s": 0.297,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$abkZefFlGgQnUgS3XzRTgkllA5SEtiUUDUKziEbKTCg",
+   "leak": false
+  },
+  {
+   "run": 485,
+   "think_s": 0.25,
+   "join_at_s": 0.019,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$eDudy9an28IQmw1asE3PO9czx8mwRx4VCe4kXQ_PGw8",
+   "leak": false
+  },
+  {
+   "run": 486,
+   "think_s": 0.548,
+   "join_at_s": 0.572,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$aZAiCSQOAPtJ-T2q9CXK5yIc6_vqHBxzarzeAilys-Y",
+   "leak": false
+  },
+  {
+   "run": 487,
+   "think_s": 1.268,
+   "join_at_s": 0.779,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Q3Nl9fNu7LrGUbJYIImPfJkODrjzNaoGSIjwmglcuAE",
+   "leak": false
+  },
+  {
+   "run": 488,
+   "think_s": 0.232,
+   "join_at_s": 0.02,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$OoI-3a3WneQMEzT0Tye6OutaR5U3ErOTSVAEi7yl2m4",
+   "leak": false
+  },
+  {
+   "run": 489,
+   "think_s": 1.439,
+   "join_at_s": 1.404,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$yhWcT397qZKmxDKfOL1r-5w37n-4g1b8s1m5VJbJedU",
+   "leak": false
+  },
+  {
+   "run": 490,
+   "think_s": 0.169,
+   "join_at_s": 0.201,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$WrEPY5EG--MXl6b6EwZB0iQVFfbRNDV-sacKQ4a_g9I",
+   "leak": false
+  },
+  {
+   "run": 491,
+   "think_s": 0.787,
+   "join_at_s": 0.162,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$CqfC_Hgr7P_snRXciGPS4-s6X7dslOHlvT8dE6eB2qE",
+   "leak": false
+  },
+  {
+   "run": 492,
+   "think_s": 0.814,
+   "join_at_s": 0.639,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$wOxCVVCT3k7RaVxpDZQ4kDP20GEzwvN9o1vPaEyyZCo",
+   "leak": false
+  },
+  {
+   "run": 493,
+   "think_s": 0.541,
+   "join_at_s": 0.14,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$YjpSQWFT4mPhnQNsYdDmbT_JeljsCOHcaIAAim8eg0k",
+   "leak": false
+  },
+  {
+   "run": 494,
+   "think_s": 0.505,
+   "join_at_s": 0.063,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$vKjAc5j2OtYCOy5q3Wc9k5HLNw32yY47xeU3YapAOAY",
+   "leak": false
+  },
+  {
+   "run": 495,
+   "think_s": 1.09,
+   "join_at_s": 1.16,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$R0kONscBg6M9n3jh3Fp2LH9YliqjneA5cK2zjCNw5c4",
+   "leak": false
+  },
+  {
+   "run": 496,
+   "think_s": 0.495,
+   "join_at_s": 0.003,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$XxkilzzZRRGOCkcwAwexVIkHQ1BAZzj77sxK_MfuqAA",
+   "leak": false
+  },
+  {
+   "run": 497,
+   "think_s": 1.134,
+   "join_at_s": 0.448,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Rut1VSf__SYXVq8E_QKA5H0QpCFg25EP1lgR-diDFG0",
+   "leak": false
+  },
+  {
+   "run": 498,
+   "think_s": 1.424,
+   "join_at_s": 1.084,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$Zxq5pF7pD64YHpI-CU68MoAgkTSYioqJdv4bsHM5-HE",
+   "leak": false
+  },
+  {
+   "run": 499,
+   "think_s": 0.335,
+   "join_at_s": 0.069,
+   "guest_group_join": 200,
+   "guest_dm_join": 403,
+   "dm_members": 2,
+   "event": "$oGCXW2KXBBWXQq52qrguqSFIVwBebIgaH9om6jVwUos",
+   "leak": false
+  }
+ ]
+}

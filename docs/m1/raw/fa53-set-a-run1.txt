@@ -1,0 +1,2 @@
+36 failed, 65 passed in 0.08s
+command: uv run --locked pytest -q tests/guarantee/test_memory_blocklist.py (block list as of commit 41a7144)

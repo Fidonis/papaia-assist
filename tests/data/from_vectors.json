@@ -1,0 +1,796 @@
+{
+  "format": "papaia.vectors.from/1",
+  "description": "Shared vectors for the return parameter from (oberflaeche 2.4, 2.5). cases: resolve_from(catalog, from) in Python and resolveFrom(catalog, from) in TypeScript; from is <module>:<target>:<key>, key is '-' for a target without placeholder, an identifier [A-Za-z0-9-]{1,64} for one placeholder, <identifier>~<version> for two. The target admin stands for admin_url. expect is the return address (module, target, url, after_done, running), or null: the value is discarded without breadcrumb, redirect or message. A stopped module resolves with running false: the shell shows the locked link. delegation: delegation_url(catalog, holder, return_to) in Python; expect is the grant address with return_to, or null: no link.",
+  "catalog": {
+    "format": "papaia.platform-services/1",
+    "generated_at": "2026-11-21T09:00:00Z",
+    "addon_api": 7,
+    "identity": {
+      "issuer": "https://auth.example.org/realms/papaia",
+      "token_endpoint_internal": "http://keycloak:8080/realms/papaia/protocol/openid-connect/token",
+      "jwks_uri_internal": "http://keycloak:8080/realms/papaia/protocol/openid-connect/certs"
+    },
+    "services": [
+      {
+        "id": "chat",
+        "provider": "core:librechat",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Chat",
+          "en": "Chat"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "chat",
+            "title": {
+              "de": "Chat",
+              "en": "Chat"
+            },
+            "icon": "chat",
+            "order": 10,
+            "public_url": "https://chat.example.org/",
+            "visible_for_roles": [],
+            "opens_in": "new_tab"
+          }
+        ],
+        "content_hash": "sha256:f9fb82e85a7955abbad798b61106aef9ef29dcdaac0dc03684538bec44601c40"
+      },
+      {
+        "id": "studio",
+        "provider": "papaia-studio",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Studio",
+          "en": "Studio"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "studio",
+            "title": {
+              "de": "Studio",
+              "en": "Studio"
+            },
+            "icon": "studio",
+            "order": 20,
+            "public_url": "https://studio.example.org/",
+            "visible_for_roles": [
+              "studio-member"
+            ],
+            "opens_in": "same_tab",
+            "targets": {
+              "app": {
+                "pattern": "/apps/{app_id}"
+              },
+              "handover": {
+                "pattern": "/handover/{handover_id}"
+              },
+              "task": {
+                "pattern": "/tasks/{task_id}",
+                "after_done": "/tasks"
+              },
+              "tasks": {
+                "pattern": "/tasks"
+              },
+              "app_run": {
+                "pattern": "/run/{app_id}"
+              },
+              "draft": {
+                "pattern": "/build/{draft_id}"
+              }
+            },
+            "admin_url": "/admin"
+          }
+        ],
+        "content_hash": "sha256:e36b90d9d79037b4c542bd0f7acc8bd94a7ae7c840fbd9f940619706dd19c6de"
+      },
+      {
+        "id": "data",
+        "provider": "papaia-data",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Data",
+          "en": "Data"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "data",
+            "title": {
+              "de": "Data",
+              "en": "Data"
+            },
+            "icon": "data",
+            "order": 30,
+            "public_url": "https://data.example.org/",
+            "visible_for_roles": [
+              "data-member"
+            ],
+            "opens_in": "same_tab",
+            "targets": {
+              "analysis": {
+                "pattern": "/analyses/{analysis_id}/versions/{version}"
+              },
+              "project": {
+                "pattern": "/projects/{project_id}"
+              },
+              "evidence": {
+                "pattern": "/analyses/{analysis_id}/versions/{version}/evidence"
+              }
+            }
+          }
+        ],
+        "content_hash": "sha256:62e0a9f7bde86f599b8252dd35d286fdc274a1862cbae4b65cb77942c15789ee"
+      },
+      {
+        "id": "flow",
+        "provider": "papaia-flow",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Flow",
+          "en": "Flow"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "flow",
+            "title": {
+              "de": "Flow",
+              "en": "Flow"
+            },
+            "icon": "flow",
+            "order": 40,
+            "public_url": "https://flow.example.org",
+            "visible_for_roles": [
+              "flow-member"
+            ],
+            "opens_in": "same_tab",
+            "targets": {
+              "task": {
+                "pattern": "/tasks/{task_id}",
+                "after_done": "/tasks"
+              },
+              "tasks": {
+                "pattern": "/tasks"
+              },
+              "run": {
+                "pattern": "/runs/{run_id}"
+              },
+              "workflow": {
+                "pattern": "/workflows/{workflow_id}"
+              },
+              "form": {
+                "pattern": "/forms/{form_id}"
+              },
+              "delegation": {
+                "pattern": "/delegation"
+              }
+            },
+            "admin_url": "/admin"
+          }
+        ],
+        "content_hash": "sha256:8cb549bbd4ffd8370cd86e0f37eacff8e4518702314f484928a1cd9235ae7758"
+      },
+      {
+        "id": "assistant",
+        "provider": "papaia-assistant",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Assistant",
+          "en": "Assistant"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "assistant",
+            "title": {
+              "de": "Assistant",
+              "en": "Assistant"
+            },
+            "icon": "assistant",
+            "order": 50,
+            "public_url": "https://assistant.example.org/",
+            "visible_for_roles": [],
+            "opens_in": "same_tab",
+            "targets": {
+              "conversation": {
+                "pattern": "/conversations/{conversation_id}"
+              },
+              "room": {
+                "pattern": "/rooms/{room_id}"
+              },
+              "home": {
+                "pattern": "/"
+              },
+              "delegation": {
+                "pattern": "/delegation"
+              }
+            }
+          }
+        ],
+        "content_hash": "sha256:ca6cfb2bfcff24d168949eddf962461ef60efd43ba9f54b6e6eabb70f714454b"
+      },
+      {
+        "id": "me",
+        "provider": "core:me",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Mein Bereich",
+          "en": "My area"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "me",
+            "title": {
+              "de": "Mein Bereich",
+              "en": "My area"
+            },
+            "icon": "me",
+            "order": 60,
+            "public_url": "https://portal.example.org/me/",
+            "visible_for_roles": [],
+            "opens_in": "same_tab",
+            "targets": {
+              "memory": {
+                "pattern": "/memory"
+              },
+              "memory_entry": {
+                "pattern": "/memory/{entry_id}"
+              },
+              "reminders": {
+                "pattern": "/reminders"
+              },
+              "reminder": {
+                "pattern": "/reminders/{reminder_id}"
+              },
+              "notifications": {
+                "pattern": "/notifications"
+              },
+              "group": {
+                "pattern": "/groups/{module_id}"
+              },
+              "delegations": {
+                "pattern": "/delegations"
+              },
+              "integrations": {
+                "pattern": "/integrations"
+              }
+            }
+          }
+        ],
+        "content_hash": "sha256:d888558d3f3e8612ee942b64734cbdfb84abff50b0111d039066f9a556c992aa"
+      },
+      {
+        "id": "knowledge-map",
+        "provider": "core:knowledge-map",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "stopped",
+        "trust": "platform",
+        "title": {
+          "de": "Wissenslandkarte",
+          "en": "Knowledge map"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "knowledge-map",
+            "title": {
+              "de": "Wissenslandkarte",
+              "en": "Knowledge map"
+            },
+            "icon": "knowledge-map",
+            "order": 70,
+            "public_url": "https://knowledge-map.example.org/",
+            "visible_for_roles": [],
+            "opens_in": "same_tab",
+            "targets": {
+              "topic": {
+                "pattern": "/topics/{topic_id}"
+              }
+            }
+          }
+        ],
+        "content_hash": "sha256:7aefafd48b9ec9d32ce0750c0fbb8e97d7a98e5fff7255b9d69c6b11fa269931"
+      },
+      {
+        "id": "manager",
+        "provider": "core:manager",
+        "version": "1.0.0",
+        "kind": "ui",
+        "state": "running",
+        "trust": "platform",
+        "title": {
+          "de": "Manager",
+          "en": "Manager"
+        },
+        "identity": [
+          "person"
+        ],
+        "ui": [
+          {
+            "id": "manager",
+            "title": {
+              "de": "Manager",
+              "en": "Manager"
+            },
+            "icon": "manager",
+            "order": 90,
+            "public_url": "https://manager.example.org/",
+            "visible_for_roles": [
+              "papaia-admin"
+            ],
+            "opens_in": "same_tab",
+            "targets": {
+              "modules": {
+                "pattern": "/modules"
+              },
+              "users": {
+                "pattern": "/users"
+              },
+              "audit": {
+                "pattern": "/audit"
+              }
+            }
+          }
+        ],
+        "content_hash": "sha256:28d41ae0cfc34464c76eea6860c54b38944097a4ab9b0755b627402b65f12e30"
+      }
+    ],
+    "models": []
+  },
+  "cases": [
+    {
+      "name": "data analysis with id and version",
+      "from": "data:analysis:01JD8Z5Q4W2C9V3XKZ7M0N6B1R~3",
+      "expect": {
+        "module": "data",
+        "target": "analysis",
+        "url": "https://data.example.org/analyses/01JD8Z5Q4W2C9V3XKZ7M0N6B1R/versions/3",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "flow task with after_done",
+      "from": "flow:task:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": {
+        "module": "flow",
+        "target": "task",
+        "url": "https://flow.example.org/tasks/01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+        "after_done": "https://flow.example.org/tasks",
+        "running": true
+      }
+    },
+    {
+      "name": "list target with dash",
+      "from": "studio:tasks:-",
+      "expect": {
+        "module": "studio",
+        "target": "tasks",
+        "url": "https://studio.example.org/tasks",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "uuid identifier",
+      "from": "assistant:conversation:3f2b8c1e-9d4a-4f7b-8e2c-1a5d6b7c8e9f",
+      "expect": {
+        "module": "assistant",
+        "target": "conversation",
+        "url": "https://assistant.example.org/conversations/3f2b8c1e-9d4a-4f7b-8e2c-1a5d6b7c8e9f",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "root pattern",
+      "from": "assistant:home:-",
+      "expect": {
+        "module": "assistant",
+        "target": "home",
+        "url": "https://assistant.example.org/",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "public url with a path",
+      "from": "me:memory_entry:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": {
+        "module": "me",
+        "target": "memory_entry",
+        "url": "https://portal.example.org/me/memory/01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "manager list target",
+      "from": "manager:modules:-",
+      "expect": {
+        "module": "manager",
+        "target": "modules",
+        "url": "https://manager.example.org/modules",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "admin target resolves to admin_url",
+      "from": "flow:admin:-",
+      "expect": {
+        "module": "flow",
+        "target": "admin",
+        "url": "https://flow.example.org/admin",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "identifier of 64 characters",
+      "from": "flow:run:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": {
+        "module": "flow",
+        "target": "run",
+        "url": "https://flow.example.org/runs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "largest version",
+      "from": "data:analysis:abc~999999999",
+      "expect": {
+        "module": "data",
+        "target": "analysis",
+        "url": "https://data.example.org/analyses/abc/versions/999999999",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "me reminders list",
+      "from": "me:reminders:-",
+      "expect": {
+        "module": "me",
+        "target": "reminders",
+        "url": "https://portal.example.org/me/reminders",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "me delegations list",
+      "from": "me:delegations:-",
+      "expect": {
+        "module": "me",
+        "target": "delegations",
+        "url": "https://portal.example.org/me/delegations",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "manager users list",
+      "from": "manager:users:-",
+      "expect": {
+        "module": "manager",
+        "target": "users",
+        "url": "https://manager.example.org/users",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "studio handover",
+      "from": "studio:handover:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": {
+        "module": "studio",
+        "target": "handover",
+        "url": "https://studio.example.org/handover/01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "data evidence with id and version",
+      "from": "data:evidence:01JD8Z5Q4W2C9V3XKZ7M0N6B1R~2",
+      "expect": {
+        "module": "data",
+        "target": "evidence",
+        "url": "https://data.example.org/analyses/01JD8Z5Q4W2C9V3XKZ7M0N6B1R/versions/2/evidence",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "admin target of studio",
+      "from": "studio:admin:-",
+      "expect": {
+        "module": "studio",
+        "target": "admin",
+        "url": "https://studio.example.org/admin",
+        "after_done": null,
+        "running": true
+      }
+    },
+    {
+      "name": "identifier of 65 characters",
+      "from": "flow:run:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": null
+    },
+    {
+      "name": "version of ten digits",
+      "from": "data:analysis:abc~1000000000",
+      "expect": null
+    },
+    {
+      "name": "absolute address",
+      "from": "https://example.org",
+      "expect": null
+    },
+    {
+      "name": "protocol-relative address",
+      "from": "//example.org",
+      "expect": null
+    },
+    {
+      "name": "unknown module",
+      "from": "unbekannt:x:1",
+      "expect": null
+    },
+    {
+      "name": "unknown target",
+      "from": "flow:nothing:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": null
+    },
+    {
+      "name": "stopped module resolves as a locked link",
+      "from": "knowledge-map:topic:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": {
+        "module": "knowledge-map",
+        "target": "topic",
+        "url": "https://knowledge-map.example.org/topics/01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+        "after_done": null,
+        "running": false
+      }
+    },
+    {
+      "name": "module without targets",
+      "from": "chat:home:-",
+      "expect": null
+    },
+    {
+      "name": "admin target without admin_url",
+      "from": "data:admin:-",
+      "expect": null
+    },
+    {
+      "name": "slash in identifier",
+      "from": "flow:task:abc/def",
+      "expect": null
+    },
+    {
+      "name": "double slash in identifier",
+      "from": "flow:task://evil.example.org",
+      "expect": null
+    },
+    {
+      "name": "scheme as module",
+      "from": "javascript:alert:1",
+      "expect": null
+    },
+    {
+      "name": "additional colon",
+      "from": "flow:task:01JD:8Z",
+      "expect": null
+    },
+    {
+      "name": "missing identifier",
+      "from": "flow:task:",
+      "expect": null
+    },
+    {
+      "name": "two parts only",
+      "from": "flow:task",
+      "expect": null
+    },
+    {
+      "name": "empty value",
+      "from": "",
+      "expect": null
+    },
+    {
+      "name": "dot in identifier",
+      "from": "flow:task:a.b",
+      "expect": null
+    },
+    {
+      "name": "percent in identifier",
+      "from": "flow:task:a%2Fb",
+      "expect": null
+    },
+    {
+      "name": "space in identifier",
+      "from": "flow:task:a b",
+      "expect": null
+    },
+    {
+      "name": "trailing line break",
+      "from": "flow:task:abc\n",
+      "expect": null
+    },
+    {
+      "name": "leading space",
+      "from": " flow:task:abc",
+      "expect": null
+    },
+    {
+      "name": "non-ascii digits in identifier",
+      "from": "flow:task:١٢",
+      "expect": null
+    },
+    {
+      "name": "non-ascii letter in identifier",
+      "from": "flow:task:äbc",
+      "expect": null
+    },
+    {
+      "name": "uppercase module id",
+      "from": "FLOW:task:abc",
+      "expect": null
+    },
+    {
+      "name": "dash for a target with a placeholder",
+      "from": "flow:task:-",
+      "expect": null
+    },
+    {
+      "name": "identifier for a list target",
+      "from": "flow:tasks:abc",
+      "expect": null
+    },
+    {
+      "name": "version missing for two placeholders",
+      "from": "data:analysis:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": null
+    },
+    {
+      "name": "version for one placeholder",
+      "from": "flow:task:abc~2",
+      "expect": null
+    },
+    {
+      "name": "version zero",
+      "from": "data:analysis:abc~0",
+      "expect": null
+    },
+    {
+      "name": "version with leading zero",
+      "from": "data:analysis:abc~01",
+      "expect": null
+    },
+    {
+      "name": "version not a number",
+      "from": "data:analysis:abc~v2",
+      "expect": null
+    },
+    {
+      "name": "two tildes",
+      "from": "data:analysis:abc~2~3",
+      "expect": null
+    },
+    {
+      "name": "dash as identifier with a version",
+      "from": "data:analysis:-~2",
+      "expect": null
+    },
+    {
+      "name": "very long value",
+      "from": "flow:task:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expect": null
+    },
+    {
+      "name": "admin target of a stopped module without admin_url",
+      "from": "knowledge-map:admin:-",
+      "expect": null
+    },
+    {
+      "name": "admin target without admin_url in my area",
+      "from": "me:admin:-",
+      "expect": null
+    }
+  ],
+  "delegation": [
+    {
+      "name": "flow holder back to my area",
+      "holder": "flow",
+      "return_to": "me:delegations:-",
+      "expect": "https://flow.example.org/delegation?return_to=me:delegations:-"
+    },
+    {
+      "name": "assistant holder back to a conversation",
+      "holder": "assistant",
+      "return_to": "assistant:conversation:01JD8Z5Q4W2C9V3XKZ7M0N6B1R",
+      "expect": "https://assistant.example.org/delegation?return_to=assistant:conversation:01JD8Z5Q4W2C9V3XKZ7M0N6B1R"
+    },
+    {
+      "name": "assistant holder back to reminders",
+      "holder": "assistant",
+      "return_to": "me:reminders:-",
+      "expect": "https://assistant.example.org/delegation?return_to=me:reminders:-"
+    },
+    {
+      "name": "foreign return_to discarded",
+      "holder": "flow",
+      "return_to": "https://example.org",
+      "expect": null
+    },
+    {
+      "name": "protocol-relative return_to discarded",
+      "holder": "flow",
+      "return_to": "//example.org",
+      "expect": null
+    },
+    {
+      "name": "unknown return_to module discarded",
+      "holder": "assistant",
+      "return_to": "unbekannt:x:1",
+      "expect": null
+    },
+    {
+      "name": "holder without delegation target",
+      "holder": "studio",
+      "return_to": "me:delegations:-",
+      "expect": null
+    },
+    {
+      "name": "stopped holder without delegation target",
+      "holder": "knowledge-map",
+      "return_to": "me:delegations:-",
+      "expect": null
+    },
+    {
+      "name": "holder not installed",
+      "holder": "wiki",
+      "return_to": "me:delegations:-",
+      "expect": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+$ ASSIST_LIVE_FLOW_CA=<trust bundle of the stack> uv run --locked pytest -q -m live tests/live/test_tool_server_live.py tests/live/test_flow_start_live.py -v
+============================== 3 passed in 0.59s ===============================
+
+Run on 2026-11-20 against the stack papaia-assist-flow (image papaia-flow:assist-live,
+API 127.0.0.1:56843) and the development Keycloak (realm papaia, 56080).
+Observed on the way: Flow's tool list_tasks answers 500 for a person
+(permission denied for table approval_votes in the API's log); see
+docs/upstream/papaia-flow/0007.

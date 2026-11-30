@@ -1,0 +1,54 @@
+# Minutes draft of a meeting into the wiki with review (FA-32, SE-23).
+# The gate lists the reviewers without the principal and the plain difference.
+apiVersion: flow.papaia/v1beta1
+kind: Workflow
+metadata: {name: meeting-minutes, folder: assist, title: "Assistant: meeting minutes with review"}
+spec:
+  data_class: internal
+  run_as: {mode: service, identity: assist-gate}
+  timeout: 10bd
+  triggers:
+    - id: start
+      type: api@1
+      input_schema:
+        type: object
+        required: [principal, target, new]
+        properties:
+          principal: {type: string}
+          target: {type: string}
+          new: {type: string, maxLength: 100000}
+  steps:
+    - id: review
+      type: assist/review@1
+      connection: assist-gate
+      input: {target: "${trigger.data.target}", principal: "${trigger.data.principal}",
+              new: "${trigger.data.new}"}
+    - id: bind
+      type: assist/bind@1
+      connection: assist-gate
+      input:
+        action: wiki.edit
+        person: "${trigger.data.principal}"
+        params: {target: "${trigger.data.target}", new: "${trigger.data.new}",
+                 base: "${steps.review.output.base}"}
+    - id: approve
+      type: approval@1
+      title: "Review the change to ${trigger.data.target}"
+      assignees: {expression: "${steps.review.output.reviewers}"}
+      form:
+        schema:
+          type: object
+          properties:
+            diff: {type: string, title: "Difference", readOnly: true}
+        initial: {diff: "${steps.review.output.diff}"}
+      outcomes: [approved, rejected]
+      due: 5bd
+      escalation:
+        - {after: 2bd, remind: assignees}
+        - {after: 5bd, then: cancel}
+    - id: write
+      type: assist/execute@1
+      when: "${steps.approve.output.decision == 'approved'}"
+      connection: assist-gate
+      idempotency_key: "${steps.bind.output.binding}"
+      input: {binding: "${steps.bind.output.binding}"}

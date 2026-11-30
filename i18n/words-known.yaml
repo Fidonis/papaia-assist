@@ -1,0 +1,88 @@
+# Known findings of the platform's word check (scripts/check_words.py).
+#
+# Each group names why the finding is still there and the ticket that removes
+# it; ASSIST-031 carries ASS-44-A3 (no finding at all). The check fails on a
+# finding that is not listed and on a listed one that is gone.
+version: 1
+groups:
+- ticket: ASSIST-031
+  reason: the old display name of the module; Ä-51 renames it to "Assistant" in every text
+  findings:
+  - W1 i18n/export/en.json#text.1786dfbb47a61d80 Assist
+  - W1 i18n/export/en.json#text.30e0df5c4b78be1e Assist
+  - W1 i18n/export/en.json#text.69f1156edc7b8ef3 Assist
+  - W1 i18n/export/en.json#text.7c466f27b5df32ab Assist
+  - W1 i18n/export/en.json#text.913f8493722666c2 Assist
+- ticket: ASSIST-031
+  reason: texts of the tool server pages and gate codes (ADR 0032) still say tool and tool server; they
+    become Funktion and Anbindung with the renaming of those texts
+  findings:
+  - W1 i18n/export/de.json#text.fae2ed1cdb616619 Werkzeugserver
+  - W1 i18n/export/de.json#text.0b8643c2724e0ed0 Werkzeug
+  - W1 i18n/export/de.json#text.16d893281b9adccf Werkzeugservers
+  - W1 i18n/export/de.json#text.1c7e6d4c3c7f0765 Werkzeugserver
+  - W1 i18n/export/de.json#text.31db1a25772dc650 Werkzeugserver
+  - W1 i18n/export/de.json#text.354098c188c6e05b Werkzeugserver
+  - W1 i18n/export/de.json#text.8160ea3767e639bc Werkzeug
+  - W1 i18n/export/de.json#text.963aa943b1fc8159 Werkzeug
+  - W1 i18n/export/de.json#text.a4706c0fe734ba74 Werkzeug
+  - W1 i18n/export/de.json#text.a9de7a39a123c109 Werkzeugserver
+  - W1 i18n/export/de.json#text.b68977dba2ceb371 Werkzeug
+  - W1 i18n/export/de.json#text.bd282bc7a9691aee Werkzeug
+  - W1 i18n/export/de.json#text.d30f89107375e24f Werkzeug
+  - W1 i18n/export/de.json#text.e5e5dca3c2795c99 Werkzeugserver
+  - W1 i18n/export/de.json#text.edeab6e41acaae97 Werkzeug
+  - W1 i18n/export/en.json#text.074dd7081bd764dd tool
+  - W1 i18n/export/en.json#text.16d893281b9adccf tool server
+  - W1 i18n/export/en.json#text.fae2ed1cdb616619 tool server
+  - W1 i18n/export/en.json#text.192cfa7fe28d53dd tool
+  - W1 i18n/export/en.json#text.1c7e6d4c3c7f0765 tool server
+  - W1 i18n/export/en.json#text.31db1a25772dc650 tool server
+  - W1 i18n/export/en.json#text.354098c188c6e05b tool server
+  - W1 i18n/export/en.json#text.8160ea3767e639bc tool
+  - W1 i18n/export/en.json#text.963aa943b1fc8159 tool
+  - W1 i18n/export/en.json#text.a4706c0fe734ba74 tool
+  - W1 i18n/export/en.json#text.a9de7a39a123c109 tool server
+  - W1 i18n/export/en.json#text.b68977dba2ceb371 tool
+  - W1 i18n/export/en.json#text.bd282bc7a9691aee tool
+  - W1 i18n/export/en.json#text.d30f89107375e24f tool
+  - W1 i18n/export/en.json#text.e5e5dca3c2795c99 tool server
+  - W1 i18n/export/en.json#text.e6f03a125afc282a tool
+  - W1 i18n/export/en.json#text.edeab6e41acaae97 tool
+  - W5 i18n/export/en.json#text.e5e5dca3c2795c99 error
+- ticket: ASSIST-031
+  reason: messages of the delegation rules (ADR 0016) still say mandate; they become Delegation with the
+    renaming of those texts
+  findings:
+  - W1 i18n/export/en.json#text.1ed1738b32f14152 mandate
+  - W1 i18n/export/en.json#text.68579e5ee752ce9d mandate
+  - W1 i18n/export/en.json#text.78efe2ab90ff1bf9 mandate
+  - W1 i18n/export/en.json#text.7a872a9142d4ab60 mandate
+  - W1 i18n/export/en.json#text.da9447db295e59a5 mandate
+  - W1 i18n/export/en.json#text.edeab6e41acaae97 mandate
+  - W1 i18n/export/en.json#text.f74ba9cef0e6a81a mandate
+- ticket: ASSIST-031
+  reason: codes of the gate's API for other services (sign-in of the gate, ADR 0027), not shown on a page;
+    they get words without the technical term with the renaming of those texts
+  findings:
+  - W5 i18n/export/de.json#text.06171b2d7352b7fe Token
+  - W5 i18n/export/de.json#text.0e93799018ed667e Token
+  - W5 i18n/export/de.json#text.24ea4307b6141f40 Token
+  - W5 i18n/export/de.json#text.63e4dc07696f07bb Token
+  - W5 i18n/export/de.json#text.8feba2cd14652852 Token
+  - W5 i18n/export/de.json#text.ae046bcf3b0c67ac Token
+  - W5 i18n/export/de.json#text.af0afb7d4c604261 Token
+  - W5 i18n/export/de.json#text.d92462a9f05ae312 Token
+  - W5 i18n/export/en.json#text.06171b2d7352b7fe token
+  - W5 i18n/export/en.json#text.0e93799018ed667e token
+  - W5 i18n/export/en.json#text.24ea4307b6141f40 token
+  - W5 i18n/export/en.json#text.63e4dc07696f07bb token
+  - W5 i18n/export/en.json#text.8feba2cd14652852 token
+  - W5 i18n/export/en.json#text.ae046bcf3b0c67ac token
+  - W5 i18n/export/en.json#text.af0afb7d4c604261 token
+  - W5 i18n/export/en.json#text.d92462a9f05ae312 token
+- ticket: ASSIST-031
+  reason: the name of a placeholder in a review sentence, never shown as such; renamed with the renaming
+    of those texts
+  findings:
+  - W1 i18n/export/en.json#text.8369930758959f33 approver

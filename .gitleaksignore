@@ -1,0 +1,26 @@
+# Findings of the secret scan (`make secrets`) that are fixed development or
+# test values, one fingerprint per finding (file:rule:line, without a commit:
+# the history starts with the commit that adds this file, which cannot name its
+# own hash). Each value is a synthetic marker for the local development stack
+# on 127.0.0.1 or a unit test, never a credential of an installation. A new
+# finding, also of the same value in another file or line, fails the scan.
+# Development token of the local secret store in the demo script (header).
+scripts/demo.sh:curl-auth-header:105
+# Development secrets of assist-gate in the demo script.
+scripts/demo.sh:generic-api-key:60
+# Development secrets of assist-gate in the demo script (second value).
+scripts/demo.sh:generic-api-key:61
+# Development inlet secret of the web workplace channel in the demo script.
+scripts/demo.sh:generic-api-key:39
+# Development inlet secret of the chat demo.
+scripts/demo_chat.sh:generic-api-key:34
+# Signing secret of a unit test (core worker).
+tests/unit/test_core_worker.py:generic-api-key:240
+# Signing secret of a unit test (core worker, second use).
+tests/unit/test_core_worker.py:generic-api-key:280
+# Signing secret of a unit test (chat bridge).
+tests/unit/test_matrix_bridge.py:generic-api-key:16
+# Signing secret of a unit test (channel codec).
+tests/unit/test_channel_codec.py:generic-api-key:20
+# Development inlet secret of the example compose file (development flow source).
+docker/assist/compose.yaml:generic-api-key:43

@@ -1,0 +1,22 @@
+# Bestätigung per Tipp (CIBA), ADR 0027 — Läufe vom 19.11.2026
+
+Keycloak 26.7.0 (Entwicklung), gestartet mit ASSIST_DEV_CIBA_CHANNEL_URI=http://host.docker.internal:56541/ciba/notify; Realm per setup_realm.py (Poll-Modus, 120 s, Intervall 2 s). Die Pforte fragt nicht in einer Schleife ab, sondern holt die Antwort einmal ab, wenn assist-api sie nach dem Tipp darum bittet (sonst beim nächsten Abruf).
+
+$ uv run --locked pytest -q -m live tests/live/test_ciba_live.py -p no:cacheprovider -W ignore::ResourceWarning
+1 passed in 3.13s
+
+$ uv run --locked pytest -q -m live tests/live/test_registry_grant_live.py tests/live/test_ciba_live.py -p no:cacheprovider -W ignore::ResourceWarning
+3 passed in 4.29s
+
+Nach dem Umbau auf einmaliges Abholen ohne Abfrageschleife (FA-61), gleicher Befehl:
+3 passed in 1.39s
+(nach `assist-migrate`: applied: [11]; darin der Test, dass eine Freigabe nach ihrem Fenster in assist-db nicht mehr gilt)
+
+Befunde am lebenden Keycloak:
+- binding_message: höchstens 50 Zeichen, keine Leerzeichen (400 invalid_binding_message bei "Assist 1234"); daher "Assist-NNNN".
+- Abfrage vor dem Intervall: 400 slow_down; vor der Bestätigung: 400 authorization_pending.
+- Kanal-Token der Benachrichtigung: iss=aud=Realm, azp=assist-gate, sub=Person, 120 s; Rückruf an /ext/ciba/auth/callback mit diesem Token.
+- Nach Bestätigung: Offline-Token (typ Offline), Austausch auf aud=papaia-connections geprüft.
+- Ist die Benachrichtigungs-URL nicht erreichbar, antwortet Keycloak dem Start mit 503.
+
+Die Anmeldung der Seite im Test ist ein statischer Nachbau; Keycloak, Benachrichtigung, Kanal-Token und Rückruf sind echt.

@@ -1,0 +1,26 @@
+--- a/packages/flow-services/src/papaia_flow_services/governance.py
++++ b/packages/flow-services/src/papaia_flow_services/governance.py
+@@ -53,6 +53,23 @@
+         f"GRANT USAGE ON SCHEMA flow_gov TO {role}",
+         f"GRANT EXECUTE ON FUNCTION flow_gov.append(text, text, text, text, jsonb) TO {role}",
+     ]
++
++
++_MODULE = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
++
++
++def module_governance_role(module: str) -> list[str]:
++    """A login role for an installed module that may only append entries.
++
++    The module writes its governance facts (mandates, grants, links, levels,
++    stops) into the one chain of the installation. The role has no privilege
++    on any table; ``flow_gov.append`` checks action and detail as for Flow's
++    own services. flow-control sets the password from the secret store.
++    """
++    if not _MODULE.match(module):
++        raise ValueError(f"invalid module name {module!r}")
++    role = f"{module}_gov"
++    return [f"CREATE ROLE {role} LOGIN NOINHERIT", *governance_grants(role)]
+ 
+ 
+ def _check_detail(detail: Mapping[str, Any]) -> dict[str, Any]:

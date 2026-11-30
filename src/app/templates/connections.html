@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+<div class="pk-stack" data-pk-gap="lg">
+{% if available %}{{ ui.lead(_("Add your mailbox and calendar once. Every service of the platform you allow may use them on your behalf.")) }}{% endif %}
+{% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+{% for a in approvals %}
+{#- The approval of a device sign-in: one card per open request, the code as the object. -#}
+<article class="pk-card" role="alert" aria-labelledby="as-approval-{{ loop.index }}">
+  <div class="pk-card-head"><h2 id="as-approval-{{ loop.index }}">{{ _("Assist asks for your approval") }}</h2></div>
+  <p>{{ _("Assist wants to use your accounts with your own sign-in for a limited time. Confirm only if your chat shows the same code.") }}</p>
+  <p class="as-code">{{ a.message }}</p>
+  <form method="post" action="/connections/approval/{{ a.id }}" class="pk-dialog-actions">
+    {{ f.token(csrf) }}
+    {{ ui.button(_("Confirm"), variant="primary", type="submit", name="allow", value="1") }}
+    {{ ui.button(_("Refuse"), variant="ghost", type="submit", name="allow", value="0") }}
+  </form>
+</article>
+{% endfor %}
+{#- Without the registry the page shows only open approval requests (SE-03). -#}
+{% if available %}
+{% if grant_available %}
+{% call ui.section(_("Work with my own sign-in"), "as-grant") %}
+  {% if granted %}
+  <div class="pk-cluster as-between">
+    <p>{{ ui.badge(_("Active"), tone="success", symbol="circle-check") }} {{ _("Assist uses your accounts with your own sign-in. The registry sees that it acts for you, and you can end this at any time.") }}</p>
+    <form method="post" action="/connections/grant/revoke">
+      {{ f.token(csrf) }}
+      {{ ui.button(_("End"), variant="danger", type="submit") }}
+    </form>
+  </div>
+  {% else %}
+  <div class="pk-cluster as-between">
+    <p>{{ _("Let Assist use your accounts with your own sign-in, also in chats and in the background. You confirm this once with the identity provider.") }}</p>
+    <form method="post" action="/connections/grant">
+      {{ f.token(csrf) }}
+      {{ ui.button(_("Grant"), variant="primary", type="submit") }}
+    </form>
+  </div>
+  {% endif %}
+{% endcall %}
+{% endif %}
+{% call ui.section(_("Added accounts"), "as-accounts") %}
+  {% if not accounts %}
+  {#- No action of its own: the form right below adds the first account (one add button). -#}
+  {{ ui.empty(_("No account yet."), symbol="inbox") }}
+  {% else %}
+  {% for a in accounts if a.id | string == remove %}
+  {{ f.destructive(a.label, "/connections/" ~ a.id ~ "/delete", "/connections#as-accounts", csrf) }}
+  {% endfor %}
+  {% call ui.grid(min="lg") %}
+  {% for a in accounts %}
+  {%- set remove -%}
+  {{ f.menu(pk_ui.fixed(pk_lang, "patterns", "row_actions"), [{"label": _("Remove account"), "href": "/connections?remove=" ~ a.id ~ "#as-dialog", "destructive": true}], csrf) }}
+  {%- endset -%}
+  <article class="pk-card" aria-labelledby="as-account-{{ loop.index }}">
+    <div class="pk-card-head">
+      <h3 id="as-account-{{ loop.index }}">{{ a.label }}</h3>
+      {{ remove }}
+    </div>
+    {{ ui.dl([(_("Server"), (a.target.protocol | upper ~ " · " ~ a.target.host) | shown), (_("User name"), a.username | shown)]) }}
+    <form method="post" action="/connections/{{ a.id }}/services" class="pk-stack" data-pk-gap="sm">
+      {{ f.token(csrf) }}
+      {{ f.choices("as-services-" ~ loop.index, "service", _("May be used by:"), services, value=a.services, control="checkbox") }}
+      <div class="pk-form-actions">{{ ui.button(_("Save"), type="submit") }}</div>
+    </form>
+  </article>
+  {% endfor %}
+  {% endcall %}
+  {% endif %}
+{% endcall %}
+{% call ui.section(_("New account"), "as-add") %}
+  {% if not targets %}
+  {{ ui.empty(_("No server is approved for you yet. Ask your administration."), symbol="lock", compact=true) }}
+  {% else %}
+  <form method="post" action="/connections" class="pk-stack as-form">
+    {{ f.token(csrf) }}
+    <div class="pk-field">
+      <label for="as-target">{{ _("Server") }} {{ pk_ui.fixed(pk_lang, "patterns", "required") }}</label>
+      <select id="as-target" name="target" required aria-required="true">
+        {% for t in targets %}<option value="{{ t.id }}">{{ t.protocol|upper }} &middot; {{ t.host }}:{{ t.port }}</option>{% endfor %}
+      </select>
+    </div>
+    {{ f.input("as-label", "label", _("Name"), maxlength=80, required=true) }}
+    {{ f.input("as-username", "username", _("User name"), maxlength=254, required=true, autocomplete="username") }}
+    {{ f.input("as-password", "password", _("Password"), type="password", required=true, autocomplete="new-password") }}
+    {{ f.input("as-path", "path", _("Path of the calendar"), maxlength=512, hint=_("Needed for a calendar only, for example"), example="/calendars/me/default/") }}
+    <div class="pk-form-actions">{{ ui.button(_("Add account"), variant="primary", type="submit") }}</div>
+  </form>
+  {% endif %}
+{% endcall %}
+{% endif %}
+</div>
+{% endblock %}

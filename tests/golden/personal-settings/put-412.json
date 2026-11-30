@@ -1,0 +1,24 @@
+{
+  "body": {
+    "code": "ASSIST-SETTINGS-STALE",
+    "contract_code": "stale",
+    "message": "The settings were changed in the meantime; please load them again."
+  },
+  "headers": {
+    "content-type": "application/json",
+    "etag": "\"ef128e4daa458d48331496d3a4df0342\""
+  },
+  "request": {
+    "body": {
+      "assistant_name": "Fido",
+      "proactivity": "on_request",
+      "tone": "friendly"
+    },
+    "headers": {
+      "If-Match": "\"6d361370299c6ea26371651efcaef297\""
+    },
+    "method": "PUT",
+    "path": "/api/v1/me/personal-settings/assistant"
+  },
+  "status": 412
+}

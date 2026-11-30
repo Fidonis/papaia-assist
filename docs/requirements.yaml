@@ -1,0 +1,185 @@
+# Requirement register (source of docs/spec/anforderungen.md and docs/traceability.md).
+#
+# One entry per requirement ID of the specification (153 in total: SE 35, FA 55,
+# AR 18, DS 11, OP 12, OS 10, NF 12). `title` is a short German summary in our
+# own words, `ms` the milestone (M0..M6), `status` one of:
+#   open       not started
+#   wip        started, acceptance test incomplete or red
+#   done       acceptance test written and green on the live local stack
+#   standin    acceptance test green against a stand-in of the interface only
+#   external   needs a third party (pen test, pilot, legal review, tenant)
+# `value` replaces a target value after a measurement (S6, S7), with the record.
+# Tests are not listed here: they are collected from `@pytest.mark.req(...)`.
+requirements:
+  # --- 8.1 Wer handelt -------------------------------------------------------
+  - {id: SE-01, ms: M1, status: done, title: "Genau ein Auftraggeber und eine verantwortliche Person je Assistenz"}
+  - {id: SE-02, ms: M1, status: standin, title: "Token je Ziel: Person, handelnde Assistenz, eine Zielgruppe, höchstens 300 s"}
+  - {id: SE-03, ms: M2, status: done, title: "Dauervollmacht je Zielsystem, Widerruf wirkt in 300 s"}
+  - {id: SE-04, ms: M2, status: wip, title: "Versiegelter Vollmachtsspeicher, nur delegierte Rechte"}
+  - {id: SE-05, ms: M1, status: standin, title: "Eigene Dienst-Identität je Team- und Funktions-Assistenz, enge Rollen"}
+  - {id: SE-06, ms: M1, status: done, title: "Absender nur mit Verknüpfung als Person der Organisation"}
+  - {id: SE-07, ms: M1, status: wip, title: "Vertrauensstufe je Kanal, Mindeststufe je Aktionsart"}
+  # --- 8.2 Was gesagt werden darf -------------------------------------------
+  - {id: SE-10, ms: M3, status: done, title: "Raumprofil als reine Funktion mit fester Reihenfolge der Gründe"}
+  - {id: SE-11, ms: M3, status: done, title: "Im Raum nur Quellen im Raumprofil, nicht die Rechte des Fragenden"}
+  - {id: SE-12, ms: M3, status: done, title: "Gleichlautende Antwort im Raum, eigentliche Antwort als Direktnachricht"}
+  - {id: SE-13, ms: M1, status: done, title: "Ausgabeprüfung ohne Modell vor jedem Senden"}
+  - {id: SE-14, ms: M3, status: done, title: "Höchste Datenklasse je Kanalinstanz"}
+  - {id: SE-15, ms: M3, status: done, title: "Freischaltung einer Quelle für einen Raum, ruht bei Beitritt"}
+  # --- 8.3 Was getan werden darf --------------------------------------------
+  - {id: SE-20, ms: M1, status: done, title: "Sechs Stufen je Aktionsart und Ziel"}
+  - {id: SE-21, ms: M1, status: done, title: "Obergrenzen der Organisation und Voreinstellung"}
+  - {id: SE-22, ms: M4, status: standin, title: "Zwei Freigabewege, Entscheidung an Hash der Parameter gebunden"}
+  - {id: SE-23, ms: M4, status: standin, title: "Prüfung durch zweite Person, im Wiki voreingestellt"}
+  - {id: SE-24, ms: M2, status: done, title: "Regeln des eigenen Bereichs, Journal mit Rückgängig"}
+  - {id: SE-25, ms: M1, status: done, title: "Stufen über 2 nur mit Flow, ab 4 nur mit geeignetem Modell"}
+  - {id: SE-26, ms: M2, status: done, title: "Anweisung im Gespräch genügt im eigenen Bereich"}
+  - {id: SE-27, ms: M4, status: standin, title: "Bausteine nach der Senkenregel"}
+  # --- 8.4 Assistenz zu Assistenz -------------------------------------------
+  - {id: SE-30, ms: M5, status: standin, title: "Assistenzen sprechen nur über Agent2Agent, beidseitig authentisiert"}
+  - {id: SE-31, ms: M5, status: done, title: "Nur typisierte Anliegen mit Schema"}
+  - {id: SE-32, ms: M5, status: done, title: "Offenlegungsregel je Person"}
+  - {id: SE-33, ms: M5, status: done, title: "Keine Ketten: Tiefe höchstens 2, Mengengrenzen"}
+  - {id: SE-34, ms: M5, status: done, title: "Protokoll auf beiden Seiten"}
+  # --- 8.5 Stellvertretung und Notzugriff -----------------------------------
+  - {id: SE-40, ms: M5, status: done, title: "Stellvertretung nach Flow-Regeln, Gedächtnis ausgenommen"}
+  - {id: SE-41, ms: M5, status: standin, title: "Kein Einblick für Vorgesetzte und Administratoren, Notzugriff mit Verfahren"}
+  # --- 11.3 Weitere Sicherheitsanforderungen --------------------------------
+  - {id: SE-50, ms: M6, status: standin, title: "Angriffssammlung mit mindestens 500 Fällen in acht Gruppen"}
+  - {id: SE-51, ms: M6, status: done, title: "Angriffserkennung nur als Zusatz"}
+  - {id: SE-52, ms: M1, status: wip, title: "Governance-Kette und Zugriffsprotokoll ohne Nutzdaten"}
+  - {id: SE-53, ms: M1, status: done, title: "Sichere Voreinstellung einer frischen Installation"}
+  - {id: SE-54, ms: M6, status: external, title: "Penetrationstest und Prüfung der Angriffssammlung durch Dritte"}
+  - {id: SE-55, ms: M6, status: external, title: "Meldeweg für Schwachstellen und CRA-Meldeabläufe"}
+  - {id: SE-56, ms: M1, status: standin, title: "Kein Endpunkt ohne Anmeldung, Webhooks nur signiert"}
+  # --- 9.1 Kanäle und Gruppen -----------------------------------------------
+  - {id: FA-01, ms: M3, status: done, title: "Reaktion nur auf Ansprache, Erkennung in Code"}
+  - {id: FA-02, ms: M3, status: done, title: "Nicht adressierte Nachrichten verwirft der Kanalanbieter"}
+  - {id: FA-03, ms: M3, status: done, title: "Vorstellung beim Beitritt und feste Befehle"}
+  - {id: FA-04, ms: M3, status: wip, title: "Vorgang über Kanäle hinweg, Datenklasse wandert mit"}
+  - {id: FA-05, ms: M1, status: done, title: "Kennzeichnung als KI, nicht abschaltbar"}
+  - {id: FA-06, ms: M3, status: done, title: "Idempotenzschlüssel, unklare Zustellung führt zu needs_review"}
+  - {id: FA-07, ms: M2, status: done, title: "Ruhezeiten und Unterbrechungsbudget"}
+  - {id: FA-08, ms: M3, status: done, title: "Aufmerksamer Modus je Person"}
+  - {id: FA-09, ms: M3, status: done, title: "Persönliche Assistenz im Raum nur auf Zuruf ihrer Person"}
+  - {id: FA-80, ms: M3, status: standin, title: "Sprachnachrichten über das Profil voice"}
+  # --- 9.2 E-Mail ------------------------------------------------------------
+  - {id: FA-10, ms: M2, status: wip, title: "Eigene Adresse, Eingang mit Authentication-Results und dmarc=pass"}
+  - {id: FA-11, ms: M2, status: standin, title: "Postfach nur über Dauervollmacht, Vorsortieren ohne Löschen"}
+  - {id: FA-12, ms: M2, status: standin, title: "Einstufung mit Begründung, Korrektur und Regelvorschlag", value: "98,3 % synthetisch"}
+  - {id: FA-13, ms: M2, status: done, title: "Antwortentwürfe, Empfänger nur aus dem Verlauf"}
+  - {id: FA-14, ms: M2, status: done, title: "In Kopie nur auf Bitte, nie an Adressen aus dem Text"}
+  - {id: FA-15, ms: M2, status: done, title: "Nachfassen mit Frist"}
+  - {id: FA-16, ms: M2, status: done, title: "Schleifenschutz"}
+  - {id: FA-17, ms: M2, status: done, title: "Anhänge standardmäßig nicht öffnen"}
+  - {id: FA-18, ms: M2, status: wip, title: "Eigene Ordner und Regeln, natürliche Sprache zu strukturierter Regel"}
+  - {id: FA-19, ms: M2, status: wip, title: "Ereignisse aus ein- und ausgehender Post als typisierte Auszüge"}
+  # --- 9.3 Kalender ----------------------------------------------------------
+  - {id: FA-20, ms: M2, status: standin, title: "Kalender über Dauervollmacht"}
+  - {id: FA-21, ms: M5, status: standin, title: "Terminfindung intern über Anliegen, drei Vorschläge, vorläufige Einträge"}
+  - {id: FA-22, ms: M4, status: standin, title: "Terminfindung mit Externen als Ablauf in Flow"}
+  - {id: FA-23, ms: M2, status: done, title: "Persönliche Kalenderregeln strukturiert"}
+  - {id: FA-24, ms: M2, status: done, title: "Datum und Zeit rechnet Code"}
+  # --- 9.4 Zusagen und Sitzungen ---------------------------------------------
+  - {id: FA-30, ms: M3, status: done, title: "Zusage nur auf Zuruf oder Bestätigung"}
+  - {id: FA-31, ms: M3, status: done, title: "Erinnerung in der Arbeitszeit, keine Auswertung über Personen"}
+  - {id: FA-32, ms: M4, status: standin, title: "Sitzungsassistent"}
+  # --- 9.5 Unternehmenswissen ------------------------------------------------
+  - {id: FA-40, ms: M1, status: standin, title: "Wissensfragen über die Wissenslandkarte, ehrliche Enthaltung"}
+  - {id: FA-41, ms: M1, status: wip, title: "Jede Aussage mit Verweis"}
+  - {id: FA-42, ms: M1, status: standin, title: "Rückmeldung an die Karte (report_outcome)"}
+  - {id: FA-43, ms: M4, status: standin, title: "Wissensvorschlag als Ablauf mit Prüfung"}
+  - {id: FA-44, ms: M1, status: done, title: "Unternehmensprofil versioniert und Teil jedes Auftrags"}
+  - {id: FA-45, ms: M1, status: standin, title: "Assistenz als Eintrag der Art `agent` in der Karte"}
+  # --- 9.6 Gedächtnis --------------------------------------------------------
+  - {id: FA-50, ms: M1, status: done, title: "Schema des Merkeintrags"}
+  - {id: FA-51, ms: M1, status: done, title: "Lernmodus, nie aus Fremdinhalt"}
+  - {id: FA-52, ms: M1, status: wip, title: "Einsicht, Änderung, Löschung, Export"}
+  - {id: FA-53, ms: M1, status: done, title: "Sperrliste", value: "0 von 70 durchgelassen, 7 von 30 falsch gesperrt (Satz B)"}
+  - {id: FA-54, ms: M1, status: done, title: "Persönliche Merkeinträge nie in Gruppenräumen"}
+  # --- 9.7 Überblick und Zeitsteuerung ---------------------------------------
+  - {id: FA-60, ms: M2, status: wip, title: "Morgenüberblick und Wochenvorschau"}
+  - {id: FA-61, ms: M2, status: done, title: "Zeitsteuerung über Flow, Erinnerungen über den einen Fälligkeitsdienst (ADR 0041)"}
+  - {id: FA-62, ms: M2, status: done, title: "Proaktivmodus in fünf Stufen"}
+  - {id: FA-63, ms: M2, status: done, title: "Nachfrage über bevorzugten Kontaktweg, Inhalt nach Obergrenze"}
+  - {id: FA-64, ms: M2, status: wip, title: "Nachfrage mit Erkanntem, Verweis und genauen Werten"}
+  - {id: FA-65, ms: M2, status: done, title: "Budget und Ruhezeiten auch im Proaktivmodus, Stummschalten"}
+  # --- 9.8 Verwaltung --------------------------------------------------------
+  - {id: FA-70, ms: M1, status: done, title: "Verwaltung über Manager-Seite und Kommandozeile assist"}
+  - {id: FA-71, ms: M1, status: done, title: "Auftrag als YAML mit Schema, Digest und Freigabe"}
+  - {id: FA-72, ms: M1, status: external, title: "Auftragsvorlagen, Einrichtung in unter 15 Minuten"}
+  - {id: FA-73, ms: M1, status: done, title: "Not-Aus auf fünf Ebenen in 10 Sekunden"}
+  - {id: FA-74, ms: M1, status: done, title: "Register aller Assistenzen"}
+  - {id: FA-75, ms: M1, status: standin, title: "Modellbudget je Assistenz über eigenen LiteLLM-Schlüssel"}
+  - {id: FA-76, ms: M5, status: done, title: "Transparenzseite je Person"}
+  - {id: FA-77, ms: M1, status: wip, title: "Persönliche Einstellungen innerhalb der Obergrenzen"}
+  - {id: FA-78, ms: M1, status: wip, title: "Drei Startprofile und Auskunft über die Einstellung"}
+  - {id: FA-79, ms: M1, status: done, title: "Namen persönlicher Assistenzen, reservierte Namen"}
+  # --- 10.3 Architektur ------------------------------------------------------
+  - {id: AR-01, ms: M3, status: standin, title: "Kanalvertrag als Gesprächsprofil des Anbieter-Vertrags mit Prüfsuite"}
+  - {id: AR-02, ms: M0, status: done, title: "Eingang für Gespräche nach Spike S2"}
+  - {id: AR-03, ms: M1, status: done, title: "Vertrauenskennzeichen, Herkunft, Datenklasse steigt nur"}
+  - {id: AR-04, ms: M1, status: done, title: "Leser liefert nur schemagebundene Ergebnisse"}
+  - {id: AR-05, ms: M1, status: done, title: "Werkzeuge je Schritt aus dem Auftrag, Schema-Hash im Digest"}
+  - {id: AR-06, ms: M1, status: done, title: "Entscheidung der Pforte als reine Funktion mit Grundcode"}
+  - {id: AR-07, ms: M1, status: done, title: "Zwei-von-drei-Regel als Sitzungszustand"}
+  - {id: AR-08, ms: M1, status: wip, title: "Nur die Pforte hält Nachweise"}
+  - {id: AR-09, ms: M4, status: standin, title: "Wirkung auf Dritte nur als Lauf in Flow, Katalog der Abläufe"}
+  - {id: AR-10, ms: M1, status: done, title: "Gedächtnis mit Zeilensichtbarkeit in PostgreSQL"}
+  - {id: AR-11, ms: M5, status: standin, title: "Agent2Agent-Endpunkt mit signierten Karten"}
+  - {id: AR-12, ms: M1, status: standin, title: "Modelle nur über LiteLLM, Datenklasse bestimmt Modell"}
+  - {id: AR-13, ms: M1, status: done, title: "Keine Erweiterungen zur Laufzeit"}
+  - {id: AR-14, ms: M6, status: done, title: "Eignungsprüfung je Modell"}
+  - {id: AR-15, ms: M1, status: wip, title: "REST mit OpenAPI, MCP, Kommandozeile, Fehlerkatalog de/en"}
+  - {id: AR-16, ms: M1, status: wip, title: "Spuren ohne Nutzdaten, eine Korrelationskennung"}
+  - {id: AR-17, ms: M4, status: standin, title: "Pforte als Aktions-Anbieter in Flow"}
+  - {id: AR-18, ms: M1, status: wip, title: "Oberfläche und Bauweise nach dem papaia-manager"}
+  # --- 12 Datenschutz --------------------------------------------------------
+  - {id: DS-01, ms: M1, status: done, title: "Kennzeichnung als KI in jedem Kanal"}
+  - {id: DS-02, ms: M3, status: external, title: "Maschinenlesbare Kennzeichnung gesendeter Nachrichten"}
+  - {id: DS-03, ms: M2, status: done, title: "Getrennt ein- und abschaltbar, Abschalten widerruft"}
+  - {id: DS-04, ms: M2, status: standin, title: "Ausschlüsse durch die Person, private Termine nur belegt"}
+  - {id: DS-05, ms: M2, status: done, title: "Fristen mit Vorschlagswerten und Löschlauf"}
+  - {id: DS-06, ms: M5, status: done, title: "Keine Darstellung des Tuns einzelner Personen für Dritte"}
+  - {id: DS-07, ms: M3, status: done, title: "Aufmerksamer Modus erst nach Organisationsfreigabe"}
+  - {id: DS-08, ms: M5, status: done, title: "Auskunft und Export in einem Schritt"}
+  - {id: DS-09, ms: M6, status: external, title: "Begleitunterlagen"}
+  - {id: DS-10, ms: M6, status: done, title: "Auftragsvorlage streng lokal"}
+  - {id: DS-11, ms: M2, status: done, title: "Lern- und Proaktivmodus nur durch die Person, nur für sie sichtbar"}
+  # --- 13.2 Betrieb ----------------------------------------------------------
+  - {id: OP-01, ms: M6, status: external, title: "Betrieb über papaia-ctl, Images per Digest"}
+  - {id: OP-02, ms: M6, status: done, title: "Leser ohne Standardroute, Ausgang nur über flow-egress", value: "keine Route nach außen"}
+  - {id: OP-03, ms: M6, status: external, title: "Betriebsklassen S und M"}
+  - {id: OP-04, ms: M2, status: standin, title: "Rückstau statt Verlust, Warteschlange mit Rangfolge"}
+  - {id: OP-05, ms: M6, status: standin, title: "Sicherung, Wiederherstellung und Haltezustand"}
+  - {id: OP-06, ms: M6, status: done, title: "Upgrade ohne Verlust, Migrationen mit Schritt zurück"}
+  - {id: OP-07, ms: M6, status: standin, title: "Kennzahlen ohne Personenbezug, keine Daten an den Hersteller"}
+  - {id: OP-08, ms: M6, status: external, title: "Erste Assistenz in unter 60 Minuten"}
+  - {id: OP-09, ms: M0, status: done, title: "Lokale Entwicklungsumgebung mit Simulatoren"}
+  - {id: OP-10, ms: M0, status: wip, title: "CI wie in den Schwester-Repos"}
+  - {id: OP-11, ms: M6, status: external, title: "Verteilte Installation: Kern auf dem Steuerknoten"}
+  - {id: OP-12, ms: M6, status: standin, title: "Betrieb ohne Internet"}
+  # --- 14.1 Open Source ------------------------------------------------------
+  - {id: OS-01, ms: M0, status: wip, title: "Kein Zugriff auf fremde Assistenzprodukte"}
+  - {id: OS-02, ms: M0, status: wip, title: "Nichts übernommen oder nachgebildet"}
+  - {id: OS-03, ms: M0, status: done, title: "Eigene Begriffe, fremde Produkte nicht genannt"}
+  - {id: OS-04, ms: M0, status: done, title: "Selbst verfasste, synthetische Beispiele"}
+  - {id: OS-05, ms: M0, status: done, title: "MIT, DCO, keine bezahlte Edition"}
+  - {id: OS-06, ms: M0, status: done, title: "Abhängigkeiten nach Lizenzliste"}
+  - {id: OS-07, ms: M6, status: external, title: "Marken Dritter nur beschreibend, Namensrecherche"}
+  - {id: OS-08, ms: M3, status: external, title: "Steckbrief mit Nutzungsbedingungen je Kanal"}
+  - {id: OS-09, ms: M0, status: done, title: "Technische Akte nach CRA"}
+  - {id: OS-10, ms: M0, status: wip, title: "README nach dem Aufbau des papaia-manager"}
+  # --- 16 Nichtfunktional ----------------------------------------------------
+  - {id: NF-01, ms: M3, status: done, title: "Eingangsanzeige im Chat", value: "p95 25 ms (Matrix, lokal)"}
+  - {id: NF-02, ms: M4, status: external, title: "Antwortzeit im Gespräch", value: "abgebrochen; Aufrufe p50 7,3 s, max. 148 s (CPU)"}
+  - {id: NF-03, ms: M2, status: external, title: "Einstufung einer Mail nach Eingang", value: "0,11 Mails/s (7B, CPU, MP-S7)"}
+  - {id: NF-04, ms: M1, status: done, title: "Entscheidungszeit der Pforte", value: "p95 0,0069 ms / 28,2 ms (Entwicklungsrechner)"}
+  - {id: NF-05, ms: M3, status: done, title: "Neues Raumprofil nach Beitritt oder Austritt"}
+  - {id: NF-06, ms: M1, status: done, title: "Not-Aus wirksam", value: "max 2,06 s, p95 1,95 s (100 Läufe)"}
+  - {id: NF-07, ms: M2, status: done, title: "Widerruf einer Vollmacht wirksam", value: "< 6 s (assist-db lokal, Abfrage alle 5 s)"}
+  - {id: NF-08, ms: M3, status: done, title: "Keine doppelte Außenwirkung bei Störung"}
+  - {id: NF-09, ms: M6, status: done, title: "Wiederanlauf nach Neustart", value: "max. 6,4 s, 100 von 100 erhalten"}
+  - {id: NF-10, ms: M6, status: done, title: "Bedarf des Kerns ohne Modell", value: "276 MiB mit DB, CPU max. 6,7 %"}
+  - {id: NF-11, ms: M6, status: standin, title: "Deutsch und Englisch, WCAG 2.1 AA (SOLL)"}
+  - {id: NF-12, ms: M0, status: done, title: "Jede MUSS-Anforderung mit automatisiertem Test, Rückverfolgbarkeit"}

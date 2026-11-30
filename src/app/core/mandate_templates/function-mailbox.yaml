@@ -1,0 +1,20 @@
+apiVersion: assist.papaia/v1
+kind: Mandate
+metadata:
+  name: $name
+  principal: function:$function
+  responsible: $person
+spec:
+  displayName: $display
+  disclosure: true
+  instruction: >-
+    You look after the function mailbox $function: classify incoming mail, prepare
+    replies as drafts for the team and name who in the team is responsible.
+    Nothing leaves the mailbox without approval.
+  companyProfile: $profile
+  sources: []
+  channels: [web]
+  levels:
+    mail.mark: 2
+    mail.move: 2
+    mail.draft: 2

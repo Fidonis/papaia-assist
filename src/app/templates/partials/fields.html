@@ -1,0 +1,126 @@
+{#- The kit's field pattern (pattern 2, `.pk-field`) for the assistant's forms.
+
+    The kit's `field` macro has no length limit, row count or focus, and its
+    forms send the frame's `pk_csrf`; the assistant's forms keep their own field
+    names and token (`csrf`). These macros write the same markup as the kit's
+    macro: a visible label tied to its control, "required" in the accessible
+    name and as `aria-required`, a hint tied with `aria-describedby`. Every value
+    is escaped; nothing here is markup of a person. -#}
+
+{%- macro _name(label, required) -%}
+{{ label }}{% if required %} {{ pk_ui.fixed(pk_lang, "patterns", "required") }}{% endif %}
+{%- endmacro -%}
+
+{%- macro _state(id, required, hint, autofocus, autocomplete) -%}
+{%- if required %} required aria-required="true"{% endif %}
+{%- if hint %} aria-describedby="{{ id }}-hint"{% endif %}
+{%- if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}
+{%- if autofocus %} autofocus{% endif %}
+{%- endmacro -%}
+
+{%- macro textarea(id, name, label, value="", rows=2, maxlength=None, required=False, hint=None, autofocus=False, grow=False) -%}
+<div class="pk-field{% if grow %} as-grow{% endif %}">
+<label for="{{ id }}">{{ _name(label, required) }}</label>
+<textarea id="{{ id }}" name="{{ name }}"{% if maxlength %} maxlength="{{ maxlength }}"{% endif %} rows="{{ rows }}"{{ _state(id, required, hint, autofocus, None) }}>{{ value }}</textarea>
+{%- if hint %}
+<p id="{{ id }}-hint">{{ hint }}</p>
+{%- endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro input(id, name, label, type="text", value=None, maxlength=None, required=False, hint=None, autofocus=False, autocomplete=None, min=None, grow=False, example=None) -%}
+{#- example: a value to type as it is (a path), shown as code after the hint. -#}
+<div class="pk-field{% if grow %} as-grow{% endif %}">
+<label for="{{ id }}">{{ _name(label, required) }}</label>
+<input{% if type != "text" %} type="{{ type }}"{% endif %} id="{{ id }}" name="{{ name }}"
+{%- if maxlength %} maxlength="{{ maxlength }}"{% endif %}
+{%- if min %} min="{{ min }}"{% endif %}
+{%- if value is not none %} value="{{ value }}"{% endif %}{{ _state(id, required, hint, autofocus, autocomplete) }}>
+{%- if hint %}
+<p id="{{ id }}-hint">{{ hint }}{% if example %} <code>{{ example }}</code>{% endif %}</p>
+{%- endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro select(id, name, label, options, value=None, required=False, hint=None) -%}
+{#- options: pairs (value, label), or texts that are value and label at once. -#}
+<div class="pk-field">
+<label for="{{ id }}">{{ _name(label, required) }}</label>
+<select id="{{ id }}" name="{{ name }}"{{ _state(id, required, hint, False, None) }}>
+{%- for option in options %}
+{%- set key, text = (option, option) if option is string else option %}
+<option value="{{ key }}"{% if key == value %} selected{% endif %}>{{ text }}</option>
+{%- endfor %}
+</select>
+{%- if hint %}
+<p id="{{ id }}-hint">{{ hint }}</p>
+{%- endif %}
+</div>
+{%- endmacro -%}
+
+{%- macro choices(id, name, legend, options, value=None, control="radio", required=False, hint=None) -%}
+{#- A radio or checkbox group: options are pairs (value, label) or texts that
+    are value and label at once; value is the chosen value (radio) or the
+    chosen values (checkbox). -#}
+{%- set chosen = (value or []) if control == "checkbox" else [value] -%}
+<fieldset class="pk-field"
+{%- if control == "radio" %} role="radiogroup"{% if required %} aria-required="true"{% endif %}{% endif %}
+{%- if hint %} aria-describedby="{{ id }}-hint"{% endif %}>
+<legend>{{ _name(legend, required) }}</legend>
+{%- for option in options %}
+{%- set key, text = (option, option) if option is string else option %}
+<label for="{{ id }}-{{ loop.index }}"><input type="{{ control }}" id="{{ id }}-{{ loop.index }}" name="{{ name }}" value="{{ key }}"
+{%- if key in chosen %} checked{% endif %}
+{%- if required and control == "radio" %} required{% endif %}> {{ text }}</label>
+{%- endfor %}
+{%- if hint %}
+<p id="{{ id }}-hint">{{ hint }}</p>
+{%- endif %}
+</fieldset>
+{%- endmacro -%}
+
+{%- macro token(csrf) -%}
+<input type="hidden" name="csrf" value="{{ csrf }}">
+{%- endmacro -%}
+
+{%- macro menu(label, items, csrf) -%}
+{#- The kit's actions menu ("Weitere Aktionen", `.pk-menu`) with the assistant's
+    own forms. items: mappings with label and href, and optionally post (a form
+    with the token and the hidden fields of `fields`, pairs) and destructive. -#}
+<details class="pk-menu">
+<summary class="pk-btn" data-pk-variant="ghost" data-pk-icon-only aria-label="{{ label }}">{{ ui_icon("ellipsis") }}</summary>
+<ul class="pk-menu-panel">
+{%- for item in items %}
+{%- if item.post %}
+<li><form method="post" action="{{ item.href }}"{% if item.operation %} data-operation="{{ item.operation }}"{% endif %}>{{ token(csrf) }}
+{%- for key, val in item.fields or () %}<input type="hidden" name="{{ key }}" value="{{ val }}">{% endfor -%}
+<button type="submit" class="pk-menu-item"{% if item.destructive %} data-pk-destructive{% endif %}>{{ item.label }}</button></form></li>
+{%- else %}
+<li><a class="pk-menu-item" href="{{ item.href }}"{% if item.destructive %} data-pk-destructive{% endif %}>{{ item.label }}</a></li>
+{%- endif %}
+{%- endfor %}
+</ul>
+</details>
+{%- endmacro -%}
+
+{%- macro ui_icon(name) -%}
+<svg class="pk-icon" aria-hidden="true" focusable="false" data-pk-symbol="{{ name }}"><use href="{{ pk_ui.symbol(name) }}"></use></svg>
+{%- endmacro -%}
+
+{%- macro destructive(object, action, cancel_href, csrf, operation=None, fields=()) -%}
+{#- The kit's dialog of a destructive action (pattern 5) as a step of the page,
+    so it works without the script: title and consequence are the kit's fixed
+    texts with the object; "Cancel" leads back and holds the focus, so Enter
+    deletes nothing (PLT-62-A4). The form keeps the module's fields and token. -#}
+{%- set object = object | shown | truncate(60, true, "…", 0) -%}
+<dialog class="pk-dialog as-dialog" id="as-dialog" aria-labelledby="as-dialog-title" aria-describedby="as-dialog-text" open>
+  <h2 id="as-dialog-title">{{ pk_ui.fixed(pk_lang, "patterns", "destructive_title", object=object) }}</h2>
+  <p id="as-dialog-text">{{ pk_ui.fixed(pk_lang, "patterns", "destructive_final", object=object) }}</p>
+  <form method="post" action="{{ action }}"{% if operation %} data-operation="{{ operation }}"{% endif %} class="pk-dialog-actions">
+    {{ token(csrf) }}
+    {%- for key, val in fields %}<input type="hidden" name="{{ key }}" value="{{ val }}">{% endfor %}
+    <a class="pk-btn" data-pk-variant="secondary" href="{{ cancel_href }}" autofocus>{{ pk_ui.fixed(pk_lang, "patterns", "cancel") }}</a>
+    <button type="submit" class="pk-btn" data-pk-variant="danger">{{ pk_ui.fixed(pk_lang, "patterns", "delete") }}</button>
+  </form>
+</dialog>
+{%- endmacro -%}

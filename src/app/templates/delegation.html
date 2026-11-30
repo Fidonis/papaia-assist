@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+{% set labels = {
+  "event": _("Check reminders on arrival"),
+  "tools": _("Check references in reminders"),
+  "room-check": _("Check in rooms what you may see"),
+} %}
+<div class="pk-stack" data-pk-gap="lg">
+{% call ui.card(_("Delegation for Assistant"), "as-delegation") %}
+  <div class="pk-stack">
+  {% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
+  {#- ASS-46-A2: at most three sentences: what it allows, where it is revoked, the password. -#}
+  <p>{{ _("Assistant needs your delegation to check for you while you are not signed in, and checks only what you may see yourself.") }}</p>
+  <p>{{ _("You can revoke the delegation at any time in My area under “In my name”.") }}</p>
+  <form method="post" action="/delegation" class="pk-stack">
+    {{ f.token(csrf) }}
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    {%- set ns = namespace(options=[]) -%}
+    {%- for key in purposes if key != "room-check" %}{% set ns.options = ns.options + [(key, labels[key])] %}{% endfor -%}
+    {{ f.choices("as-purpose", "purpose", _("Purposes"), ns.options, value=chosen, control="checkbox") }}
+    {#- The rights check in shared rooms is asked for on its own and never ticked in advance (ASS-46-A2). -#}
+    {%- if "room-check" in purposes %}
+    {{ f.choices("as-room-check", "purpose", _("Rights check in shared rooms"), [("room-check", labels["room-check"])], value=chosen, control="checkbox") }}
+    {%- endif %}
+    <p>{{ _("To confirm, enter your password again.") }}</p>
+    <div class="pk-form-actions">
+      {{ ui.button(_("Grant delegation"), variant="primary", type="submit", name="action", value="grant") }}
+      <button type="submit" class="pk-btn" data-pk-variant="ghost" name="action" value="cancel" formnovalidate>{{ _("Cancel") }}</button>
+    </div>
+  </form>
+  </div>
+{% endcall %}
+{% if flow_link %}
+<p>{{ _("You grant the delegation for your workflows in Flow.") }}
+  <a href="{{ flow_link }}">{{ _("To Flow") }}</a></p>
+{% endif %}
+</div>
+{% endblock %}

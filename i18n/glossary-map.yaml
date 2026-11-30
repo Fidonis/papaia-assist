@@ -1,0 +1,25 @@
+# Mandatory places of the glossary and the keys of i18n/export that carry them
+# (ASS-44-A3, ADR 0045). Texts the kit's frame renders itself (language,
+# appearance, sign-out) and the module's name (from the glossary) are not in
+# this module's catalogue.
+version: 1
+module: assist
+map:
+  module_title: nicht vorhanden
+  mein_bereich: nav.me
+  sprache: nicht vorhanden
+  erscheinungsbild: nicht vorhanden
+  hilfe: title.help
+  abmelden: nicht vorhanden
+  uebersicht: title.home
+  verwaltung: nav.admin
+  einstellungen: title.settings
+  aufgabe: nicht vorhanden
+  audit_log: nicht vorhanden
+  not_aus: nicht vorhanden
+  anbindung: title.toolservers
+  benachrichtigung: nicht vorhanden
+  # The page of the person's own accounts (mailbox, calendar at systems outside
+  # the platform) is named after the glossary's "Zugangskonto", so that its row
+  # in the navigation reads apart from "Anbindungen" of the administration.
+  zugangskonto: title.connections

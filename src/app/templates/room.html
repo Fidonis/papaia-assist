@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% from "pk/shell.html" import icon %}
+{% import "pk/components.html" as ui with context %}
+{% import "partials/fields.html" as f with context %}
+{% block content %}
+{#- Change and delete of a room entry open the kit's dialog (patterns 2 and 5)
+    as a step of the page (`?change=<id>`, `?delete=<id>`), so they work
+    without the script; "Cancel" leads back to the entry and holds the focus
+    of a delete, so Enter deletes nothing (PLT-62-A4). -#}
+{%- macro dialog_change(e) -%}
+<dialog class="pk-dialog as-dialog" id="as-dialog" aria-labelledby="as-dialog-title" open>
+  <h2 id="as-dialog-title">{{ _("Change the entry") }}</h2>
+  <form method="post" action="/rooms/{{ room.id }}/memory/{{ e.id }}" data-operation="room_memory_change" class="pk-stack">
+    {{ f.token(csrf) }}
+    <input type="hidden" name="version" value="{{ e.version }}">
+    {{ f.textarea("as-e-" ~ e.id, "text", _("Change the entry"), value=e.text, rows=4, maxlength=2000, required=true, autofocus=true) }}
+    <div class="pk-dialog-actions">
+      {{ ui.button(_("Change"), variant="primary", type="submit") }}
+      {{ ui.button(pk_ui.fixed(pk_lang, "patterns", "cancel"), href="/rooms/" ~ room.id ~ "#e-" ~ e.id) }}
+    </div>
+  </form>
+</dialog>
+{%- endmacro -%}
+
+<div class="pk-stack" data-pk-gap="lg">
+<div class="pk-section-head">
+  <h2 id="as-room-title">{{ room.name }}</h2>
+  {% if catch_up %}
+  <form method="post" action="/rooms/{{ room.id }}/catch-up" data-operation="room_catch_up">
+    {{ f.token(csrf) }}
+    {{ ui.button(_("What did I miss?"), type="submit", symbol="clock") }}
+  </form>
+  {% endif %}
+</div>
+{% if summary %}
+{#- F-ASS-22: for the person who asked, never stored; every statement with its evidence. -#}
+<section class="pk-alert as-note" data-pk-tone="{{ "error" if summary.error else "info" }}" aria-labelledby="as-summary">
+  {{ icon(pk, "lock") }}
+  <div class="pk-message-text">
+  <p id="as-summary"><strong>{{ _(notice_label) }}</strong> &middot; {{ _("What did I miss?") }}</p>
+  {% if summary.error %}<p role="alert">{{ _(summary.error) }}</p>{% endif %}
+  {% if summary.info %}<p role="status">{{ _(summary.info) }}</p>{% endif %}
+  {% if summary.statements %}
+  <ul>
+    {% for s in summary.statements %}
+    <li>{{ s.text }}
+      {% for ref in s.refs %} <a href="/rooms/{{ room.id }}#m-{{ ref }}">{{ _("Go to the message") }}</a>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  </div>
+</section>
+{% endif %}
+<section class="as-chat" aria-label="{{ _("Room conversation") }}">
+  {% include "room_lines.html" %}
+  <form id="as-send" method="post" action="/rooms/{{ room.id }}/messages" data-operation="room_post" class="as-send">
+    {{ f.token(csrf) }}
+    {{ f.textarea("as-text", "text", _("Message to the room"), maxlength=4000, required=true, grow=true) }}
+    <div class="pk-field"><label for="as-ask"><input type="checkbox" id="as-ask" name="ask" value="1"> {{ _("Ask Assistant") }}</label></div>
+    {{ ui.button(_("Send"), variant="primary", type="submit") }}
+  </form>
+</section>
+{% call ui.section(_("Members"), "as-room-members") %}
+  <div class="pk-stack">
+  {% call ui.list(_("Members")) %}
+    {% for m in room.members %}
+    {%- set trail -%}
+    {%- if manager and m.person != me -%}
+    <form method="post" action="/rooms/{{ room.id }}/members/{{ m.person|urlencode }}/remove" data-operation="room_member_remove">
+      {{ f.token(csrf) }}
+      {{ ui.button(_("Remove"), variant="ghost", size="sm", type="submit") }}
+    </form>
+    {%- endif -%}
+    {%- endset -%}
+    {{ ui.list_row((m.name or m.person) | shown, symbol="user", meta=_("manages the room") if m.manager else none, trail=trail if trail | trim else none) }}
+    {% endfor %}
+  {% endcall %}
+  {% if manager %}
+  <form method="post" action="/rooms/{{ room.id }}/members" data-operation="room_member_add" class="as-send">
+    {{ f.token(csrf) }}
+    {{ f.input("as-room-person", "q", _("Full name or e-mail address"), maxlength=254, required=true, grow=true) }}
+    {{ ui.button(_("Add"), type="submit") }}
+  </form>
+  {% endif %}
+  <form method="post" action="/rooms/{{ room.id }}/leave" data-operation="room_leave">
+    {{ f.token(csrf) }}
+    {{ ui.button(_("Leave the room"), variant="ghost", type="submit", symbol="sign-out") }}
+  </form>
+  </div>
+{% endcall %}
+{% if entries is not none %}
+<section aria-labelledby="as-room-memory-title" id="as-room-memory">
+  <div class="pk-section-head">
+    <h2 id="as-room-memory-title">{{ _("Memory of this room") }}</h2>
+    <p class="pk-section-description">{{ label_text }}</p>
+  </div>
+  <div class="pk-stack">
+  {% for e in entries if e.id == change and not e.locked %}{{ dialog_change(e) }}{% endfor %}
+  {% for e in entries if e.id == delete %}{{ f.destructive(_(locked_text) if e.locked else e.text, "/rooms/" ~ room.id ~ "/memory/" ~ e.id ~ "/delete", "/rooms/" ~ room.id ~ "#e-" ~ e.id, csrf, operation="room_memory_delete") }}{% endfor %}
+  {% if entries %}
+  <ul class="pk-list" aria-label="{{ _("Memory of this room") }}">
+    {% for e in entries %}
+    <li class="pk-list-row" id="e-{{ e.id }}" data-as-label="{{ e.label }}">
+      <span class="pk-list-symbol">{{ ui.icon("lock" if e.locked else "assistant") }}</span>
+      <div class="pk-list-body">
+        {% if e.locked %}
+        <p class="pk-list-primary" role="note">{{ _(locked_text) }}</p>
+        {% else %}
+        <p class="pk-list-primary as-pre">{{ e.text }}</p>
+        {% endif %}
+        <p class="pk-list-meta">{{ _("Kept by {name} on {when}").replace("{name}", names.get(e.created_by, e.created_by)).replace("{when}", at(e.created_at)) }}{% if e.origin_seq %} &middot; <a href="#m-{{ e.origin_seq }}">{{ _("From the message") }}</a>{% endif %}</p>
+        {% if e.changed_by %}
+        <p class="pk-list-meta">{{ _("Changed by {name} on {when}").replace("{name}", names.get(e.changed_by, e.changed_by)).replace("{when}", at(e.changed_at)) }}</p>
+        {% endif %}
+      </div>
+      <span class="pk-list-trail">
+        {%- set items = ([] if e.locked else [{"label": _("Change"), "href": "/rooms/" ~ room.id ~ "?change=" ~ e.id ~ "#as-dialog"}]) + [{"label": _("Delete"), "href": "/rooms/" ~ room.id ~ "?delete=" ~ e.id ~ "#as-dialog", "destructive": true}] -%}
+        {{ f.menu(pk_ui.fixed(pk_lang, "patterns", "row_actions"), items, csrf) }}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  {{ ui.empty(_("Nothing is kept for this room yet."), compact=true) }}
+  {% endif %}
+  <form method="post" action="/rooms/{{ room.id }}/memory" data-operation="room_memory_create" class="as-send">
+    {{ f.token(csrf) }}
+    {{ f.textarea("as-room-keep", "text", _("Keep for the room"), maxlength=2000, required=true, grow=true) }}
+    {{ ui.button(_("Keep"), type="submit") }}
+  </form>
+  </div>
+</section>
+{% endif %}
+{% if reminders is not none %}
+{% call ui.section(_("Room reminders"), "as-room-reminders", description=_("When it is due, the room gets one message and every member a notice by their own notification settings.")) %}
+  <div class="pk-stack">
+  {% if reminders %}
+  <ul class="pk-list" aria-label="{{ _("Room reminders") }}">
+    {% for r in reminders %}
+    <li class="pk-list-row" id="r-{{ r.id }}">
+      <span class="pk-list-symbol">{{ ui.icon("bell") }}</span>
+      <div class="pk-list-body">
+        <p class="pk-list-primary as-pre">{{ r.text }}</p>
+        {% if r.state == "abgesagt" %}
+        <p class="pk-list-meta">{{ _("Cancelled by {name}").replace("{name}", names.get(r.changed_by, r.changed_by)) }}</p>
+        {% elif r.state == "zugestellt" %}
+        <p class="pk-list-meta">{{ _("Delivered; it was due {when}").replace("{when}", when(r)) }}</p>
+        {% else %}
+        <p class="pk-list-meta">{{ _("Due on {when}").replace("{when}", when(r)) }}</p>
+        {% endif %}
+      </div>
+      {% if r.state not in ("abgesagt", "zugestellt") %}
+      <span class="pk-list-trail">
+        <form method="post" action="/rooms/{{ room.id }}/reminders/{{ r.id }}/cancel" data-operation="room_reminder_cancel">
+          {{ f.token(csrf) }}
+          {{ ui.button(_("Cancel the reminder"), variant="ghost", size="sm", type="submit") }}
+        </form>
+      </span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  {{ ui.empty(_("No room reminders yet."), symbol="bell", compact=true) }}
+  {% endif %}
+  {#- Date and time say their format: the native control shows the browser's own. -#}
+  <form method="post" action="/rooms/{{ room.id }}/reminders" data-operation="room_reminder_create" class="pk-stack">
+    {{ f.token(csrf) }}
+    {{ f.input("as-room-remind", "text", _("Remind the room of"), maxlength=500, required=true) }}
+    <div class="as-fields">
+      {{ f.input("as-room-remind-date", "date", _("Date"), type="date", min=today, required=true, hint=_("Day, month and year, for example 7 Mar 2026")) }}
+      {{ f.input("as-room-remind-time", "time", _("Time"), type="time", required=true, hint=_("24 hours, for example 14:05")) }}
+    </div>
+    <div class="pk-form-actions">{{ ui.button(_("Set"), type="submit") }}</div>
+  </form>
+  </div>
+{% endcall %}
+{% endif %}
+{% call ui.section(_("About this room"), "as-room-about") %}
+  <p>{{ _(about) }}</p>
+  <p>{{ _(human_lines) }}</p>
+{% endcall %}
+</div>
+<script src="/static/chat.js" defer></script>
+{% endblock %}

@@ -1,0 +1,4 @@
+$ ASSIST_LIVE_FLOW_CA=<Vertrauensbündel der Flow-API> uv run --locked pytest -q -m live tests/live/test_flow_start_live.py tests/live/test_flow_exchange_live.py -p no:cacheprovider -v
+# Flow aus Branch feat/chat-trigger-hints (64c8b3e) als Stapel papaia-assist-flow auf 127.0.0.1:56843,
+# Keycloak 26.7.0 der Entwicklungsumgebung auf 127.0.0.1:56080, Realm papaia, 2026-11-19T22:43Z
+============================== 3 passed in 0.49s ===============================

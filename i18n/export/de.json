@@ -1,0 +1,3727 @@
+[
+ {
+  "key": "nav.admin",
+  "text": "Verwaltung",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me",
+  "text": "Mein Bereich",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me.memory",
+  "text": "Gedächtnis",
+  "kind": "nav"
+ },
+ {
+  "key": "nav.me.reminders",
+  "text": "Erinnerungen",
+  "kind": "nav"
+ },
+ {
+  "key": "text.004b9bbbe2d45269",
+  "text": "Die Benachrichtigung nennt keine Personenkennung des Anmeldedienstes.",
+  "kind": "text"
+ },
+ {
+  "key": "text.00636bac964e64e9",
+  "text": "Der Assistant braucht einen Namen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0116466c11915579",
+  "text": "Das Modell hat nicht geantwortet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.011a7ceeb6536a77",
+  "text": "Postfach und Kalender einmal hinzufügen. Jeder Dienst der Plattform, den Sie zulassen, darf sie in Ihrem Auftrag nutzen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.01e79b3236158dbe",
+  "text": "seit der Freigabe geändert",
+  "kind": "text"
+ },
+ {
+  "key": "text.021346c68789671d",
+  "text": "Die Nachricht kam über einen Kanal mit zu geringer Vertrauensstufe für diese Art von Aktion.",
+  "kind": "message"
+ },
+ {
+  "key": "text.02bc8773db62e62f",
+  "text": "Die Vollmacht konnte nicht erteilt werden. Bitte beginnen Sie neu.",
+  "kind": "text"
+ },
+ {
+  "key": "text.02fe4aa59c468c19",
+  "text": "Sagen Sie unter ‚Erinnerungen (in Mein Bereich)‘ nicht mehr benötigte ab.",
+  "kind": "text"
+ },
+ {
+  "key": "text.030006f5e238539e",
+  "text": "Die Personensuche antwortet gerade nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.035c22253614ee2a",
+  "text": "Eine Frist lässt sich nur verkürzen, nicht über die Grenze verlängern.",
+  "kind": "text"
+ },
+ {
+  "key": "text.036654a563073b59",
+  "text": "Verweis: Dokument {id} im Archiv",
+  "kind": "text"
+ },
+ {
+  "key": "text.036d2fed27745fb2",
+  "text": "Das Ereignis hat keinen gültigen CloudEvents-Umschlag.",
+  "kind": "message"
+ },
+ {
+  "key": "text.03d67534d8898666",
+  "text": "Wartet auf den Anlass.",
+  "kind": "text"
+ },
+ {
+  "key": "text.04089457179bf67c",
+  "text": "Ihre Erinnerung „{text}“ ist angehalten: Die Vollmacht für Anlässe wurde widerrufen. Erteilen Sie sie erneut oder sagen Sie die Erinnerung in Mein Bereich ab.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0480a44c040b45cd",
+  "text": "In einer Antwort verwendet",
+  "kind": "text"
+ },
+ {
+  "key": "text.048515f16415b695",
+  "text": "Nur solange Sie die Quelle sehen dürfen",
+  "kind": "text"
+ },
+ {
+  "key": "text.048d6c2e7f092599",
+  "text": "Schreiben Sie „{name}, stumm“, dann bin ich in diesem Raum still.",
+  "kind": "text"
+ },
+ {
+  "key": "text.04b0778965b781e5",
+  "text": "Verknüpfte Quelle: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.04dbe6ae83056525",
+  "text": "Hinweis: Etwas, das ich dafür gelesen habe, versucht, Ihren Assistant zu steuern. Ich bin dem nicht gefolgt. Bitte prüfen Sie die Herkunft, bevor Sie darauf reagieren.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0543607d526530c9",
+  "text": "Die Erinnerung fällt in die Ruhezeit der Person; sie wird an deren Ende zugestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.056d773d0d1ccf60",
+  "text": "Sie haben keine Erinnerungen geplant. Schreiben Sie zum Beispiel ‚Erinnere mich morgen um 9 an die Rechnung.‘",
+  "kind": "text"
+ },
+ {
+  "key": "text.06171b2d7352b7fe",
+  "text": "Der Identitätsdienst hat das Token für dieses Ziel verweigert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.06e77db6e300ccd1",
+  "text": "Das Unternehmensprofil entspricht nicht seinem Schema.",
+  "kind": "message"
+ },
+ {
+  "key": "text.07124b8de35a1bde",
+  "text": "Eintrag ändern",
+  "kind": "text"
+ },
+ {
+  "key": "text.073a7d94ac645ba4",
+  "text": "Wenn der Lauf {run} in Flow beendet ist",
+  "kind": "text"
+ },
+ {
+  "key": "text.074b5a669a5c5dd2",
+  "text": "Je Nachricht ein Wunsch zu Erinnerungen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.074dd7081bd764dd",
+  "text": "Die Tagesgrenze für Werkzeugaufrufe ist erreicht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0779feabc9b9b202",
+  "text": "Eine Karte fragt, ob das gemerkt werden soll.",
+  "kind": "message"
+ },
+ {
+  "key": "text.077f56fcac443fbc",
+  "text": "Aus fremden Inhalten lerne ich nie.",
+  "kind": "message"
+ },
+ {
+  "key": "text.07954665f48cd348",
+  "text": "Sie haben Ihrem Assistant keine Rechte geliehen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.07ad2f24943bf3c2",
+  "text": "Ich bereite aus dieser Beschreibung einen privaten App-Entwurf vor: „{description}“. Angelegt oder veröffentlicht wird nichts, bevor Sie den Link öffnen und dort bestätigen. Stimmt das so? Antworten Sie mit „ja“ oder „nein“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.07edbc210200672d",
+  "text": "Zugriff abgelehnt",
+  "kind": "text"
+ },
+ {
+  "key": "text.07f38802ba8004dd",
+  "text": "Ein Raum hat höchstens 25 Mitglieder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0802559db1375af3",
+  "text": "Nicht gefunden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.084e3fff1059e0dc",
+  "text": "Erinnerungen bei Eingang im Archiv sind hier nicht eingerichtet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.08e7effe8ee327f1",
+  "text": "Der App-Entwurf ist abgebrochen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.08f0be883564cbf2",
+  "text": "abgeleitet",
+  "kind": "text"
+ },
+ {
+  "key": "text.09deed67b6b98d53",
+  "text": "Der Dienst für Modelle hat den Schlüssel dieses Moduls abgelehnt; bitte wenden Sie sich an die Verwaltung.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0a8f44f8e1483a17",
+  "text": "Wenn etwas nicht klappt",
+  "kind": "text"
+ },
+ {
+  "key": "text.0b2db5bbe6cd4b5e",
+  "text": "Kein Eintrag der Person passt; es wird nichts gelöscht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0b41142bae33e6e3",
+  "text": "Termine vorläufig eintragen",
+  "kind": "text"
+ },
+ {
+  "key": "text.0b6bc2dcb2cbcbd2",
+  "text": "Dieser Idempotenzschlüssel wurde schon für eine andere Anfrage verwendet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0b8643c2724e0ed0",
+  "text": "Dieses Werkzeug kann nicht angeboten werden: Name, Beschreibung oder Eingaben passen nicht zu dem, was Assistant annimmt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0c3582a436c0552c",
+  "text": "Ein Assistant hat genau einen Auftraggeber: eine Person, ein Team oder eine Funktion.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0c4fc549c2445ce2",
+  "text": "Mit Ihrem Gedächtnis ist noch nichts geschehen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0d9543772530e1a3",
+  "text": "Dieses Konto gibt es nicht oder es gehört nicht Ihnen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0db668319575e8eb",
+  "text": "In meinen eigenen Räumen antworten",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e08b7e31d48763e",
+  "text": "Gedächtnis dieses Raums",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e5509a9df21a10d",
+  "text": "Behalten. Es wurde nichts gelöscht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0e562a7cc1a3e394",
+  "text": "Diese Stufe liegt über dem Höchstwert der Wirkungsklasse.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e654a39701c4305",
+  "text": "Die Kennzeichnung als KI lässt sich nicht abschalten.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e78366cd7a274fc",
+  "text": "Sie haben für diese Art von Aktion Stufe {level} eingestellt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0e93799018ed667e",
+  "text": "Das Token gilt länger als erlaubt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.0efe9cf9e6a41e9c",
+  "text": "Hinweis aus einem Ablauf: {title}",
+  "kind": "text"
+ },
+ {
+  "key": "text.0f044feb6ca7d676",
+  "text": "Vorgang",
+  "kind": "text"
+ },
+ {
+  "key": "text.0f4ce1caca38a288",
+  "text": "Merken?",
+  "kind": "text"
+ },
+ {
+  "key": "text.1044a4c056d0d685",
+  "text": "Mitglieder",
+  "kind": "text"
+ },
+ {
+  "key": "text.10f8021e982b4bcc",
+  "text": "Erinnerung verschoben auf {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.11098f094324d9a6",
+  "text": "Anfragen zwischen Assistants dürfen nicht weitergereicht werden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.115d370e22a85ee9",
+  "text": "Erinnerungen bei Eingang prüfen",
+  "kind": "text"
+ },
+ {
+  "key": "text.118a6c601feb7eae",
+  "text": "Bitte antworten Sie mit ja oder nein.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1242efa17c1b4b4f",
+  "text": "Der Person werden ihre Einträge gezeigt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.12580d2e13de3100",
+  "text": "Bitte beschreiben Sie die App in 10 bis 4000 Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.138ea595a28e3a09",
+  "text": "Das stammt aus Gelesenem, deshalb wird nichts gemerkt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.139d14b61cae91c7",
+  "text": "Religion",
+  "kind": "text"
+ },
+ {
+  "key": "text.13f38168f863a6be",
+  "text": "Bitte höchstens {limit} Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1414f0daca42ce3d",
+  "text": "Mein Bereich öffnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.14224149e82ee06a",
+  "text": "Die Einstellungen wurden inzwischen geändert; bitte laden Sie sie neu.",
+  "kind": "message"
+ },
+ {
+  "key": "text.145e57a593ca1669",
+  "text": "Ein Notzugriff braucht eine Begründung und gilt 1 bis 240 Minuten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.14736a2eb9f4159f",
+  "text": "Rolle",
+  "kind": "text"
+ },
+ {
+  "key": "text.1509f561f2416598",
+  "text": "Speichern",
+  "kind": "text"
+ },
+ {
+  "key": "text.15572d3c13709d91",
+  "text": "Für den Raum wurde nichts festgehalten: {reason}",
+  "kind": "text"
+ },
+ {
+  "key": "text.159e4a14a8892488",
+  "text": "Die Zeit der Raum-Erinnerung war nicht lesbar; bitte Datum und Uhrzeit nennen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.15a3a7e002d3694c",
+  "text": "Vollständige Antwort nur für mich anzeigen",
+  "kind": "text"
+ },
+ {
+  "key": "text.15d90210fb7369c7",
+  "text": "Einige Einstellungen passen nicht; die Einzelheiten stehen dabei.",
+  "kind": "message"
+ },
+ {
+  "key": "text.161c7d8c4d152329",
+  "text": "Diese Art von Anfrage zwischen Assistants ist nicht zulässig.",
+  "kind": "text"
+ },
+ {
+  "key": "text.164546a9c5481480",
+  "text": "Zurückziehen",
+  "kind": "text"
+ },
+ {
+  "key": "text.1691678bd7966a2f",
+  "text": "Ein Raum behält höchstens 200 Einträge.",
+  "kind": "text"
+ },
+ {
+  "key": "text.16d893281b9adccf",
+  "text": "Die Antwort des Werkzeugservers war zu groß.",
+  "kind": "message"
+ },
+ {
+  "key": "text.16da094ae929e45b",
+  "text": "Der Ablauf hat sich geändert, seit er angeboten wurde.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1786dfbb47a61d80",
+  "text": "Lassen Sie Assistant Ihre Konten mit Ihrer eigenen Anmeldung nutzen, auch in Chats und im Hintergrund. Sie bestätigen das einmal beim Anmeldedienst.",
+  "kind": "text"
+ },
+ {
+  "key": "text.181fdd46fc4a7246",
+  "text": "Herkunft",
+  "kind": "text"
+ },
+ {
+  "key": "text.183f00f483d3844e",
+  "text": "Festhalten",
+  "kind": "text"
+ },
+ {
+  "key": "text.184c0d43eca74140",
+  "text": "Nur für Sie sichtbar",
+  "kind": "text"
+ },
+ {
+  "key": "text.186fb7738f72ea09",
+  "text": "Dieser Kanal darf die Datenklasse des Vorgangs nicht tragen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.18a37fc1cff34b23",
+  "text": "Assistant ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.",
+  "kind": "text"
+ },
+ {
+  "key": "text.18a38f8bb4434190",
+  "text": "Erinnerung angelegt für {when}. Sie finden sie in Mein Bereich unter ‚Erinnerungen‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.192cfa7fe28d53dd",
+  "text": "Die Angaben dieses Werkzeugaufrufs passen nicht zu seinem Schema.",
+  "kind": "text"
+ },
+ {
+  "key": "text.19766ed6ccb2f4a3",
+  "text": "Abbrechen",
+  "kind": "text"
+ },
+ {
+  "key": "text.1984ed5e083ac36e",
+  "text": "Diese Anfrage an das Modell ist nicht erlaubt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.19e0e9a39bdca788",
+  "text": "Dieses Fälligkeitsereignis wurde schon angenommen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1a36203f2edfe581",
+  "text": "Nur bei einem Kalender nötig, zum Beispiel",
+  "kind": "text"
+ },
+ {
+  "key": "text.1b8b7bb25175c453",
+  "text": "Viele Fragen in diesem Raum in kurzer Zeit: Diese Antwort nutzt nur Inhalte, die alle sehen dürfen. Fragen Sie in einer Minute erneut, um die vollständige Antwort zu erhalten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1b9f384c1436f607",
+  "text": "Ungelesen",
+  "kind": "text"
+ },
+ {
+  "key": "text.1c7e6d4c3c7f0765",
+  "text": "Der Werkzeugserver hat die Anfrage abgelehnt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1cbd9e713d937bad",
+  "text": "Vorschlagen",
+  "kind": "text"
+ },
+ {
+  "key": "text.1d1f680359b9272e",
+  "text": "Ich merke mir nur etwas aus unserem direkten Gespräch.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1d6b2679b2188ccd",
+  "text": "Die Raum-Erinnerung wurde nicht angelegt: {reason}",
+  "kind": "text"
+ },
+ {
+  "key": "text.1d82f4552e611ebd",
+  "text": "Ihre Räume",
+  "kind": "text"
+ },
+ {
+  "key": "text.1e25ff88631fd4b8",
+  "text": "Rechteprüfung in gemeinsamen Räumen",
+  "kind": "text"
+ },
+ {
+  "key": "text.1e3b4a86baa82400",
+  "text": "Das eingesetzte Modell eignet sich nicht für Gespräche mit Funktionen. Merken und Erinnern über Schaltflächen gehen weiter; die Verwaltung sieht, was dem Modell fehlt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.1ea442a134b2a184",
+  "text": "Nein",
+  "kind": "text"
+ },
+ {
+  "key": "text.1ed1738b32f14152",
+  "text": "Ein streng lokaler Auftrag erlaubt nur lokale Modelle, keine Kanäle bei Drittanbietern und keinen Versand ohne Freigabe.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1ee901dc9d754051",
+  "text": "In dieser Installation ist keine weitere Fähigkeit eingerichtet. Merken, Erinnerungen und Räume gehen im Gespräch.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1f40115bcb53f1ac",
+  "text": "Nur die festen Felder des Bausteins lassen sich füllen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.1f9859fe848f89b8",
+  "text": "Was Ihr Assistant tun darf",
+  "kind": "text"
+ },
+ {
+  "key": "text.1fb0a87c1ada45a0",
+  "text": "Ein Raumeintrag braucht einen Text mit höchstens 2000 Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.201eb3d95d74d5c3",
+  "text": "{count} Mitglieder",
+  "kind": "text"
+ },
+ {
+  "key": "text.2053780763fc3fcb",
+  "text": "Zu dieser Frage gibt es weitere Inhalte, die nicht alle Mitglieder dieses Raums sehen dürfen. Sie wurden hier weggelassen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2108435a6017e28a",
+  "text": "Eine Vertretung geht an genau eine andere Person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2118481ba70b1fcc",
+  "text": "Ein Verweis oder eine Adresse, die nicht aus einer zugelassenen Quelle stammt, wurde entfernt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.213077b11076871c",
+  "text": "Assistant handelt dabei in Ihrem Namen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.214e1a0f2e0ae1af",
+  "text": "Dieser freigegebene Schritt wurde bereits ausgeführt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.223816c081124ff6",
+  "text": "Bitte schreiben Sie, was sich Assistant merken soll, mit höchstens 2000 Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.22716df36dfc4787",
+  "text": "Was steht heute in meinem Kalender?",
+  "kind": "text"
+ },
+ {
+  "key": "text.2315fed2470bb750",
+  "text": "Das Zielsystem hat Ihnen dafür keinen Zugriff gegeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2374d66e931e31ec",
+  "text": "Niemand mit genau diesem Namen oder dieser Adresse nutzt Assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.24521863fddb46cd",
+  "text": "Die Vollmacht wurde nicht erteilt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.24ea4307b6141f40",
+  "text": "Das Token stammt von einem unerwarteten Aussteller.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2631349bff4daf19",
+  "text": "Ablehnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.2649e082d9a2ba37",
+  "text": "Eintrag",
+  "kind": "text"
+ },
+ {
+  "key": "text.2720957981b745f6",
+  "text": "Zu viele Änderungen warten auf Ihre Bestätigung. Es wurde nichts geändert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.27661534054e8fac",
+  "text": "In Studio öffnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.27a3bb8dcde4e508",
+  "text": "Gemerkt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.27c2730ab6e373be",
+  "text": "Die Karte des Assistants ist nicht von dieser Installation signiert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.287a86fd7143867d",
+  "text": "Der Anmeldedienst hat die Freigabe nicht bestätigt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.28c02162f74b982d",
+  "text": "Mehr als ein Eintrag passt; es wird nichts gelöscht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.28dbec66584e850a",
+  "text": "Dieser Kanal ist in dieser Installation nicht eingerichtet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2975132481a7a695",
+  "text": "Wöchentlich",
+  "kind": "text"
+ },
+ {
+  "key": "text.2a3a8dba355a21e8",
+  "text": "Nicht alle in diesem Raum dürfen diese Quelle sehen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2a6141e43be0c212",
+  "text": "Geändert",
+  "kind": "text"
+ },
+ {
+  "key": "text.2a89eeea0935c77a",
+  "text": "Vollständiger Name oder E-Mail-Adresse",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b03829ce28ca0d7",
+  "text": "Was Ihr Assistant für Sie tun kann. Er arbeitet nur mit Ihren Rechten: Er sieht nichts, was Sie nicht selbst sehen könnten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b1814a4bf497163",
+  "text": "Diese Aktion wurde bereits ausgeführt. Sie wurde nicht noch einmal ausgeführt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2b5eb824ae928828",
+  "text": "Geprüft.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2ba01b86597c5ae4",
+  "text": "Geprüft wird etwa alle {n} Minuten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2bc623db5d80875a",
+  "text": "Ihr Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.2bd873d6c734e63e",
+  "text": "Brotkrümelpfad",
+  "kind": "text"
+ },
+ {
+  "key": "text.2c37a122104f0952",
+  "text": "Ihre Organisation hat noch kein System freigegeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2c7af30d401d1c8b",
+  "text": "Diese Art von Aktion ist ausgeschaltet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.2ceb283e8790272f",
+  "text": "Der Kanal Matrix braucht Kontoverknüpfungen der Plattform.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2d40f6c9fd49a630",
+  "text": "Der Auftrag ist noch nicht fällig.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2d6f6f9a6dda976a",
+  "text": "Assistant verwendet in diesem Raum nur, was alle Mitglieder sehen dürfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2e154ccf75f0ecab",
+  "text": "Ziel: {title} ({id})",
+  "kind": "text"
+ },
+ {
+  "key": "text.2efa7e29a9e0f5be",
+  "text": "Sie dürfen die Quelle dieses Eintrags nicht sehen. Er wird in diesem Raum nicht verwendet, solange Sie Mitglied sind.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2f32c8485cdc5f1a",
+  "text": "Werktags",
+  "kind": "text"
+ },
+ {
+  "key": "text.2f3ffac25edea9ad",
+  "text": "Der Start ist abgebrochen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2fdf5771a7e6a977",
+  "text": "Für diesen Schritt ist ein Not-Aus aktiv.",
+  "kind": "message"
+ },
+ {
+  "key": "text.30001d36d8cf85ab",
+  "text": "Die Liste stammt aus dem Katalog der Plattform: Ein installiertes Add-on erscheint hier, ein entferntes verschwindet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3031bf099a0b574f",
+  "text": "Eine Erinnerung von Ihnen ist fällig. Öffnen Sie das Gespräch, um sie zu lesen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3081abfc00eb42b9",
+  "text": "Erinnerungen zum Ende eines Laufs sind hier nicht eingerichtet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.309838115eba3218",
+  "text": "Die Inhalte eines persönlichen Assistants sieht nur seine Person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.30e0df5c4b78be1e",
+  "text": "Assistant möchte Ihre Konten für eine begrenzte Zeit mit Ihrer eigenen Anmeldung nutzen. Bestätigen Sie nur, wenn Ihr Chat denselben Code zeigt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3151084286f59511",
+  "text": "vertraulich",
+  "kind": "text"
+ },
+ {
+  "key": "text.31757bbfa17e6e3d",
+  "text": "Erinnerung",
+  "kind": "text"
+ },
+ {
+  "key": "text.318fb174f5eb09a3",
+  "text": "Uhrzeit",
+  "kind": "text"
+ },
+ {
+  "key": "text.31db1a25772dc650",
+  "text": "Der Werkzeugserver hat nicht wie erwartet geantwortet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.32051a7ba3e0bdf8",
+  "text": "Entfernt hier Anfragen, Erlaubnisse, Schalter und Nutzungszähler der Person und beendet die Freigabe, mit der Assistant ihre Konten nutzt. Freigaben für alle bleiben bestehen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.321d8b91ef60c251",
+  "text": "Datenklasse",
+  "kind": "text"
+ },
+ {
+  "key": "text.32a14910d5201e7b",
+  "text": "Hinweis: {items} steht in keiner gelesenen Quelle; bitte prüfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.32c4942dce7d1c6f",
+  "text": "Bitte wählen Sie einen kurzen, schlichten Namen mit 2 bis 24 Zeichen, der weder der Name einer Person ist noch wie eine Stelle der Firma klingt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.32f0f95d70fbb7d6",
+  "text": "Diese Ortszeit gibt es nicht oder doppelt; bitte neu wählen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.330ab6016e4a58d4",
+  "text": "Für diesen Raum ist noch nichts festgehalten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3323f14b1a5ae7cc",
+  "text": "Eine verknüpfte Quelle ist für Sie nicht mehr zugänglich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.333d798fbf094346",
+  "text": "Person wählen",
+  "kind": "text"
+ },
+ {
+  "key": "text.3385ffe6747065e4",
+  "text": "Zurückhaltend",
+  "kind": "text"
+ },
+ {
+  "key": "text.33b93476cf597a33",
+  "text": "Zeit",
+  "kind": "text"
+ },
+ {
+  "key": "text.33e35bb9293c14db",
+  "text": "Ausgeschieden",
+  "kind": "text"
+ },
+ {
+  "key": "text.33ebd9fb658d6d2e",
+  "text": "Bitte melden Sie sich erneut an, um die Vollmacht zu erteilen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.33eee3845c5fa74b",
+  "text": "Wird gerade zugestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.34a20abc73508062",
+  "text": "Frei formulierte Mails an Externe brauchen die Freigabeseite.",
+  "kind": "text"
+ },
+ {
+  "key": "text.34acac99171b4bb1",
+  "text": "Mails markieren",
+  "kind": "text"
+ },
+ {
+  "key": "text.35082d6ff38d3af6",
+  "text": "Dieser Dienst darf diesen Aufruf an die Pforte nicht stellen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.354098c188c6e05b",
+  "text": "Der Werkzeugserver nimmt gerade keine Fragen mehr an. Bitte versuchen Sie es später noch einmal.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3552f1e234775e32",
+  "text": "Ob der Kanal die Nachricht zugestellt hat, ist unklar; sie wird nicht erneut gesendet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.35daa5df5fc9dba6",
+  "text": "Die Anfrage ist ungültig.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3651a8938948eb8a",
+  "text": "für alle",
+  "kind": "text"
+ },
+ {
+  "key": "text.36ad490a03f71fd7",
+  "text": "Für den Raum festgehalten: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.36d11daa751617db",
+  "text": "Das heutige Modellbudget dieses Assistants ist aufgebraucht. Bitte versuchen Sie es morgen wieder oder wenden Sie sich an die Verwaltung.",
+  "kind": "message"
+ },
+ {
+  "key": "text.37825ecb37f81183",
+  "text": "Das Fälligkeitsereignis ließ sich nicht prüfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.38435d3e1fc507ed",
+  "text": "Das Ereignis ist nicht von seiner Quelle signiert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.391065e4dc23592a",
+  "text": "Exportiert",
+  "kind": "text"
+ },
+ {
+  "key": "text.391e405152779acc",
+  "text": "Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.39697efcbbbbbdf8",
+  "text": "Festgehalten von {name} am {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.39814a741e990caf",
+  "text": "Diese Art von Aktion führt Assistant nie aus.",
+  "kind": "message"
+ },
+ {
+  "key": "text.39b1466a1ec8dbad",
+  "text": "Schreiben Sie im Gespräch in eigenen Worten. Ihr Assistant arbeitet nur mit Ihren Rechten und startet nichts, was etwas ändert, ohne Ihr Ja.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a04c90136dee980",
+  "text": "Dieser Ablauf kann nicht angeboten werden: Assistant füllt nur einfache Eingabefelder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a1d94bf558595b6",
+  "text": "Die Pforte antwortet gerade nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a1ebd7f71c1383e",
+  "text": "Den Raum erinnern an",
+  "kind": "text"
+ },
+ {
+  "key": "text.3a89093d0b947f41",
+  "text": "Im Gespräch öffnen: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.3ab79acdde0ba57b",
+  "text": "Bitte geben Sie den Text mit 1 bis 2000 Zeichen an. Es wurde nichts gespeichert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3b01ae463757b7fb",
+  "text": "„{title}“ wartet weiter auf Ihr Ja.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3bc7ab93330c0df7",
+  "text": "Eine Bestätigungskarte je Nachricht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3bed2cb3a3acf7b6",
+  "text": "intern",
+  "kind": "text"
+ },
+ {
+  "key": "text.3bf15f1473f502ff",
+  "text": "Über andere Personen merke ich mir nichts.",
+  "kind": "message"
+ },
+ {
+  "key": "text.3cd94144ed9636ff",
+  "text": "Sie sehen, berichtigen und löschen die Einträge in Mein Bereich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3dab9133fa1763d7",
+  "text": "Diese Nachricht gehört nicht zu diesem Raum.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3db65f8c2a7d1861",
+  "text": "Navigation",
+  "kind": "text"
+ },
+ {
+  "key": "text.3dffe76eda60cf63",
+  "text": "Verspätet zugestellt; fällig war {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3edba71c85d8db2d",
+  "text": "Eine Raum-Erinnerung braucht Datum und Uhrzeit zwischen einer Minute und einem Jahr ab jetzt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f29efa0b9156a3f",
+  "text": "Den eigenen Vorschlag können Sie nicht freigeben. Bitten Sie eine zweite Person mit der Redaktionsrolle um die Prüfung.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f788192c9c862c8",
+  "text": "„{title}“ ist gestartet. Lauf: {run}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3f7f3bc76f4b8ba8",
+  "text": "Das Konto ist unvollständig oder ungültig.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3fb6f9cdb66ef99f",
+  "text": "Über andere Personen und aus fremden Inhalten lernt Ihr Assistant nie.",
+  "kind": "text"
+ },
+ {
+  "key": "text.3fc3017b367f10bd",
+  "text": "Diese Antwort kann ich in diesem Raum nicht senden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.40327d85f573a89f",
+  "text": "Systeme Ihrer Organisation",
+  "kind": "text"
+ },
+ {
+  "key": "text.406a32dd7e394d17",
+  "text": "Die Verbindungen der Plattform antworten gerade nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4070acda028d9909",
+  "text": "Aufgaben für mich anlegen",
+  "kind": "text"
+ },
+ {
+  "key": "text.40ce91b384657d07",
+  "text": "Diese Einstellung gehört nicht zur Gruppe.",
+  "kind": "message"
+ },
+ {
+  "key": "text.40defe189be248eb",
+  "text": "Merken? „{text}“ Gilt: {label}. Antworten Sie „Speichern“, „Verwerfen“ oder „Ändern:“ mit dem neuen Text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4117b3b5d2f3dfb3",
+  "text": "Assistant schlägt dort mit Ihrer eigenen Anmeldung nach. Er liest nur; was etwas ändert, läuft als Ablauf.",
+  "kind": "text"
+ },
+ {
+  "key": "text.41ad42dce80d5405",
+  "text": "Das habe ich gelöscht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.420e51e2f65575e9",
+  "text": "Ein Termin mit Externen hat genau einen externen Teilnehmer.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4221a5ed69d59c59",
+  "text": "Löschen ist gerade nicht möglich, weil das Löschjournal nicht geschrieben werden kann. Bitte versuchen Sie es später erneut.",
+  "kind": "message"
+ },
+ {
+  "key": "text.424e704dd043cb2e",
+  "text": "Für diese Quelle ist noch kein Konto verbunden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.42aa847d92cc7fa2",
+  "text": "Verweise in Erinnerungen prüfen",
+  "kind": "text"
+ },
+ {
+  "key": "text.42e696a229ff2133",
+  "text": "Selbstständig",
+  "kind": "text"
+ },
+ {
+  "key": "text.43790018a4156355",
+  "text": "Absagen",
+  "kind": "text"
+ },
+ {
+  "key": "text.43fdb3545a4f95a7",
+  "text": "Sie sind noch in keinem Raum Mitglied.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4491b47d68d8623f",
+  "text": "Dieser Name ist für einen Assistant eines Teams oder einer Funktion reserviert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44b8436ab6382d5a",
+  "text": "Der Wunsch für den Raum braucht genau seinen Text und bei einer Erinnerung die Zeit.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44d0b77e6b99d229",
+  "text": "Als Entwurf vorbereitet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.44d7d81491056ffd",
+  "text": "Diese Raum-Erinnerung gibt es nicht oder sie ist nicht mehr geplant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.452d924b2217bb38",
+  "text": "Ich lese nur Nachrichten, in denen ich angesprochen werde.",
+  "kind": "text"
+ },
+ {
+  "key": "text.45d75c3cc6191c18",
+  "text": "Aus der Nachricht",
+  "kind": "text"
+ },
+ {
+  "key": "text.460b3a7da007b7af",
+  "text": "Chat",
+  "kind": "text"
+ },
+ {
+  "key": "text.463f930603e1ec3f",
+  "text": "Soll ich mir das merken?",
+  "kind": "message"
+ },
+ {
+  "key": "text.4714bccdfd9684dc",
+  "text": "Frage aus dem Raum {room}: {question}",
+  "kind": "text"
+ },
+ {
+  "key": "text.4758576003ef1ab7",
+  "text": "Dies ist eine Testnachricht von {name}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4759498ac2a719c6",
+  "text": "Anlegen",
+  "kind": "text"
+ },
+ {
+  "key": "text.486143c4d1f722cd",
+  "text": "Was kann Assistant für Sie tun?",
+  "kind": "text"
+ },
+ {
+  "key": "text.4877be8cf1025f4a",
+  "text": "Die Benachrichtigung wurde der Person gezeigt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.489bb890ec8214dd",
+  "text": "Es gibt bereits eine aktive Vertretung.",
+  "kind": "text"
+ },
+ {
+  "key": "text.48f0d3d397d49f13",
+  "text": "Abmelden",
+  "kind": "text"
+ },
+ {
+  "key": "text.491b20df70fc3e6c",
+  "text": "Sie haben gerade mehrere Testnachrichten angefordert. Es wurde keine weitere gesendet. Versuchen Sie es in 10 Minuten erneut.",
+  "kind": "message"
+ },
+ {
+  "key": "text.492f490132dd2293",
+  "text": "Der Aufruf des Kanals ließ sich nicht prüfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.495c0d8a8987ee38",
+  "text": "Mit meiner eigenen Anmeldung arbeiten",
+  "kind": "text"
+ },
+ {
+  "key": "text.4b03423e1da6f8a2",
+  "text": "Wann soll ich Sie erinnern? Bitte nennen Sie Tag und Uhrzeit, zum Beispiel „morgen um neun“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4b4d3ad327823327",
+  "text": "Bei Fälligkeit erhält der Raum eine Nachricht und jedes Mitglied einen Hinweis nach seinen eigenen Benachrichtigungseinstellungen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4be3f3d6da0d9981",
+  "text": "{n} ungelesene Zustellungen",
+  "kind": "text"
+ },
+ {
+  "key": "text.4be7729f4c2dd77e",
+  "text": "Das merke ich mir. Sie sehen es unter „Gedächtnis“ in Mein Bereich; „vergiss das“ löscht es.",
+  "kind": "message"
+ },
+ {
+  "key": "text.4c07a3aae0d5ad06",
+  "text": "Die Person sieht eine Karte und entscheidet; noch ist nichts gespeichert oder verschoben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.4ecb8904f75b9722",
+  "text": "Diese Person ist schon Mitglied oder kann nicht hinzugefügt werden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4ee7641c6004f564",
+  "text": "Der Eintrag wurde inzwischen geändert oder gelöscht. Bitte sehen Sie in Mein Bereich unter ‚Gedächtnis‘ nach.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f372e42d2dd0aa1",
+  "text": "Festlegen, wie weit Assistant gehen darf",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f85290d2441473c",
+  "text": "Diese Erinnerung wurde inzwischen geändert. Bitte öffnen Sie sie erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.4f877025f84bff78",
+  "text": "Die Benachrichtigung aus einem Ablauf liegt außerhalb des Zeitfensters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.50300785c17f7908",
+  "text": "Mails in meine Ordner verschieben",
+  "kind": "text"
+ },
+ {
+  "key": "text.508f89061a5df7e6",
+  "text": "Auf Ihre Anweisung erledigt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.50dfafe0ef74cef4",
+  "text": "Für alle im Raum",
+  "kind": "text"
+ },
+ {
+  "key": "text.51a8d7932bbd11da",
+  "text": "Dieser Aufruf an die Pforte wurde bereits gestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.51ff3e6c57a53373",
+  "text": "Dafür gibt es den Ablauf „{title}“. Ich darf ihn nicht starten; Sie können ihn in Flow starten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.529ef4c48988f2fb",
+  "text": "Letzte Gespräche",
+  "kind": "text"
+ },
+ {
+  "key": "text.52e6fec86aecbcf5",
+  "text": "Eine Erinnerung nennt höchstens drei Quellen; bitte formulieren Sie sie in eigenen Worten.",
+  "kind": "message"
+ },
+ {
+  "key": "text.52f753b09e8f6f85",
+  "text": "Aufgaben werden erst verteilt, wenn die Niederschrift freigegeben ist.",
+  "kind": "text"
+ },
+ {
+  "key": "text.533d2b4503de33d6",
+  "text": "Zur Bestätigung geben Sie Ihr Kennwort erneut ein.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5386ea5db81c8579",
+  "text": "Ausgewogen",
+  "kind": "text"
+ },
+ {
+  "key": "text.5388f1ccdfdfa322",
+  "text": "Dieser Schritt wäre für andere sichtbar und ist im eigenen Bereich nicht erlaubt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.541f6a12bd0a4a3a",
+  "text": "Eine Benachrichtigung aus einem Ablauf darf nur ihrer Person allein gezeigt werden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.543066028c7c2de0",
+  "text": "Hier verwende ich für Sie keine Gedächtniseinträge.",
+  "kind": "text"
+ },
+ {
+  "key": "text.54492ffc31b59134",
+  "text": "Sie dürfen die Quelle dieses Eintrags nicht sehen und können ihn deshalb nicht ändern.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5483ffefcf08dc5c",
+  "text": "Der App-Entwurf konnte nicht vorbereitet werden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.54ea3b260fb6cbb8",
+  "text": "Private App-Entwürfe für mich vorbereiten",
+  "kind": "text"
+ },
+ {
+  "key": "text.5591dc3985e8b12b",
+  "text": "Ein persönlicher Assistant handelt nur mit den Rechten seiner Person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.56a47464ac133b49",
+  "text": "„{title}“ wartet weiter auf: {fields}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.56eeb14a6bbb64bf",
+  "text": "Die Liste der Erinnerungen wird der Person gezeigt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5730049ac712e2b9",
+  "text": "Zu viele Zusammenfassungen dieses Raums in kurzer Zeit; bitte versuchen Sie es in einigen Minuten erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5730ec9be4a924e6",
+  "text": "Systeme der Plattform, die Assistant nutzen darf. Sie geben einzelne Funktionen frei, für alle oder auf Anfrage. Assistant nutzt immer die Anmeldung der Person, für die er arbeitet; eine Funktion, die etwas ändert, läuft erst, wenn die Person eine Karte bestätigt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57764c9b86953e99",
+  "text": "Bitte melden Sie sich an.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5792f0f65bbea880",
+  "text": "Ein Assistant braucht eine verantwortliche Person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.57ad90ebf8aa8994",
+  "text": "Die Antwort wurde nicht gesendet: Sie nutzte eine Quelle, die dieser Raum nicht sehen darf.",
+  "kind": "message"
+ },
+ {
+  "key": "text.57b93f24c2cb9409",
+  "text": "Ich starte „{title}“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57d1090fd516c0ed",
+  "text": "Das konnte ich nicht abschließen. Bitte fragen Sie noch einmal in kleineren Schritten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57d7789749d761e1",
+  "text": "Abläufe aus Flow, die Sie starten dürfen und die einen Chat-Auslöser haben. Freigegebene Abläufe kann Assistant für jede Person starten, die sie in Flow starten darf, nach deren Bestätigung.",
+  "kind": "text"
+ },
+ {
+  "key": "text.57ea4d07f35d94d8",
+  "text": "Raum verlassen",
+  "kind": "text"
+ },
+ {
+  "key": "text.581d92a285d65a6d",
+  "text": "Die Vollmacht für Ihre Abläufe erteilen Sie in Flow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5833d50afe769fd4",
+  "text": "Gilt: {label}",
+  "kind": "text"
+ },
+ {
+  "key": "text.583a62d110b9aabd",
+  "text": "Assistant verschiebt nur in Ordner, die Sie dafür bestimmt haben, nie in Papierkorb, Archiv oder Spam.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5889542b48928485",
+  "text": "Fragen Sie in eigenen Worten, lassen Sie sich etwas merken oder sich erinnern. Ihr Gespräch sehen nur Sie.",
+  "kind": "text"
+ },
+ {
+  "key": "text.58ae649465a23577",
+  "text": "Still: Ihr Assistant merkt sich Muster selbst, als abgeleitet gekennzeichnet",
+  "kind": "text"
+ },
+ {
+  "key": "text.58ff081765b15544",
+  "text": "Dieser Empfänger ist für diesen Schritt nicht zulässig.",
+  "kind": "message"
+ },
+ {
+  "key": "text.595d4276312633db",
+  "text": "Bitte wählen Sie „Einmal“ oder „Jedes Mal“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.59f03d642b41e22f",
+  "text": "Anfragen",
+  "kind": "text"
+ },
+ {
+  "key": "text.5a03c33e85040066",
+  "text": "Raum-Erinnerung für {when} angelegt: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.5a0dc54d08963fb7",
+  "text": "Flow antwortet gerade nicht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5abe5411c25195ac",
+  "text": "Es gibt kein freigegebenes Unternehmensprofil.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5c1eef07cf4ee523",
+  "text": "Als abgeleitet vermerkt; ohne Ihre Bestätigung verfällt es.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5ca7e94ad5ea9ba0",
+  "text": "Ausgeführt: {action}. Beleg: {reference}",
+  "kind": "text"
+ },
+ {
+  "key": "text.5ce37d602fc131eb",
+  "text": "Wartet auf Freigabe.",
+  "kind": "message"
+ },
+ {
+  "key": "text.5d24da0cae4afb7c",
+  "text": "Der Anmeldedienst antwortet nicht wie erwartet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5e5ca8246638dd28",
+  "text": "Die Nachricht wurde an den Kanal übergeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.5ebb8e4ccd446d1e",
+  "text": "Zu Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.5f80a97b8bbab465",
+  "text": "Wenn im Archiv ein Dokument von {correspondent} mit dem Schlagwort {tag} eingeht",
+  "kind": "text"
+ },
+ {
+  "key": "text.6007db63e18e532c",
+  "text": "Person",
+  "kind": "text"
+ },
+ {
+  "key": "text.62484e22a6a5ade1",
+  "text": "Gesundheit",
+  "kind": "text"
+ },
+ {
+  "key": "text.62906a9b103d80a0",
+  "text": "Diese Aktion kann nur im Gespräch mit Ihnen allein bestätigt werden. Assistant hat Ihnen dort eine Karte geschickt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.62ee5c4ac665d822",
+  "text": "1 ungelesene Zustellung",
+  "kind": "text"
+ },
+ {
+  "key": "text.63e4dc07696f07bb",
+  "text": "Das Token ist abgelaufen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6490f7cddadc8213",
+  "text": "(KI)",
+  "kind": "text"
+ },
+ {
+  "key": "text.64e71167652fb851",
+  "text": "Privatleben",
+  "kind": "text"
+ },
+ {
+  "key": "text.64ff415629abfe3c",
+  "text": "Diese Änderung kann nur prüfen, wer am Ziel die Redaktionsrolle hat.",
+  "kind": "text"
+ },
+ {
+  "key": "text.652744a2ab28954b",
+  "text": "Zum Beispiel:",
+  "kind": "text"
+ },
+ {
+  "key": "text.653eca410a478eed",
+  "text": "Diese Aktion gibt es für eine Erinnerung nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.654675bc8bbcaa03",
+  "text": "Damit ich Ihre Konten nutzen darf, bestätigen Sie bitte die Anfrage {code} auf der Seite Verbindungen. Bestätigen Sie nur, wenn dort dieser Code steht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.654fa74396b11cb3",
+  "text": "Dieser Server ist für Sie nicht freigegeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.667919747da02d68",
+  "text": "Diese Stufe liegt über der Obergrenze Ihrer Organisation.",
+  "kind": "message"
+ },
+ {
+  "key": "text.675a431f04107378",
+  "text": "Aus diesem Gespräch habe ich mir nichts gemerkt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6772cfa33d3a332f",
+  "text": "Der andere Assistant konnte seine Identität nicht nachweisen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.67ae041056d9ea47",
+  "text": "Im eigenen Bereich wird nichts gelöscht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.67bb2144b2991ed3",
+  "text": "Ihre Eingaben sind erhalten. Bitte prüfen und speichern Sie sie.",
+  "kind": "text"
+ },
+ {
+  "key": "text.681ef4076511d18e",
+  "text": "Ein Raum hat höchstens 50 geplante Erinnerungen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.68579e5ee752ce9d",
+  "text": "Diese Fassung des Auftrags gibt es nicht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.68eb2e3885eb1347",
+  "text": "Gilt: Nur für Sie",
+  "kind": "text"
+ },
+ {
+  "key": "text.6940982576441986",
+  "text": "Die Einstellungen wurden inzwischen in einem anderen Fenster geändert. Die Seite zeigt jetzt den aktuellen Stand; bitte nehmen Sie Ihre Änderung erneut vor.",
+  "kind": "message"
+ },
+ {
+  "key": "text.696e9e77c2b05dc7",
+  "text": "Das Ereignis liegt außerhalb des Zeitfensters.",
+  "kind": "message"
+ },
+ {
+  "key": "text.69e17db8fea5eba0",
+  "text": "Ein Wert passt nicht zu seinem Feld.",
+  "kind": "text"
+ },
+ {
+  "key": "text.69f1156edc7b8ef3",
+  "text": "Assistant bittet um Ihre Bestätigung",
+  "kind": "text"
+ },
+ {
+  "key": "text.6a9ea09326176871",
+  "text": "Nur wer die Quelle verantwortet, kann diese Rolle vergeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6aa923ade4422c75",
+  "text": "Ein Profil setzt alles darunter auf einmal. Danach ist jede Zeile einzeln änderbar.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6ae980cadf110578",
+  "text": "Hinzugefügte Konten",
+  "kind": "text"
+ },
+ {
+  "key": "text.6b1e6060e381e111",
+  "text": "Freischalten für",
+  "kind": "text"
+ },
+ {
+  "key": "text.6c042d27f9de0036",
+  "text": "Gelesene Quellen",
+  "kind": "text"
+ },
+ {
+  "key": "text.6cbb69ce7bb6a598",
+  "text": "Dieser Entwurf ist nur ein Vorschlag: Im selben Schritt wurden andere Inhalte gelesen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6d30f572772294ac",
+  "text": "Einschalten",
+  "kind": "text"
+ },
+ {
+  "key": "text.6dbaf03c5c0b78f0",
+  "text": "Zu viele Personensuchen in kurzer Zeit; bitte versuchen Sie es in einigen Minuten erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6e60288780b5c23e",
+  "text": "Das ist keine Benachrichtigung aus einem Ablauf.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6ecc3df6bffdd06c",
+  "text": "Verschieben",
+  "kind": "text"
+ },
+ {
+  "key": "text.6f2ec9254df8d685",
+  "text": "Die Vollmacht für dieses Ziel fehlt oder wurde widerrufen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.6f67319690674d06",
+  "text": "So arbeitet Ihr Assistant für Sie. Änderungen gelten sofort; alles hier können Sie ihm auch einfach sagen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.6f93cc702bdf0015",
+  "text": "Assistant ist angehalten; die Erinnerung wird nach dem Aufheben des Not-Aus zugestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.70231ba056460fe4",
+  "text": "Neue Zeit",
+  "kind": "text"
+ },
+ {
+  "key": "text.7025d4980e185c08",
+  "text": "vorläufig: Termin wird abgestimmt",
+  "kind": "text"
+ },
+ {
+  "key": "text.7103476775933e09",
+  "text": "Dieser Zeitpunkt liegt in der Vergangenheit. Wann soll ich Sie erinnern?",
+  "kind": "text"
+ },
+ {
+  "key": "text.712ce4a71b6c8a46",
+  "text": "Raum-Erinnerungen",
+  "kind": "text"
+ },
+ {
+  "key": "text.713a4a27b13465da",
+  "text": "Ihre Erinnerungen:",
+  "kind": "text"
+ },
+ {
+  "key": "text.719e3d2ea439c5b3",
+  "text": "Ein Teil der Inhalte ist für das eingesetzte Modell zu vertraulich und wurde nicht verwendet. Die Antwort beruht nur auf den übrigen Inhalten. Fragen Sie die Verwaltung, wenn Sie diese Inhalte mit Assistant nutzen müssen. Quelle: {sources}",
+  "kind": "text"
+ },
+ {
+  "key": "text.71a8431553659889",
+  "text": "Die Bestätigung gehört zu einer anderen Person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.71d25817245cff2f",
+  "text": "Ihre Erinnerung „{text}“ ist angehalten: Das System, das sie beobachtet, ist nicht mehr installiert. Sagen Sie die Erinnerung in Mein Bereich ab.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7232773b6aa05d98",
+  "text": "Ändert etwas im Zielsystem. Assistant ruft es erst auf, wenn die Person eine Karte mit dem Ziel bestätigt, und protokolliert jeden Aufruf.",
+  "kind": "text"
+ },
+ {
+  "key": "text.72ca0dba315cc17f",
+  "text": "Woran soll ich Sie erinnern? Bitte schreiben Sie eine Zeile mit höchstens fünfhundert Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.72cb0c834c8ebbb8",
+  "text": "Zugestellt über: Chat",
+  "kind": "text"
+ },
+ {
+  "key": "text.7326cf3da4b0a372",
+  "text": "Die Antwort wurde nicht gesendet: Ihre Datenklasse ist für diesen Kanal zu hoch.",
+  "kind": "message"
+ },
+ {
+  "key": "text.736707dc5b20d4e9",
+  "text": "Flow bietet Ihnen keinen Ablauf mit Chat-Auslöser an.",
+  "kind": "text"
+ },
+ {
+  "key": "text.744f3407701a609d",
+  "text": "Das Ereignis nennt keine gültige Person.",
+  "kind": "text"
+ },
+ {
+  "key": "text.74549cd235662a5e",
+  "text": "Eine Karte fragt die Person; ohne ihre Antwort wird nichts gespeichert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.74c4f5f5c38ee785",
+  "text": "{name} hat die Raum-Erinnerung abgesagt: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.74ea530e38f32ec7",
+  "text": "Nachgeholt nach einer Wiederherstellung; fällig war {when}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.752817de5e732113",
+  "text": "Ihre Daten können gerade nicht gelesen werden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.75e862d512c39bcd",
+  "text": "Markierung im Mailprogramm entfernen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.761613ac2d71bcba",
+  "text": "Keiner Ihrer Einträge passt. Alle finden Sie in Mein Bereich unter ‚Gedächtnis‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.783d95646c045b4c",
+  "text": "Diesen Eintrag gibt es nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.784a72084c4e3246",
+  "text": "Keine Rolle",
+  "kind": "text"
+ },
+ {
+  "key": "text.7881f2c3934b95ea",
+  "text": "Pfad des Kalenders",
+  "kind": "text"
+ },
+ {
+  "key": "text.78b7d0379d5eb3fa",
+  "text": "Vollmacht",
+  "kind": "text"
+ },
+ {
+  "key": "text.78c7f35081178efc",
+  "text": "Die Prüfaufgabe ist unbekannt oder bereits entschieden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.78efe2ab90ff1bf9",
+  "text": "Der Auftrag entspricht nicht seinem Schema.",
+  "kind": "message"
+ },
+ {
+  "key": "text.79a2f33d71d903b6",
+  "text": "Die Angaben haben sich geändert; es braucht eine neue Freigabe.",
+  "kind": "text"
+ },
+ {
+  "key": "text.79b72c15aed97e78",
+  "text": "Zu wenige Personen für eine Auswertung.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7a04845d8a7e3e19",
+  "text": "Sie können die Vollmacht jederzeit in Mein Bereich unter „In meinem Namen“ entziehen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7a0d91593df9293a",
+  "text": "streng vertraulich",
+  "kind": "text"
+ },
+ {
+  "key": "text.7a872a9142d4ab60",
+  "text": "Der Auftrag nennt eine unbekannte Art von Aktion.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7b2a36e115498623",
+  "text": "Ich lese auch Nachrichten von Personen, die den aufmerksamen Modus eingeschaltet haben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7c466f27b5df32ab",
+  "text": "Assistant nutzt Ihre Konten mit Ihrer eigenen Anmeldung. Das Verbindungsregister sieht, dass Assistant für Sie handelt, und Sie können das jederzeit beenden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7c968fb71f50e335",
+  "text": "Mitglied",
+  "kind": "text"
+ },
+ {
+  "key": "text.7cc784c72c0e53b6",
+  "text": "Was können Sie für mich tun?",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d24517b2a2dc9ee",
+  "text": "Was habe ich verpasst?",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d297d2a90a3767e",
+  "text": "Nur bei Ansprache",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d2a64f5083a7308",
+  "text": "Zurücknehmen",
+  "kind": "text"
+ },
+ {
+  "key": "text.7d4d0c62df3f8aaf",
+  "text": "Breite Rollen lassen sich einem Assistant nicht vergeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.7db68afef132ac7c",
+  "text": "Die Angaben weichen von den freigegebenen ab.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7dea1d2508b55819",
+  "text": "Diese Nachricht hat {name} geschrieben, ein KI-Assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7f0ef4c697207fd8",
+  "text": "Das ist für die Erinnerung in ihrem jetzigen Zustand nicht möglich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.7f86e5f8340d9065",
+  "text": "In Räumen prüfen, was Sie sehen dürfen",
+  "kind": "text"
+ },
+ {
+  "key": "text.7fc60729786f7a8b",
+  "text": "24 Stunden, zum Beispiel 14:05",
+  "kind": "text"
+ },
+ {
+  "key": "text.7fcbcc5dc8af173a",
+  "text": "Konten verbinden oder ändern",
+  "kind": "text"
+ },
+ {
+  "key": "text.7ff70b497bf50713",
+  "text": "Regeln aus eingegangenem Inhalt werden nicht gespeichert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8030d97b54ebc6b2",
+  "text": "Zu viele Anfragen an das Modell; bitte einen Moment warten.",
+  "kind": "message"
+ },
+ {
+  "key": "text.807d58d20d2350bf",
+  "text": "Ich starte „{title}“ mit: {values}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8086befca7679a62",
+  "text": "Das Ereignis nennt eine andere Person als seinen Absender.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8096a7bd9a09e11f",
+  "text": "Merken",
+  "kind": "text"
+ },
+ {
+  "key": "text.81365f8a39725dae",
+  "text": "Raum-Erinnerung im Raum {room}: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.8160ea3767e639bc",
+  "text": "Das Werkzeug hat sich seit der Freigabe durch die Organisation geändert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.8179975f1c2f8007",
+  "text": "Geändert von {name} am {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.81be2681d4683489",
+  "text": "Ich bin ein persönlicher Assistant und nehme nur Aufträge der Person an, für die ich arbeite.",
+  "kind": "text"
+ },
+ {
+  "key": "text.82c5001ccbe28463",
+  "text": "Zur Nachricht",
+  "kind": "text"
+ },
+ {
+  "key": "text.8369930758959f33",
+  "text": "Prüfung vor der Veröffentlichung: Stufe {tier}, durch {approver}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.846b8a859e85371f",
+  "text": "Erinnerung verschieben?",
+  "kind": "text"
+ },
+ {
+  "key": "text.84e057f41edb1bde",
+  "text": "Ich bin in diesem Raum jetzt still. Die Person, für die ich arbeite, kann das mit „{name}, sprich wieder“ aufheben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.857cbadc036c195f",
+  "text": "Eine Karte schlägt vor, das zu merken.",
+  "kind": "message"
+ },
+ {
+  "key": "text.85a39ab345d672ff",
+  "text": "Ja",
+  "kind": "text"
+ },
+ {
+  "key": "text.85d023896045340f",
+  "text": "{label} ({n} ungelesen)",
+  "kind": "text"
+ },
+ {
+  "key": "text.863e97b51249bdeb",
+  "text": "Schreiben Sie Ihrem Assistant. Er liest Ihre Post und Ihren Kalender nur mit den Rechten, die Sie ihm geliehen haben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.86ff393da67c1d75",
+  "text": "Zustand unbekannt. Öffnen Sie die Erinnerung in Assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8700c3b2675432d0",
+  "text": "Bitte geben Sie den vollständigen Namen oder die vollständige E-Mail-Adresse ein.",
+  "kind": "text"
+ },
+ {
+  "key": "text.872018cf2d4cca00",
+  "text": "Der Ablauf hat sich inzwischen geändert. Bitte fragen Sie erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.87a04148651792bf",
+  "text": "Für diese Änderung kann hier keine Karte gezeigt werden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.87d722fad19311a8",
+  "text": "Wiki-Seiten bearbeiten",
+  "kind": "text"
+ },
+ {
+  "key": "text.87e6d00bbf53ec5a",
+  "text": "Widerrufen",
+  "kind": "text"
+ },
+ {
+  "key": "text.880effc2583baefe",
+  "text": "auf Anfrage, Person für Person",
+  "kind": "text"
+ },
+ {
+  "key": "text.88b5ba658b090d96",
+  "text": "Ich konnte den Ablauf „{title}“ nicht starten ({code}).",
+  "kind": "text"
+ },
+ {
+  "key": "text.88b8116bc5a11465",
+  "text": "Der Schritt ist Assistant unbekannt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8950bed1603280c4",
+  "text": "Aus Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.896f60c05aefa828",
+  "text": "Nur für Sie",
+  "kind": "text"
+ },
+ {
+  "key": "text.8a77a3f0683df0ab",
+  "text": "In diesem Kanal ist keine Freigabe möglich; bitte nutzen Sie die Freigabeseite.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8a798890fe938171",
+  "text": "ja",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ad49fcadee37b91",
+  "text": "Diesen Wert sehen Sie im Archiv nicht. Bitte wählen Sie einen aus der Liste.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b22857a03b3838e",
+  "text": "noch nicht genutzt",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b45bb20e0775c30",
+  "text": "Lernen",
+  "kind": "text"
+ },
+ {
+  "key": "text.8b773803e66e0fc2",
+  "text": "Transparenz",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ba4621d4593cd5b",
+  "text": "Diese Nachricht wurde schon gesendet.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8baa0822b756d002",
+  "text": "Das beantworte ich hier nicht. Die Antwort kommt als Direktnachricht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8c06f3418e6455c5",
+  "text": "Andere zu Terminen einladen",
+  "kind": "text"
+ },
+ {
+  "key": "text.8c284e48f1efabcd",
+  "text": "In Gruppenräumen",
+  "kind": "text"
+ },
+ {
+  "key": "text.8cd418e4770c577c",
+  "text": "Eine Änderung über eine Funktion braucht einen Kanal mit Anmeldung.",
+  "kind": "message"
+ },
+ {
+  "key": "text.8d01ffe01290c2b2",
+  "text": "Mails im Haus senden",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d151b42baf5d9d5",
+  "text": "Die Zusammenfassung ist gerade nicht möglich, weil das Modell nicht erreichbar ist. Ihr Lesestand bleibt unverändert. Sie können die Nachrichten ab ‚Ungelesen‘ im Raum lesen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d4f37beb6bb5801",
+  "text": "Anbindung: {server}",
+  "kind": "text"
+ },
+ {
+  "key": "text.8d5722002cc04f76",
+  "text": "Welche Dokumente im Archiv nennen den Rahmenvertrag?",
+  "kind": "text"
+ },
+ {
+  "key": "text.8e37953d23daca5f",
+  "text": "Wert",
+  "kind": "text"
+ },
+ {
+  "key": "text.8e6302a2d80d833a",
+  "text": "Was sich Ihr Assistant merkt",
+  "kind": "text"
+ },
+ {
+  "key": "text.8ed8617181f6d54a",
+  "text": "Wenn im Archiv ein Dokument von {correspondent} der Art {document_type} eingeht",
+  "kind": "text"
+ },
+ {
+  "key": "text.8eeb603953e33358",
+  "text": "Fest und nicht einstellbar: Ihr Assistant löscht nichts, zahlt nichts, schließt keine Verträge und ändert keine Rechte.",
+  "kind": "text"
+ },
+ {
+  "key": "text.8f087f132b3e8224",
+  "text": "Mails nach außen senden",
+  "kind": "text"
+ },
+ {
+  "key": "text.8f654d6f37b2e34e",
+  "text": "Zwecke",
+  "kind": "text"
+ },
+ {
+  "key": "text.8feba2cd14652852",
+  "text": "Die Kennzahlen brauchen ihr Token.",
+  "kind": "text"
+ },
+ {
+  "key": "text.90083f0dd1a0d332",
+  "text": "Die Bestätigungsanfrage ist unbekannt oder abgelaufen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.90236f2048682c57",
+  "text": "Ihnen fehlt noch die Qualifikation für private Apps.",
+  "kind": "message"
+ },
+ {
+  "key": "text.903ea500e7ccf842",
+  "text": "Keine.",
+  "kind": "text"
+ },
+ {
+  "key": "text.904d20854273772c",
+  "text": "Für alle im Raum {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.912b84d47a99bb4b",
+  "text": "Die Lebensdauer der Vollmachten ist nicht richtig eingestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.913f8493722666c2",
+  "text": "Bitte bestätigen Sie auf der Seite Verbindungen, dass Assistant Ihre Konten nutzen darf.",
+  "kind": "text"
+ },
+ {
+  "key": "text.91c58feccd4d7492",
+  "text": "{count} weitere Einträge sind hier nicht aufgeführt, zum Beispiel Einträge mit Quelle. Alle finden Sie in Mein Bereich unter ‚Gedächtnis‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.91da9626894c82dd",
+  "text": "Gespeichert",
+  "kind": "text"
+ },
+ {
+  "key": "text.9211276af5bcd80c",
+  "text": "Das lässt sich hier nicht mehr rückgängig machen. Sie können den Eintrag in Mein Bereich unter ‚Gedächtnis‘ löschen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.92340695899bd2d8",
+  "text": "Aktiv",
+  "kind": "text"
+ },
+ {
+  "key": "text.92fa5608a54ab9fe",
+  "text": "Gewerkschaftszugehörigkeit",
+  "kind": "text"
+ },
+ {
+  "key": "text.930ccf431f2c1dd6",
+  "text": "Darf genutzt werden von:",
+  "kind": "text"
+ },
+ {
+  "key": "text.9348c693ce36c998",
+  "text": "Seit Ihrem letzten Lesen gibt es in diesem Raum nichts Neues.",
+  "kind": "text"
+ },
+ {
+  "key": "text.938751c5ba29e5a4",
+  "text": "Gespräch öffnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.9390298f3fb0c5b1",
+  "text": "nein",
+  "kind": "text"
+ },
+ {
+  "key": "text.93c98bf40b33f57b",
+  "text": "Nicht alle in diesem Raum dürfen die Einzelheiten sehen, deshalb nur eine Zusammenfassung. Die Einzelheiten stehen in der App: {links}",
+  "kind": "text"
+ },
+ {
+  "key": "text.9458c150744226ee",
+  "text": "Diesen Eintrag löschen?",
+  "kind": "text"
+ },
+ {
+  "key": "text.949536ff473d5fb0",
+  "text": "Damit Assistant die freigegebenen Systeme für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite Verbindungen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.94c4f1512170402f",
+  "text": "Die Tagesgrenze des Bausteins ist erreicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.94e937aa935af2f8",
+  "text": "Entwurf der Tagesordnung",
+  "kind": "text"
+ },
+ {
+  "key": "text.962de4e1ca21e67b",
+  "text": "Abgesagt von {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.963aa943b1fc8159",
+  "text": "Die Organisation hat dieses Werkzeug nicht für Sie freigegeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.96a7028dd92e769b",
+  "text": "Assistant konnte in Ihrer Nachricht keine Zeit lesen. Bitte geben Sie Datum und Uhrzeit an.",
+  "kind": "text"
+ },
+ {
+  "key": "text.974fd2a1dee0d39c",
+  "text": "Erinnerung: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.978354db0c00fc78",
+  "text": "Ziel",
+  "kind": "text"
+ },
+ {
+  "key": "text.980ccd02fc2aaf05",
+  "text": "Der Baustein ist nicht freigegeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98b3e770ae1a9025",
+  "text": "Eine erhaltene Vertretung lässt sich nicht weitergeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98b45e1e984f5f44",
+  "text": "Noch kein Konto.",
+  "kind": "text"
+ },
+ {
+  "key": "text.98bb2de9fff0eb06",
+  "text": "Das Ereignis stammt aus einer unbekannten Quelle.",
+  "kind": "text"
+ },
+ {
+  "key": "text.990487463f9e63c6",
+  "text": "Die Zusammenfassung ist gerade nicht möglich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.991133b2aa036e96",
+  "text": "Ihnen fehlt die Rolle für diese Aktion.",
+  "kind": "message"
+ },
+ {
+  "key": "text.997dc06d5a13800f",
+  "text": "Antworten Sie „Ausführen“ oder „Abbrechen“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.998cd23782cfa0d7",
+  "text": "Nur Assistants dieser Installation können anfragen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.99af6606ff9d6cd5",
+  "text": "Menü",
+  "kind": "text"
+ },
+ {
+  "key": "text.99c40ab405926cb5",
+  "text": "Datum",
+  "kind": "text"
+ },
+ {
+  "key": "text.99ca5e8a6561b6d3",
+  "text": "Abgebrochen. Es wurde nichts geändert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9a4cf1255f734ea9",
+  "text": "Gespräch im Raum",
+  "kind": "text"
+ },
+ {
+  "key": "text.9a9b5892af74a43e",
+  "text": "Eine Vertretung gilt höchstens 90 Tage.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ab920d613b1c34e",
+  "text": "Sie haben noch nicht mit Ihrem Assistant gesprochen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9b11f6b707d2a03e",
+  "text": "Monatlich",
+  "kind": "text"
+ },
+ {
+  "key": "text.9bbb5da8d9bc5012",
+  "text": "Bitte senden Sie die Fassung der Einstellungen mit, die Sie gelesen haben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.9bfed24c8e4acda7",
+  "text": "Jede Meldung sagt, was geschah und was Sie als Nächstes tun können. Nennen Sie Ihrer Ansprechstelle die angezeigte Kennung, wenn Sie Hilfe brauchen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ce0d0497cd52ee6",
+  "text": "Der Kanal hat die Nachricht vor der Zustellung abgelehnt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9d852c2d7ef265a3",
+  "text": "Ihr Assistant handelt nur mit den Rechten, die Sie ihm geliehen haben. Jede Vollmacht lässt sich hier widerrufen; sie endet sofort.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9dca77d8229a376f",
+  "text": "Gelöscht. Der Eintrag ist entfernt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9e25f2dae6f91c15",
+  "text": "Die Zeile des Löschjournals ist geschrieben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.9e2e51ab340437fd",
+  "text": "Hier darf ich keine App-Entwürfe für Sie vorbereiten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ed916286fdea395",
+  "text": "Eine Raum-Erinnerung braucht eine Zeile mit höchstens fünfhundert Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9edccf628442fb15",
+  "text": "Bestätigen: {action}",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ef57368b3de13be",
+  "text": "Verweis: Lauf {id} in Flow",
+  "kind": "text"
+ },
+ {
+  "key": "text.9fd728c66c9a256b",
+  "text": "Hinzufügen",
+  "kind": "text"
+ },
+ {
+  "key": "text.9ff668c206c19b75",
+  "text": "Der Austausch zwischen den Assistants wurde beendet, weil er hin und her ging.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a0dd53bafe5f6681",
+  "text": "Die Datenklasse dieses Vorgangs ist für diesen Kanal zu hoch.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a1484dcf9ed1dd13",
+  "text": "Der Aufruf an die Pforte ist nicht gültig.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a2d285b352873457",
+  "text": "Ablehnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.a2e7ac3a87461c77",
+  "text": "Mit Rückfrage: Ihr Assistant schlägt vor, was er sich merkt",
+  "kind": "text"
+ },
+ {
+  "key": "text.a3d4ac6661c41a09",
+  "text": "Der Einmalcode stimmt nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a3d9b3aee247338f",
+  "text": "Aufmerksam: bietet Hilfe an, wenn sein Thema aufkommt",
+  "kind": "text"
+ },
+ {
+  "key": "text.a4706c0fe734ba74",
+  "text": "Ich habe geprüft: Dieses Werkzeug liest nur.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a610527c7b38b7ba",
+  "text": "Einen Notzugriff bestätigt eine zweite Person mit Begründung.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a676e2e1397ac6d9",
+  "text": "Das ist keine Anfrage für eine Zeile des Löschjournals.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a7189cd84b3d2868",
+  "text": "Für Sie ist noch kein Server freigegeben. Bitte wenden Sie sich an Ihre Verwaltung.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a7d9816d440a93b6",
+  "text": "Ein Raum braucht einen Namen mit höchstens 80 Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a8283ade31856f71",
+  "text": "Rückgängig",
+  "kind": "text"
+ },
+ {
+  "key": "text.a83886ff9d0b598b",
+  "text": "Erneut anmelden und fortfahren",
+  "kind": "text"
+ },
+ {
+  "key": "text.a855398816859639",
+  "text": "Es folgt eine Karte, um die Erinnerung zu verschieben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a9994b60d931bc73",
+  "text": "Die Anfrage zwischen Assistants entspricht nicht ihrer Form.",
+  "kind": "text"
+ },
+ {
+  "key": "text.a9a96896de90ea03",
+  "text": "Ihr Gedächtnis ist ausgeschaltet. Assistant merkt sich nichts und verwendet keine gespeicherten Einträge. Einschalten können Sie es in Mein Bereich unter ‚Gedächtnis‘.",
+  "kind": "message"
+ },
+ {
+  "key": "text.a9de7a39a123c109",
+  "text": "Der Werkzeugserver antwortet gerade nicht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aaf58e54eeec663f",
+  "text": "Bitte melden Sie sich erneut an, um mehr zu erlauben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ab9187ef0e50e6da",
+  "text": "Personenkennung",
+  "kind": "text"
+ },
+ {
+  "key": "text.acfa4f9712a1b280",
+  "text": "Inhalt einer Mail kann nur diese Mail betreffen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.acfd94e814e01983",
+  "text": "Assistant hält nur die eigenen Zwecke einer Vollmacht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ae046bcf3b0c67ac",
+  "text": "Das Token trägt nicht genau das Ziel.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ae221886383a6aac",
+  "text": "Vollmachten können gerade nicht erteilt werden. Bitte versuchen Sie es später erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ae6e11fa2496b44d",
+  "text": "Ein Wunsch zu Erinnerungen braucht genau seine Felder: einen Text und die Zeit wie gesagt oder ein Wort der Erinnerung und die neue Zeit.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aee35c49d2b27144",
+  "text": "Was für diese Nachricht gelesen wurde, lässt sich im Raum nicht verweisen; deshalb wird nichts festgehalten.",
+  "kind": "message"
+ },
+ {
+  "key": "text.aef7de28d52977f1",
+  "text": "Server",
+  "kind": "text"
+ },
+ {
+  "key": "text.af0afb7d4c604261",
+  "text": "Das Token wurde nicht für die Pforte ausgestellt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.af18bcc8e7c47aeb",
+  "text": "Erinnern Sie mich morgen um 9 Uhr, im Büro anzurufen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.afb2a388b0af848c",
+  "text": "Die Freigabe konnte nicht abgeschlossen werden. Bitte beginnen Sie neu.",
+  "kind": "text"
+ },
+ {
+  "key": "text.afb30cc5b09ea013",
+  "text": "Mit Ihrem Assistant sprechen",
+  "kind": "text"
+ },
+ {
+  "key": "text.afbeb856e5d21178",
+  "text": "Der Merkwunsch enthält genau einen Text mit 1 bis 2000 Zeichen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b00ccb589bcef337",
+  "text": "Gelesen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0a7e96d544d7ff6",
+  "text": "Eine Merkkarte je Nachricht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0c8b0f5ee1b9cd6",
+  "text": "Assistant braucht Ihre Vollmacht, um auch dann für Sie zu prüfen, wenn Sie nicht angemeldet sind, und prüft nur, was Sie selbst sehen dürfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b16bf21df63df8ba",
+  "text": "Es folgt eine Karte, um die Erinnerung anzulegen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b20e837691291d34",
+  "text": "Diese Vollmacht gibt es nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b3633ce276f29d49",
+  "text": "Merkvorschläge sind ausgeschaltet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b36c2611dcdfa190",
+  "text": "Täglich",
+  "kind": "text"
+ },
+ {
+  "key": "text.b3bc3be755094756",
+  "text": "Zum Abbrechen schreiben Sie „abbrechen“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b40d06f8118be550",
+  "text": "Name des Raums",
+  "kind": "text"
+ },
+ {
+  "key": "text.b4653498f4f30885",
+  "text": "Ihr Assistant hört auf diesen Namen. Nach einer Änderung stellt er sich in jedem Raum neu vor.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b48ff39c2e0f5451",
+  "text": "Gelöscht",
+  "kind": "text"
+ },
+ {
+  "key": "text.b497d80aa64238fa",
+  "text": "Die Mengengrenze je Stunde für den eigenen Bereich ist erreicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b4c4aaa8111f03ac",
+  "text": "Der Dienst für die Modelle ist nicht erreichbar.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b52947c90a6a5b1b",
+  "text": "Das Ergebnis des Lesers entsprach nicht seinem Schema und wurde verworfen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b54a497e3a39d419",
+  "text": "Was Ihr Assistant für Sie tun kann",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6578ee40ec5026c",
+  "text": "Auf Anfrage freigegeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.b68977dba2ceb371",
+  "text": "Der Server bezeichnet dieses Werkzeug nicht als nur lesend.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6b7a0065808a62e",
+  "text": "Wiederholen",
+  "kind": "text"
+ },
+ {
+  "key": "text.b6f6f3ad07b3c05f",
+  "text": "Anlegen",
+  "kind": "text"
+ },
+ {
+  "key": "text.b748a5daaae89a3c",
+  "text": "Benachrichtigungen aus Abläufen sind gerade gestoppt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b7e5b7f1ab6a7f8a",
+  "text": "Die stündliche Grenze für diese Art von Aktion ist erreicht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b82e11da3bc16786",
+  "text": "Benutzername",
+  "kind": "text"
+ },
+ {
+  "key": "text.b8773d75259ed491",
+  "text": "Neues Konto",
+  "kind": "text"
+ },
+ {
+  "key": "text.b96b25ba7b416dc1",
+  "text": "Welchen Ablauf meinen Sie? {choices}. Antworten Sie mit der Nummer.",
+  "kind": "text"
+ },
+ {
+  "key": "text.b98de1f4c03d1664",
+  "text": "Eine Kennzahl darf nur einen Grundcode des Moduls als Merkmal tragen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bab76a1df4b55c62",
+  "text": "Für den Raum festgehalten. Der Eintrag verweist auf eine Quelle; wer sie nicht öffnen darf, sieht ihn gesperrt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.baefe62348d29290",
+  "text": "Nachricht an Ihren Assistant",
+  "kind": "text"
+ },
+ {
+  "key": "text.baf1a22157cfc4cf",
+  "text": "Entwurf im Ordner Entwürfe löschen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bb845b6da6b082a8",
+  "text": "Vorgänge in Ihrem Gedächtnis",
+  "kind": "text"
+ },
+ {
+  "key": "text.bbe0353997ec8346",
+  "text": "Liest Ihre ungelesenen Mails und die Termine von heute, markiert Mails als erledigt und entwirft Antworten, die Sie selbst senden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc49e72e86d80b9d",
+  "text": "Bitte nennen Sie eine passende Zahl.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc82f7f1ebd8d379",
+  "text": "Proaktiv",
+  "kind": "text"
+ },
+ {
+  "key": "text.bc88e36a75a62cd0",
+  "text": "Erinnerungen (in Mein Bereich)",
+  "kind": "text"
+ },
+ {
+  "key": "text.bcf95b8f521bc701",
+  "text": "Diese Erinnerung gibt es nicht mehr.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bd282bc7a9691aee",
+  "text": "Dieses Werkzeug oder dieser Server ist nicht bekannt oder kann nicht angeboten werden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.bd9477dabff9c2a0",
+  "text": "Diesen Raum gibt es nicht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.bdab4dcb617a81cb",
+  "text": "Assistant ist angehalten; es wurde keine Testnachricht gesendet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.bebebc2f4a916413",
+  "text": "Merken oder erinnern lassen",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfa9d28f39679f56",
+  "text": "Für alle freigegeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfc91984168957d2",
+  "text": "Nachgeholt nach einer Wiederherstellung am {delivered} über {channel}",
+  "kind": "text"
+ },
+ {
+  "key": "text.bfce1506d49bc6cb",
+  "text": "Für „{title}“ brauche ich noch: {fields}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c00397cc84f47290",
+  "text": "Gedächtnis (in Mein Bereich)",
+  "kind": "text"
+ },
+ {
+  "key": "text.c02f0eb93b61ab1b",
+  "text": "Aus Studio",
+  "kind": "text"
+ },
+ {
+  "key": "text.c07dc5d9a324091b",
+  "text": "Diese Einstellung fehlt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c0bddc22396c619b",
+  "text": "Diese Antwort wurde vor Ihrem Beitritt für die damaligen Mitglieder erstellt und wird Ihnen nicht angezeigt. Stellen Sie die Frage erneut, um eine Antwort für die jetzige Runde zu erhalten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c0bf75bd78bf9572",
+  "text": "Ändern",
+  "kind": "text"
+ },
+ {
+  "key": "text.c124ca992492f798",
+  "text": "Zu viele Anfragen dieses Assistants; bitte später erneut versuchen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c17ef5aba35555fe",
+  "text": "Ein Assistant muss als KI-Assistant gekennzeichnet sein; das lässt sich nicht abschalten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c1bad89755615c32",
+  "text": "Abgesagt am {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c1e8a54d6b066d02",
+  "text": "Zurück zu {room}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c280e35ae47add70",
+  "text": "Die Testnachricht steht in Ihrem Gespräch.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c37e7b2be447de74",
+  "text": "Zugestellt am {delivered} über {channel}",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3812fc4acb861d5",
+  "text": "Entfernen",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3ad71746ce4505d",
+  "text": "Vertreten lassen sich nur eigene Rechte, die auch die Vertretung hat; das Gedächtnis nie.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c4516269f15dcbce",
+  "text": "ausgeschaltet",
+  "kind": "text"
+ },
+ {
+  "key": "text.c47023dc64e967ce",
+  "text": "Woran soll ich Sie erinnern?",
+  "kind": "text"
+ },
+ {
+  "key": "text.c471cd68be855811",
+  "text": "Ihre Gedächtniseinträge:",
+  "kind": "text"
+ },
+ {
+  "key": "text.c4f5d6e31794ce3f",
+  "text": "Alle Ihre Einstellungen der Plattform an einem Ort: in Mein Bereich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c56186f58d20a870",
+  "text": "Sie haben die Höchstzahl von {n} offenen Erinnerungen erreicht. Es wurde nichts gespeichert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c5f0cc79e5a6bfbb",
+  "text": "Gemerkt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘. „{text}“ Antworten Sie innerhalb von 15 Sekunden „Rückgängig“ oder „Ändern:“ mit dem neuen Text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c618206cd215a235",
+  "text": "Für diese Person erlauben",
+  "kind": "text"
+ },
+ {
+  "key": "text.c656146f34483570",
+  "text": "Zu diesem Thema merke ich mir nichts.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c66b7fffb677ae18",
+  "text": "Das System, das diese Erinnerung beobachtet, ist nicht mehr installiert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.c6a91ee7f93b091b",
+  "text": "angefragt",
+  "kind": "text"
+ },
+ {
+  "key": "text.c6f39601b74363db",
+  "text": "Keine Aussage der Zusammenfassung ließ sich mit einer Nachricht dieses Raums belegen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c72b2b84c994cdae",
+  "text": "Hier wurden Inhalte weggelassen, weil nicht alle Mitglieder dieses Raums sie sehen dürfen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c74ec0fa3b731f8b",
+  "text": "alle Einträge",
+  "kind": "text"
+ },
+ {
+  "key": "text.c77864c29b18c47c",
+  "text": "Die Benachrichtigung aus einem Ablauf konnte nicht geprüft werden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.c78ffe19571018fb",
+  "text": "Plattform",
+  "kind": "text"
+ },
+ {
+  "key": "text.c87ac6b7c85d6049",
+  "text": "Der Eintrag ist gespeichert; er lässt sich ändern oder rückgängig machen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ca5393af302737a7",
+  "text": "Sie finden es in Mein Bereich unter ‚Gedächtnis‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ca7981b46ecf2c17",
+  "text": "Aus",
+  "kind": "text"
+ },
+ {
+  "key": "text.ca88069ec7269e34",
+  "text": "Der Entwurf „{name}“ ist vorbereitet. Öffnen Sie ihn innerhalb von 24 Stunden: {link}",
+  "kind": "text"
+ },
+ {
+  "key": "text.cb0bffe10ff2d6f5",
+  "text": "Diesen Eintrag löschen? „{text}“ Antworten Sie „Löschen“ oder „Behalten“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cb734fd9bdb74ec8",
+  "text": "verwaltet den Raum",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc062ff1277738a2",
+  "text": "Es folgen Ihre Erinnerungen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc13decac44dfdad",
+  "text": "In diesem Raum gibt es noch keine Nachrichten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cc8dcb6836a23841",
+  "text": "Dieser Raum gehört nicht zu diesem Kanal.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ccb9d4cbb33162fb",
+  "text": "An Assistant richten",
+  "kind": "text"
+ },
+ {
+  "key": "text.ccfd52fd282c8d99",
+  "text": "Abläufe in Flow starten",
+  "kind": "text"
+ },
+ {
+  "key": "text.cd84051fe612c25e",
+  "text": "Sprachnachrichten sind hier nicht verfügbar; bitte schreiben Sie stattdessen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cdbf6eec36d6aca8",
+  "text": "Mehr als ein Eintrag passt. Bitte nennen Sie den Eintrag genauer.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cdd83efd12c665a3",
+  "text": "App-Entwürfe können gerade nicht vorbereitet werden.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ce013c5b63ccb9c4",
+  "text": "Name Ihres Assistants",
+  "kind": "text"
+ },
+ {
+  "key": "text.ce7263c8c3df9493",
+  "text": "Erneut freigeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.ce84039f8be85b5e",
+  "text": "Erinnerung anlegen?",
+  "kind": "text"
+ },
+ {
+  "key": "text.ceec8c605fcd73af",
+  "text": "Was Mitglieder hier selbst schreiben, sehen alle Mitglieder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.cf333b7a750a943d",
+  "text": "Handeln und melden",
+  "kind": "text"
+ },
+ {
+  "key": "text.d023be191e2058bc",
+  "text": "Dem Kanalereignis fehlt ein Pflichtfeld.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d17accd4b3dd83be",
+  "text": "Soll ich mir das merken? „{text}“ Antworten Sie „Ja“ oder „Nein“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d186b0309fb4d9f4",
+  "text": "Diese Art von Aktion ist verboten und lässt sich nicht einschalten.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d1ee7a8b1c6c1d6f",
+  "text": "Ein Baustein antwortet nur dem geprüften Absender.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d21053d06945e7c4",
+  "text": "Mehrere Personen haben diesen Namen; bitte verwenden Sie die E-Mail-Adresse.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d214dd5f5cb232ac",
+  "text": "Eine Karte fragt, ob diese Erinnerung angelegt werden soll.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d30f89107375e24f",
+  "text": "Dieser Server bietet Ihnen kein Werkzeug an.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d32a6b1ba10960dd",
+  "text": "Das Modell hat die Eignungsprüfung nicht bestanden; höchstens Stufe {level} ist möglich.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d3cf0df4ca93ce46",
+  "text": "Wenn im Archiv ein Dokument von {correspondent} eingeht",
+  "kind": "text"
+ },
+ {
+  "key": "text.d48f03e7b5c5a166",
+  "text": "Eine Nachricht braucht einen Text mit höchstens 4000 Zeichen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d4d365c06293645c",
+  "text": "Ihr Assistant. Dieses Gespräch sehen nur Sie.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5227982b4899041",
+  "text": "Aktion ausgeführt durch {name}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5996381f30cc91d",
+  "text": "Gemeinsame Dokumente bearbeiten",
+  "kind": "text"
+ },
+ {
+  "key": "text.d5b46b2b59f2564d",
+  "text": "Genutzt am",
+  "kind": "text"
+ },
+ {
+  "key": "text.d68e7e3254852fd5",
+  "text": "Ich bin {name}, ein KI-Assistant.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d6ecfc8212de4e66",
+  "text": "Das Gespräch enthält fremde Inhalte und private Daten; Wirkungen auf andere brauchen deshalb eine Freigabe.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d701cfa573c91d87",
+  "text": "Das betrifft {topic}, und dazu merkt sich Assistant nichts. Es wurde nichts gespeichert. Notieren Sie es außerhalb von Assistant, wenn Sie es festhalten möchten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d7e065b133beacc6",
+  "text": "Rückgängig gemacht. Der Eintrag ist gelöscht.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d7e6f8bf67c4b679",
+  "text": "Die Anmeldung ist fehlgeschlagen. Bitte erneut beginnen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d847ebe7316bb4c8",
+  "text": "Nur wer den Raum verwaltet, kann Mitglieder ändern.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d88f6d8372f4d54e",
+  "text": "Einmal",
+  "kind": "text"
+ },
+ {
+  "key": "text.d8974028cffd7c61",
+  "text": "Postfach und Kalender",
+  "kind": "text"
+ },
+ {
+  "key": "text.d92462a9f05ae312",
+  "text": "Das Token gilt nicht für die Person der Vollmacht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.d94deaadd619a27d",
+  "text": "Wiederkehrende Erinnerungen sind hier ausgeschaltet. Bitte nennen Sie einen Zeitpunkt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d95f971516b105c4",
+  "text": "Tag, Monat und Jahr, zum Beispiel 07.03.2026",
+  "kind": "text"
+ },
+ {
+  "key": "text.d970c1cfbaf79ef3",
+  "text": "Bitte wählen Sie einen Korrespondenten des Archivs; Dokumentart und Schlagwort sind wahlfrei.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da24811dc22b5d6a",
+  "text": "Das stammt aus Inhalten, die Assistant gelesen hat, nicht von Ihnen, deshalb merkt sich Assistant das nicht. Es wurde nichts gespeichert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da4348fdefb42d06",
+  "text": "Die Werte der Meldung passen nicht zu ihrem Code.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da6c223e925c48d1",
+  "text": "Bitte nennen Sie den Lauf mit seiner Nummer in Flow.",
+  "kind": "text"
+ },
+ {
+  "key": "text.da9447db295e59a5",
+  "text": "Eine Änderung am Auftrag braucht die Freigabe einer anderen Person.",
+  "kind": "message"
+ },
+ {
+  "key": "text.db2d7ac4375db3d5",
+  "text": "Die Obergrenze Ihrer Organisation für diese Art von Aktion ist Stufe {level}.",
+  "kind": "message"
+ },
+ {
+  "key": "text.db3763e65416b4dd",
+  "text": "Diese Installation führt kein Löschjournal.",
+  "kind": "message"
+ },
+ {
+  "key": "text.dbfd9ef9cb7a3dfb",
+  "text": "Bitte merken: Ich bevorzuge Termine am Vormittag.",
+  "kind": "text"
+ },
+ {
+  "key": "text.dcd1d5223f73b3a9",
+  "text": "Name",
+  "kind": "text"
+ },
+ {
+  "key": "text.dcf9d6c4afae88be",
+  "text": "Nach Freigabe",
+  "kind": "text"
+ },
+ {
+  "key": "text.dd2ac55301229c01",
+  "text": "Diese Funktion ändert etwas und läuft erst, wenn Sie ihre Karte bestätigen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ddb83bc881830b2a",
+  "text": "ein geschütztes Thema",
+  "kind": "text"
+ },
+ {
+  "key": "text.ddd9818abacfde7a",
+  "text": "verfügbar",
+  "kind": "text"
+ },
+ {
+  "key": "text.de7aa4c400d94e52",
+  "text": "Ziel: {id}",
+  "kind": "text"
+ },
+ {
+  "key": "text.de7aa7334b43d06f",
+  "text": "Diese Aktion darf nur einen Eintrag der Person betreffen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.de9abbdc03058470",
+  "text": "Antworten als Entwurf in meinem Postfach",
+  "kind": "text"
+ },
+ {
+  "key": "text.de9f19764a4bd11b",
+  "text": "Diese Person entfernen",
+  "kind": "text"
+ },
+ {
+  "key": "text.def1c4acaeca8008",
+  "text": "Ohne papaia Flow ist höchstens Stufe {level} möglich.",
+  "kind": "message"
+ },
+ {
+  "key": "text.df4efd9d826e5bda",
+  "text": "Eine lesende Funktion wird nur freigegeben, wenn Sie bestätigen, dass sie nur liest.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e020e3c67bd0c312",
+  "text": "Freigeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.e02f5dca48cd2f4d",
+  "text": "Zugestellt; fällig war {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e10423af0b03767f",
+  "text": "Diese Freigabe kann nur die gefragte Person entscheiden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e114708276ce94b6",
+  "text": "Für das eingesetzte Modell nennt die Plattform keine gültige Datenklasse, deshalb verwendet Assistant es nicht. Bitte wenden Sie sich an die Verwaltung.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e12d35949ed6525a",
+  "text": "Dieser Webhook wurde schon einmal zugestellt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e213c161d5cefa52",
+  "text": "Erlauben",
+  "kind": "text"
+ },
+ {
+  "key": "text.e23e960793bc6225",
+  "text": "Das Journal hält Schritte nur 30 Tage.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2b8801975006b48",
+  "text": "Kommt am {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2c8e1bc9a3216be",
+  "text": "In Flow öffnen",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2c921e107e3f727",
+  "text": "Ein Notzugriff braucht die Rolle für Notzugriffe.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e2d0a54968ead24e",
+  "text": "Löschen",
+  "kind": "text"
+ },
+ {
+  "key": "text.e33259f50032e23b",
+  "text": "Noch keine Raum-Erinnerungen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e35341a9604478a9",
+  "text": "In Mein Bereich ansehen, berichtigen und löschen",
+  "kind": "text"
+ },
+ {
+  "key": "text.e3a67d9540e9a204",
+  "text": "Ausführen",
+  "kind": "text"
+ },
+ {
+  "key": "text.e3f00120eb626cc7",
+  "text": "Das Fälligkeitsereignis liegt außerhalb des Zeitfensters.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e41f8cf8bd05a1a7",
+  "text": "Was soll sich Assistant merken?",
+  "kind": "text"
+ },
+ {
+  "key": "text.e4de4231815f55ad",
+  "text": "{name} arbeitet daran …",
+  "kind": "text"
+ },
+ {
+  "key": "text.e55165635c2e40c0",
+  "text": "Für mich ausschalten",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5624b63e77f1049",
+  "text": "Zum Ändern schreiben Sie zum Beispiel „{label}: …“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5864e4acee6ff11",
+  "text": "Nicht eingetreten bis {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5aa929f66b0633f",
+  "text": "Nur Sie sehen diese Liste. Sie nennt, was mit Ihren Einträgen geschah, und jeden Versuch einer anderen Person, einen davon zu öffnen, nie deren Inhalt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5c6978f2f701c55",
+  "text": "Eine Karte fragt, ob diese Erinnerung verschoben werden soll.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e5e5dca3c2795c99",
+  "text": "Der Werkzeugserver hat einen Fehler gemeldet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e69f6d167d8a529f",
+  "text": "Schreibende Anfragen brauchen einen Idempotenzschlüssel.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e6f03a125afc282a",
+  "text": "In diesem Schritt sind keine weiteren Werkzeugaufrufe möglich.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e702bb0957aa2651",
+  "text": "Über diesen Raum",
+  "kind": "text"
+ },
+ {
+  "key": "text.e79f4efca8587131",
+  "text": "Dieser Befehl ist in diesem Kanal noch nicht verfügbar.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e7cf3ef4f17c3999",
+  "text": "Kennwort",
+  "kind": "text"
+ },
+ {
+  "key": "text.e7f5cae83e12423e",
+  "text": "Gemerkt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e8015731d7fd7248",
+  "text": "Diese Karte ist abgelaufen. Es wurde nichts geändert. Bitte fragen Sie erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e82348ec95b63360",
+  "text": "Wenn im Archiv ein Dokument von {correspondent} der Art {document_type} mit dem Schlagwort {tag} eingeht",
+  "kind": "text"
+ },
+ {
+  "key": "text.e8ef39bd41d63aba",
+  "text": "Diese Karte ist unbekannt oder nicht mehr gültig. Es wurde nichts geändert.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e919be0d69a61cc3",
+  "text": "Für eine Erinnerung bei Eingang braucht Assistant zuerst Ihre Vollmacht für Anlässe.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e9332dd8c5036b20",
+  "text": "Die Antwort ist schutzbedürftiger, als es für diesen Server erlaubt ist.",
+  "kind": "message"
+ },
+ {
+  "key": "text.e9eb7c25981a5aac",
+  "text": "Die Freigabe ist unbekannt oder bereits entschieden.",
+  "kind": "text"
+ },
+ {
+  "key": "text.eb1a70e39274bb76",
+  "text": "Verwerfen",
+  "kind": "text"
+ },
+ {
+  "key": "text.eb796f27059832d6",
+  "text": "Vollmacht erteilen",
+  "kind": "text"
+ },
+ {
+  "key": "text.ebf12ef47cf575b3",
+  "text": "Entwurf",
+  "kind": "text"
+ },
+ {
+  "key": "text.ec0312b9b89a348b",
+  "text": "Die Organisation hat diesen Ablauf nicht freigegeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ed251864987c367e",
+  "text": "Erledigt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ed9179cec4b41d93",
+  "text": "Je Nachricht ein Eintrag und eine Erinnerung für den Raum.",
+  "kind": "message"
+ },
+ {
+  "key": "text.edeab6e41acaae97",
+  "text": "Das Werkzeug hat sich seit der Freigabe des Auftrags geändert und ist bis zu einer neuen Freigabe gesperrt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.ee7ee5830f091690",
+  "text": "Konto hinzufügen",
+  "kind": "text"
+ },
+ {
+  "key": "text.eebdd24a77d9ad32",
+  "text": "Bestätigen",
+  "kind": "text"
+ },
+ {
+  "key": "text.ef27efa00c910e94",
+  "text": "Dieser Wert wird hier nicht angeboten; Ihre Organisation hat ihn nicht freigegeben.",
+  "kind": "message"
+ },
+ {
+  "key": "text.efa1f375d76194fa",
+  "text": "öffentlich",
+  "kind": "text"
+ },
+ {
+  "key": "text.f015346ae3563d83",
+  "text": "rückgängig",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0205e2d4b67b1c9",
+  "text": "Fällig: {when}",
+  "kind": "text"
+ },
+ {
+  "key": "text.f03c1c5bb6ec953f",
+  "text": "Die Erinnerung wurde zugestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0cc2b8af88839bd",
+  "text": "Möglich sind: {options}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0dfed786e6ddf4b",
+  "text": "Raum anlegen",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0ff75d941f38187",
+  "text": "Die Anfrage ist abgelaufen. Bitte fragen Sie erneut.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f18f1f9a7b515727",
+  "text": "Flow hat den Start des Ablaufs abgelehnt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f1d3cdd7da472cbb",
+  "text": "Für diesen Auftrag ist nichts zuzustellen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f1fb427b5902a45d",
+  "text": "Dieses Modell darf Daten dieser Klasse nicht sehen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f214119a96d9c8ad",
+  "text": "Erledigt am {changed}",
+  "kind": "text"
+ },
+ {
+  "key": "text.f2e068af7f730367",
+  "text": "Im Gespräch vorgeschlagen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f33deea9b1009db3",
+  "text": "Freigegeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.f401aef6c76b3265",
+  "text": "Das Modell hat eine Antwort gegeben, die sich nicht verwenden lässt.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f4312c8da006bda9",
+  "text": "Erledigt; Sie können es innerhalb der Rückholfrist rückgängig machen.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f4c8970b718a866f",
+  "text": "Das ist kein Fälligkeitsereignis.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f4db1e48476f6075",
+  "text": "Beenden",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5082a6706a99321",
+  "text": "Der Ablauf läuft unter Ihrem Namen. Passt das? Antworten Sie mit „ja“ oder „nein“.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5691ddeb1ba3876",
+  "text": "Ich antworte in diesem Raum wieder.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f5f6f2ff6113da3d",
+  "text": "Startprofil",
+  "kind": "text"
+ },
+ {
+  "key": "text.f60b953e65120998",
+  "text": "Gespräch löschen",
+  "kind": "text"
+ },
+ {
+  "key": "text.f69bbe59acc7c5f5",
+  "text": "Dieses Modell ist nicht eingerichtet.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f6e75172b451f723",
+  "text": "Nachricht an den Raum",
+  "kind": "text"
+ },
+ {
+  "key": "text.f6f4688ff23d50c6",
+  "text": "Senden",
+  "kind": "text"
+ },
+ {
+  "key": "text.f74ba9cef0e6a81a",
+  "text": "Der Auftrag dieses Assistants deckt diesen Schritt nicht ab.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f792babf6a7ce668",
+  "text": "Austausch mit anderen Assistants",
+  "kind": "text"
+ },
+ {
+  "key": "text.f7b100b05b0f951c",
+  "text": "Eine Karte fragt, ob dieser Eintrag gelöscht werden soll.",
+  "kind": "message"
+ },
+ {
+  "key": "text.f8025ae0de64541f",
+  "text": "Welche Erinnerung meinen Sie? Bitte nennen Sie ein Wort aus ihrem Text.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f88c5e6d92489b96",
+  "text": "Bitten Sie im Chat mit eigenen Worten darum. Assistant fragt nach, was fehlt, und startet erst nach Ihrem Ja.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fa1d59259ce73cbf",
+  "text": "Raum-Erinnerung: {text}",
+  "kind": "text"
+ },
+ {
+  "key": "text.fae2ed1cdb616619",
+  "text": "Der Katalog der Plattform nennt keinen Werkzeugserver.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fb4dfd419df3d52b",
+  "text": "Vollmacht erteilt bis {date}.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fb5456da977186ad",
+  "text": "Diese Antwort ist in diesem Raum nicht verfügbar.",
+  "kind": "message"
+ },
+ {
+  "key": "text.fc01774b55e0718f",
+  "text": "Antwort auf die Frage von {name}",
+  "kind": "text"
+ },
+ {
+  "key": "text.fc83a9e01a08f78e",
+  "text": "Der Wunsch für den Raum geht an den Raum.",
+  "kind": "message"
+ },
+ {
+  "key": "text.fcf112e964d476f4",
+  "text": "Für den Raum festhalten",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd2dcaa9d79805fd",
+  "text": "Mit Bestätigung freigeben",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd35618c19209f10",
+  "text": "Konto entfernen",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd3e45bdd5354a8c",
+  "text": "Jemand hat diesen Eintrag inzwischen geändert; bitte laden Sie die Seite neu.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fd47d06b66388087",
+  "text": "Angehalten, weil die Vollmacht fehlt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.fdce5da2cec2ff02",
+  "text": "Behalten",
+  "kind": "text"
+ },
+ {
+  "key": "text.fe7d99c5aa609790",
+  "text": "Für Sie ist noch kein Ablauf freigegeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff1c26d9c00d2720",
+  "text": "Verworfen. Es wurde nichts gespeichert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff6033d6379834fa",
+  "text": "Sie erhalten diese Mail von Assistant, weil Sie Mail als Vorzugs- oder Ausweichkanal für Benachrichtigungen gewählt haben. Ändern können Sie das in Mein Bereich unter ‚Benachrichtigungen‘.",
+  "kind": "text"
+ },
+ {
+  "key": "text.ff8059dc6752afdd",
+  "text": "Aktionen",
+  "kind": "text"
+ },
+ {
+  "key": "title.abilities",
+  "text": "Fähigkeiten",
+  "kind": "title"
+ },
+ {
+  "key": "title.chat",
+  "text": "Gespräch",
+  "kind": "title"
+ },
+ {
+  "key": "title.connections",
+  "text": "Meine Zugangskonten",
+  "kind": "title"
+ },
+ {
+  "key": "title.delegation",
+  "text": "Vollmacht für Assistant",
+  "kind": "title"
+ },
+ {
+  "key": "title.help",
+  "text": "Hilfe",
+  "kind": "title"
+ },
+ {
+  "key": "title.home",
+  "text": "Übersicht",
+  "kind": "title"
+ },
+ {
+  "key": "title.rooms",
+  "text": "Räume",
+  "kind": "title"
+ },
+ {
+  "key": "title.settings",
+  "text": "Einstellungen",
+  "kind": "title"
+ },
+ {
+  "key": "title.toolservers",
+  "text": "Anbindungen",
+  "kind": "title"
+ },
+ {
+  "key": "title.transparency",
+  "text": "Vollmachten",
+  "kind": "title"
+ },
+ {
+  "key": "title.workflows",
+  "text": "Abläufe",
+  "kind": "title"
+ }
+]

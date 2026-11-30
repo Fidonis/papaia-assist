@@ -1,0 +1,15 @@
+commit: ff89e62
+date: 2026-11-17T07:07:49+01:00
+$ make lint
+check-foreign-marks: no foreign notices, blocked names or claims.
+check-examples: example data is synthetic.
+check-licenses: 46 distributions on the allowlist.
+traceability: 153 requirements, 257 test links.
+All checks passed!
+Success: no issues found in 99 source files
+$ make test
+===================== 1234 passed, 18 deselected in 1.95s ======================
+$ make test-live
+===================== 18 passed, 1234 deselected in 23.97s =====================
+$ make dev-smoke
+============================== 4 passed in 0.27s ===============================

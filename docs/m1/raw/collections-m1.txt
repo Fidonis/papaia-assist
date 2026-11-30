@@ -1,0 +1,8 @@
+command: make collections && uv run --locked pytest -q -m 'live and not model' tests/guarantee
+commit: 5b3a758
+date: 2026-11-17T06:57:31+01:00
+tests/guarantee/test_stops_live.py ......                                [100%]
+
+============================= 896 passed in 23.62s =============================
+..............                                                           [100%]
+14 passed, 882 deselected in 23.43s

@@ -1,0 +1,9 @@
+{#- The kit's state "no access" (pattern 8 as a page, ASS-46): a signed-in person
+    without a role of the assistant. Title, what it means and the next step are
+    the kit's fixed texts with the module's name; the reference is the request's
+    correlation id. -#}
+{% extends "base.html" %}
+{% import "pk/components.html" as ui with context %}
+{% block content %}
+{{ ui.state_page("no_access", reference, module=module, heading=false) }}
+{% endblock %}

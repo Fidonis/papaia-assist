@@ -1,0 +1,15 @@
+{
+  "cmd": "negative",
+  "started": "2026-11-17T01:33:20+0100",
+  "two_audiences": {
+    "status": 200,
+    "aud": [
+      "mcp-wiki",
+      "mcp-docs"
+    ]
+  },
+  "unknown_audience_status": 400,
+  "foreign_client_exchange_status": 400,
+  "target_denies_without_role": true,
+  "token_rejected_by_other_target": true
+}

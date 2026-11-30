@@ -1,0 +1,17 @@
+# Fixed phrases of a wish to remember (F-ASS-08, ASS-47-A1), read by code, never by the model.
+# One phrase per line, lower case; it must open the message. "#" starts a comment.
+merk dir
+merke dir
+bitte merk dir
+bitte merke dir
+merk dir bitte
+merke dir bitte
+notier dir
+notiere dir
+notier dir bitte
+notiere dir bitte
+notiere
+halte fest
+halt fest
+speicher dir
+speichere dir

@@ -1,0 +1,37 @@
+/* Arrangement of the assistant's content inside the kit's main (ADR 0045).
+   Cards, list rows, badges, fields, alerts and states are the kit's
+   (pk/components.html); this sheet only places them and adds the speech
+   bubbles of a conversation. Only the kit's variables are used; none is
+   defined here (PLT-24-A2). */
+.as-muted { color: var(--pk-color-text-muted); }
+.as-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.as-code { font-family: var(--pk-font-mono); font-size: var(--pk-text-lg); }
+/* One column that never grows past the window (390 px): long buttons wrap. */
+.as-chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pk-space-4); }
+.as-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pk-space-3); max-height: 60vh; overflow-y: auto; }
+.as-bubble { border-radius: var(--pk-radius-box); padding: var(--pk-space-3); max-width: 48rem; overflow-wrap: anywhere; }
+.as-bubble > p { margin: 0; }
+.as-bubble > p + p { margin-block-start: var(--pk-space-1); }
+.as-bubble[data-as-from="person"] { justify-self: end; background: var(--pk-color-surface-raised); }
+.as-bubble[data-as-from="assistant"] { justify-self: start; border: 1px solid var(--pk-color-border); }
+.as-examples { display: flex; flex-wrap: wrap; gap: var(--pk-space-2); margin: 0; padding: 0; list-style: none; }
+.as-examples .pk-btn { white-space: normal; text-align: start; }
+/* A form of one row: the growing field, then its controls on the field's baseline. */
+.as-send { display: flex; flex-wrap: wrap; gap: var(--pk-space-2) var(--pk-space-3); align-items: end; }
+.as-send > * { margin: 0; }
+.as-send > .as-grow { flex: 1 1 16rem; min-width: 0; }
+.as-send > .as-grow :is(input, textarea) { max-width: none; }
+.as-fields { display: flex; flex-wrap: wrap; gap: var(--pk-space-3); }
+.as-fields > * { margin: 0; }
+.as-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--pk-space-2); }
+.as-between { justify-content: space-between; }
+.as-group { display: grid; gap: var(--pk-space-4); }
+/* A dialog step of the page (patterns 2 and 5) stands in the flow, not over it. */
+.as-dialog { position: static; margin: 0; }
+/* The note for one person (F-ASS-20, F-ASS-22): text, then its one action. */
+.as-note .pk-message-text > p { margin: 0; }
+.as-unread { border-block-start: 1px solid var(--pk-color-border); padding-block-start: var(--pk-space-2); font-size: var(--pk-text-sm); }
+.as-unread-count { margin: 0; font-size: var(--pk-text-sm); font-weight: 600; }
+[data-as-unread] { border-inline-start: 3px solid var(--pk-color-accent); }
+/* A reference (correlation id) wraps instead of widening a narrow window. */
+.pk-state-page code { overflow-wrap: anywhere; }

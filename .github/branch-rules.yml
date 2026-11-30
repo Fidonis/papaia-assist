@@ -1,0 +1,24 @@
+# Rules of `main` and of the release branches (ASS-40-A2).
+#
+# The repository settings apply exactly these rules: a change is merged only
+# through a pull request or the merge queue, squashed, and only when every
+# required check below is green. The names are the names of the jobs in the
+# workflows; tests/repo/test_ci.py fails when a job a pull request runs is
+# missing here or a name here is no such job. Jobs started by hand or by a tag
+# only (the live stack, the release push) are not required checks.
+branches: [main, "releases/**"]
+merge: squash
+required_checks:
+  - Lint and repository checks (OP-10, OS-02, OS-03, OS-04, OS-06)
+  - Tests
+  - Design check (kit pk-conform --design, PLT-83)
+  - DCO and Conventional Commits
+  - License check against the platform policy (OS-06, PLT-40)
+  - Static conformance suite of the kit (PLT-63, PLT-12)
+  - Secret scan over the full history
+  - Dependency vulnerability scan
+  - Conformance programme me-v2 of the kit against a test instance (ME-19)
+  - Shellcheck
+  - Hadolint
+  - Install, backup and restore round trip (ASS-41)
+  - Build, list and scan (ASS-40, PLT-36)

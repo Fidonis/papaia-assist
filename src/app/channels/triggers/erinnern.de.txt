@@ -1,0 +1,8 @@
+# Fixed phrases of a wish to be reminded (F-ASS-12, ASS-47-A2), read by code, never by the model.
+# One phrase per line, lower case; it must open the message. "#" starts a comment.
+erinnere mich
+erinner mich
+bitte erinnere mich
+bitte erinner mich
+erinnere mich bitte
+erinner mich bitte
