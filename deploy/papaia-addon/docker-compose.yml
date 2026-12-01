@@ -87,7 +87,7 @@ services:
   # `erasure-replay` and `post-restore` in this service (contract generation
   # 14), with the database up and before any other service starts.
   assist-migrate:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-migrate"]
     restart: "no"
     # A writer of the erasure journal: the account that owns the configuration and
@@ -141,7 +141,7 @@ services:
   # CHOWN only, no network; the mode is set only while root still owns a fresh
   # folder, and the chown is repeated, so a changed UID/GID takes effect.
   assist-writer-init:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     entrypoint: ["/bin/sh", "-c"]
     command:
       - >-
@@ -178,7 +178,7 @@ services:
   # the copy; no network. It exits 0 without the certificate as well: the rows
   # wait in the outbox, and the assistant starts.
   assist-audit-init:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     entrypoint: ["/bin/sh", "/etc/papaia-assist/audit/copy-client.sh"]
     command: ["/audit-client", "/audit-copy/client", "${UID:-1000}:${GID:-1000}"]
     restart: "no"
@@ -213,7 +213,7 @@ services:
   # owner and mode. Writes nothing when the gate takes its key from OpenBao
   # (always under kritis).
   assist-key-init:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     # The gate's sealing key and the gate's key pair (private_key_jwt, ASS-39-A1),
     # each made once in its own volume; existing keys are kept. The key of
     # assist-api is made by assist-api-key-init, as the account assist-api runs as.
@@ -240,7 +240,7 @@ services:
   # volume, which assist-writer-init hands to the account assist-api runs as; an
   # existing key is kept.
   assist-api-key-init:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-api-key"]
     restart: "no"
     user: "${UID:-1000}:${GID:-1000}"
@@ -266,7 +266,7 @@ services:
   # makes for root; without any capability it cannot read a private key (mode
   # 0600 of another account), and it reads the client volumes read-only.
   assist-key-publish:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-client-jwks"]
     restart: "no"
     user: "0:0"
@@ -299,7 +299,7 @@ services:
   # Pages, REST API, sign-in (client assist-api) and the module API of the
   # personal area.
   assist-api:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-api"]
     restart: unless-stopped
     # A writer of the erasure journal (the service behind the personal-area entry):
@@ -415,7 +415,7 @@ services:
   # Queue, conversation step, planner and delivery; holds no credential but the
   # module key of the model gateway.
   assist-core:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-core"]
     restart: unless-stopped
     user: "10001:10001"
@@ -489,7 +489,7 @@ services:
   # gateway. It reaches the model gateway on assist-reader-net and is reached by
   # assist-core alone on assist-reader-call; both networks are internal.
   assist-reader:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-reader"]
     restart: unless-stopped
     user: "10001:10001"
@@ -514,7 +514,7 @@ services:
   # due events to assist-api. No token, no client secret, no model key, no
   # network to the model gateway or to tool servers (ASS-14-A5).
   assist-timer:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-timer"]
     restart: unless-stopped
     user: "10001:10001"
@@ -549,7 +549,7 @@ services:
 
   # The only holder of grants and exchanged tokens; runs no model.
   assist-gate:
-    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:3f3dd3903019d01159393762a230a872308ef96a8b4118bca6ca83d6d66ae535}  # yamllint disable-line rule:line-length
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:8e0ba28d34931a79398851404cb2b2d8d5b7a42e4f6ad987c38a2539d8dd0008}  # yamllint disable-line rule:line-length
     command: ["assist-gate"]
     restart: unless-stopped
     user: "10001:10001"
