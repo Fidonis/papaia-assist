@@ -17,7 +17,7 @@ braucht.
   `assist-gate` (Werkzeuge, Token-Austausch), `assist-timer` (Fälligkeiten),
   `assist-db` (PostgreSQL 18) und die einmaligen Schritte `assist-migrate`,
   `assist-key-init`, `assist-api-key-init`, `assist-key-publish`,
-  `assist-writer-init`.
+  `assist-writer-init`, `assist-audit-init`.
 - Kanäle: Chatfenster (Direktgespräch und Gruppenräume) und Mail-Ausgang für
   Benachrichtigungen.
 - Image `ghcr.io/fidonis/papaia-assist:0.1.0` für amd64 und arm64, mit Digest
@@ -44,7 +44,7 @@ braucht.
 | ASS-07 Verwendung nur, wo die Quelle sichtbar wäre | geliefert | Werkzeugserver der Quelle mit `check_access` im Katalog; sonst bleibt der Eintrag im Schritt draußen |
 | ASS-08 Einsehen, Berichtigen, Löschen | geliefert | Bereich „Mein Bereich“ des Kerns |
 | ASS-09 Auskunft und Export | geliefert | – |
-| ASS-10 Kein stiller Admin-Einblick, Protokoll der Gedächtnisvorgänge | geliefert | Zustellung an `papaia-audit` mit der PKI der Plattform; ohne sie warten die Zeilen im Ausgang |
+| ASS-10 Kein stiller Admin-Einblick, Protokoll der Gedächtnisvorgänge | geliefert | Zustellung an `papaia-audit` mit dem Audit-Zertifikat, das der Kern für `papaia-assist` ausstellt (`papaia-ctl audit cert papaia-assist`, bis er es bei Installation und Start ausstellt); ohne es warten die Zeilen im Ausgang |
 | ASS-11 Zweckbindung, „nicht merken“, Aufbewahrung, Ausscheiden | geliefert | – |
 | ASS-12 Vorschlag zu merken (KANN) | geliefert, abgeschaltet | `PAPAIA_ASSIST_MEMORY_SUGGESTIONS=on`, Lernmodus `ask` |
 

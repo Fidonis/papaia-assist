@@ -12,6 +12,7 @@ import base64
 import os
 import re
 import secrets
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ import yaml
 from fastapi import FastAPI
 
 from app.auth.client_key import create_client_key
+from app.db import audit_outbox
 from app.ops.erasure import MODULE
 from app.ops.erasure_link import ApiErasure
 from app.services import main
@@ -186,6 +188,29 @@ def test_deletions_of_assist_api_go_to_the_erasure_journal(
     monkeypatch.setattr(main, "eraser_from_env", spy)
     _build("assist-api", keys, monkeypatch)
     assert made and all(e is not None for e in made)
+
+
+@pytest.mark.req("OP-01", "SE-52")
+def test_assist_api_delivers_audit_rows_with_the_cores_audit_certificate(
+    keys: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # papaia-audit takes only the certificate the core issues for papaia-assist
+    # (ADR 0051): with the package's settings assist-api delivers with the copy of
+    # that folder, also without the platform PKI, and starts while it is missing.
+    made: list[audit_outbox.Outbox | None] = []
+    original = audit_outbox.delivering_outbox
+
+    def spy(env: Mapping[str, str]) -> audit_outbox.Outbox | None:
+        outbox = original(env)
+        made.append(outbox)
+        return outbox
+
+    monkeypatch.setattr(audit_outbox, "delivering_outbox", spy)
+    assert isinstance(_build("assist-api", keys, monkeypatch), FastAPI)
+    assert os.environ[audit_outbox.AUDIT_CLIENT_ENV] == "/run/papaia-assist/audit/client"
+    assert os.environ["PAPAIA_PKI_DIR"] == ""
+    assert len(made) == 1
+    assert made[0] is not None and made[0].delivers
 
 
 @pytest.mark.req("FA-52", "OP-05")

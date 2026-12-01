@@ -1490,14 +1490,15 @@ def build(service: str) -> FastAPI:
 def with_audit_delivery(app: FastAPI, env: Mapping[str, str]) -> FastAPI:
     """assist-api delivers the module's audit outbox to papaia-audit (GV-01, ADR 0051).
 
-    One loop per module, in assist-api, with its client certificate of the
-    platform PKI. Without the PKI the rows wait in the outbox, nothing is lost.
+    One loop per module, in assist-api, with the audit client certificate the
+    core issues for the source papaia-assist (`ASSIST_AUDIT_CLIENT_DIR`), not
+    the one of the platform PKI, which papaia-audit refuses. Without the
+    certificate assist-api starts all the same; the rows wait in the outbox,
+    nothing is lost.
     """
     from app.db.audit_outbox import delivering_outbox  # noqa: PLC0415
 
-    root = env.get("PAPAIA_PKI_DIR", "").strip()
-    pki_dir = str(Path(root) / "papaia-assist" / "assist-api") if root else None
-    outbox = delivering_outbox(env, pki_dir)
+    outbox = delivering_outbox(env)
     if outbox is None:
         return app
     inner = app.router.lifespan_context

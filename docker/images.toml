@@ -55,6 +55,19 @@ reason = "CHOWN for that change of owner; the mode is set only on a fresh folder
 
 [[deviation]]
 compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-audit-init"
+rule = "root"
+reason = "copies the audit client certificate of papaia-assist from the core's folder infra/audit/clients/papaia-assist, which belongs to root or to the account that owns the configuration, for the account assist-api runs as before every start (ADR 0051); no network, that folder and the script read-only"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
+service = "assist-audit-init"
+rule = "capabilities"
+capabilities = ["CHOWN", "DAC_OVERRIDE"]
+reason = "DAC_OVERRIDE to read the key (mode 0600) whichever of the two owns it, CHOWN to hand the copy to the account of assist-api; not DAC_READ_SEARCH, which opens open_by_handle_at; all others are dropped"
+
+[[deviation]]
+compose = "deploy/papaia-addon/docker-compose.yml"
 service = "assist-api"
 rule = "config-owner"
 reason = "a writer service of the erasure journal (behind the personal-area entry): the core binds the module's journal file, mode 0600 of the account that owns the configuration, and the service runs as that account (ADR 0048)"

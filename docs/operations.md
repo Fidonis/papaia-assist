@@ -29,6 +29,7 @@ docker volume ls --filter label=com.docker.compose.volume=assist-delegation-key 
 | `assist-key-init` | Einmaliger Schritt vor jedem Start: legt den Versiegelungsschlüssel der Vollmachten und den Schlüssel von `assist-gate` an, wenn keiner da ist |
 | `assist-writer-init` | Einmaliger Schritt vor jedem Start: übergibt die lokale Kopie des Löschjournals und den Schlüsselordner von `assist-api` an das Konto, dem die Konfiguration gehört |
 | `assist-api-key-init` | Einmaliger Schritt vor jedem Start: legt den Schlüssel von `assist-api` an, wenn keiner da ist, unter dem Konto von `assist-api` |
+| `assist-audit-init` | Einmaliger Schritt vor jedem Start: kopiert das Audit-Zertifikat der Quelle `papaia-assist` aus dem Ordner des Kerns für das Konto von `assist-api` (ADR 0051) |
 | `assist-api` | Seiten, Programmierschnittstelle und Mein Bereich |
 | `assist-core` | Gespräche und Planung |
 | `assist-reader` | Liest Fremdinhalt (Mails, Dokumente, Werkzeugergebnisse) und gibt nur geprüfte Auszüge an `assist-core`; ohne Datenbank, ohne Geheimnis außer dem Schlüssel des Modell-Gateways, im Netz `<Projekt>-papaia-assist-reader-net` nur mit LiteLLM (ADR 0064) |
@@ -101,7 +102,25 @@ Schritte:
    `assist-api` und `assist-gate` ein. `papaia-ctl start` tut das ohnehin bei
    jedem Start; der Befehl ist nur nach dem ersten `addon start` oder nach einem
    neuen Schlüssel nötig. Bis dahin schlagen Anmeldung und Vollmachtsabrufe fehl.
-4. Prüfen:
+4. Audit-Zertifikat ausstellen lassen, solange der Kern es nicht selbst bei
+   Installation und Start ausstellt:
+
+   ```bash
+   papaia-ctl audit cert papaia-assist
+   papaia-ctl addon start papaia-assist
+   ```
+
+   `papaia-audit` nimmt nur Zertifikate seiner eigenen Ausstellungsstelle an,
+   keines der Plattform-PKI. Der Kern legt `client.crt`, `client.key` (Modus
+   0600) und `ca.crt` in `$PAPAIA_CONFIG_DIR/infra/audit/clients/papaia-assist/`;
+   `assist-audit-init` kopiert sie bei jedem Start für das Konto von
+   `assist-api`, das die Audit-Zeilen damit zustellt. Hat ein Start des Add-ons
+   den Ordner nicht vorgefunden, hat Docker ihn leer für root angelegt: dann
+   `audit cert` als root ausführen oder den leeren Ordner vorher entfernen.
+   Ohne Zertifikat arbeitet Assistant wie gewohnt; die Audit-Zeilen warten im
+   Ausgang, und das Protokoll von `assist-api` nennt die fehlenden Dateien
+   (`audit_client_missing`).
+5. Prüfen:
 
    ```bash
    docker logs papaia-addon-assist-migrate-1   # applied: [1, 2, …]; schema: <Stand>
@@ -204,6 +223,7 @@ Die Sicherung des Kerns nimmt von Assistant mit, was das Manifest erklärt
 | `$PAPAIA_CONFIG_DIR/addons/papaia-assist/.env` | ja (mit dem ganzen Konfigurationsverzeichnis) | Einstellungen der Installation, Passwörter der Datenbank, Geheimnisse der Dienste |
 | `assist-delegation-key` | nie | Versiegelungsschlüssel der Vollmachten |
 | `assist-api-client-key`, `assist-gate-client-key` | nie | Schlüssel der Clients `assist-api` und `assist-gate` |
+| `assist-api-audit-client` | nie | Kopie des Audit-Zertifikats von `papaia-assist`; bei jedem Start neu aus dem Ordner des Kerns kopiert |
 | `papaia-erasure` | nie | Lokale Kopie des Löschjournals |
 | `$PAPAIA_BACKUP_DIR/erasure-journal/papaia-assist.jsonl` | nie (liegt am Sicherungsziel neben den Sicherungen) | Löschjournal: nur Verweise, kein Inhalt |
 
@@ -701,6 +721,14 @@ Die Clients `assist-api` und `assist-gate` haben je einen eigenen Schlüssel
 Zwischen Schritt 1 und 3 schlagen Anmeldungen bzw. Vollmachtsabrufe fehl. Ein
 Geheimnis gibt es nicht; ein altes `ASSIST_*_CLIENT_SECRET` in der Umgebung
 verhindert den Start.
+
+### Audit-Zertifikat
+
+`papaia-ctl audit cert papaia-assist` stellt ein neues Zertifikat aus; das alte
+nimmt `papaia-audit` ab der nächsten Anfrage nicht mehr an. Danach
+`papaia-ctl addon start papaia-assist`: `assist-audit-init` kopiert die neuen
+Dateien, und `assist-api` liest sie bei der nächsten Zustellung, ohne Neustart.
+Bis dahin warten die Audit-Zeilen im Ausgang; verloren geht keine.
 
 ### Gemeinsame Geheimnisse der Dienste
 

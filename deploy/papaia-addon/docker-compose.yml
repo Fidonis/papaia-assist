@@ -35,6 +35,14 @@
 # assist-writer-init hands the writers' volumes (local copy papaia-erasure, key
 # of assist-api) to that account before every start; neither goes into a backup.
 #
+# Audit rows (ADR 0051): assist-api delivers the module's audit outbox to the
+# core's papaia-audit, which the core attaches to assist-front, with the audit
+# client certificate the core issues for the source papaia-assist from its
+# ingest CA; papaia-audit takes no certificate of the platform PKI.
+# assist-audit-init copies that certificate from the core's folder
+# infra/audit/clients/papaia-assist for the account assist-api runs as, before
+# every start. Without it the assistant starts and the rows wait in the outbox.
+#
 # The YAML uses no anchors on purpose: the manifest suite of the kit reads this
 # file with a loader that refuses them.
 name: papaia-assist
@@ -154,6 +162,49 @@ services:
     volumes:
       - papaia-erasure:/var/lib/papaia-assist/erasure
       - assist-api-client-key:/client-keys/api
+    labels:
+      de.fidonis.module: papaia-assist
+
+  # Copies the audit client certificate of the source papaia-assist (ADR 0051)
+  # for the account assist-api runs as, before every start, so a certificate
+  # the core issues or replaces takes effect with the next start of the add-on.
+  # The core writes the folder for root or for the account that owns its
+  # configuration, whichever ran papaia-ctl, with the key at mode 0600: root
+  # reads it with DAC_OVERRIDE and hands the copy over with CHOWN. A step of its
+  # own, so neither capability reaches the step of the erasure journal's volumes,
+  # and the key reaches no other step. DAC_OVERRIDE rather than DAC_READ_SEARCH:
+  # the latter opens open_by_handle_at, a way past the mount namespace, and
+  # Docker grants it to no container by default. Every mount is read-only but
+  # the copy; no network. It exits 0 without the certificate as well: the rows
+  # wait in the outbox, and the assistant starts.
+  assist-audit-init:
+    image: ${PAPAIA_ASSIST_IMAGE:-ghcr.io/fidonis/papaia-assist:0.1.0@sha256:c87846bd0a7d06a6e0e30faa6d82d7c870eaaf897931e2335acb17eedb5f90d8}  # yamllint disable-line rule:line-length
+    entrypoint: ["/bin/sh", "/etc/papaia-assist/audit/copy-client.sh"]
+    command: ["/audit-client", "/audit-copy/client", "${UID:-1000}:${GID:-1000}"]
+    restart: "no"
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    healthcheck:
+      disable: true
+    volumes:
+      # The folder of this source only, never infra/audit/clients: that holds
+      # the keys of every other source. Created when missing, so an installation
+      # without the certificate still starts; Docker then makes it for root.
+      - type: bind
+        source: ${PAPAIA_CONFIG_DIR:?set by the core}/infra/audit/clients/papaia-assist
+        target: /audit-client
+        read_only: true
+        bind:
+          create_host_path: true
+      - assist-api-audit-client:/audit-copy
+      - type: bind
+        source: ./integration/assist-audit
+        target: /etc/papaia-assist/audit
+        read_only: true
     labels:
       de.fidonis.module: papaia-assist
 
@@ -312,9 +363,16 @@ services:
       ASSIST_ERASURE_TARGET_DIR: /var/lib/papaia-backup/erasure-journal
       ASSIST_ERASURE_LOCAL_DIR: /var/lib/papaia-assist/erasure
       ASSIST_ERASURE_KEY_FILE: /run/papaia-assist/erasure-hmac
+      # The copy of the audit client folder of papaia-assist (ADR 0051), which
+      # assist-audit-init makes: client.crt and client.key of the core's ingest
+      # CA, and ca.crt, that CA, which papaia-audit's certificate is checked
+      # against. Read again when it changes; without it assist-api starts all
+      # the same and the audit rows wait in the outbox.
+      ASSIST_AUDIT_CLIENT_DIR: /run/papaia-assist/audit/client
     volumes:
       - ${PAPAIA_PKI_DIR:-./pki}/papaia-assist/assist-api:/pki/papaia-assist/assist-api:ro
       - assist-api-client-key:/client-key:ro
+      - assist-api-audit-client:/run/papaia-assist/audit:ro
       # The erasure journal (ADR 0048): the local copy and the core's installation
       # key, read-only and never created here. The journal file itself comes from
       # the core's override.
@@ -347,6 +405,8 @@ services:
       assist-api-key-init:
         condition: service_completed_successfully
       assist-writer-init:
+        condition: service_completed_successfully
+      assist-audit-init:
         condition: service_completed_successfully
     networks: [assist-front, assist-int, assist-db, assist-timer-net]
     labels:
@@ -574,6 +634,9 @@ volumes:
   # The private key of each client; never backed up, made anew after a restore.
   assist-api-client-key:
   assist-gate-client-key:
+  # assist-api's copy of the core's audit client certificate (ADR 0051); never
+  # backed up, copied anew from the core's folder at every start.
+  assist-api-audit-client:
   # Never backed up (ADR 0048): the local copy of the erasure journal, whose
   # lines are kept at the backup target.
   papaia-erasure:

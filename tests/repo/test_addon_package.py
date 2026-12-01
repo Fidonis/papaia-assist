@@ -46,26 +46,33 @@ ONE_SHOT = {
     "assist-api-key-init",
     "assist-key-publish",
     "assist-writer-init",
+    "assist-audit-init",
 }
 # The private key of each client lies in a volume of its own (ASS-39-A1): the key step
 # writes it, the client reads it, the publish step reads only the public set next to it.
 CLIENT_KEYS = {"assist-api": "assist-api-client-key", "assist-gate": "assist-gate-client-key"}
 KEY_ENV = {"assist-api": "ASSIST_WEB_CLIENT_KEY_FILE", "assist-gate": "ASSIST_GATE_CLIENT_KEY_FILE"}
 # Runs as root to write into the core's folder, but without any capability: it cannot
-# read a file of another account with mode 0600, so it never sees a private key.
-ROOT_STEPS = {"assist-db", "assist-key-publish", "assist-writer-init"}
+# read a file of another account with mode 0600, so it never sees a private key. The
+# other root steps keep the capabilities below.
+ROOT_STEPS = {"assist-db", "assist-key-publish", "assist-writer-init", "assist-audit-init"}
 # The writers of the erasure journal and the step that makes the key of assist-api run
 # as the account that owns the core's configuration, which owns the journal file the
 # core binds (ADR 0048).
 CONFIG_OWNER = "${UID:-1000}:${GID:-1000}"
 OWNER_SERVICES = {"assist-api", "assist-migrate", "assist-api-key-init"}
 # Capabilities a step keeps (ADR 0048): the writer step hands the writers' volumes to
-# the account that owns the configuration; nothing else adds a capability but the
-# database.
+# the account that owns the configuration; the audit step reads the core's audit key of
+# papaia-assist, which belongs to root or to that account, and hands its copy to the
+# account of assist-api (ADR 0051); nothing else adds a capability but the database.
 CAPABILITIES = {
     "assist-db": ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"],
     "assist-writer-init": ["CHOWN"],
+    "assist-audit-init": ["CHOWN", "DAC_OVERRIDE"],
 }
+# The core's audit client folder of the source papaia-assist (ADR 0051).
+AUDIT_CLIENTS = "${PAPAIA_CONFIG_DIR:?set by the core}/infra/audit/clients/papaia-assist"
+AUDIT_COPY = "assist-api-audit-client"
 # Core services the package attaches, and nothing else (least privilege): the proxy
 # reaches the pages, the identity provider signs in and exchanges, the model gateway
 # answers, the audit service takes events, the mail relay sends, the preference
@@ -95,6 +102,7 @@ FROM_CORE = {
 PERSON_VARIABLES = ("ASSIST_PRINCIPAL", "ASSIST_PERSON", "ASSIST_LINKED", "ASSIST_MEMBER_PERSONS")
 SECRET_KEY = re.compile(r"(PASSWORD|SECRET|_KEY)$")
 BACKUP = {
+    "assist-api-audit-client": "exclude",
     "assist-api-client-key": "exclude",
     "assist-db-data": "include",
     "assist-delegation-key": "exclude",
@@ -585,3 +593,66 @@ def test_the_public_keys_reach_the_core_by_a_step_without_capabilities(
         assert services[client]["depends_on"][step] == {
             "condition": "service_completed_successfully"
         }
+
+
+def _mounts(service: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every mount of a service in the long form."""
+    found = []
+    for m in service.get("volumes", []):
+        if isinstance(m, dict):
+            found.append(m)
+            continue
+        source, target, *mode = str(m).split(":")
+        found.append({"source": source, "target": target, "read_only": mode == ["ro"]})
+    return found
+
+
+@pytest.mark.req("OP-01", "SE-52")
+def test_the_audit_certificate_reaches_assist_api_by_a_step_of_its_own(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # papaia-audit takes only certificates of its own ingest CA, never one of the
+    # platform PKI: assist-api delivers with the certificate the core issues for
+    # papaia-assist, which assist-audit-init copies for it (ADR 0051).
+    services = compose["services"]
+    step, api = services["assist-audit-init"], services["assist-api"]
+    assert step["user"] == "0:0" and step["network_mode"] == "none"
+    assert step["restart"] == "no" and step["read_only"] is True
+    mounts = {m["target"]: m for m in _mounts(step)}
+    # The folder of this source only, read-only, created when missing so that an
+    # installation without the certificate starts; never the folder of every source.
+    source = mounts["/audit-client"]
+    assert source["source"] == AUDIT_CLIENTS
+    assert source["read_only"] is True and source["bind"] == {"create_host_path": True}
+    script = mounts["/etc/papaia-assist/audit"]
+    assert script["source"] == "./integration/assist-audit" and script["read_only"] is True
+    assert mounts["/audit-copy"] == {
+        "source": AUDIT_COPY,
+        "target": "/audit-copy",
+        "read_only": False,
+    }
+    assert len(mounts) == 3
+    assert step["entrypoint"] == ["/bin/sh", "/etc/papaia-assist/audit/copy-client.sh"]
+    origin, copy, owner = step["command"]
+    assert origin == "/audit-client" and copy == "/audit-copy/client"
+    # The copy belongs to the account assist-api runs as.
+    assert owner == api["user"] == CONFIG_OWNER
+    (seen,) = [m for m in _mounts(api) if m["source"] == AUDIT_COPY]
+    assert seen["read_only"] is True
+    folder = api["environment"]["ASSIST_AUDIT_CLIENT_DIR"]
+    assert folder == seen["target"] + copy.removeprefix("/audit-copy")
+    assert api["depends_on"]["assist-audit-init"] == {"condition": "service_completed_successfully"}
+    # No other service sees the copy or any folder of the core's audit store.
+    for name, service in services.items():
+        for m in _mounts(service):
+            if m["source"] == AUDIT_COPY or "infra/audit" in str(m["source"]):
+                assert name in ("assist-audit-init", "assist-api"), name
+            if "infra/audit" in str(m["source"]):
+                assert m["source"] == AUDIT_CLIENTS and name == "assist-audit-init", name
+    # assist-api reaches papaia-audit on the add-on network the core attaches it to.
+    assert "papaia-audit" in manifest["networks"]["attach"]
+    assert "assist-front" in api["networks"]
+    assert compose["networks"]["assist-front"]["name"] == manifest["networks"]["app_network"]
+    notes = " ".join(manifest["install_notes"])
+    assert "papaia-ctl audit cert papaia-assist" in notes
+    assert "papaia-ctl addon start papaia-assist" in notes

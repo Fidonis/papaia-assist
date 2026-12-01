@@ -98,3 +98,64 @@ kein Protokoll der Person.
 - **Protokoll aus der Governance-Kette lesen.** Die Kette ist für den
   Nachweis gedacht, hat keine Zeilenregel je Person und kein Leserecht für
   die Person.
+
+## Nachtrag 2026-12-01: Audit-Zertifikat des Kerns statt der Plattform-PKI
+
+Im Stack kam keine Zeile bei `papaia-audit` an. assist-api stellte mit seinem
+Client-Zertifikat der Plattform-PKI zu (Punkt 3), `papaia-audit` nimmt aber
+nur Zertifikate seiner eigenen Ausstellungsstelle an (Kern `docs/audit.md`);
+die Zeilen blieben im Ausgang. Die Schreiber hießen schon
+`papaia-assist/<Dienst>`, wie `papaia-audit` es verlangt: Es speichert eine
+Zeile nur, wenn der Teil des Schreibers vor dem ersten `/` die Quelle des
+Client-Zertifikats nennt.
+
+8. **Zertifikat des Kerns.** Punkt 3 ändert sich: assist-api stellt mit dem
+   Audit-Client-Zertifikat der Quelle `papaia-assist` zu, das der Kern aus
+   der Ausstellungsstelle von `papaia-audit` ausstellt
+   (`papaia-ctl audit cert papaia-assist`, bis der Kern es bei Installation
+   und Start selbst ausstellt), und prüft das Zertifikat von `papaia-audit`
+   gegen `ca.crt` desselben Ordners. Nur `https`; eine andere Adresse in
+   `PAPAIA_AUDIT_INGEST_URL` verhindert den Start. `PAPAIA_PKI_DIR` spielt für
+   die Zustellung keine Rolle mehr.
+9. **Eigener Schritt für die Übergabe.** Der Kern legt `client.crt`,
+   `client.key` (Modus 0600) und `ca.crt` in seinen Ordner
+   `infra/audit/clients/papaia-assist`, als root oder als das Konto, dem die
+   Konfiguration gehört, je nachdem, wer `papaia-ctl` aufrief. assist-api
+   läuft als dieses Konto (ADR 0048) und kann den Ordner von root nicht
+   lesen. Der neue Einmalschritt `assist-audit-init` bindet nur diesen Ordner
+   nur lesend ein und kopiert die drei Dateien vor jedem Start in das Volume
+   `assist-api-audit-client` für das Konto von assist-api
+   (`ASSIST_AUDIT_CLIENT_DIR`): alle drei oder keine, nie über einen Link,
+   in einem eigenen Ordner bereitgestellt und dann umbenannt. Er läuft als
+   root mit `DAC_OVERRIDE`, um den Schlüssel gleich welchen Eigentümers zu
+   lesen, und `CHOWN`, um die Kopie zu übergeben, ohne Netz. Die Einbindung
+   legt einen fehlenden Ordner an, damit eine Installation ohne Zertifikat
+   startet.
+10. **Ohne Zertifikat kein Abbruch.** Fehlen die Dateien oder taugen sie
+    nicht, startet assist-api trotzdem; die Zeilen warten im Ausgang. Das
+    Protokoll nennt beim Start die fehlenden Dateien, und das Kit nennt bei
+    jedem Versuch `audit_client_missing` oder `audit_client_unusable`, nie
+    eine Zeile oder den Inhalt einer Datei. assist-api liest die Dateien neu,
+    sobald sich eine ändert; ein beim nächsten Start des Add-ons kopiertes
+    oder ersetztes Zertifikat gilt ohne Neustart von assist-api.
+
+Folgen:
+
+- Bis der Kern das Zertifikat bei Installation und Start ausstellt, ruft der
+  Betrieb einmal `papaia-ctl audit cert papaia-assist` und danach
+  `papaia-ctl addon start papaia-assist` auf (Installationshinweise,
+  README, Betriebshandbuch).
+- Der Code des Images ändert sich; die Auslieferung wird gesondert neu
+  angeheftet.
+
+Verworfene Alternativen:
+
+- **Kopie in `assist-writer-init`.** Der Schritt hält nur `CHOWN` und sieht
+  die Volumes des Löschjournals; mit `DAC_OVERRIDE` und dem Ordner des Kerns
+  sähe er beides. Ein eigener Schritt hält Fähigkeit und Schlüssel getrennt.
+- **`DAC_READ_SEARCH` statt `DAC_OVERRIDE`.** Liest nur, öffnet aber
+  `open_by_handle_at`, einen bekannten Weg an der Einbindung vorbei; Docker
+  gibt die Fähigkeit keinem Container von sich aus.
+- **Ordner direkt in assist-api einbinden.** Ginge nur, wenn `papaia-ctl`
+  stets als das Konto der Konfiguration liefe; als root ausgestellt bliebe
+  der Ordner für assist-api unlesbar.

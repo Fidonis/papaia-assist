@@ -55,11 +55,12 @@ networks:
   # Created by this add-on's compose file (internal: no way out). The core
   # attaches the services the assistant calls: the proxy reaches assist-api,
   # the identity provider signs in and exchanges tokens, the model gateway
-  # answers, papaia-audit takes the audit events, the mail relay sends, the
-  # preference store of My area tells how a person wants to be notified, and
-  # My area (me-web) calls the module API of the personal area at assist-api,
-  # the address of the entry `assist.me`; assist-api checks the person's token
-  # on every call.
+  # answers, papaia-audit takes the audit events (assist-api delivers them with
+  # the audit client certificate of the source papaia-assist, ADR 0051), the
+  # mail relay sends, the preference store of My area tells how a person wants
+  # to be notified, and My area (me-web) calls the module API of the personal
+  # area at assist-api, the address of the entry `assist.me`; assist-api checks
+  # the person's token on every call.
   app_network: "${PAPAIA_PROJECT:-papaia}-papaia-assist-net"
   attach: [nginx-proxy-manager, keycloak, litellm, papaia-audit, smtp-relay, prefs, me-web]
   # assist-reader gives foreign content to the model (ASS-35). Its network holds
@@ -255,6 +256,11 @@ exposes:
     requires:
       addon_api: [12]
     volumes:
+      - name: assist-api-audit-client
+        backup: exclude
+        reason:
+          de: "Kopie des Audit-Zertifikats von papaia-assist; bei jedem Start neu aus dem Ordner des Kerns kopiert"
+          en: "Copy of the audit certificate of papaia-assist; copied anew from the core's folder at every start"
       - name: assist-api-client-key
         backup: exclude
         reason:
@@ -650,6 +656,9 @@ personal_settings:
 # `papaia-ctl backup`): every volume of the compose file, with what it holds.
 # The same choice stands at the entry `assist.me` for the kit's manifest check.
 volumes:
+  - name: assist-api-audit-client
+    backup: exclude
+    reason: "copy of the audit client certificate of papaia-assist; copied anew from the core's folder at every start"
   - name: assist-api-client-key
     backup: exclude
     reason: "private key of the client assist-api; made anew after a restore, the core registers it again"
@@ -724,3 +733,12 @@ install_notes:
     to the journal with the next line written after the core binds it. Both services run
     as the account that owns the configuration (UID and GID of the core's .env). A restore replays the journal
     (erasure-replay) and runs post-restore before the assistant starts.
+  - >-
+    assist-api delivers the assistant's audit rows to papaia-audit with the audit client
+    certificate of the source papaia-assist, which the core writes to
+    $PAPAIA_CONFIG_DIR/infra/audit/clients/papaia-assist. Until the core issues it at
+    install and start, run papaia-ctl audit cert papaia-assist once and then
+    papaia-ctl addon start papaia-assist: assist-audit-init hands the files to assist-api,
+    which takes them at its next delivery. Run audit cert as root if a start of the
+    add-on found no folder and Docker created it empty for root. Without the certificate
+    the assistant works and its audit rows wait in its outbox (README, section Audit rows).

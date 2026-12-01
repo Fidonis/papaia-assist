@@ -1033,6 +1033,10 @@ def test_every_root_or_capability_deviation_has_a_reason() -> None:
         # configuration (ADR 0048).
         ("assist-writer-init", "root", ()),
         ("assist-writer-init", "capabilities", ("CHOWN",)),
+        # Copies the core's audit client certificate of papaia-assist, whose key
+        # belongs to root or to that owner, for assist-api (ADR 0051).
+        ("assist-audit-init", "root", ()),
+        ("assist-audit-init", "capabilities", ("CHOWN", "DAC_OVERRIDE")),
         # The writers of the journal and the key step of assist-api run as that owner.
         ("assist-api", "config-owner", ()),
         ("assist-migrate", "config-owner", ()),
