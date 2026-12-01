@@ -24,3 +24,5 @@ tests/unit/test_matrix_bridge.py:generic-api-key:16
 tests/unit/test_channel_codec.py:generic-api-key:20
 # Development inlet secret of the example compose file (development flow source).
 docker/assist/compose.yaml:generic-api-key:43
+# Client name and correlation id of a refused call in a unit test (audit writers).
+tests/unit/test_audit_outbox.py:generic-api-key:464
