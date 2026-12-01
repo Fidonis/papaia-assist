@@ -314,8 +314,8 @@ def test_without_settings_there_is_no_journal() -> None:
 def test_a_writer_starts_only_with_the_journal_file_the_core_hands_over(
     tmp_path: Path, state: str
 ) -> None:
-    # The core creates `<module>.jsonl` and binds it into the writer services; without
-    # it a line would land in the empty folder of the container and never reach the
+    # The core creates `<module>.jsonl` and binds it into the writer services; with the
+    # folder there but no such file a line would land in that folder and never reach the
     # backup target, so the service does not start.
     env = journal_env(tmp_path)
     journal = Path(env["ASSIST_ERASURE_TARGET_DIR"]) / f"{MODULE}.jsonl"
@@ -331,6 +331,30 @@ def test_a_writer_starts_only_with_the_journal_file_the_core_hands_over(
         journal.mkdir()
     with pytest.raises(SystemExit, match=f"{MODULE}.jsonl"):
         eraser_from_env(env, audit=AuditLog(emit=lambda _row: None))
+
+
+@pytest.mark.req("FA-52")
+def test_without_the_lifecycle_profile_the_lines_wait_in_the_local_copy(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    # Without the core's lifecycle profile the core binds no journal file (Assist #1):
+    # the writer starts, keeps every line in the local copy and hands them over once
+    # the core binds the file, as the core's contract describes.
+    env = journal_env(tmp_path)
+    target = Path(env["ASSIST_ERASURE_TARGET_DIR"])
+    (target / f"{MODULE}.jsonl").unlink()
+    target.rmdir()
+    with caplog.at_level("WARNING", logger="assist.erasure"):
+        eraser = eraser_from_env(env, audit=AuditLog(emit=lambda _row: None))
+    assert eraser is not None
+    assert "lifecycle profile" in caplog.text
+    eraser.memory("anna", 7, reason="person_request")
+    assert eraser.journal.status().target_pending == 1
+    target.mkdir(exist_ok=True)
+    (target / f"{MODULE}.jsonl").touch(mode=0o600)
+    eraser.journal.flush()
+    assert eraser.journal.status().target_pending == 0
+    assert len((target / f"{MODULE}.jsonl").read_text(encoding="utf-8").splitlines()) == 1
 
 
 @pytest.mark.req("FA-52")

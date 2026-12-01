@@ -717,9 +717,10 @@ install_notes:
     The model key PAPAIA_MODEL_KEY is made by the core at addon start for the aliases
     papaia-chat and papaia-structured; leave it empty.
   - >-
-    The assistant needs the core's lifecycle profile: its installation key
-    security/erasure-hmac and its own journal papaia-assist.jsonl at the backup target,
-    which the core creates and binds into assist-api and assist-migrate, hold the
-    assistant's erasure journal. Both services run as the account that owns the
-    configuration (UID and GID of the core's .env). A restore replays the journal
+    With the core's lifecycle profile the installation key security/erasure-hmac and
+    the assistant's own journal papaia-assist.jsonl at the backup target, which the core
+    creates and binds into assist-api and assist-migrate, hold the assistant's erasure
+    journal; without it the lines wait in the local copy (volume papaia-erasure) and go
+    to the journal with the next line written after the core binds it. Both services run
+    as the account that owns the configuration (UID and GID of the core's .env). A restore replays the journal
     (erasure-replay) and runs post-restore before the assistant starts.
