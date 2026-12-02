@@ -20,10 +20,15 @@ requires:
   # 17  `networks.join_addons[].network`: assist-gate joins the network Flow
   #      offers for modules; a core below 17 must refuse the manifest instead
   #      of joining Flow's app network.
-  # 20  the core sets `PAPAIA_MODE=suite` for add-ons and issues the audit
-  #      client certificate of the add-on before `up`
-  #      (`infra/audit/clients/<add-on>`). Named alone: core 1.10.0 lacks it
-  #      and must refuse the manifest instead of running it without.
+  # 20  azp allow lists, module audit certificates and suite mode: the core
+  #      writes the allow list of every audience an add-on declares in `exposes`
+  #      (`security/addon-azp/<audience>/`), issues the audit client certificate
+  #      of a module add-on (`infra/audit/clients/<add-on>/`) before it starts,
+  #      sets `PAPAIA_MODE=suite` for add-ons and creates the clients of the
+  #      names the papaia-kit 0.1.1 register adds (`papaia-flow-use`,
+  #      `papaia-flow-me`)
+  #      Named alone: core 1.10.0 lacks it and must refuse the manifest
+  #      instead of running it without.
   addon_api: [20]
   # Flow is an optional neighbour (workflow start, notices): the core installs,
   # starts and upgrades the assistant after Flow when Flow is there, and without
