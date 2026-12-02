@@ -13,7 +13,6 @@ import copy
 import itertools
 import json
 import os
-import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -23,7 +22,7 @@ import yaml
 from papaia_kit.erasure import Kind, ReplayTrigger, read_journal
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 from app.auth.audit import AuditLog
 from app.channels.web import MemoryWebChat
@@ -33,14 +32,13 @@ from app.core.shared import MemoryShared
 from app.ops.erasure import MODULE, Eraser, MemorySeq, Restored, eraser_from_env, erasure_replay
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 from .test_reminders_api import SECRET, _post_due
 
 NOW = datetime(2026, 11, 20, 14, 0, tzinfo=UTC)
 # A recent sign-in: deleting a whole category asks for one (contract 2).
-TOKENS = {
-    "t-anna": Caller(
-        "anna", frozenset({"assist-member"}), auth_time=int(time.time()), azp="papaia-me"
-    )
+TOKENS: dict[str, Caller | Aged] = {
+    "t-anna": Aged(Caller("anna", frozenset({"assist-member"}), azp="papaia-me"))
 }
 ANNA = {"Authorization": "Bearer t-anna"}
 ITEMS = "/api/v2/me/memory_entries/items"
@@ -85,7 +83,7 @@ def _setup(tmp: Path) -> tuple[Client, Installation, Clock, list[dict[str, Any]]
         audit=audit,
         erasure=eraser,
     )
-    return Client(create_app(s, StaticVerifier(TOKENS))), s, clock, rows, eraser
+    return Client(create_app(s, AgedVerifier(TOKENS))), s, clock, rows, eraser
 
 
 def _entry(content: str) -> MemoryEntry:
