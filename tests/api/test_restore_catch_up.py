@@ -21,7 +21,6 @@ import pytest
 from papaia_kit.erasure import ReplayTrigger
 
 from app.api.app import create_app
-from app.api.auth import StaticVerifier
 from app.api.state import Installation
 from app.auth.audit import AuditLog
 from app.channels.web import MemoryWebChat
@@ -37,6 +36,7 @@ from app.ops.erasure import (
 )
 
 from .asgi import Client
+from .signed_in import AgedVerifier
 from .test_backup_restore import ANNA, NOW, TOKENS, Clock, _entry, journal_env
 from .test_reminders_api import SECRET, _post_due
 
@@ -104,7 +104,7 @@ def _stack(
         audit=AuditLog(emit=rows.append),
         erasure=eraser,
     )
-    return Stack(Client(create_app(s, StaticVerifier(TOKENS))), s, clock, rows)
+    return Stack(Client(create_app(s, AgedVerifier(TOKENS))), s, clock, rows)
 
 
 @dataclass(frozen=True)
