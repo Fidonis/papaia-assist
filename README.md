@@ -10,7 +10,7 @@ Flow after her confirmation. It never sees or does more than the person it
 works for: rights are checked by the target systems and by pure functions
 before any model sees content.
 
-> Status: version 0.1.0, the add-on `papaia-assist` for contract generation 17
+> Status: version 0.1.0, the add-on `papaia-assist` for contract generation 20
 > of the core. `docs/spec/STATUS.md` lists the delivered state per requirement
 > area and the open SOLL and KANN items.
 
@@ -235,7 +235,7 @@ vendor/           platform kit wheel for the CI checks (SHA-256 in kit.lock)
 ## Setup
 
 The module ships as the add-on `papaia-assist` of the platform, in
-`deploy/papaia-addon/`; its manifest requires contract generation 17 of the
+`deploy/papaia-addon/`; its manifest requires contract generation 20 of the
 core. papaia Flow is an optional neighbour. One installation serves every
 person; no setting names a person. On a core of the platform:
 

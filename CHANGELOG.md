@@ -9,7 +9,7 @@ tag `vX.Y.Z` exists.
 ## [0.1.0] - Unreleased
 
 First release of the assistant module as the add-on `papaia-assist` for
-contract generation 17 of the core. `docs/spec/STATUS.md` lists the delivered
+contract generation 20 of the core (core 1.10.1). `docs/spec/STATUS.md` lists the delivered
 state per requirement and the condition each function needs beyond the default
 installation.
 

@@ -1,7 +1,7 @@
 # Status
 
 Ausgelieferter Stand: Version 0.1.0 des Add-ons `papaia-assist`
-(`deploy/papaia-addon/`), Vertragsgeneration 17 des Kerns. Flow ist ein
+(`deploy/papaia-addon/`), Vertragsgeneration 20 des Kerns. Flow ist ein
 optionaler Nachbar; ohne Flow läuft Assistant ohne Abläufe.
 
 Die Anforderungen stehen in der Anforderungsliste der Plattform (`ASS-01` bis

@@ -40,8 +40,9 @@ docker volume ls --filter label=com.docker.compose.volume=assist-delegation-key 
 
 Voraussetzungen:
 
-- Kern ab Version 1.10.0 mit Vertragsgeneration 14 (Wiederherstellung spielt
-  das Löschjournal ein) und 16 (abgeschottetes Netz des Lesers).
+- Kern ab Version 1.10.1 mit Vertragsgeneration 20: darin 14 (Wiederherstellung
+  spielt das Löschjournal ein), 16 (abgeschottetes Netz des Lesers) und 20 (der
+  Kern stellt das Audit-Zertifikat des Add-ons vor dem Start aus).
   `papaia-ctl addon check` zeigt nach der Installation, ob Kern und Add-on
   zusammenpassen; ein älterer Kern nennt die fehlende Generation.
 - Prüfen, dass der Leser nur LiteLLM erreicht:

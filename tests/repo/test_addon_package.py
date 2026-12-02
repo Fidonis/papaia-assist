@@ -161,11 +161,12 @@ def test_manifest_names_the_module_and_contract_generation(manifest: dict[str, A
     # Generation 13: the backup reads the volume declaration (BE-14); 14: the restore runs
     # the reserved actions erasure-replay and post-restore (ADR 0048); 16: the isolated
     # network of the reader (ADR 0064); 17: assist-gate joins the network Flow offers
-    # for modules (ADR 0065). Generations are additive, and a core below 17 must
-    # refuse the manifest, so 17 alone is named. Flow is an optional neighbour: the
-    # core starts and upgrades the assistant after it, never requires it.
+    # for modules (ADR 0065); 20: the core issues the audit client certificate of the
+    # add-on before `up`. Generations are additive, and a core below 20 must refuse
+    # the manifest, so 20 alone is named. Flow is an optional neighbour: the core
+    # starts and upgrades the assistant after it, never requires it.
     assert manifest["requires"] == {
-        "addon_api": [17],
+        "addon_api": [20],
         "addons": [{"name": "papaia-flow", "optional": True}],
     }
     for entry in manifest["exposes"]:

@@ -18,18 +18,22 @@ requires:
   # 16  `networks.isolated`: internal networks the core joins with the listed
   #      core services alone (only `litellm`); assist-reader's network
   # 17  `networks.join_addons[].network`: assist-gate joins the network Flow
-  #      offers for modules. Named alone: a core below 17 must refuse the
-  #      manifest instead of joining Flow's app network.
-  addon_api: [17]
+  #      offers for modules; a core below 17 must refuse the manifest instead
+  #      of joining Flow's app network.
+  # 20  the core sets `PAPAIA_MODE=suite` for add-ons and issues the audit
+  #      client certificate of the add-on before `up`
+  #      (`infra/audit/clients/<add-on>`). Named alone: core 1.10.0 lacks it
+  #      and must refuse the manifest instead of running it without.
+  addon_api: [20]
   # Flow is an optional neighbour (workflow start, notices): the core installs,
   # starts and upgrades the assistant after Flow when Flow is there, and without
   # it the assistant runs all the same. Me is a profile of the core and always
   # comes before every add-on.
   addons:
     - {name: papaia-flow, optional: true}
-# Fallback for cores that do not read `requires` yet: 1.10.0 is the first core
-# serving addon_api 12.
-papaia_compat: ">=1.10.0"
+# Fallback for cores that do not read `requires` yet: 1.10.1 is the first core
+# serving addon_api 20.
+papaia_compat: ">=1.10.1"
 description: "Team assistant for every person of the installation, with rights checked by the target systems"
 
 components:
