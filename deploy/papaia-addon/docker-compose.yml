@@ -372,6 +372,10 @@ services:
       # against. Read again when it changes; without it assist-api starts all
       # the same and the audit rows wait in the outbox.
       ASSIST_AUDIT_CLIENT_DIR: /run/papaia-assist/audit/client
+      # The CA of the bundled identity provider's certificate on OIDC_TOKEN_URL
+      # and OIDC_JWKS_URL; the manifest lists it under local_ca_env, so the core
+      # clears it for an external identity provider.
+      SSL_CERT_FILE: /certs/local-ca.crt
     volumes:
       - ${PAPAIA_PKI_DIR:-./pki}/papaia-assist/assist-api:/pki/papaia-assist/assist-api:ro
       - assist-api-client-key:/client-key:ro
@@ -399,6 +403,14 @@ services:
       - type: bind
         source: ${PAPAIA_CONFIG_DIR:?set by the core}/state
         target: /run/papaia-halt
+        read_only: true
+        bind:
+          create_host_path: false
+      # The core's certificate folder with the identity provider's CA
+      # (SSL_CERT_FILE); read-only, never created here.
+      - type: bind
+        source: ${PAPAIA_CONFIG_DIR:?set by the core}/certs
+        target: /certs
         read_only: true
         bind:
           create_host_path: false
@@ -585,6 +597,8 @@ services:
       # The relay serves TLS from the platform PKI; checked with its CA.
       ASSIST_FLOW_CA_FILE: ${PAPAIA_PKI_DIR:+/pki/papaia-assist/assist-gate/ca.crt}
       PAPAIA_HALT_DIR: /run/papaia-halt
+      # The identity provider's CA, as for assist-api.
+      SSL_CERT_FILE: /certs/local-ca.crt
     volumes:
       - assist-delegation-key:/keys:ro
       - assist-gate-client-key:/client-key:ro
@@ -601,6 +615,13 @@ services:
       - type: bind
         source: ${PAPAIA_CONFIG_DIR:?set by the core}/state
         target: /run/papaia-halt
+        read_only: true
+        bind:
+          create_host_path: false
+      # The core's certificate folder, as for assist-api.
+      - type: bind
+        source: ${PAPAIA_CONFIG_DIR:?set by the core}/certs
+        target: /certs
         read_only: true
         bind:
           create_host_path: false

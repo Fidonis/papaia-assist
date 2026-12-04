@@ -684,3 +684,36 @@ def test_the_audit_certificate_reaches_assist_api_by_a_step_of_its_own(
     notes = " ".join(manifest["install_notes"])
     assert "papaia-ctl audit cert papaia-assist" in notes
     assert "papaia-ctl addon start papaia-assist" in notes
+
+
+@pytest.mark.req("OP-01")
+def test_the_clients_of_the_identity_provider_trust_its_local_ca(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # The bundled identity provider serves OIDC_TOKEN_URL and OIDC_JWKS_URL with a
+    # certificate of the core's local CA. Every service that calls them reads that CA
+    # as SSL_CERT_FILE from the core's certificate folder; with an external identity
+    # provider the core clears the variables listed under `local_ca_env`.
+    services = compose["services"]
+    clients = {
+        name
+        for name, service in services.items()
+        if "ASSIST_OIDC_TOKEN_URL" in service.get("environment", {})
+    }
+    assert clients == set(CLIENT_KEYS)
+    assert manifest["local_ca_env"] == {name: ["SSL_CERT_FILE"] for name in clients}
+    certs = {
+        "type": "bind",
+        "source": "${PAPAIA_CONFIG_DIR:?set by the core}/certs",
+        "target": "/certs",
+        "read_only": True,
+        "bind": {"create_host_path": False},
+    }
+    for name, service in services.items():
+        env = service.get("environment", {})
+        seen = [m for m in _mounts(service) if m["target"] == "/certs"]
+        if name in clients:
+            assert env["SSL_CERT_FILE"] == "/certs/local-ca.crt", name
+            assert seen == [certs], name
+        else:
+            assert "SSL_CERT_FILE" not in env and not seen, name

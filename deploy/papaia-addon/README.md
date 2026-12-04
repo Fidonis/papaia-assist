@@ -322,6 +322,15 @@ granted or withheld by the frame, every route checks the roles itself.
 `OIDC_TOKEN_URL`, the endpoints on the internal network (both taken from the
 core's `.env` at install); the issuer stays `OIDC_ISSUER`.
 
+The bundled identity provider serves these endpoints with a certificate of the
+core's local CA, `<PAPAIA_CONFIG_DIR>/certs/local-ca.crt`. `assist-api` and
+`assist-gate` mount `<PAPAIA_CONFIG_DIR>/certs` read-only at `/certs` and set
+`SSL_CERT_FILE=/certs/local-ca.crt`; the manifest lists the variable under
+`local_ca_env`, so with an external identity provider the core clears it and
+the default trust store applies. While it is set, connections of these two
+services that rely on the default trust store accept certificates of that CA
+only.
+
 - The token carries exactly the audience `assist-api`; its `azp` is the
   sign-in client `assist-api` or a client the allow list of the realm sync
   (`ASSIST_AZP_ALLOWLIST`, default `/run/papaia/security/azp-allowlist.json`)

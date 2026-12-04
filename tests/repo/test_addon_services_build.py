@@ -9,6 +9,7 @@ core only stores events and nobody gets an answer (ASS-01-A1).
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import os
 import re
 import secrets
@@ -18,6 +19,10 @@ from typing import Any
 
 import pytest
 import yaml
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.x509.oid import NameOID
 from fastapi import FastAPI
 
 from app.auth.client_key import create_client_key
@@ -60,12 +65,38 @@ def _resolve(value: object) -> str:
     return _VAR.sub(one, str(value))
 
 
+def _local_ca(folder: Path) -> Path:
+    """A throwaway CA in place of the core's local-ca.crt (manifest `local_ca_env`)."""
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "stand-in local CA")])
+    now = dt.datetime.now(dt.UTC)
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - dt.timedelta(minutes=1))
+        .not_valid_after(now + dt.timedelta(days=1))
+        .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+        .sign(key, hashes.SHA256())
+    )
+    path = folder / "certs" / "local-ca.crt"
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    return path
+
+
 def _environment(service: str, keys: Path) -> dict[str, str]:
     env = {
         k: _resolve(v) for k, v in _compose()["services"][service].get("environment", {}).items()
     }
     if "ASSIST_GRANT_KEY_DIR" in env:
         env["ASSIST_GRANT_KEY_DIR"] = str(keys)
+    if "SSL_CERT_FILE" in env:
+        # The bundled identity provider's CA from the core's certificate folder; the
+        # clients load it when they are made, so the file must exist.
+        env["SSL_CERT_FILE"] = str(_local_ca(keys))
     for name in [n for n in env if n.endswith("_CLIENT_KEY_FILE")]:
         # The client's own key, as the add-on's key step makes it (ASS-39-A1).
         folder = keys / "client-key"

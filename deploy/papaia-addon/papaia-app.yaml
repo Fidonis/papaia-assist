@@ -124,6 +124,13 @@ pki:
       uid: 999
       server: {dns: [assist-db]}
 
+# The bundled identity provider's CA lies under $PAPAIA_CONFIG_DIR/certs; the two
+# clients of the identity provider read it as SSL_CERT_FILE. With an external
+# identity provider the core clears the variable, so the default trust applies.
+local_ca_env:
+  assist-api: [SSL_CERT_FILE]
+  assist-gate: [SSL_CERT_FILE]
+
 env_prompts:
   OIDC_ISSUER:
     label: "Keycloak issuer URL"

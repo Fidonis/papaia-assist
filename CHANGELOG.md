@@ -161,3 +161,13 @@ installation.
 - The Matrix channel is built but switched off; named team and function
   assistants, incoming mail, calendar rules, further messengers and acting on
   third parties without confirmation are not part of the delivery.
+
+### Known issues
+
+- Approval by a tap (CIBA) reaches the identity provider at its public address
+  `OIDC_ISSUER`. With the bundled identity provider, `assist-api` and
+  `assist-gate` accept only certificates of the core's local CA there
+  (`SSL_CERT_FILE`), so the tap fails when that address carries a certificate
+  of another CA. The tap is asked only for grants of the connection registry,
+  which this package does not attach (see "Not part of this release"). #11
+  follows up.
