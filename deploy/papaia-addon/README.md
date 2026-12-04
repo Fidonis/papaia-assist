@@ -334,6 +334,12 @@ the default trust store applies. While it is set, connections of these two
 services that rely on the default trust store accept certificates of that CA
 only.
 
+- The sign-in of the pages asks for the scopes `openid aud-assist-api`. The
+  realm sync gives the sign-in client `assist-api` no audience of its own and
+  offers it the scope `aud-assist-api` as an optional scope, so the token of
+  the pages carries the audience `assist-api`. A realm that does not offer the
+  scope to the client refuses the sign-in (`invalid_scope`), and the page
+  answers `ASSIST-SIGNIN-FAILED`.
 - The token carries exactly the audience `assist-api`; its `azp` is the
   sign-in client `assist-api` or a client the allow list of the realm sync
   releases for the effect of the request (`read` for GET, `delete` for

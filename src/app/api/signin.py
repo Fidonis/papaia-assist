@@ -42,6 +42,10 @@ FLOW_COOKIE = "assist_signin"
 SESSION_COOKIE = "assist_session"
 FLOW_MAX_AGE = 600
 DEFAULT_PAGE = "/settings"
+# The scopes of the sign-in of the pages. The realm sync gives a sign-in client no
+# audience of its own and the check chain takes only tokens of the audience
+# assist-api, so the sign-in asks for its exchange scope, offered as optional.
+SIGN_IN_SCOPE = "openid aud-assist-api"
 
 
 class SignInError(Exception):
@@ -119,7 +123,7 @@ class WebSignIn:
                 **anew,
                 "client_id": self.client_id,
                 "response_type": "code",
-                "scope": "openid",
+                "scope": SIGN_IN_SCOPE,
                 "redirect_uri": self.redirect_uri,
                 "state": state,
                 "code_challenge": challenge,
