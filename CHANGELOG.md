@@ -133,7 +133,9 @@ installation.
   this digest until 2026-12-13: renewed on 2026-11-29 in place of the
   countersigned entries of 2026-11-25, which end on 2026-12-09; a release
   needs the security officer's countersignature on each entry. The entries on
-  the previous digests are removed.
+  the previous digests are removed. CVE-2026-107494 and CVE-2026-124709 in
+  its OpenSSL packages (DSA-6682-1, QUIC only) are listed for this digest
+  until 2026-12-18, countersigned on 2026-12-04.
 - No release while an exception entry is pending: the tag check of the release
   job and `make release-check` (run by `make image-push`) name each unsigned
   entry and stop. A weekly run (`make upstream-digests`) fails when the tag of

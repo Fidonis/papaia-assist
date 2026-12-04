@@ -328,7 +328,11 @@ the pre-approval of the security officer, ending 2026-12-09) are renewed on
 2026-11-29 until 2026-12-13, since no upstream digest carries the fixes yet;
 the renewal is `pending` until the security officer signs it, and
 `make release-check` refuses a release until then. Any other fixable finding
-fails the gate and needs a new submission.
+fails the gate and needs a new submission. Since 2026-12-04 the scan also
+reports CVE-2026-107494 and CVE-2026-124709 (DSA-6682-1) in `libssl3t64`,
+`openssl` and `openssl-provider-legacy` (3.5.9-1~deb13u1; the fix
+3.5.10-1~deb13u1 is only in trixie-security): six entries of a new
+submission, added 2026-12-04, ending 2026-12-18, countersigned on 2026-12-04.
 
 ### Monthly review
 

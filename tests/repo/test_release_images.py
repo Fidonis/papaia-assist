@@ -1519,6 +1519,12 @@ POSTGRES_OLD = "sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671
 POSTGRES_ENTRY_ADDED = datetime.date(2026, 11, 29)
 # The last day of a third-party entry for this digest; a re-pin never extends it.
 POSTGRES_ENTRY_END = datetime.date(2026, 12, 13)
+# DSA-6682-1 (CVE-2026-107494, CVE-2026-124709) for the same digest: a new
+# submission of 2026-12-04, its own term of 14 days at most.
+OPENSSL_PACKAGES = {"libssl3t64", "openssl", "openssl-provider-legacy"}
+OPENSSL_IDS = {"CVE-2026-107494", "CVE-2026-124709"}
+OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 4)
+OPENSSL_ENTRY_END = datetime.date(2026, 12, 18)
 REGISTRY_DATA = ROOT / "tests" / "data" / "registry"
 
 
@@ -1546,7 +1552,7 @@ def _third_party_entries() -> list[dict[str, Any]]:
 
 
 def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
-    entries = _third_party_entries()
+    entries = [e for e in _third_party_entries() if e["package"] not in OPENSSL_PACKAGES]
     assert entries
     packages: dict[str, set[str]] = {}
     for entry in entries:
@@ -1576,6 +1582,32 @@ def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
             assert "1.5.7+dfsg-1" in statement, where
     assert packages["libzstd1"] == packages["zstd"] == {"CVE-2026-124851"}
     assert "CVE-2025-68121" in packages["stdlib"]
+
+
+def test_the_openssl_entries_are_the_submission_of_2026_12_04() -> None:
+    entries = [e for e in _third_party_entries() if e["package"] in OPENSSL_PACKAGES]
+    found = sorted((e["id"], e["package"]) for e in entries)
+    assert found == sorted((i, p) for i in OPENSSL_IDS for p in OPENSSL_PACKAGES)
+    for entry in entries:
+        where = f"{entry['id']} {entry['package']}"
+        assert entry["image"] == POSTGRES, where
+        assert entry["added"] == OPENSSL_ENTRY_ADDED, where
+        assert entry["expires"] <= OPENSSL_ENTRY_END, where
+        signature = str(entry["countersignature"])
+        signed = re.fullmatch(r"signed (\d{4}-\d{2}-\d{2})", signature)
+        assert signature == "pending" or signed, where
+        if signed:
+            assert datetime.date.fromisoformat(signed[1]) >= OPENSSL_ENTRY_ADDED, where
+        statement = " ".join(str(entry["statement"]).split())
+        # Rule R1: the checked tag, its current digest and the day of the check.
+        assert "postgres:18.7" in statement, where
+        assert POSTGRES_DIGEST in statement, where
+        assert f"checked {OPENSSL_ENTRY_ADDED}" in statement, where
+        assert "linux/amd64" in statement, where
+        assert "linux/arm64" in statement, where
+        assert "3.5.9-1~deb13u1" in statement, where
+        assert "3.5.10-1~deb13u1" in statement, where
+        assert "DSA-6682-1" in statement, where
 
 
 def test_a_pending_renewal_stops_the_release_until_it_is_signed() -> None:

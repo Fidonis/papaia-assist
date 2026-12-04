@@ -33,7 +33,11 @@
 #
 # The entries below are the fixable findings of postgres:18.7 on both
 # platforms (scan of 2026-11-29): zstd (fixed only in trixie-security) and
-# the Go standard library of gosu. Any other fixable finding fails the gate.
+# the Go standard library of gosu. Since 2026-12-04 the scan also reports
+# CVE-2026-107494 and CVE-2026-124709 in libssl3t64, openssl and
+# openssl-provider-legacy (DSA-6682-1, fixed only in trixie-security): a new
+# submission, countersigned on 2026-12-04, ending 2026-12-18. Any other
+# fixable finding fails the gate.
 vulnerabilities:
   - id: CVE-2026-124851
     image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
@@ -595,3 +599,99 @@ vulnerabilities:
     added: 2026-11-29
     expires: 2026-12-13
     countersignature: signed 2026-11-30
+  - id: CVE-2026-107494
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libssl3t64
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
+  - id: CVE-2026-107494
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: openssl
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
+  - id: CVE-2026-107494
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: openssl-provider-legacy
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
+  - id: CVE-2026-124709
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libssl3t64
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
+  - id: CVE-2026-124709
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: openssl
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
+  - id: CVE-2026-124709
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: openssl-provider-legacy
+    statement: >-
+      Debian ships the fix (openssl 3.5.10-1~deb13u1, DSA-6682-1) in
+      trixie-security; postgres:18.7 is not rebuilt with it:
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+      is the current digest of the tag and carries libssl3t64, openssl and
+      openssl-provider-legacy 3.5.9-1~deb13u1 (checked 2026-12-04, linux/amd64
+      and linux/arm64). Both findings concern the QUIC implementation of
+      OpenSSL; PostgreSQL uses OpenSSL for TLS over TCP only, and assist-db is
+      reachable only by the Assistant's own services on an internal network.
+      Re-pin and delete the entry when upstream rebuilds with the fix.
+    added: 2026-12-04
+    expires: 2026-12-18
+    countersignature: signed 2026-12-04
