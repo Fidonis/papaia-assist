@@ -17,7 +17,7 @@ import pytest
 import yaml
 from papaia_kit.conformance.manifest import check_manifest_files
 
-from app.api import me_reminders, me_v2
+from app.api import delegation_flow, me_reminders, me_v2, registry_grant_flow, signin
 from app.core import personal_settings as ps
 from app.core.reminders import STATE_LINE as STATES
 from app.ops.network import check_network
@@ -493,6 +493,33 @@ def test_both_clients_declare_their_public_key_for_the_core(manifest: dict[str, 
         {"client": "assist-api", "jwks_file": "keys/assist-api.jwks.json"},
         {"client": "assist-gate", "jwks_file": "keys/assist-gate.jwks.json"},
     ]
+
+
+@pytest.mark.req("OP-01")
+def test_both_clients_declare_their_sign_in_addresses_for_the_core(
+    manifest: dict[str, Any],
+) -> None:
+    # The core's realm sync sets exactly these paths on the host of the host key
+    # `assistant` (contract generation 18). A client without them has no redirect
+    # URI, and the identity provider refuses the sign-in. The paths are the ones
+    # the code sends.
+    assert manifest["client_addresses"] == [
+        {
+            "client": "assist-api",
+            "host_key": "assistant",
+            "redirects": ["/signin/callback"],
+            "post_logout": ["/"],
+            "backchannel_logout": signin.BACKCHANNEL_PATH,
+        },
+        {
+            "client": "assist-gate",
+            "host_key": "assistant",
+            "redirects": [delegation_flow.CALLBACK, registry_grant_flow.CALLBACK],
+        },
+    ]
+    assert "/signin/callback" in signin.PATHS
+    hosts = {entry["host_key"] for entry in manifest["integration"]["nginx"]}
+    assert {entry["host_key"] for entry in manifest["client_addresses"]} <= hosts
 
 
 @pytest.mark.req("OP-01")

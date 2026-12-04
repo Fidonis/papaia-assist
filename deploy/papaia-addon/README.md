@@ -337,9 +337,11 @@ core's `.env` at install); the issuer stays `OIDC_ISSUER`.
   `revocations.pub.pem` in that folder). A revoked person is refused on the
   next request after the reload. Until the key and the list exist, no list is
   loaded and the check is skipped.
-- Back-channel logout: set the client's "Backchannel logout URL" to
-  `<ASSISTANT_HOST>/signin/backchannel-logout` with "Backchannel logout session
-  required" on. A logout ends the named session (or, without `sid`, every
+- Back-channel logout: the core's realm sync sets the client's back-channel
+  logout URL `<ASSISTANT_HOST>/signin/backchannel-logout`, with the session
+  required, from `client_addresses` of the manifest, together with the redirect
+  `<ASSISTANT_HOST>/signin/callback` and the post-logout address
+  `<ASSISTANT_HOST>/`; nobody enters an address in the realm. A logout ends the named session (or, without `sid`, every
   earlier session of the person) in `assist-api`; each end writes one
   `papaia.audit/1` row (`operation: session_end`).
 

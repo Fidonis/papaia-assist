@@ -711,6 +711,21 @@ client_keys:
   - client: assist-gate
     jwks_file: keys/assist-gate.jwks.json
 
+# The sign-in addresses of both clients on the host of integration.nginx
+# (generation 18): the core's realm sync sets exactly these paths on
+# ASSISTANT_HOST, nobody enters them in the realm. assist-api signs persons in
+# on the pages and takes the back-channel logout; assist-gate takes the grant
+# of a delegation and of a connection of the register.
+client_addresses:
+  - client: assist-api
+    host_key: assistant
+    redirects: [/signin/callback]
+    post_logout: [/]
+    backchannel_logout: /signin/backchannel-logout
+  - client: assist-gate
+    host_key: assistant
+    redirects: [/delegation/callback, /connections/grant/callback]
+
 integration:
   # Ingress of generation 12: the core renders the proxy host of the host key
   # `assistant` (ASSISTANT_HOST) onto assist-api.
@@ -724,7 +739,8 @@ integration:
 install_notes:
   - >-
     On a core with the realm sync, the core creates the clients assist-api and assist-gate,
-    the roles assist-member and assist-admin and the exchange scopes from this manifest.
+    the roles assist-member and assist-admin and the exchange scopes from this manifest,
+    and sets the sign-in addresses of both clients on ASSISTANT_HOST (client_addresses).
     Both clients authenticate with private_key_jwt: addon start makes their keys and hands
     the public keys to keys/ of the add-on's configuration folder; the realm sync registers
     them (client_keys). Nothing is copied from the identity provider.
