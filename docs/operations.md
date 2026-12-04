@@ -130,7 +130,11 @@ Schritte:
    ```
 
    Die Seite `<ASSISTANT_HOST>/` öffnet sich für Personen mit der Rolle
-   „Assistant nutzen“.
+   „Assistant nutzen“. Endet die Anmeldung dort mit `ASSIST-SIGNIN-FAILED` und
+   zeigen die Ereignisse des Identitätsanbieters `invalid_scope`, bietet der
+   Realm-Abgleich dem Client `assist-api` die Scope `aud-assist-api` noch nicht
+   an: den Kern aktualisieren und den Abgleich mit `papaia-ctl start` laufen
+   lassen.
 
 Eine bestehende Plattform ohne Assistant wird genauso erweitert. Die
 Installation legt nur die Dienste, Volumes und Netze des Add-ons an; Dienste und

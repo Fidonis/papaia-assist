@@ -35,7 +35,8 @@ papaia-ctl addon start papaia-assist
 secrets, and asks for `ASSISTANT_HOST`. The realm sync of the core creates the
 clients `assist-api` (sign-in of the pages, audience of the module API) and
 `assist-gate` (the only holder of grants and exchanged tokens), the roles
-`assist-member` and `assist-admin`, and the scope `offline_access` at
+`assist-member` and `assist-admin`, the optional scope `aud-assist-api` at
+`assist-api` for the sign-in of the pages, and the scope `offline_access` at
 `assist-gate` for the delegation purposes `assist.event`, `assist.tools` and
 `assist.room-check`. `start` makes the model key for the aliases `papaia-chat`
 and `papaia-structured`, and the client keys (see "Client keys"). Neither
