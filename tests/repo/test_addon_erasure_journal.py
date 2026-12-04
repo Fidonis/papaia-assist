@@ -47,7 +47,7 @@ ERASURE_ENV = {
     "ASSIST_ERASURE_LOCAL_DIR": LOCAL_DIR,
     "ASSIST_ERASURE_KEY_FILE": KEY_FILE,
 }
-WRITER_URL = "http${PAPAIA_PKI_DIR:+s}://assist-api:8080/channel"
+WRITER_URL = "http${PAPAIA_PKI_DIR:+s}://assist-api:8081/channel"
 
 
 @pytest.fixture(scope="module")

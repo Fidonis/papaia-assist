@@ -18,11 +18,14 @@
 # - assist-reader-call: assist-core and assist-reader, nothing else; the core
 #   sends foreign content there and never gives it to a model itself.
 #
-# Internal TLS: with PAPAIA_PKI_DIR set (security profile kritis), each service
-# mounts its own directory <PAPAIA_PKI_DIR>/papaia-assist/<service> read-only,
-# listens with TLS and verifies the database (verify-full). Unset, the mounts point
-# at ./pki/papaia-assist/<service> next to this file, which Docker creates empty;
-# nothing reads them.
+# Internal TLS: with PAPAIA_PKI_DIR set (the core sets it in every security
+# profile), each service mounts its own directory <PAPAIA_PKI_DIR>/papaia-assist/<service>
+# read-only, listens with TLS and verifies the database (verify-full). assist-api's
+# port 8080, the way in from the core's proxy and catalog, speaks TLS only under
+# kritis, as the core does towards modules; the Assistant's own services reach
+# assist-api on 8081, with TLS whenever PAPAIA_PKI_DIR is set. Unset, the mounts
+# point at ./pki/papaia-assist/<service> next to this file, which Docker creates
+# empty; nothing reads them.
 #
 # Erasure journal (ADR 0048): the core creates the module's journal
 # papaia-assist.jsonl at the backup target and binds that one file into the
@@ -433,7 +436,7 @@ services:
       # inlet secret (AR-08). One worker serves every person: the person and her
       # roles come from each signed event, never from a setting (ASS-01).
       ASSIST_CHANNEL: web
-      ASSIST_CHANNEL_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8080/channel
+      ASSIST_CHANNEL_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8081/channel
       ASSIST_ASSISTANT_ID: fido
       # Tools and workflows of each turn come through assist-gate for the
       # event's person (ADR 0060); the core signs as `assist-core` with its own
@@ -458,7 +461,7 @@ services:
       PAPAIA_HALT_DIR: /run/papaia-halt
       # assist-api writes the journal line of each deletion of the core first
       # (ADR 0048); the core deletes only after it is written.
-      ASSIST_ERASURE_WRITER_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8080/channel
+      ASSIST_ERASURE_WRITER_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8081/channel
     volumes:
       - ${PAPAIA_PKI_DIR:-./pki}/papaia-assist/assist-core:/pki/papaia-assist/assist-core:ro
       # The platform catalog, as for assist-api.
@@ -536,7 +539,7 @@ services:
     environment:
       PAPAIA_PKI_DIR: ${PAPAIA_PKI_DIR:+/pki}
       ASSIST_DB_DSN: postgresql://assist_timer:${PAPAIA_ASSIST_DB_TIMER_PASSWORD:?set in .env}@assist-db/assist
-      ASSIST_DUE_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8080
+      ASSIST_DUE_URL: http${PAPAIA_PKI_DIR:+s}://assist-api:8081
       ASSIST_DUE_SECRET: ${PAPAIA_ASSIST_DUE_SECRET:?set in .env}
     volumes:
       - ${PAPAIA_PKI_DIR:-./pki}/papaia-assist/assist-timer:/pki/papaia-assist/assist-timer:ro

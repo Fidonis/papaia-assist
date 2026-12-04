@@ -60,6 +60,11 @@ installation.
 
 ### Security
 
+- Internal TLS 1.3 from the platform PKI (`PAPAIA_PKI_DIR`) between the
+  services and to the database (#9): `assist-api` speaks TLS on port 8080,
+  the way in from the core's reverse proxy and catalog, only under `kritis`,
+  as the core does towards modules, and serves the Assistant's own services
+  on port 8081 with TLS whenever the PKI is there.
 - Foreign content is read by `assist-reader` without tools, credentials or
   database, on an isolated network with the model gateway alone.
 - Page sessions keep tokens on the server behind an opaque session id; both

@@ -127,13 +127,32 @@ def test_the_core_answers_to_the_channel_of_assist_api_as_its_assistant() -> Non
     services = _compose()["services"]
     core, api = services["assist-core"]["environment"], services["assist-api"]["environment"]
     # The answers go to the window's channel endpoint, signed with the inlet secret.
-    assert core["ASSIST_CHANNEL_URL"] == "http${PAPAIA_PKI_DIR:+s}://assist-api:8080/channel"
+    assert core["ASSIST_CHANNEL_URL"] == "http${PAPAIA_PKI_DIR:+s}://assist-api:8081/channel"
     assert core["ASSIST_INLET_SECRET"] == api["ASSIST_INLET_SECRET"]
     # The window and the core name the assistant alike: its account in every room.
     assert core["ASSIST_ASSISTANT_ID"] == api["ASSIST_ASSISTANT_ID"]
     assert core["ASSIST_CHANNEL"] == "web"
     assert "assist-front" in services["assist-core"]["networks"]
     assert "assist-front" in services["assist-api"]["networks"]
+
+
+@pytest.mark.req("OP-11", "OP-01")
+def test_the_assistants_own_services_reach_assist_api_on_its_internal_port() -> None:
+    # 8080 of assist-api is the core's way in and speaks TLS only under kritis;
+    # the Assistant's own callers keep TLS whenever the platform PKI is there (#9).
+    urls = {
+        f"{name}.{key}": value
+        for name, service in _compose()["services"].items()
+        for key, value in dict(service.get("environment") or {}).items()
+        if isinstance(value, str) and "//assist-api:" in value
+    }
+    assert set(urls) == {
+        "assist-core.ASSIST_CHANNEL_URL",
+        "assist-core.ASSIST_ERASURE_WRITER_URL",
+        "assist-timer.ASSIST_DUE_URL",
+    }
+    internal = "http${PAPAIA_PKI_DIR:+s}://assist-api:8081"
+    assert all(url == internal or url.startswith(f"{internal}/") for url in urls.values()), urls
 
 
 @pytest.mark.req("SE-21", "OP-01")

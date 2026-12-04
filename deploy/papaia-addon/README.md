@@ -640,7 +640,13 @@ reminders a person created or changed.
 With `PAPAIA_PKI_DIR` set, each service mounts
 `<PAPAIA_PKI_DIR>/papaia-assist/<service>/` read-only, the services listen with
 TLS, call each other over https and verify the database (`verify-full`); the
-database accepts network connections over TLS 1.3 only. Under `kritis` the
+database accepts network connections over TLS 1.3 only. The core sets
+`PAPAIA_PKI_DIR` in every security profile. `assist-api` listens on two ports:
+8080 is the way in from the core's reverse proxy and catalog, which speak TLS
+to a module only under `kritis`, so 8080 speaks TLS under `kritis` and plain
+HTTP under `standard`; 8081 serves the Assistant's own services (`assist-core`
+and the due service `assist-timer`), with TLS whenever `PAPAIA_PKI_DIR` is
+set. Under `kritis` the
 gate refuses a sealing key from a file and needs OpenBao
 (`ASSIST_GRANT_KEY_PROVIDER=openbao`); this package does not wire OpenBao yet,
 so under `kritis` the gate does not start. The key step `assist-key-init`
