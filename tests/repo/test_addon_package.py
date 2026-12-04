@@ -717,3 +717,34 @@ def test_the_clients_of_the_identity_provider_trust_its_local_ca(
             assert seen == [certs], name
         else:
             assert "SSL_CERT_FILE" not in env and not seen, name
+
+
+@pytest.mark.req("OP-01")
+def test_assist_api_reads_the_allow_list_the_core_writes_for_its_audience(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # The core writes one azp allow list per audience an add-on declares in `exposes`
+    # to security/addon-azp/<audience>/ and replaces it by a rename. The service that
+    # serves the audience mounts that folder read-only, never the file; without it the
+    # exchanged token of the personal area (azp papaia-me) is refused.
+    served = {
+        entry["address"]["service"]: entry["audience"]
+        for entry in manifest["exposes"]
+        if "audience" in entry
+    }
+    assert served == {"assist-api": "assist-api"}
+    folder = {
+        "type": "bind",
+        "source": "${PAPAIA_CONFIG_DIR:?set by the core}/security/addon-azp/assist-api",
+        "target": "/run/papaia/security/azp",
+        "read_only": True,
+        "bind": {"create_host_path": False},
+    }
+    for name, service in compose["services"].items():
+        env = service.get("environment", {})
+        seen = [m for m in _mounts(service) if "/security/addon-azp/" in m["source"]]
+        if name in served:
+            assert seen == [folder], name
+            assert env["ASSIST_AZP_ALLOWLIST"] == f"{folder['target']}/azp-allowlist.json"
+        else:
+            assert not seen and "ASSIST_AZP_ALLOWLIST" not in env, name

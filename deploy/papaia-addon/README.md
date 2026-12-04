@@ -45,7 +45,10 @@ client has a secret; nothing is copied from the identity provider.
 
 `assist-api` and `assist-gate` authenticate at the token endpoint with
 `private_key_jwt`: every request carries a fresh assertion (valid 60 s, its
-own `jti`) signed with the client's EC P-256 key.
+own `jti`) signed with the client's EC P-256 key. The assertion names the
+issuer (`OIDC_ISSUER`) as its audience, also when the request goes to
+`OIDC_TOKEN_URL` on the internal network: Keycloak checks the audience against
+its own public addresses.
 
 - `assist-key-init` (uid 10001, no network) makes the key pair of
   `assist-gate`, and `assist-api-key-init` (the account `assist-api` runs as,
@@ -333,9 +336,15 @@ only.
 
 - The token carries exactly the audience `assist-api`; its `azp` is the
   sign-in client `assist-api` or a client the allow list of the realm sync
-  (`ASSIST_AZP_ALLOWLIST`, default `/run/papaia/security/azp-allowlist.json`)
   releases for the effect of the request (`read` for GET, `delete` for
-  DELETE, `write` otherwise).
+  DELETE, `write` otherwise). The core writes that list for the audience
+  `assist-api` to `<PAPAIA_CONFIG_DIR>/security/addon-azp/assist-api/`;
+  `assist-api` mounts the folder read-only at `/run/papaia/security/azp` and
+  reads `ASSIST_AZP_ALLOWLIST=/run/papaia/security/azp/azp-allowlist.json`.
+  The core replaces the list when a pairing changes; `assist-api` looks at it
+  again at most every 15 s and takes a changed list while it runs. A
+  missing or invalid list releases the sign-in client `assist-api` alone, and
+  `assist-api` logs that, never the list's content.
 - The person is the token's `sub`. Roles are the realm roles `assist-member`
   (use) and `assist-admin` (manage) in the flat `roles` claim; client roles
   are not read.

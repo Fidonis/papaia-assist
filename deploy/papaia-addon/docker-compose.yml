@@ -376,6 +376,10 @@ services:
       # and OIDC_JWKS_URL; the manifest lists it under local_ca_env, so the core
       # clears it for an external identity provider.
       SSL_CERT_FILE: /certs/local-ca.crt
+      # Clients released for the audience assist-api, such as the personal
+      # area's papaia-me: the core's realm sync writes the list from the
+      # confirmed pairings; a missing file releases the own sign-in client only.
+      ASSIST_AZP_ALLOWLIST: /run/papaia/security/azp/azp-allowlist.json
     volumes:
       - ${PAPAIA_PKI_DIR:-./pki}/papaia-assist/assist-api:/pki/papaia-assist/assist-api:ro
       - assist-api-client-key:/client-key:ro
@@ -411,6 +415,16 @@ services:
       - type: bind
         source: ${PAPAIA_CONFIG_DIR:?set by the core}/certs
         target: /certs
+        read_only: true
+        bind:
+          create_host_path: false
+      # The folder of the allow list of the audience assist-api only, read-only
+      # (ASSIST_AZP_ALLOWLIST). The folder, not the file: the core replaces
+      # azp-allowlist.json by a rename, and it creates the folder with an empty
+      # list before `up`; never created here.
+      - type: bind
+        source: ${PAPAIA_CONFIG_DIR:?set by the core}/security/addon-azp/assist-api
+        target: /run/papaia/security/azp
         read_only: true
         bind:
           create_host_path: false

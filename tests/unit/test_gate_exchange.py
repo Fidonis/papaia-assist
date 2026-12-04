@@ -17,6 +17,7 @@ import jwt
 import pytest
 from standins.keycloak import GATE, ISSUER, StandInKeycloak
 
+from app.auth import registry_grant
 from app.auth.registry_grant import (
     REGISTRY,
     GateExchange,
@@ -142,3 +143,60 @@ def test_the_gate_uses_the_internal_endpoints_of_the_provider() -> None:
     [offline] = kc.offline
     run(exchange.step(offline, "anna", REGISTRY))
     assert hosts and set(hosts) == {"keycloak"}
+
+
+@pytest.mark.req("SE-02")
+def test_every_assertion_of_the_gate_names_the_issuer_on_the_internal_endpoints() -> None:
+    # Keycloak with a fixed host name checks the audience of a client assertion against
+    # its public addresses; the gate posts to the internal endpoints all the same.
+    kc = Recording()
+    seen: list[tuple[str, str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        form = parse_qs(request.content.decode())
+        if "client_assertion" in form:
+            claims = jwt.decode(form["client_assertion"][0], options={"verify_signature": False})
+            seen.append((str(request.url), claims["aud"]))
+        return kc.handler(request)
+
+    internal = "http://keycloak:8080/realms/papaia/protocol/openid-connect"
+    exchange = GateExchange(
+        httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+        ISSUER,
+        *GATE,
+        token_url=f"{internal}/token",
+        jwks_url=f"{internal}/certs",
+    )
+    grants = RegistryGrants(MemoryGrantStore(), SealedStore.with_new_master_key(), exchange)
+    run(grants.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
+    [offline] = kc.offline
+    assert run(exchange.step(offline, "anna", REGISTRY))
+    # Code (the gate's own request) and exchange (through the kit) both went out.
+    assert len(seen) >= 2 and len(kc.sent) == 1  # noqa: PLR2004
+    for url, audience in seen:
+        assert url == f"{internal}/token"
+        assert audience == ISSUER
+
+
+@pytest.mark.req("SE-02")
+def test_the_kits_transport_posts_only_to_the_token_endpoint() -> None:
+    posted: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        posted.append(str(request.url))
+        return httpx.Response(200, json={})
+
+    internal = "http://keycloak:8080/realms/papaia/protocol/openid-connect"
+    transport = registry_grant._LoopTransport(  # noqa: SLF001 - the kit's transport of the gate
+        httpx.AsyncClient(transport=httpx.MockTransport(handler)), {ISSUER: f"{internal}/token"}
+    )
+
+    async def both() -> tuple[int, bytes]:
+        transport.loop = asyncio.get_running_loop()
+        with pytest.raises(OSError, match="no route"):
+            await asyncio.to_thread(transport.post_form, "http://elsewhere.test/token", {}, {}, 5.0)
+        return await asyncio.to_thread(transport.post_form, ISSUER, {}, {}, 5.0)
+
+    status, _ = run(both())
+    assert status == 200  # noqa: PLR2004
+    assert posted == [f"{internal}/token"]

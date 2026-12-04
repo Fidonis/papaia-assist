@@ -149,8 +149,9 @@ def client_auth(path: str | os.PathLike[str]) -> PrivateKeyJwt:
 def assertion(auth: PrivateKeyJwt, client_id: str, audience: str, now: float) -> dict[str, str]:
     """The form fields of one request: `client_id` and a fresh signed assertion.
 
-    `audience` is the token endpoint the client posts to; every request gets a new
-    assertion with its own `jti`, valid 60 seconds.
+    `audience` is the realm's issuer: Keycloak checks it against its own public
+    addresses, also when the request goes to an endpoint on the internal network.
+    Every request gets a new assertion with its own `jti`, valid 60 seconds.
     """
     form: dict[str, str] = {}
     auth.apply(client_id, audience, now, form, {})

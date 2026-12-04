@@ -37,11 +37,12 @@ from app.auth.audit import AuditLog
 from app.auth.client_key import client_auth_from_env
 from app.auth.realm import (
     AUDIENCE,
+    AllowListFile,
     BackChannelLogout,
     EndedSessions,
     LogoutTokens,
     RealmVerifier,
-    allowlist_with_own_client,
+    ReloadingChain,
     realm_chain,
 )
 from app.auth.revocations import PinnedSource
@@ -1402,9 +1403,10 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
     """The kit's check chain of assist-api (F-ASS-02; security 1.12, 2.1).
 
     Keys from the realm's JWKS, the allow list of the realm sync
-    (`ASSIST_AZP_ALLOWLIST`, the module's own sign-in client always), the
-    signed revocation list of papaia-lifecycle (`ASSIST_REVOCATIONS_DIR`,
-    pinned key `ASSIST_REVOCATIONS_KEY_FILE`).
+    (`ASSIST_AZP_ALLOWLIST`, the module's own sign-in client always; read again
+    when the core replaces it, a missing or invalid file releases the own client
+    alone), the signed revocation list of papaia-lifecycle
+    (`ASSIST_REVOCATIONS_DIR`, pinned key `ASSIST_REVOCATIONS_KEY_FILE`).
     """
     issuer = env.get("ASSIST_OIDC_ISSUER", "").rstrip("/")
     if not issuer:
@@ -1417,24 +1419,20 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
         r.raise_for_status()
         return r.json()
 
-    path = Path(env.get("ASSIST_AZP_ALLOWLIST") or ALLOWLIST_FILE)
-    try:
-        document = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        allowlist = allowlist_with_own_client(
-            document, own_client=env.get("ASSIST_WEB_CLIENT_ID") or AUDIENCE
-        )
-    except (OSError, ValueError) as exc:
-        raise SystemExit(f"ASSIST_AZP_ALLOWLIST: {type(exc).__name__}") from None
+    allowlist = AllowListFile(
+        env.get("ASSIST_AZP_ALLOWLIST") or ALLOWLIST_FILE,
+        own_client=env.get("ASSIST_WEB_CLIENT_ID") or AUDIENCE,
+    )
     folder = env.get("ASSIST_REVOCATIONS_DIR") or REVOCATIONS_DIR
     key_file = env.get("ASSIST_REVOCATIONS_KEY_FILE") or f"{folder}/revocations.pub.pem"
     keys, audit = JwksCache(fetch), AuditLog()
+    revocations = PinnedSource(folder, key_file)
     try:
-        chain = realm_chain(
-            issuer,
-            keys,
-            allowlist=allowlist,
-            revocations=PinnedSource(folder, key_file),
-            audit=audit,
+        chain = ReloadingChain(
+            lambda released: realm_chain(
+                issuer, keys, allowlist=released, revocations=revocations, audit=audit
+            ),
+            allowlist,
         )
     except ValueError as exc:
         # The kit takes only an https issuer without credentials or query.
