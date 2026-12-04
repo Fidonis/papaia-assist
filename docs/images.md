@@ -123,9 +123,11 @@ form, and `make image-scan` first lists the pinned packages per platform from
 the package database of the build (`release_images.py packages`) and fails when
 one is missing or older; `make test-image-packages` checks the fixed versions
 of the current step. The step currently takes `libzstd1` 1.5.7+dfsg-1+deb13u1
-(CVE-2026-124851) and `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
-(CVE-2026-85091). It goes once the digest of the base tag carries both: then
-the base is re-pinned and the step removed. The security archive keeps only the
+(CVE-2026-124851), `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
+(CVE-2026-85091) and `libssl3t64`, `openssl` and `openssl-provider-legacy`
+3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709). It goes once the digest
+of the base tag carries all of them: then the base is re-pinned and the step
+removed. The security archive keeps only the
 newest version of a package, so a later fix of the same package makes the build
 fail until the step names it.
 

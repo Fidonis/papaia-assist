@@ -366,9 +366,17 @@ def test_a_broken_dockerfile_is_reported(tmp_path: Path, old: str, new: str, wor
 
 # --- Debian security fixes -------------------------------------------------------
 
-# CVE-2026-124851 (libzstd1) and CVE-2026-85091 (zlib1g): the first fixed
-# versions of Debian 13. The image must carry at least these on both platforms.
-FIXED = {"libzstd1": "1.5.7+dfsg-1+deb13u1", "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1"}
+# CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
+# fixed versions of Debian 13. The image must carry at least these on both
+# platforms.
+FIXED = {
+    "libzstd1": "1.5.7+dfsg-1+deb13u1",
+    "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "libssl3t64": "3.5.10-1~deb13u1",
+    "openssl": "3.5.10-1~deb13u1",
+    "openssl-provider-legacy": "3.5.10-1~deb13u1",
+}
 
 APT_STEP = """\
 RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
@@ -380,6 +388,8 @@ RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
     && apt-get install --yes --no-install-recommends --only-upgrade \\
         -o Dir::Etc::SourceList=/tmp/debian-security.sources -o Dir::Etc::SourceParts=/dev/null \\
         libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \\
+        libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \\
+        openssl-provider-legacy=3.5.10-1~deb13u1 \\
     && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \\
         /var/cache/ldconfig/aux-cache
 """
@@ -504,8 +514,7 @@ def test_the_packages_are_read_from_the_last_package_database_of_the_layers(
 ) -> None:
     old = _status(("libzstd1", "1.5.7+dfsg-1", INSTALLED), ("zlib1g", "1:1.3-1", INSTALLED))
     new = _status(
-        ("libzstd1", FIXED["libzstd1"], INSTALLED),
-        ("zlib1g", FIXED["zlib1g"], INSTALLED),
+        *((name, version, INSTALLED) for name, version in FIXED.items()),
         ("gone", "1.0-1", "deinstall ok config-files"),
     )
     layout = _layout(
@@ -530,8 +539,9 @@ def test_the_installed_versions_are_held_to_the_pinned_ones() -> None:
     (problem,) = ri.package_problems(below, FIXED, "linux/arm64")
     assert "linux/arm64" in problem
     assert "libzstd1 1.5.7+dfsg-1" in problem
-    (missing,) = ri.package_problems({"libzstd1": FIXED["libzstd1"]}, FIXED, "linux/amd64")
-    assert "zlib1g" in missing
+    missing = ri.package_problems({"libzstd1": FIXED["libzstd1"]}, FIXED, "linux/amd64")
+    assert len(missing) == len(FIXED) - 1
+    assert any("zlib1g is not installed" in problem for problem in missing)
 
 
 def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
@@ -551,8 +561,8 @@ def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
     assert "linux/amd64" not in out.err
 
 
-def test_the_image_takes_the_fixed_zstd_and_zlib() -> None:
-    """The apt step pins at least the fixed versions (CVE-2026-124851, CVE-2026-85091)."""
+def test_the_image_takes_the_fixed_debian_packages() -> None:
+    """The apt step pins at least the fixed versions of FIXED, and nothing else."""
     pinned = ri.apt_versions((ROOT / IMAGE.dockerfile).read_text(encoding="utf-8"))
     for name, fixed in FIXED.items():
         assert name in pinned, name

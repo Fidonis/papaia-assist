@@ -110,10 +110,12 @@ installation.
   Until the core issues the certificate at install and start, the operator
   runs `papaia-ctl audit cert papaia-assist` and starts the add-on again;
   without it the assistant starts and the rows wait in the outbox (ADR 0051).
-- The image takes the fixed `libzstd1` (1.5.7+dfsg-1+deb13u1, CVE-2026-124851)
-  and `zlib1g` (1:1.3.dfsg+really1.3.1-1+deb13u1, CVE-2026-85091) from the
-  Debian security archive, on top of the pinned base, until the base carries
-  them; `make image-scan` checks the versions on both platforms.
+- The image takes the fixed `libzstd1` (1.5.7+dfsg-1+deb13u1, CVE-2026-124851),
+  `zlib1g` (1:1.3.dfsg+really1.3.1-1+deb13u1, CVE-2026-85091) and `libssl3t64`,
+  `openssl` and `openssl-provider-legacy` (3.5.10-1~deb13u1, CVE-2026-107494,
+  CVE-2026-124709) from the Debian security archive, on top of the pinned base,
+  until the base carries them; `make image-scan` checks the versions on both
+  platforms.
 - The image scan writes the complete report and `scripts/scan_gate.py`
   decides: a "critical" or "high" finding with a fix fails, one without a fix
   is listed in `no-fix.txt` and the step summary (artifact
