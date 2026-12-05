@@ -7,9 +7,11 @@ platform's PKI component.
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import datetime as dt
 import os
+import socket
 import ssl
 import sys
 from pathlib import Path
@@ -232,6 +234,119 @@ def test_the_service_listens_with_the_context_the_watcher_reloads(tmp_path: Path
     config.load()
     assert config.ssl is config.context
     assert config.context.minimum_version is ssl.TLSVersion.TLSv1_3
+
+
+@pytest.mark.req("OP-11")
+@pytest.mark.parametrize(
+    ("with_pki", "profile", "listeners"),
+    [
+        # The core's proxy and catalog speak plain HTTP to modules under standard,
+        # though the core hands over PAPAIA_PKI_DIR in every profile (#9).
+        (True, "standard", {8080: False, 8081: True}),
+        (True, "kritis", {8080: True, 8081: True}),
+        (False, "standard", {8080: False, 8081: False}),
+        (False, "kritis", {8080: False, 8081: False}),
+    ],
+)
+def test_assist_api_speaks_tls_to_the_core_only_under_kritis(
+    tmp_path: Path, with_pki: bool, profile: str, listeners: dict[int, bool]
+) -> None:
+    from app.services import main  # noqa: PLC0415
+
+    Ca().write(tmp_path, "assist-api")
+    pki = service_pki({"PAPAIA_PKI_DIR": str(tmp_path)}, "assist-api") if with_pki else None
+    env = {"PAPAIA_SECURITY_PROFILE": profile}
+    assert main.api_listeners(pki, env) == listeners
+
+
+@pytest.mark.req("OP-11")
+def test_an_unknown_profile_stops_assist_api() -> None:
+    from app.services import main  # noqa: PLC0415
+
+    with pytest.raises(SystemExit, match="PAPAIA_SECURITY_PROFILE"):
+        main.api_listeners(None, {"PAPAIA_SECURITY_PROFILE": "lax"})
+
+
+def _free_port() -> int:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port: int = probe.getsockname()[1]
+        return port
+
+
+async def _get(port: int, context: ssl.SSLContext | None) -> tuple[bytes, str | None]:
+    """GET /ping on 127.0.0.1:`port`: (status line, TLS version); retried while it starts."""
+    for _ in range(100):
+        try:
+            reader, writer = await asyncio.open_connection(
+                "127.0.0.1", port, ssl=context, server_hostname="assist-api" if context else None
+            )
+        except ConnectionRefusedError:
+            await asyncio.sleep(0.05)
+            continue
+        tls = writer.get_extra_info("ssl_object")
+        version = tls.version() if tls is not None else None
+        writer.write(b"GET /ping HTTP/1.1\r\nhost: assist-api\r\nconnection: close\r\n\r\n")
+        answer = await reader.read()
+        writer.close()
+        await writer.wait_closed()
+        return answer.split(b"\r\n", 1)[0], version
+    raise AssertionError(f"nothing listens on {port}")
+
+
+@pytest.mark.req("OP-11")
+def test_assist_api_serves_both_listeners_under_one_lifespan(tmp_path: Path) -> None:
+    from collections.abc import AsyncIterator  # noqa: PLC0415
+    from contextlib import asynccontextmanager  # noqa: PLC0415
+
+    import uvicorn  # noqa: PLC0415
+    from fastapi import FastAPI  # noqa: PLC0415
+
+    from app.services import main  # noqa: PLC0415
+
+    ca = Ca()
+    ca.write(tmp_path, "assist-api")
+    ca.write(tmp_path, "assist-core")
+    env = {"PAPAIA_PKI_DIR": str(tmp_path)}
+    pki, caller = service_pki(env, "assist-api"), service_pki(env, "assist-core")
+    assert pki is not None and caller is not None
+    events: list[str] = []
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        events.append("start")
+        yield
+        events.append("stop")
+
+    app = FastAPI(lifespan=lifespan)
+
+    @app.get("/ping")
+    async def ping() -> dict[str, list[str]]:
+        return {"events": events}
+
+    edge, internal = _free_port(), _free_port()
+    configs = [
+        uvicorn.Config(app, host="127.0.0.1", port=edge, lifespan="off", log_level="warning"),
+        main.TlsConfig(
+            app, pki, host="127.0.0.1", port=internal, lifespan="off", log_level="warning"
+        ),
+    ]
+
+    async def run() -> tuple[tuple[bytes, str | None], tuple[bytes, str | None]]:
+        stop = asyncio.Event()
+        serving = asyncio.create_task(main.serve_together(app, configs, stop))
+        try:
+            # The proxy's way in speaks plain HTTP, the Assistant's own callers
+            # TLS 1.3 checked against the bundle, to the same application.
+            return await _get(edge, None), await _get(internal, caller.client_context())
+        finally:
+            stop.set()
+            await serving
+
+    plain, tls = asyncio.run(run())
+    assert plain == (b"HTTP/1.1 200 OK", None)
+    assert tls == (b"HTTP/1.1 200 OK", "TLSv1.3")
+    assert events == ["start", "stop"]
 
 
 @pytest.mark.req("OP-11", "OP-05")

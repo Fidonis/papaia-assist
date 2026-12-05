@@ -46,6 +46,7 @@ not listed and on a listed one that no longer exists. A deviation of the rule
 | `assist-db` | starts as root; `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `SETGID`, `SETUID` | the PostgreSQL entrypoint hands the data directory to the postgres user (999) once and runs the server as that user |
 | `assist-key-publish` | runs as root, no capability | one-shot step: writes the public keys of `assist-api` and `assist-gate` into the core's folder `addons/papaia-assist/keys`, which Docker makes for root; without capabilities, without network and with the client volumes read-only it cannot read a private key (mode 0600 of another account) |
 | `assist-writer-init` | runs as root; `CHOWN` | one-shot step: hands the volumes of the writers of the erasure journal (local copy `papaia-erasure`, key folder of `assist-api`) to the account that owns the core's configuration before every start (ADR 0048); no network |
+| `assist-audit-init` | runs as root; `CHOWN`, `DAC_OVERRIDE` | one-shot step: copies the audit client certificate of `papaia-assist` from the core's folder `infra/audit/clients/papaia-assist`, whose key (mode 0600) belongs to root or to the account that owns the configuration, for the account `assist-api` runs as before every start (ADR 0051); no network, that folder read-only; not `DAC_READ_SEARCH`, which opens `open_by_handle_at` |
 | `assist-api`, `assist-migrate`, `assist-api-key-init` | run as `${UID:-1000}:${GID:-1000}` (rule `config-owner`) | the writers of the erasure journal and the key step of `assist-api`: the core binds the module's journal, a file of mode 0600 of the account that owns its configuration (`UID` and `GID` of its `.env`), into the writers alone (ADR 0048) |
 
 No deviation can allow a host namespace or the namespace of another container,
@@ -122,9 +123,11 @@ form, and `make image-scan` first lists the pinned packages per platform from
 the package database of the build (`release_images.py packages`) and fails when
 one is missing or older; `make test-image-packages` checks the fixed versions
 of the current step. The step currently takes `libzstd1` 1.5.7+dfsg-1+deb13u1
-(CVE-2026-124851) and `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
-(CVE-2026-85091). It goes once the digest of the base tag carries both: then
-the base is re-pinned and the step removed. The security archive keeps only the
+(CVE-2026-124851), `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
+(CVE-2026-85091) and `libssl3t64`, `openssl` and `openssl-provider-legacy`
+3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709). It goes once the digest
+of the base tag carries all of them: then the base is re-pinned and the step
+removed. The security archive keeps only the
 newest version of a package, so a later fix of the same package makes the build
 fail until the step names it.
 
@@ -325,7 +328,11 @@ the pre-approval of the security officer, ending 2026-12-09) are renewed on
 2026-11-29 until 2026-12-13, since no upstream digest carries the fixes yet;
 the renewal is `pending` until the security officer signs it, and
 `make release-check` refuses a release until then. Any other fixable finding
-fails the gate and needs a new submission.
+fails the gate and needs a new submission. Since 2026-12-04 the scan also
+reports CVE-2026-107494 and CVE-2026-124709 (DSA-6682-1) in `libssl3t64`,
+`openssl` and `openssl-provider-legacy` (3.5.9-1~deb13u1; the fix
+3.5.10-1~deb13u1 is only in trixie-security): six entries of a new
+submission, added 2026-12-04, ending 2026-12-18, countersigned on 2026-12-04.
 
 ### Monthly review
 

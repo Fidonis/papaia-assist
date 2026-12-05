@@ -9,7 +9,6 @@ with a stand-in token verifier, not against a live identity service.
 from __future__ import annotations
 
 import re
-import time
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
@@ -17,24 +16,24 @@ import pytest
 from standins.keycloak import client_auth
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.signin import WebSignIn
 from app.api.state import Installation
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
 USER = frozenset({"assist-member"})
-NOW = int(time.time())
-TOKENS = {
+TOKENS: dict[str, Caller | Aged] = {
     "t-anna": Caller("anna", USER),
-    "t-anna-fresh": Caller("anna", USER, auth_time=NOW),
+    "t-anna-fresh": Aged(Caller("anna", USER)),
     "t-ben": Caller("ben", USER),
 }
 
 
 def client(state: Installation | None = None) -> tuple[Client, Installation]:
     s = state or Installation()
-    return Client(create_app(s, StaticVerifier(TOKENS))), s
+    return Client(create_app(s, AgedVerifier(TOKENS))), s
 
 
 def page(token: str = "t-anna", **extra: str) -> dict[str, str]:
@@ -162,7 +161,7 @@ def test_a_new_sign_in_is_asked_of_the_identity_provider_without_a_remembered_se
         public_url="http://localhost:56500",
         http=httpx.AsyncClient(),
     )
-    c = Client(create_app(Installation(), StaticVerifier(TOKENS), signin=signin))
+    c = Client(create_app(Installation(), AgedVerifier(TOKENS), signin=signin))
     r = c.get("/signin?next=/settings&fresh=1")
     q = {k: v[0] for k, v in parse_qs(urlsplit(r.headers["location"]).query).items()}
     assert q["prompt"] == "login" and q["max_age"] == "0"

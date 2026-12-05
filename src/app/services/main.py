@@ -3,7 +3,7 @@
 One image, one process per service (assist-api, assist-reader, assist-core,
 assist-gate, assist-timer). Settings come from the environment only; there is
 no `.env` file in the image. Each process but the due service listens on port
-8080.
+8080; assist-api also listens on 8081 for the Assistant's own services.
 """
 
 from __future__ import annotations
@@ -14,10 +14,11 @@ import json
 import logging
 import os
 import re
+import signal
 import ssl
 import sys
-from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
-from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping, Sequence
+from contextlib import asynccontextmanager, contextmanager
 from ipaddress import IPv4Network, IPv6Network, ip_network
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
@@ -36,11 +37,12 @@ from app.auth.audit import AuditLog
 from app.auth.client_key import client_auth_from_env
 from app.auth.realm import (
     AUDIENCE,
+    AllowListFile,
     BackChannelLogout,
     EndedSessions,
     LogoutTokens,
     RealmVerifier,
-    allowlist_with_own_client,
+    ReloadingChain,
     realm_chain,
 )
 from app.auth.revocations import PinnedSource
@@ -1401,9 +1403,10 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
     """The kit's check chain of assist-api (F-ASS-02; security 1.12, 2.1).
 
     Keys from the realm's JWKS, the allow list of the realm sync
-    (`ASSIST_AZP_ALLOWLIST`, the module's own sign-in client always), the
-    signed revocation list of papaia-lifecycle (`ASSIST_REVOCATIONS_DIR`,
-    pinned key `ASSIST_REVOCATIONS_KEY_FILE`).
+    (`ASSIST_AZP_ALLOWLIST`, the module's own sign-in client always; read again
+    when the core replaces it, a missing or invalid file releases the own client
+    alone), the signed revocation list of papaia-lifecycle
+    (`ASSIST_REVOCATIONS_DIR`, pinned key `ASSIST_REVOCATIONS_KEY_FILE`).
     """
     issuer = env.get("ASSIST_OIDC_ISSUER", "").rstrip("/")
     if not issuer:
@@ -1416,24 +1419,20 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
         r.raise_for_status()
         return r.json()
 
-    path = Path(env.get("ASSIST_AZP_ALLOWLIST") or ALLOWLIST_FILE)
-    try:
-        document = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        allowlist = allowlist_with_own_client(
-            document, own_client=env.get("ASSIST_WEB_CLIENT_ID") or AUDIENCE
-        )
-    except (OSError, ValueError) as exc:
-        raise SystemExit(f"ASSIST_AZP_ALLOWLIST: {type(exc).__name__}") from None
+    allowlist = AllowListFile(
+        env.get("ASSIST_AZP_ALLOWLIST") or ALLOWLIST_FILE,
+        own_client=env.get("ASSIST_WEB_CLIENT_ID") or AUDIENCE,
+    )
     folder = env.get("ASSIST_REVOCATIONS_DIR") or REVOCATIONS_DIR
     key_file = env.get("ASSIST_REVOCATIONS_KEY_FILE") or f"{folder}/revocations.pub.pem"
     keys, audit = JwksCache(fetch), AuditLog()
+    revocations = PinnedSource(folder, key_file)
     try:
-        chain = realm_chain(
-            issuer,
-            keys,
-            allowlist=allowlist,
-            revocations=PinnedSource(folder, key_file),
-            audit=audit,
+        chain = ReloadingChain(
+            lambda released: realm_chain(
+                issuer, keys, allowlist=released, revocations=revocations, audit=audit
+            ),
+            allowlist,
         )
     except ValueError as exc:
         # The kit takes only an https issuer without credentials or query.
@@ -1490,14 +1489,15 @@ def build(service: str) -> FastAPI:
 def with_audit_delivery(app: FastAPI, env: Mapping[str, str]) -> FastAPI:
     """assist-api delivers the module's audit outbox to papaia-audit (GV-01, ADR 0051).
 
-    One loop per module, in assist-api, with its client certificate of the
-    platform PKI. Without the PKI the rows wait in the outbox, nothing is lost.
+    One loop per module, in assist-api, with the audit client certificate the
+    core issues for the source papaia-assist (`ASSIST_AUDIT_CLIENT_DIR`), not
+    the one of the platform PKI, which papaia-audit refuses. Without the
+    certificate assist-api starts all the same; the rows wait in the outbox,
+    nothing is lost.
     """
     from app.db.audit_outbox import delivering_outbox  # noqa: PLC0415
 
-    root = env.get("PAPAIA_PKI_DIR", "").strip()
-    pki_dir = str(Path(root) / "papaia-assist" / "assist-api") if root else None
-    outbox = delivering_outbox(env, pki_dir)
+    outbox = delivering_outbox(env)
     if outbox is None:
         return app
     inner = app.router.lifespan_context
@@ -1809,6 +1809,8 @@ def main() -> int:  # noqa: C901, PLR0911 - one branch per one-shot step
         print(json.dumps(signer.jwks(), indent=2))
         return 0
     app = build(service)
+    if service == "assist-api":
+        return serve_api(app, pki, os.environ)
     if pki is None:
         uvicorn.run(app, host="0.0.0.0", port=8080, log_level="warning")  # noqa: S104
         return 0
@@ -1833,6 +1835,89 @@ class TlsConfig(uvicorn.Config):
         super().load()
         # The same context object the PKI reloads in place: new handshakes get new files.
         self.ssl = self.context
+
+
+API_PORT = 8080
+API_INTERNAL_PORT = 8081
+
+
+def api_listeners(pki: ServicePki | None, env: Mapping[str, str]) -> dict[int, bool]:
+    """The ports of assist-api and whether each speaks TLS.
+
+    8080 is the way in from the core's reverse proxy and catalog. They speak TLS
+    to a module only under `kritis` and plain HTTP under `standard`, while the
+    core hands over `PAPAIA_PKI_DIR` in every profile; so 8080 follows the
+    profile. The Assistant's own services reach assist-api on 8081, with TLS
+    whenever the platform PKI is there (ADR 0037).
+    """
+    from app.security_profile import ProfileError, profile_of  # noqa: PLC0415
+
+    try:
+        kritis = profile_of(env) == "kritis"
+    except ProfileError as exc:
+        raise SystemExit(f"PAPAIA_SECURITY_PROFILE: {exc}") from None
+    tls = pki is not None
+    return {API_PORT: tls and kritis, API_INTERNAL_PORT: tls}
+
+
+def serve_api(app: FastAPI, pki: ServicePki | None, env: Mapping[str, str]) -> int:
+    """assist-api: one application on both listeners of `api_listeners`."""
+    host = "0.0.0.0"  # noqa: S104 - the container's own address, reached by service name
+    configs: list[uvicorn.Config] = []
+    try:
+        for port, tls in api_listeners(pki, env).items():
+            settings: dict[str, Any] = {
+                "host": host,
+                "port": port,
+                "lifespan": "off",
+                "log_level": "warning",
+            }
+            if tls and pki is not None:
+                configs.append(TlsConfig(app, pki, **settings))
+            else:
+                configs.append(uvicorn.Config(app, **settings))
+    except PkiError as exc:
+        raise SystemExit(f"PAPAIA_PKI_DIR: {exc}") from None
+    asyncio.run(serve_together(app, configs))
+    return 0
+
+
+class Listener(uvicorn.Server):
+    """One of several listeners of a process: the process takes SIGTERM and SIGINT.
+
+    uvicorn installs its own handlers while it serves and re-raises the signal
+    once it has stopped; with two servers in one process the second would put
+    back the default handler and end the process before the other has stopped.
+    """
+
+    @contextmanager
+    def capture_signals(self) -> Iterator[None]:
+        yield
+
+
+async def serve_together(
+    app: FastAPI, configs: Sequence[uvicorn.Config], stop: asyncio.Event | None = None
+) -> None:
+    """Serve `app` on every listener under one lifespan.
+
+    The lifespan starts before the first listener opens and ends after the last
+    one closed; the first listener that ends, or `stop` (by default SIGTERM or
+    SIGINT), ends them all.
+    """
+    servers = [Listener(config) for config in configs]
+    if stop is None:
+        stop = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        for signum in (signal.SIGTERM, signal.SIGINT):
+            loop.add_signal_handler(signum, stop.set)
+    async with app.router.lifespan_context(app):
+        serving = [asyncio.create_task(server.serve()) for server in servers]
+        stopping = asyncio.create_task(stop.wait())
+        await asyncio.wait({*serving, stopping}, return_when=asyncio.FIRST_COMPLETED)
+        for server in servers:
+            server.should_exit = True
+        await asyncio.gather(*serving)
+        stopping.cancel()
 
 
 if __name__ == "__main__":

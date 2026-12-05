@@ -8,17 +8,20 @@ One installation serves every person of the realm; no setting names a person.
 | File | Content |
 | --- | --- |
 | `papaia-app.yaml` | manifest: catalog entries (`exposes:`), roles, delegation held by `assist-gate`, model aliases, volumes, personal settings, PKI request, ingress |
-| `docker-compose.yml` | `assist-api`, `assist-core`, `assist-gate`, `assist-db` and the one-shot steps `assist-migrate`, `assist-key-init` and `assist-key-publish` |
+| `docker-compose.yml` | `assist-api`, `assist-core`, `assist-gate`, `assist-reader`, `assist-timer`, `assist-db` and the one-shot steps `assist-migrate`, `assist-key-init`, `assist-api-key-init`, `assist-key-publish`, `assist-writer-init` and `assist-audit-init` |
 | `.env.example` | settings and placeholders, seeded into `$PAPAIA_CONFIG_DIR/addons/papaia-assist/.env` |
 | `integration/assist-db/` | start of the database with TLS under the platform PKI |
+| `integration/assist-audit/` | the step `assist-audit-init`: copies the core's audit client certificate of `papaia-assist` for `assist-api` |
 
 ## Images
 
 `PAPAIA_ASSIST_IMAGE` and `PAPAIA_ASSIST_POSTGRES_IMAGE` name each image by
 version and digest (amd64 and arm64); a mirror keeps both. Every container runs
 read-only, without capabilities and as a numeric user other than 0, except the
-documented start of `assist-db` and the step `assist-key-publish` (root without
-any capability, see "Client keys"). Signature and lists of an image are checked with
+documented start of `assist-db`, the step `assist-key-publish` (root without
+any capability, see "Client keys"), the step `assist-writer-init` (root with
+`CHOWN`, see "Erasure journal") and the step `assist-audit-init` (root with
+`CHOWN` and `DAC_OVERRIDE`, see "Audit rows"). Signature and lists of an image are checked with
 `make image-verify` (see `docs/images.md` of the repository).
 
 ## Install
@@ -32,7 +35,8 @@ papaia-ctl addon start papaia-assist
 secrets, and asks for `ASSISTANT_HOST`. The realm sync of the core creates the
 clients `assist-api` (sign-in of the pages, audience of the module API) and
 `assist-gate` (the only holder of grants and exchanged tokens), the roles
-`assist-member` and `assist-admin`, and the scope `offline_access` at
+`assist-member` and `assist-admin`, the optional scope `aud-assist-api` at
+`assist-api` for the sign-in of the pages, and the scope `offline_access` at
 `assist-gate` for the delegation purposes `assist.event`, `assist.tools` and
 `assist.room-check`. `start` makes the model key for the aliases `papaia-chat`
 and `papaia-structured`, and the client keys (see "Client keys"). Neither
@@ -42,7 +46,10 @@ client has a secret; nothing is copied from the identity provider.
 
 `assist-api` and `assist-gate` authenticate at the token endpoint with
 `private_key_jwt`: every request carries a fresh assertion (valid 60 s, its
-own `jti`) signed with the client's EC P-256 key.
+own `jti`) signed with the client's EC P-256 key. The assertion names the
+issuer (`OIDC_ISSUER`) as its audience, also when the request goes to
+`OIDC_TOKEN_URL` on the internal network: Keycloak checks the audience against
+its own public addresses.
 
 - `assist-key-init` (uid 10001, no network) makes the key pair of
   `assist-gate`, and `assist-api-key-init` (the account `assist-api` runs as,
@@ -127,7 +134,8 @@ changed password takes effect at the next `addon start`.
 
 `papaia-ctl backup` reads the top-level `volumes:` of the manifest (contract
 generation 13): `assist-db-data` is backed up, `assist-delegation-key`,
-`assist-api-client-key`, `assist-gate-client-key` and `papaia-erasure` never.
+`assist-api-client-key`, `assist-gate-client-key`, `assist-api-audit-client`
+and `papaia-erasure` never.
 
 **Erasure journal.** Every deletion a person makes and every delivery of a
 reminder is first a line in the erasure journal
@@ -166,6 +174,53 @@ clients get new keys, which `papaia-ctl realm keys apply papaia-assist` (or the
 next `papaia-ctl start`) registers. The operations handbook `docs/operations.md` (German)
 describes install, upgrade, backup, restore, emergency stop and key change step
 by step.
+
+## Audit rows
+
+Every operation on a memory entry writes one `papaia.audit/1` row into the
+module's audit outbox in assist-db, in the transaction of the operation
+(ADR 0051). The writer is `papaia-assist/<service>`: papaia-audit takes the
+source from the client certificate and stores a row only when its writer names
+the same source.
+
+- `assist-api` alone delivers the rows, in order, to
+  `https://papaia-audit:8443/v1/ingest` (`PAPAIA_AUDIT_INGEST_URL`, https only)
+  on the add-on network, which the core attaches `papaia-audit` to, and deletes
+  a row only after it was acknowledged. It presents the audit client
+  certificate of the source `papaia-assist` and checks papaia-audit's
+  certificate against `ca.crt` of the same folder, the core's ingest CA.
+  papaia-audit takes no certificate of the platform PKI, so the delivery does
+  not depend on `PAPAIA_PKI_DIR`.
+- The certificate comes from the core: `papaia-ctl audit cert papaia-assist`
+  writes `client.crt`, `client.key` (mode 0600) and `ca.crt` into
+  `$PAPAIA_CONFIG_DIR/infra/audit/clients/papaia-assist/`, owned by root or by
+  the account that owns the configuration, whichever ran `papaia-ctl`.
+- `assist-audit-init` mounts that folder read-only (that folder only, never the
+  folder of every source) and copies the three files to the volume
+  `assist-api-audit-client` for the account `assist-api` runs as
+  (`ASSIST_AUDIT_CLIENT_DIR`, `/run/papaia-assist/audit/client`, folder mode
+  0700, key 0600), on every start: all three or none, never through a link,
+  staged and renamed into place. It runs as root with `CHOWN` and
+  `DAC_OVERRIDE` only, to read the key whichever account owns it and to hand
+  the copy over, and without network. A step of its own, so no other step
+  gets either capability or sees the key. `DAC_READ_SEARCH`, which would only
+  read, is not used: it opens `open_by_handle_at`, a known way past the mount
+  namespace, and Docker grants it to no container by default.
+
+Until the core issues the certificate at install and start:
+
+1. Run `papaia-ctl audit cert papaia-assist` once.
+2. Run `papaia-ctl addon start papaia-assist`. `assist-audit-init` copies the
+   files; `assist-api` takes them at its next delivery, also while it keeps
+   running. A replaced certificate (`audit cert` again) takes effect the same
+   way; the old one stops working at papaia-audit at once.
+
+When a start of the add-on found no folder, Docker created it empty for root:
+run `audit cert` as root then, or remove the empty folder first. Without the
+certificate the assistant starts and works all the same; the rows wait in the
+outbox. `assist-api` logs the missing files at its start, and every failed
+delivery logs `audit delivery failed: tls (... audit_client_missing)` or
+`audit_client_unusable`, never a row or the content of a file.
 
 ## Catalog, manager and personal area
 
@@ -271,11 +326,32 @@ granted or withheld by the frame, every route checks the roles itself.
 `OIDC_TOKEN_URL`, the endpoints on the internal network (both taken from the
 core's `.env` at install); the issuer stays `OIDC_ISSUER`.
 
+The bundled identity provider serves these endpoints with a certificate of the
+core's local CA, `<PAPAIA_CONFIG_DIR>/certs/local-ca.crt`. `assist-api` and
+`assist-gate` mount `<PAPAIA_CONFIG_DIR>/certs` read-only at `/certs` and set
+`SSL_CERT_FILE=/certs/local-ca.crt`; the manifest lists the variable under
+`local_ca_env`, so with an external identity provider the core clears it and
+the default trust store applies. While it is set, connections of these two
+services that rely on the default trust store accept certificates of that CA
+only.
+
+- The sign-in of the pages asks for the scopes `openid aud-assist-api`. The
+  realm sync gives the sign-in client `assist-api` no audience of its own and
+  offers it the scope `aud-assist-api` as an optional scope, so the token of
+  the pages carries the audience `assist-api`. A realm that does not offer the
+  scope to the client refuses the sign-in (`invalid_scope`), and the page
+  answers `ASSIST-SIGNIN-FAILED`.
 - The token carries exactly the audience `assist-api`; its `azp` is the
   sign-in client `assist-api` or a client the allow list of the realm sync
-  (`ASSIST_AZP_ALLOWLIST`, default `/run/papaia/security/azp-allowlist.json`)
   releases for the effect of the request (`read` for GET, `delete` for
-  DELETE, `write` otherwise).
+  DELETE, `write` otherwise). The core writes that list for the audience
+  `assist-api` to `<PAPAIA_CONFIG_DIR>/security/addon-azp/assist-api/`;
+  `assist-api` mounts the folder read-only at `/run/papaia/security/azp` and
+  reads `ASSIST_AZP_ALLOWLIST=/run/papaia/security/azp/azp-allowlist.json`.
+  The core replaces the list when a pairing changes; `assist-api` looks at it
+  again at most every 15 s and takes a changed list while it runs. A
+  missing or invalid list releases the sign-in client `assist-api` alone, and
+  `assist-api` logs that, never the list's content.
 - The person is the token's `sub`. Roles are the realm roles `assist-member`
   (use) and `assist-admin` (manage) in the flat `roles` claim; client roles
   are not read.
@@ -286,9 +362,11 @@ core's `.env` at install); the issuer stays `OIDC_ISSUER`.
   `revocations.pub.pem` in that folder). A revoked person is refused on the
   next request after the reload. Until the key and the list exist, no list is
   loaded and the check is skipped.
-- Back-channel logout: set the client's "Backchannel logout URL" to
-  `<ASSISTANT_HOST>/signin/backchannel-logout` with "Backchannel logout session
-  required" on. A logout ends the named session (or, without `sid`, every
+- Back-channel logout: the core's realm sync sets the client's back-channel
+  logout URL `<ASSISTANT_HOST>/signin/backchannel-logout`, with the session
+  required, from `client_addresses` of the manifest, together with the redirect
+  `<ASSISTANT_HOST>/signin/callback` and the post-logout address
+  `<ASSISTANT_HOST>/`; nobody enters an address in the realm. A logout ends the named session (or, without `sid`, every
   earlier session of the person) in `assist-api`; each end writes one
   `papaia.audit/1` row (`operation: session_end`).
 
@@ -356,7 +434,8 @@ add-on network. Every network is internal:
 | `assist-timer-net` | `assist-timer`, `assist-api` |
 | `${PAPAIA_PROJECT}-papaia-flow-modules` | Flow's network for modules, created by Flow: `flow-module-relay`; joined by the core: `assist-gate`, while Flow is installed and active (`networks.join_addons`, contract generation 17) |
 
-`assist-key-init` runs without a network. `assist doctor --network
+`assist-key-init`, `assist-api-key-init`, `assist-key-publish`,
+`assist-writer-init` and `assist-audit-init` run without a network. `assist doctor --network
 deploy/papaia-addon/docker-compose.yml` checks these rules.
 
 `assist-reader` is not part of the package. Its rule is a network shared with
@@ -588,7 +667,13 @@ reminders a person created or changed.
 With `PAPAIA_PKI_DIR` set, each service mounts
 `<PAPAIA_PKI_DIR>/papaia-assist/<service>/` read-only, the services listen with
 TLS, call each other over https and verify the database (`verify-full`); the
-database accepts network connections over TLS 1.3 only. Under `kritis` the
+database accepts network connections over TLS 1.3 only. The core sets
+`PAPAIA_PKI_DIR` in every security profile. `assist-api` listens on two ports:
+8080 is the way in from the core's reverse proxy and catalog, which speak TLS
+to a module only under `kritis`, so 8080 speaks TLS under `kritis` and plain
+HTTP under `standard`; 8081 serves the Assistant's own services (`assist-core`
+and the due service `assist-timer`), with TLS whenever `PAPAIA_PKI_DIR` is
+set. Under `kritis` the
 gate refuses a sealing key from a file and needs OpenBao
 (`ASSIST_GRANT_KEY_PROVIDER=openbao`); this package does not wire OpenBao yet,
 so under `kritis` the gate does not start. The key step `assist-key-init`
@@ -607,4 +692,5 @@ reads them, and they may be left in place or removed after `addon uninstall`.
 | `assist-delegation-key` | exclude | sealing key of the grants; made anew after a restore, the grants are given again. Mounted at `/keys`, which the image makes for uid 10001 with mode 0700; a fresh volume takes that owner and mode |
 | `assist-api-client-key` | exclude | key pair of the client `assist-api`; made anew after a restore and registered again by the core. Mounted at `/client-keys/api` (`assist-api-key-init`, write) and `/client-key` (`assist-api`, read-only); `assist-writer-init` hands the folder to the account `assist-api` runs as (mode 0755), the key itself is 0600 |
 | `assist-gate-client-key` | exclude | key pair of the client `assist-gate`, as above, at `/client-keys/gate` and `/client-key` of `assist-gate` |
+| `assist-api-audit-client` | exclude | copy of the core's audit client certificate of `papaia-assist` (see "Audit rows"), copied anew at every start: `/audit-copy` of `assist-audit-init` (write) and `/run/papaia-assist/audit` of `assist-api` (read-only) |
 | `papaia-erasure` | exclude | local copy of the erasure journal (the account that owns the configuration, mode 0700) at `/var/lib/papaia-assist/erasure` of `assist-api` and `assist-migrate`; the journal itself lies at the backup target |

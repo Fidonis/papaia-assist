@@ -64,8 +64,10 @@ def test_the_manifest_needs_the_generation_that_reads_the_offered_network(
 ) -> None:
     generations = manifest["requires"]["addon_api"]
     # Generations are additive. A core below 17 must refuse the manifest instead of
-    # reading the entry as a join of Flow's app network, so no lower one is named.
-    assert generations == [OFFER_GENERATION]
+    # reading the entry as a join of Flow's app network; the one generation named
+    # (20, the audit certificate) includes 17.
+    assert len(generations) == 1
+    assert generations[0] >= OFFER_GENERATION
     # Flow stays an optional neighbour: without it the assistant installs and starts.
     assert manifest["requires"]["addons"] == [{"name": "papaia-flow", "optional": True}]
 

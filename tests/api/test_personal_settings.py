@@ -8,24 +8,23 @@ export of assist-db, not against a live identity service or database.
 
 from __future__ import annotations
 
-import time
 from typing import Any
 
 import pytest
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
 BASE = "/api/v1/me/personal-settings"
 USER = frozenset({"assist-member"})
-NOW = int(time.time())
-TOKENS = {
+TOKENS: dict[str, Caller | Aged] = {
     "t-anna": Caller("anna", USER),
-    "t-anna-fresh": Caller("anna", USER, auth_time=NOW),
-    "t-anna-old": Caller("anna", USER, auth_time=NOW - 3600),
+    "t-anna-fresh": Aged(Caller("anna", USER)),
+    "t-anna-old": Aged(Caller("anna", USER), 3600),
     "t-ben": Caller("ben", USER),
     "t-admin": Caller("erik", frozenset({"assist-admin"})),
 }
@@ -33,7 +32,7 @@ TOKENS = {
 
 def client(state: Installation | None = None) -> tuple[Client, Installation]:
     s = state or Installation()
-    return Client(create_app(s, StaticVerifier(TOKENS))), s
+    return Client(create_app(s, AgedVerifier(TOKENS))), s
 
 
 def h(token: str, **extra: str) -> dict[str, str]:

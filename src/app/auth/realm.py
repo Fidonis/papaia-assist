@@ -19,11 +19,13 @@ from __future__ import annotations
 import base64
 import binascii
 import json
+import logging
 import re
 import threading
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import jwt
@@ -47,8 +49,12 @@ from papaia_kit.errors import normalize_correlation_id
 from app.api.auth import AuthError, Caller
 from app.auth.audit import CATALOG_ID, WRITER, AuditLog
 
+log = logging.getLogger(__name__)
+
 AUDIENCE = "assist-api"
 MODULE_ROLES = frozenset({"assist-member", "assist-admin"})
+# The allow list of the realm sync is looked at again at most this often.
+ALLOWLIST_RELOAD_S = 15.0
 BCL_EVENT = "http://schemas.openid.net/event/backchannel-logout"
 # The identity provider marks its logout tokens with this `typ` claim.
 LOGOUT_TYP = "Logout"
@@ -115,6 +121,115 @@ def realm_chain(
     return CheckChain(config, keys, audit=audit, revocations=revocations, clock=clock)
 
 
+class AllowListFile:
+    """The realm sync's allow list of assist-api, read again when the core replaces it.
+
+    The core writes `azp-allowlist.json` after the add-on is up and replaces it by a
+    rename whenever a pairing changes; the folder is mounted, so the new
+    file shows. The file is looked at again at most every `every_s` seconds and read
+    only when it changed. A missing or invalid file releases the module's own sign-in
+    client alone (fail closed); each change of that state is logged, never the content.
+    """
+
+    def __init__(
+        self,
+        path: str | Path,
+        *,
+        own_client: str = AUDIENCE,
+        clock: Callable[[], float] = time.time,
+        every_s: float = ALLOWLIST_RELOAD_S,
+    ) -> None:
+        self.path, self.own_client = Path(path), own_client
+        self._clock, self._every = clock, every_s
+        # The list of a missing or invalid file: the own sign-in client alone.
+        self.closed = allowlist_with_own_client(None, own_client=own_client)
+        self._current = self.closed
+        self._seen: tuple[int, int, int] | str | None = "unread"
+        self._checked: float | None = None
+        self._lock = threading.Lock()
+
+    def current(self) -> AzpAllowList:
+        """The list in force; the same object until the file changes."""
+        with self._lock:
+            now = self._clock()
+            if self._checked is not None and now - self._checked < self._every:
+                return self._current
+            self._checked = now
+            try:
+                st = self.path.stat()
+            except FileNotFoundError:
+                stamp: tuple[int, int, int] | str | None = None
+            except OSError:
+                stamp = "unreadable"
+            else:
+                stamp = (st.st_ino, st.st_mtime_ns, st.st_size)
+            if stamp == self._seen:
+                return self._current
+            self._seen = stamp
+            self._current = self._read(stamp)
+            return self._current
+
+    def _read(self, stamp: tuple[int, int, int] | str | None) -> AzpAllowList:
+        if stamp is None:
+            log.warning("azp allow list %s is missing: own sign-in client only", self.path)
+            return self.closed
+        try:
+            document = json.loads(self.path.read_text(encoding="utf-8"))
+            allowlist = allowlist_with_own_client(document, own_client=self.own_client)
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            log.warning(
+                "azp allow list %s refused (%s): own sign-in client only",
+                self.path,
+                type(exc).__name__,
+            )
+            return self.closed
+        log.info(
+            "azp allow list %s read: %d client(s) released",
+            self.path,
+            len(allowlist.clients(AUDIENCE)),
+        )
+        return allowlist
+
+
+class ReloadingChain:
+    """The kit's check chain with the allow list the file holds at the time.
+
+    The kit keeps the allow list in its frozen server configuration, so a changed list
+    builds a new chain with the same keys, revocation source and audit sink. A list the
+    chain refuses (`ValueError`, such as a chain holder without an origin) counts as
+    invalid: the own sign-in client alone. A bad issuer still stops the start.
+    """
+
+    def __init__(self, build: Callable[[AzpAllowList], CheckChain], source: AllowListFile) -> None:
+        self._build, self._source = build, source
+        self._closed = build(source.closed)
+        self._list: AzpAllowList | None = None
+        self._chain = self._closed
+        self._lock = threading.Lock()
+        self._refresh()
+
+    def _refresh(self) -> None:
+        current = self._source.current()
+        if current is self._list:
+            return
+        chain = self._closed
+        if current is not self._source.closed:
+            try:
+                chain = self._build(current)
+            except ValueError as exc:
+                log.warning(
+                    "azp allow list refused by the check chain (%s): own sign-in client only",
+                    type(exc).__name__,
+                )
+        self._list, self._chain = current, chain
+
+    def check(self, token: str, request: Request) -> Any:
+        with self._lock:
+            self._refresh()
+            chain = self._chain
+        return chain.check(token, request)
+
+
 def _payload(token: str) -> dict[str, Any]:
     """Claims of a token the chain has just verified (signature already checked)."""
     part = token.split(".")[1]
@@ -160,7 +275,11 @@ class RealmVerifier:
     """The verifier of assist-api: the kit's check chain plus the ended sessions."""
 
     def __init__(
-        self, chain: CheckChain, *, ended: EndedSessions, catalog_id: str = CATALOG_ID
+        self,
+        chain: CheckChain | ReloadingChain,
+        *,
+        ended: EndedSessions,
+        catalog_id: str = CATALOG_ID,
     ) -> None:
         self.chain, self.ended, self.catalog_id = chain, ended, catalog_id
 

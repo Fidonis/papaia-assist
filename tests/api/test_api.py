@@ -11,26 +11,27 @@ import time
 import pytest
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.operations import OPERATIONS
 from app.api.state import Installation
 from app.core.stops import StopTarget
 from app.routers.ui_chat import CHANNEL_PATHS
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
-TOKENS = {
+TOKENS: dict[str, Caller | Aged] = {
     "t-admin": Caller("erik", frozenset({"assist-admin"})),
-    "t-admin-fresh": Caller("erik", frozenset({"assist-admin"}), auth_time=int(time.time())),
+    "t-admin-fresh": Aged(Caller("erik", frozenset({"assist-admin"}))),
     "t-anna": Caller("anna", frozenset({"assist-member"})),
-    "t-anna-fresh": Caller("anna", frozenset({"assist-member"}), auth_time=int(time.time())),
+    "t-anna-fresh": Aged(Caller("anna", frozenset({"assist-member"}))),
     "t-ben": Caller("ben", frozenset({"assist-member"})),
 }
 
 
 def client(state: Installation | None = None) -> tuple[Client, Installation]:
     s = state or Installation()
-    return Client(create_app(s, StaticVerifier(TOKENS))), s
+    return Client(create_app(s, AgedVerifier(TOKENS))), s
 
 
 def h(token: str, **extra: str) -> dict[str, str]:

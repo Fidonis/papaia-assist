@@ -121,12 +121,19 @@ class _LoopTransport:
     The kit's exchange client is synchronous; the gate runs it in a worker
     thread and its one request goes back to the event loop of the gate, so the
     same client, TLS settings and timeouts carry every call to the provider.
+
+    The kit takes the address it posts to as the audience of its client
+    assertion. The gate names the issuer there, which Keycloak accepts as that
+    audience, and this transport carries the request to the token endpoint
+    (`routes`: the issuer to the token endpoint on the internal network); any
+    other address is refused.
     """
 
     MAX_RESPONSE = 64 * 1024
 
-    def __init__(self, http: httpx.AsyncClient) -> None:
+    def __init__(self, http: httpx.AsyncClient, routes: Mapping[str, str]) -> None:
         self.http = http
+        self.routes = dict(routes)
         self.loop: asyncio.AbstractEventLoop | None = None
 
     def post_form(
@@ -134,7 +141,10 @@ class _LoopTransport:
     ) -> tuple[int, bytes]:
         if self.loop is None:
             raise OSError("no event loop")
-        call = self.http.post(url, data=dict(form), headers=dict(headers), timeout=timeout)
+        target = self.routes.get(url)
+        if target is None:
+            raise OSError("no route to the identity provider for this address")
+        call = self.http.post(target, data=dict(form), headers=dict(headers), timeout=timeout)
         try:
             r = asyncio.run_coroutine_threadsafe(call, self.loop).result(timeout + 1)
         except (httpx.HTTPError, TimeoutError) as exc:
@@ -168,7 +178,8 @@ class GateExchange:
     and the scope `aud-<audience>` per request, the issued token checked
     before use (PLT-11, architecture V-13). The gate authenticates every
     request with `private_key_jwt` (ASS-39-A1): a fresh assertion signed with
-    its own key, audience the token endpoint it posts to; it holds no secret.
+    its own key, audience the issuer, also when it posts to the token endpoint
+    on the internal network; it holds no secret.
     """
 
     def __init__(
@@ -191,9 +202,11 @@ class GateExchange:
         # Endpoints on the internal network; empty: the issuer's.
         self._token_url = token_url or f"{self._endpoint}/token"
         self._jwks_url = jwks_url or f"{self._endpoint}/certs"
-        self._transport = _LoopTransport(http)
+        # The kit names the issuer as the assertion's audience; the transport posts
+        # to the token endpoint.
+        self._transport = _LoopTransport(http, {self.issuer: self._token_url})
         self._kit = ExchangeClient(
-            token_endpoint=self._token_url,
+            token_endpoint=self.issuer,
             client_id=client_id,
             auth=auth,
             transport=self._transport,
@@ -205,9 +218,10 @@ class GateExchange:
         return f"{self.issuer}/protocol/openid-connect"
 
     async def _post(self, path: str, data: dict[str, str]) -> httpx.Response:
-        # One assertion per request; Keycloak takes the token endpoint as its
-        # audience at every endpoint of the client (CIBA, revocation too).
-        client = assertion(self._auth, self.client_id, self._token_url, self.clock())
+        # One assertion per request, its audience the issuer at every endpoint of the
+        # client (CIBA, revocation too): Keycloak checks it against its own public
+        # addresses, not against the address the request goes to.
+        client = assertion(self._auth, self.client_id, self.issuer, self.clock())
         try:
             url = self._token_url if path == "token" else f"{self._endpoint}/{path}"
             return await self.http.post(url, data={**data, **client})

@@ -18,15 +18,22 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get("IMAGE_OUT", str(ROOT / "dist" / "images")))
 CONFIG = ri.load_config(ROOT)
 (IMAGE,) = CONFIG.images
-# CVE-2026-124851 (libzstd1) and CVE-2026-85091 (zlib1g): the first fixed
-# versions of Debian 13.
-FIXED = {"libzstd1": "1.5.7+dfsg-1+deb13u1", "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1"}
+# CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
+# fixed versions of Debian 13.
+FIXED = {
+    "libzstd1": "1.5.7+dfsg-1+deb13u1",
+    "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "libssl3t64": "3.5.10-1~deb13u1",
+    "openssl": "3.5.10-1~deb13u1",
+    "openssl-provider-legacy": "3.5.10-1~deb13u1",
+}
 
 pytestmark = [pytest.mark.image, pytest.mark.req("OP-01", "OP-10")]
 
 
 @pytest.mark.parametrize("platform", CONFIG.platforms)
-def test_the_built_image_carries_the_fixed_zstd_and_zlib(platform: str) -> None:
+def test_the_built_image_carries_the_fixed_debian_packages(platform: str) -> None:
     layout = OUT if OUT.is_absolute() else ROOT / OUT
     layout = layout / f"{IMAGE.short}.{platform.split('/', 1)[1]}"
     assert (layout / "index.json").is_file(), (

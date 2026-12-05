@@ -17,21 +17,22 @@ from papaia_kit.audit import validate_event
 from papaia_kit.halt import HaltGuard
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 from app.auth.audit import AuditLog
 from app.channels.web import MemoryWebChat
 from app.core.stops import StopTarget, wanted
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
 NOW = int(time.time())
-TOKENS = {
-    "t-admin": Caller("erik", frozenset({"assist-admin"}), auth_time=NOW),
-    "t-admin-stale": Caller("erik", frozenset({"assist-admin"}), auth_time=NOW - 3600),
-    "t-anna": Caller("anna", frozenset({"assist-member"}), auth_time=NOW),
-    "t-anna-stale": Caller("anna", frozenset({"assist-member"}), auth_time=NOW - 3600),
-    "t-ben": Caller("ben", frozenset({"assist-member"}), auth_time=NOW),
+TOKENS: dict[str, Caller | Aged] = {
+    "t-admin": Aged(Caller("erik", frozenset({"assist-admin"}))),
+    "t-admin-stale": Aged(Caller("erik", frozenset({"assist-admin"})), 3600),
+    "t-anna": Aged(Caller("anna", frozenset({"assist-member"}))),
+    "t-anna-stale": Aged(Caller("anna", frozenset({"assist-member"})), 3600),
+    "t-ben": Aged(Caller("ben", frozenset({"assist-member"}))),
 }
 SECRET = "whsec_" + "QkJC" * 8
 ORG = {"scope": "installation", "value": "*"}
@@ -80,7 +81,7 @@ def stack(store: Store | None = None, halt: HaltGuard | None = None) -> tuple[Cl
         audit=AuditLog(emit=rows.append),
     )
     s.audit_rows = rows  # type: ignore[attr-defined]
-    return Client(create_app(s, StaticVerifier(TOKENS))), s
+    return Client(create_app(s, AgedVerifier(TOKENS))), s
 
 
 def h(token: str, key: str = "") -> dict[str, str]:

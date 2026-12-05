@@ -9,7 +9,6 @@ states a period the deletion runs do not keep.
 
 from __future__ import annotations
 
-import time
 from pathlib import Path
 from typing import Any
 
@@ -17,18 +16,19 @@ import pytest
 import yaml
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 from app.core.memory_store import MemoryStore
 from app.core.retention import CHAT_LINES_KEPT, LeaverPolicy, MemoryPolicy
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPOSE = ROOT / "deploy" / "papaia-addon" / "docker-compose.yml"
 SUMMARY = "/api/v2/me/data/summary"
 PERSON = "anna"
-TOKENS = {"t-anna": Caller(PERSON, frozenset({"assist-member"}), auth_time=int(time.time()))}
+TOKENS: dict[str, Caller | Aged] = {"t-anna": Aged(Caller(PERSON, frozenset({"assist-member"})))}
 CATEGORIES = ("memory", "reminders", "conversations", "settings", "journal")
 # The personal area shows at most this many characters of an explanation.
 HINT_MAX = 300
@@ -40,7 +40,7 @@ async def _export(person: str) -> dict[str, Any]:
 
 def _summary(**kw: Any) -> list[dict[str, Any]]:
     state = Installation(exporter=_export, **kw)
-    c = Client(create_app(state, StaticVerifier(TOKENS)))
+    c = Client(create_app(state, AgedVerifier(TOKENS)))
     r = c.get(SUMMARY, headers={"Authorization": "Bearer t-anna"})
     assert r.status_code == 200, r.text
     categories: list[dict[str, Any]] = r.json()["categories"]

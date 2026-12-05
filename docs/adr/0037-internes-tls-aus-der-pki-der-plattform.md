@@ -35,6 +35,11 @@ und ohne `PAPAIA_PKI_DIR` ändert sich nichts.
      Client-Zertifikat wird erbeten, nicht verlangt: `assist-api` erreicht der
      Reverse-Proxy ohne; wer ruft, weist sich wie bisher mit signierten
      Anfragen aus.
+   - Ausnahme `assist-api`, Port 8080: Er ist der Weg des Reverse-Proxys und
+     des Katalogs des Kerns. Der Kern spricht zu Modulen TLS nur im Profil
+     `kritis` und setzt `PAPAIA_PKI_DIR` in jedem Profil; Port 8080 folgt
+     deshalb dem Profil (`kritis` TLS, `standard` HTTP). Die Dienste von
+     Assist erreichen `assist-api` auf Port 8081, dort mit TLS (#9).
    - Zu anderen Diensten von Assist (`ASSIST_GATE_URL`, `ASSIST_CORE_URL` mit
      `https`) prüft er gegen das Bündel und zeigt sein Client-Zertifikat.
    - Die Datenbank-URLs bekommen `sslmode=verify-full`, `sslrootcert` und das

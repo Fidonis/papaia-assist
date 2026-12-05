@@ -12,8 +12,11 @@ target, named after the add-on (`papaia-assist`), and binds that one file into
 the writer services alone: assist-api, the service behind the personal-area
 entry, and assist-migrate, the service of the action `erasure-replay`. A writer
 checks at its start that the file is there and writable; the kit's writer never
-creates it. assist-core writes no line itself: it asks assist-api for each one
-(`app.ops.erasure_link`) and deletes only after the line is written.
+creates it. Without the core's lifecycle profile the core binds nothing: the
+lines stay in the local copy and the writer hands them over at the first write
+after the core binds the journal, as the core's contract describes. assist-core
+writes no line itself: it asks assist-api for each one (`app.ops.erasure_link`)
+and deletes only after the line is written.
 
 `erasure_replay` is the module action `erasure-replay`: `papaia-ctl restore`,
 `rollback` and `recover-snapshot` call it once, after the database is back and
@@ -31,6 +34,7 @@ again at the next run.
 from __future__ import annotations
 
 import contextlib
+import logging
 import os
 import re
 import stat
@@ -126,6 +130,9 @@ class Eraser:
         return self._record(Kind.DELIVERY, due.key, due.owner, "delivered", correlation_id)
 
 
+LOG = logging.getLogger("assist.erasure")
+
+
 def journal_file_problem(path: Path) -> str | None:
     """Why `path` is not the journal file the core handed to this service, or None.
 
@@ -157,8 +164,9 @@ def eraser_from_env(
     (volume `papaia-erasure`) and the key file `erasure-hmac` go together; one
     without the others is refused, so a deletion is never left without its line
     by a half-made setting. The mirror is optional. The start stops when the
-    target holds no writable journal file of this module (the core's check of
-    the module at its start).
+    target folder holds no writable journal file of this module (the core's
+    check of the module at its start). Without the folder nothing is bound, as
+    with a core without the lifecycle profile: the lines wait in the local copy.
     """
     given = {
         "ASSIST_ERASURE_TARGET_DIR": env.get("ASSIST_ERASURE_TARGET_DIR", ""),
@@ -176,8 +184,15 @@ def eraser_from_env(
     except (OSError, ValueError) as exc:
         raise SystemExit(f"ASSIST_ERASURE_KEY_FILE: {exc}") from None
     target = Path(given["ASSIST_ERASURE_TARGET_DIR"]) / f"{MODULE}.jsonl"
-    problem = journal_file_problem(target)
-    if problem is not None:
+    if not os.path.lexists(target.parent):
+        # Nothing is bound: the root file system is read-only, so the kit cannot
+        # make the folder either and every line waits in the local copy.
+        LOG.warning(
+            "erasure journal %s is not bound (core without the lifecycle profile); lines"
+            " stay in the local copy until the core binds it",
+            target,
+        )
+    elif (problem := journal_file_problem(target)) is not None:
         raise SystemExit(
             f"ASSIST_ERASURE_TARGET_DIR: the journal {target} {problem}; the core creates it"
             " and binds it into the writer services (lifecycle profile, `papaia-ctl addon"

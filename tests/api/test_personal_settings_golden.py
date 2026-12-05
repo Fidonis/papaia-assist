@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import os
-import time
 from pathlib import Path
 from typing import Any
 
@@ -19,19 +18,20 @@ import httpx
 import pytest
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 
 GOLDEN = Path(__file__).resolve().parents[1] / "golden" / "personal-settings"
 UPDATE = os.environ.get("ASSIST_UPDATE_GOLDEN") == "1"
 BASE = "/api/v1/me/personal-settings"
 USER = frozenset({"assist-member"})
 PERSON = "4c0a5b1e-0000-4000-8000-000000000001"
-TOKENS = {
+TOKENS: dict[str, Caller | Aged] = {
     "t-person": Caller(PERSON, USER),
-    "t-person-fresh": Caller(PERSON, USER, auth_time=int(time.time())),
+    "t-person-fresh": Aged(Caller(PERSON, USER)),
 }
 HEADERS = ("content-type", "cache-control", "etag")
 
@@ -75,7 +75,7 @@ def _record(
 
 
 def _answers() -> dict[str, dict[str, Any]]:
-    c = Client(create_app(Installation(exporter=_export), StaticVerifier(TOKENS)))
+    c = Client(create_app(Installation(exporter=_export), AgedVerifier(TOKENS)))
     get = _record(c, "GET", BASE)
     groups = get["body"]["groups"]
     assistant = groups["assistant"]

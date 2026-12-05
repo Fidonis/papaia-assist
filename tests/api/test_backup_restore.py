@@ -13,7 +13,6 @@ import copy
 import itertools
 import json
 import os
-import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -23,7 +22,7 @@ import yaml
 from papaia_kit.erasure import Kind, ReplayTrigger, read_journal
 
 from app.api.app import create_app
-from app.api.auth import Caller, StaticVerifier
+from app.api.auth import Caller
 from app.api.state import Installation
 from app.auth.audit import AuditLog
 from app.channels.web import MemoryWebChat
@@ -33,14 +32,13 @@ from app.core.shared import MemoryShared
 from app.ops.erasure import MODULE, Eraser, MemorySeq, Restored, eraser_from_env, erasure_replay
 
 from .asgi import Client
+from .signed_in import Aged, AgedVerifier
 from .test_reminders_api import SECRET, _post_due
 
 NOW = datetime(2026, 11, 20, 14, 0, tzinfo=UTC)
 # A recent sign-in: deleting a whole category asks for one (contract 2).
-TOKENS = {
-    "t-anna": Caller(
-        "anna", frozenset({"assist-member"}), auth_time=int(time.time()), azp="papaia-me"
-    )
+TOKENS: dict[str, Caller | Aged] = {
+    "t-anna": Aged(Caller("anna", frozenset({"assist-member"}), azp="papaia-me"))
 }
 ANNA = {"Authorization": "Bearer t-anna"}
 ITEMS = "/api/v2/me/memory_entries/items"
@@ -85,7 +83,7 @@ def _setup(tmp: Path) -> tuple[Client, Installation, Clock, list[dict[str, Any]]
         audit=audit,
         erasure=eraser,
     )
-    return Client(create_app(s, StaticVerifier(TOKENS))), s, clock, rows, eraser
+    return Client(create_app(s, AgedVerifier(TOKENS))), s, clock, rows, eraser
 
 
 def _entry(content: str) -> MemoryEntry:
@@ -314,8 +312,8 @@ def test_without_settings_there_is_no_journal() -> None:
 def test_a_writer_starts_only_with_the_journal_file_the_core_hands_over(
     tmp_path: Path, state: str
 ) -> None:
-    # The core creates `<module>.jsonl` and binds it into the writer services; without
-    # it a line would land in the empty folder of the container and never reach the
+    # The core creates `<module>.jsonl` and binds it into the writer services; with the
+    # folder there but no such file a line would land in that folder and never reach the
     # backup target, so the service does not start.
     env = journal_env(tmp_path)
     journal = Path(env["ASSIST_ERASURE_TARGET_DIR"]) / f"{MODULE}.jsonl"
@@ -331,6 +329,30 @@ def test_a_writer_starts_only_with_the_journal_file_the_core_hands_over(
         journal.mkdir()
     with pytest.raises(SystemExit, match=f"{MODULE}.jsonl"):
         eraser_from_env(env, audit=AuditLog(emit=lambda _row: None))
+
+
+@pytest.mark.req("FA-52")
+def test_without_the_lifecycle_profile_the_lines_wait_in_the_local_copy(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    # Without the core's lifecycle profile the core binds no journal file (Assist #1):
+    # the writer starts, keeps every line in the local copy and hands them over once
+    # the core binds the file, as the core's contract describes.
+    env = journal_env(tmp_path)
+    target = Path(env["ASSIST_ERASURE_TARGET_DIR"])
+    (target / f"{MODULE}.jsonl").unlink()
+    target.rmdir()
+    with caplog.at_level("WARNING", logger="assist.erasure"):
+        eraser = eraser_from_env(env, audit=AuditLog(emit=lambda _row: None))
+    assert eraser is not None
+    assert "lifecycle profile" in caplog.text
+    eraser.memory("anna", 7, reason="person_request")
+    assert eraser.journal.status().target_pending == 1
+    target.mkdir(exist_ok=True)
+    (target / f"{MODULE}.jsonl").touch(mode=0o600)
+    eraser.journal.flush()
+    assert eraser.journal.status().target_pending == 0
+    assert len((target / f"{MODULE}.jsonl").read_text(encoding="utf-8").splitlines()) == 1
 
 
 @pytest.mark.req("FA-52")

@@ -6,10 +6,10 @@ the version of the add-on manifest (`deploy/papaia-addon/papaia-app.yaml`), of
 `pyproject.toml` and of the image tag. An entry reads `Unreleased` until its
 tag `vX.Y.Z` exists.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-05
 
 First release of the assistant module as the add-on `papaia-assist` for
-contract generation 17 of the core. `docs/spec/STATUS.md` lists the delivered
+contract generation 20 of the core (core 1.10.1). `docs/spec/STATUS.md` lists the delivered
 state per requirement and the condition each function needs beyond the default
 installation.
 
@@ -60,6 +60,11 @@ installation.
 
 ### Security
 
+- Internal TLS 1.3 from the platform PKI (`PAPAIA_PKI_DIR`) between the
+  services and to the database (#9): `assist-api` speaks TLS on port 8080,
+  the way in from the core's reverse proxy and catalog, only under `kritis`,
+  as the core does towards modules, and serves the Assistant's own services
+  on port 8081 with TLS whenever the PKI is there.
 - Foreign content is read by `assist-reader` without tools, credentials or
   database, on an isolated network with the model gateway alone.
 - Page sessions keep tokens on the server behind an opaque session id; both
@@ -96,10 +101,21 @@ installation.
   only) hands the writers' volumes to that account, and `assist-api-key-init`
   makes the key of `assist-api` as it; the copy of the installation key, the
   POSIX ACLs at the backup target and `assist-erasure-init` are gone.
-- The image takes the fixed `libzstd1` (1.5.7+dfsg-1+deb13u1, CVE-2026-124851)
-  and `zlib1g` (1:1.3.dfsg+really1.3.1-1+deb13u1, CVE-2026-85091) from the
-  Debian security archive, on top of the pinned base, until the base carries
-  them; `make image-scan` checks the versions on both platforms.
+- `assist-api` delivers the audit rows of the memory operations to
+  `papaia-audit` with the audit client certificate the core issues for the
+  source `papaia-assist` and checks the server against the core's ingest CA;
+  papaia-audit takes no certificate of the platform PKI. `assist-audit-init`
+  (root, `CHOWN` and `DAC_OVERRIDE`, no network) copies the core's folder
+  `infra/audit/clients/papaia-assist` for `assist-api` before every start.
+  Until the core issues the certificate at install and start, the operator
+  runs `papaia-ctl audit cert papaia-assist` and starts the add-on again;
+  without it the assistant starts and the rows wait in the outbox (ADR 0051).
+- The image takes the fixed `libzstd1` (1.5.7+dfsg-1+deb13u1, CVE-2026-124851),
+  `zlib1g` (1:1.3.dfsg+really1.3.1-1+deb13u1, CVE-2026-85091) and `libssl3t64`,
+  `openssl` and `openssl-provider-legacy` (3.5.10-1~deb13u1, CVE-2026-107494,
+  CVE-2026-124709) from the Debian security archive, on top of the pinned base,
+  until the base carries them; `make image-scan` checks the versions on both
+  platforms.
 - The image scan writes the complete report and `scripts/scan_gate.py`
   decides: a "critical" or "high" finding with a fix fails, one without a fix
   is listed in `no-fix.txt` and the step summary (artifact
@@ -117,7 +133,9 @@ installation.
   this digest until 2026-12-13: renewed on 2026-11-29 in place of the
   countersigned entries of 2026-11-25, which end on 2026-12-09; a release
   needs the security officer's countersignature on each entry. The entries on
-  the previous digests are removed.
+  the previous digests are removed. CVE-2026-107494 and CVE-2026-124709 in
+  its OpenSSL packages (DSA-6682-1, QUIC only) are listed for this digest
+  until 2026-12-18, countersigned on 2026-12-04.
 - No release while an exception entry is pending: the tag check of the release
   job and `make release-check` (run by `make image-push`) name each unsigned
   entry and stop. A weekly run (`make upstream-digests`) fails when the tag of
@@ -143,3 +161,13 @@ installation.
 - The Matrix channel is built but switched off; named team and function
   assistants, incoming mail, calendar rules, further messengers and acting on
   third parties without confirmation are not part of the delivery.
+
+### Known issues
+
+- Approval by a tap (CIBA) reaches the identity provider at its public address
+  `OIDC_ISSUER`. With the bundled identity provider, `assist-api` and
+  `assist-gate` accept only certificates of the core's local CA there
+  (`SSL_CERT_FILE`), so the tap fails when that address carries a certificate
+  of another CA. The tap is asked only for grants of the connection registry,
+  which this package does not attach (see "Not part of this release"). #11
+  follows up.

@@ -6,7 +6,10 @@ to one audience, revocation, and the key set. Tokens are RS256 JWTs.
 
 The client authenticates as at the core's realm: `private_key_jwt` with the key
 registered for `assist-gate` (ASS-39-A1). A client secret, HTTP Basic, an
-assertion of another key, for another endpoint or seen before is `invalid_client`.
+assertion of another key or seen before is `invalid_client`. As Keycloak with a
+fixed host name does, the assertion's audience must be one of the provider's
+public addresses (the issuer or its token endpoint), whatever address the
+request arrived at: an audience on the internal network is `invalid_client`.
 """
 
 from __future__ import annotations
@@ -80,15 +83,14 @@ class StandInKeycloak:
         raw = form.get("client_assertion", "")
         client = form.get("client_id", "")
         keys = {k["kid"]: k for k in self.client_keys.get(client, [])}
-        # The token endpoint of the host the request went to, as the provider's own address.
-        base = str(request.url).split("/protocol/openid-connect/", 1)[0]
         try:
             public = keys[str(jwt.get_unverified_header(raw).get("kid"))]
             claims = jwt.decode(
                 raw,
                 jwt.PyJWK(public).key,
                 algorithms=[public["alg"]],
-                audience=f"{base}/protocol/openid-connect/token",
+                # The provider's public addresses, never the one the request went to.
+                audience=[ISSUER, TOKEN_URL],
                 issuer=client,
                 options={"require": ["exp", "iat", "jti", "sub"]},
             )

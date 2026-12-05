@@ -4,7 +4,8 @@ The stand-in of the identity provider accepts a client only with a fresh asserti
 signed by the key registered for it: no client secret, no HTTP Basic, no replay, no
 foreign key. The gate (`assist-gate`) redeems codes, refreshes the standing grant and
 exchanges it this way; the sign-in of the pages (`assist-api`) redeems its code this
-way too.
+way too. Every assertion names the issuer as its audience, also on the token endpoint
+of the internal network, as Keycloak with a fixed host name requires.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Any
 from urllib.parse import parse_qs
 
 import httpx
+import jwt
 import pytest
 from standins.keycloak import GATE, ISSUER, TOKEN_URL, StandInKeycloak, client_auth
 
@@ -157,3 +159,49 @@ def test_the_sign_in_of_the_pages_redeems_its_code_with_an_assertion() -> None:
     assert form["client_id"] == ["assist-api"]
     assert form["client_assertion_type"] == [ASSERTION]
     assert form["grant_type"] == ["authorization_code"]
+
+
+INTERNAL_TOKEN_URL = "http://keycloak:8080/realms/papaia/protocol/openid-connect/token"
+
+
+@pytest.mark.req("SE-56", "AR-18")
+def test_the_pages_name_the_issuer_in_their_assertions_on_the_internal_endpoint() -> None:
+    # Keycloak with a fixed host name checks the audience against its public addresses;
+    # the request itself goes to the token endpoint on the internal network.
+    seen: list[tuple[str, dict[str, list[str]]]] = []
+
+    def token_endpoint(request: httpx.Request) -> httpx.Response:
+        seen.append((str(request.url), parse_qs(request.content.decode())))
+        return httpx.Response(
+            200, json={"access_token": "tok", "expires_in": 300, "refresh_token": "ref"}
+        )
+
+    signin = WebSignIn(
+        issuer=ISSUER,
+        client_id="assist-api",
+        client_auth=client_auth(),
+        public_url="https://assistant.example.test",
+        http=httpx.AsyncClient(transport=httpx.MockTransport(token_endpoint)),
+        token_url=INTERNAL_TOKEN_URL,
+    )
+    _, cookie = signin.start("/settings")
+    state = signin._open(cookie)["state"]  # noqa: SLF001 - the flow cookie of this process
+    run(signin.finish(cookie, state, "the-code"))
+    run(signin.refresh("ref"))
+    assert [f["grant_type"] for _, f in seen] == [["authorization_code"], ["refresh_token"]]
+    for url, form in seen:
+        assert url == INTERNAL_TOKEN_URL
+        claims = jwt.decode(form["client_assertion"][0], options={"verify_signature": False})
+        assert claims["aud"] == ISSUER
+
+
+@pytest.mark.req("SE-56", "AR-18")
+def test_an_assertion_for_the_internal_endpoint_is_refused_as_keycloak_does() -> None:
+    kc = StandInKeycloak()
+    with httpx.Client(transport=httpx.MockTransport(kc.handler)) as http:
+        form: dict[str, str] = {"grant_type": "refresh_token", "refresh_token": "x"}
+        GATE[1].apply("assist-gate", INTERNAL_TOKEN_URL, time.time(), form, {})
+        assert http.post(INTERNAL_TOKEN_URL, data=form).status_code == 401  # noqa: PLR2004
+        form = {"grant_type": "refresh_token", "refresh_token": "x"}
+        GATE[1].apply("assist-gate", ISSUER, time.time(), form, {})
+        assert http.post(INTERNAL_TOKEN_URL, data=form).status_code == 400  # noqa: PLR2004

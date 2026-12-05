@@ -366,9 +366,17 @@ def test_a_broken_dockerfile_is_reported(tmp_path: Path, old: str, new: str, wor
 
 # --- Debian security fixes -------------------------------------------------------
 
-# CVE-2026-124851 (libzstd1) and CVE-2026-85091 (zlib1g): the first fixed
-# versions of Debian 13. The image must carry at least these on both platforms.
-FIXED = {"libzstd1": "1.5.7+dfsg-1+deb13u1", "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1"}
+# CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
+# fixed versions of Debian 13. The image must carry at least these on both
+# platforms.
+FIXED = {
+    "libzstd1": "1.5.7+dfsg-1+deb13u1",
+    "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "libssl3t64": "3.5.10-1~deb13u1",
+    "openssl": "3.5.10-1~deb13u1",
+    "openssl-provider-legacy": "3.5.10-1~deb13u1",
+}
 
 APT_STEP = """\
 RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
@@ -380,6 +388,8 @@ RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
     && apt-get install --yes --no-install-recommends --only-upgrade \\
         -o Dir::Etc::SourceList=/tmp/debian-security.sources -o Dir::Etc::SourceParts=/dev/null \\
         libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \\
+        libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \\
+        openssl-provider-legacy=3.5.10-1~deb13u1 \\
     && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \\
         /var/cache/ldconfig/aux-cache
 """
@@ -504,8 +514,7 @@ def test_the_packages_are_read_from_the_last_package_database_of_the_layers(
 ) -> None:
     old = _status(("libzstd1", "1.5.7+dfsg-1", INSTALLED), ("zlib1g", "1:1.3-1", INSTALLED))
     new = _status(
-        ("libzstd1", FIXED["libzstd1"], INSTALLED),
-        ("zlib1g", FIXED["zlib1g"], INSTALLED),
+        *((name, version, INSTALLED) for name, version in FIXED.items()),
         ("gone", "1.0-1", "deinstall ok config-files"),
     )
     layout = _layout(
@@ -530,8 +539,9 @@ def test_the_installed_versions_are_held_to_the_pinned_ones() -> None:
     (problem,) = ri.package_problems(below, FIXED, "linux/arm64")
     assert "linux/arm64" in problem
     assert "libzstd1 1.5.7+dfsg-1" in problem
-    (missing,) = ri.package_problems({"libzstd1": FIXED["libzstd1"]}, FIXED, "linux/amd64")
-    assert "zlib1g" in missing
+    missing = ri.package_problems({"libzstd1": FIXED["libzstd1"]}, FIXED, "linux/amd64")
+    assert len(missing) == len(FIXED) - 1
+    assert any("zlib1g is not installed" in problem for problem in missing)
 
 
 def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
@@ -551,8 +561,8 @@ def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
     assert "linux/amd64" not in out.err
 
 
-def test_the_image_takes_the_fixed_zstd_and_zlib() -> None:
-    """The apt step pins at least the fixed versions (CVE-2026-124851, CVE-2026-85091)."""
+def test_the_image_takes_the_fixed_debian_packages() -> None:
+    """The apt step pins at least the fixed versions of FIXED, and nothing else."""
     pinned = ri.apt_versions((ROOT / IMAGE.dockerfile).read_text(encoding="utf-8"))
     for name, fixed in FIXED.items():
         assert name in pinned, name
@@ -1033,6 +1043,10 @@ def test_every_root_or_capability_deviation_has_a_reason() -> None:
         # configuration (ADR 0048).
         ("assist-writer-init", "root", ()),
         ("assist-writer-init", "capabilities", ("CHOWN",)),
+        # Copies the core's audit client certificate of papaia-assist, whose key
+        # belongs to root or to that owner, for assist-api (ADR 0051).
+        ("assist-audit-init", "root", ()),
+        ("assist-audit-init", "capabilities", ("CHOWN", "DAC_OVERRIDE")),
         # The writers of the journal and the key step of assist-api run as that owner.
         ("assist-api", "config-owner", ()),
         ("assist-migrate", "config-owner", ()),
@@ -1505,6 +1519,12 @@ POSTGRES_OLD = "sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671
 POSTGRES_ENTRY_ADDED = datetime.date(2026, 11, 29)
 # The last day of a third-party entry for this digest; a re-pin never extends it.
 POSTGRES_ENTRY_END = datetime.date(2026, 12, 13)
+# DSA-6682-1 (CVE-2026-107494, CVE-2026-124709) for the same digest: a new
+# submission of 2026-12-04, its own term of 14 days at most.
+OPENSSL_PACKAGES = {"libssl3t64", "openssl", "openssl-provider-legacy"}
+OPENSSL_IDS = {"CVE-2026-107494", "CVE-2026-124709"}
+OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 4)
+OPENSSL_ENTRY_END = datetime.date(2026, 12, 18)
 REGISTRY_DATA = ROOT / "tests" / "data" / "registry"
 
 
@@ -1532,7 +1552,7 @@ def _third_party_entries() -> list[dict[str, Any]]:
 
 
 def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
-    entries = _third_party_entries()
+    entries = [e for e in _third_party_entries() if e["package"] not in OPENSSL_PACKAGES]
     assert entries
     packages: dict[str, set[str]] = {}
     for entry in entries:
@@ -1562,6 +1582,32 @@ def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
             assert "1.5.7+dfsg-1" in statement, where
     assert packages["libzstd1"] == packages["zstd"] == {"CVE-2026-124851"}
     assert "CVE-2025-68121" in packages["stdlib"]
+
+
+def test_the_openssl_entries_are_the_submission_of_2026_12_04() -> None:
+    entries = [e for e in _third_party_entries() if e["package"] in OPENSSL_PACKAGES]
+    found = sorted((e["id"], e["package"]) for e in entries)
+    assert found == sorted((i, p) for i in OPENSSL_IDS for p in OPENSSL_PACKAGES)
+    for entry in entries:
+        where = f"{entry['id']} {entry['package']}"
+        assert entry["image"] == POSTGRES, where
+        assert entry["added"] == OPENSSL_ENTRY_ADDED, where
+        assert entry["expires"] <= OPENSSL_ENTRY_END, where
+        signature = str(entry["countersignature"])
+        signed = re.fullmatch(r"signed (\d{4}-\d{2}-\d{2})", signature)
+        assert signature == "pending" or signed, where
+        if signed:
+            assert datetime.date.fromisoformat(signed[1]) >= OPENSSL_ENTRY_ADDED, where
+        statement = " ".join(str(entry["statement"]).split())
+        # Rule R1: the checked tag, its current digest and the day of the check.
+        assert "postgres:18.7" in statement, where
+        assert POSTGRES_DIGEST in statement, where
+        assert f"checked {OPENSSL_ENTRY_ADDED}" in statement, where
+        assert "linux/amd64" in statement, where
+        assert "linux/arm64" in statement, where
+        assert "3.5.9-1~deb13u1" in statement, where
+        assert "3.5.10-1~deb13u1" in statement, where
+        assert "DSA-6682-1" in statement, where
 
 
 def test_a_pending_renewal_stops_the_release_until_it_is_signed() -> None:

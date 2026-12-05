@@ -44,6 +44,9 @@ CORE_COMMANDS = {
     "realm sync",
     # Registers the public keys of the module's clients (core 1.10.0, client_keys).
     "realm keys",
+    # Issues the audit client certificate of the source papaia-assist (core 1.10.0,
+    # docs/audit.md), until the core issues it at install and start (ADR 0051).
+    "audit cert",
 }
 
 
@@ -79,12 +82,8 @@ def test_volumes_and_services_named_exist_in_the_package(text: str) -> None:
 
 @pytest.mark.req("OP-01")
 def test_only_commands_of_the_core_are_named(text: str) -> None:
-    used = set(
-        re.findall(
-            r"papaia-ctl ([a-z]+(?: (?:install|start|stop|check|upgrade|rollback|sync|keys))?)",
-            text,
-        )
-    )
+    second = "install|start|stop|check|upgrade|rollback|sync|keys|cert"
+    used = set(re.findall(rf"papaia-ctl ([a-z]+(?: (?:{second}))?)", text))
     assert used
     assert used <= CORE_COMMANDS, sorted(used - CORE_COMMANDS)
 

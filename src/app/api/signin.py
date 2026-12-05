@@ -42,6 +42,10 @@ FLOW_COOKIE = "assist_signin"
 SESSION_COOKIE = "assist_session"
 FLOW_MAX_AGE = 600
 DEFAULT_PAGE = "/settings"
+# The scopes of the sign-in of the pages. The realm sync gives a sign-in client no
+# audience of its own and the check chain takes only tokens of the audience
+# assist-api, so the sign-in asks for its exchange scope, offered as optional.
+SIGN_IN_SCOPE = "openid aud-assist-api"
 
 
 class SignInError(Exception):
@@ -119,7 +123,7 @@ class WebSignIn:
                 **anew,
                 "client_id": self.client_id,
                 "response_type": "code",
-                "scope": "openid",
+                "scope": SIGN_IN_SCOPE,
                 "redirect_uri": self.redirect_uri,
                 "state": state,
                 "code_challenge": challenge,
@@ -132,6 +136,13 @@ class WebSignIn:
     @property
     def _token_endpoint(self) -> str:
         return self.token_url or f"{self.issuer}/protocol/openid-connect/token"
+
+    @property
+    def _assertion_audience(self) -> str:
+        # The issuer, also when the request goes to the token endpoint on the internal
+        # network: Keycloak checks the audience of a client assertion against its own
+        # public addresses, never against the address a request arrived at.
+        return self.issuer.rstrip("/")
 
     async def finish(self, cookie: str | None, state: str, code: str) -> tuple[TokenSet, str]:
         """The provider's tokens and the page to return to."""
@@ -148,7 +159,9 @@ class WebSignIn:
                 "code": code,
                 "redirect_uri": self.redirect_uri,
                 "code_verifier": flow["verifier"],
-                **assertion(self.client_auth, self.client_id, endpoint, time.time()),
+                **assertion(
+                    self.client_auth, self.client_id, self._assertion_audience, time.time()
+                ),
             },
         )
         if r.status_code != 200:  # noqa: PLR2004
@@ -169,7 +182,9 @@ class WebSignIn:
                 data={
                     "grant_type": "refresh_token",
                     "refresh_token": refresh_token,
-                    **assertion(self.client_auth, self.client_id, endpoint, time.time()),
+                    **assertion(
+                        self.client_auth, self.client_id, self._assertion_audience, time.time()
+                    ),
                 },
             )
         except httpx.HTTPError as exc:

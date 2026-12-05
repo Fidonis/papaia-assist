@@ -16,12 +16,14 @@ import httpx
 import papaia_kit
 import pytest
 from fastapi import FastAPI
+from papaia_kit.names import exchange_scope
 from standins.keycloak import client_auth
 
 from app.api.app import create_app
 from app.api.auth import Caller, StaticVerifier
 from app.api.signin import WebSignIn
 from app.api.state import Installation
+from app.auth.realm import AUDIENCE
 
 ISSUER = "http://kc/realms/papaia"
 PUBLIC = "http://localhost:56500"
@@ -92,6 +94,22 @@ def test_page_without_session_leads_to_sign_in_with_pkce() -> None:
         assert q["code_challenge_method"] == "S256" and len(q["state"]) >= 32  # noqa: PLR2004
         assert "assist_signin" in r.headers["set-cookie"]
         assert "httponly" in r.headers["set-cookie"].lower()
+
+    run(_app(seen), steps)
+
+
+@pytest.mark.req("AR-18", "SE-56")
+def test_sign_in_asks_for_the_audience_the_check_chain_takes() -> None:
+    # The realm sync gives the sign-in client no audience of its own; without the
+    # exchange scope the page token has no `aud` and the check chain refuses it.
+    seen: list[dict[str, Any]] = []
+
+    async def steps(c: httpx.AsyncClient) -> None:
+        for path in ("/signin", "/signin?fresh=1"):
+            r = await c.get(path)
+            assert r.status_code == 303  # noqa: PLR2004
+            q = parse_qs(urlsplit(r.headers["location"]).query)
+            assert q["scope"] == [f"openid {exchange_scope(AUDIENCE)}"]
 
     run(_app(seen), steps)
 
