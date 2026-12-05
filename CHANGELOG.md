@@ -6,7 +6,7 @@ the version of the add-on manifest (`deploy/papaia-addon/papaia-app.yaml`), of
 `pyproject.toml` and of the image tag. An entry reads `Unreleased` until its
 tag `vX.Y.Z` exists.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-05
 
 First release of the assistant module as the add-on `papaia-assist` for
 contract generation 20 of the core (core 1.10.1). `docs/spec/STATUS.md` lists the delivered
