@@ -1514,17 +1514,17 @@ POSTGRES_DIGEST = "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf7137
 POSTGRES = f"{POSTGRES_TAG}@{POSTGRES_DIGEST}"
 # The digest pinned before the tag moved: no entry may name it any more.
 POSTGRES_OLD = "sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b"
-# The renewal of the entries of 2026-11-25 (ending 2026-12-09): added on the day
-# of the check, 14 days at most, pending until the security officer signs.
-POSTGRES_ENTRY_ADDED = datetime.date(2026, 11, 29)
+# The renewal of 2026-12-07 of the entries of 2026-11-29 (ending 2026-12-13): added on
+# the day of the check, 14 days at most, pending until the security officer signs.
+POSTGRES_ENTRY_ADDED = datetime.date(2026, 12, 7)
 # The last day of a third-party entry for this digest; a re-pin never extends it.
-POSTGRES_ENTRY_END = datetime.date(2026, 12, 13)
+POSTGRES_ENTRY_END = datetime.date(2026, 12, 21)
 # DSA-6682-1 (CVE-2026-107494, CVE-2026-124709) for the same digest: a new
-# submission of 2026-12-04, its own term of 14 days at most.
+# submission of 2026-12-04, renewed with the others on 2026-12-07.
 OPENSSL_PACKAGES = {"libssl3t64", "openssl", "openssl-provider-legacy"}
 OPENSSL_IDS = {"CVE-2026-107494", "CVE-2026-124709"}
-OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 4)
-OPENSSL_ENTRY_END = datetime.date(2026, 12, 18)
+OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 7)
+OPENSSL_ENTRY_END = datetime.date(2026, 12, 21)
 REGISTRY_DATA = ROOT / "tests" / "data" / "registry"
 
 
@@ -1574,7 +1574,7 @@ def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
         assert f"checked {POSTGRES_ENTRY_ADDED}" in statement, where
         assert "linux/amd64" in statement, where
         assert "linux/arm64" in statement, where
-        assert "Renewal of the entry of 2026-11-25" in statement, where
+        assert "Renewal of the entry of 2026-11-29" in statement, where
         if entry["package"] == "stdlib":
             assert "gosu" in statement, where
             assert "go1.24.6" in statement, where
@@ -1584,7 +1584,7 @@ def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
     assert "CVE-2025-68121" in packages["stdlib"]
 
 
-def test_the_openssl_entries_are_the_submission_of_2026_12_04() -> None:
+def test_the_openssl_entries_hold_the_renewal_of_2026_12_07() -> None:
     entries = [e for e in _third_party_entries() if e["package"] in OPENSSL_PACKAGES]
     found = sorted((e["id"], e["package"]) for e in entries)
     assert found == sorted((i, p) for i in OPENSSL_IDS for p in OPENSSL_PACKAGES)

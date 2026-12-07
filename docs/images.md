@@ -333,6 +333,11 @@ reports CVE-2026-107494 and CVE-2026-124709 (DSA-6682-1) in `libssl3t64`,
 `openssl` and `openssl-provider-legacy` (3.5.9-1~deb13u1; the fix
 3.5.10-1~deb13u1 is only in trixie-security): six entries of a new
 submission, added 2026-12-04, ending 2026-12-18, countersigned on 2026-12-04.
+On 2026-12-07 the tag still points to the pinned digest (local run of make
+upstream-digests on main d61accfa8014) and the scan of both platforms gives the
+same findings (run 47810527008): all 34 entries are renewed as one new
+submission, added 2026-12-07, ending 2026-12-21, countersigned by the security
+officer on 2026-12-07.
 
 ### Monthly review
 
