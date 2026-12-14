@@ -21,6 +21,7 @@ from app.services import main
 from app.services.flow_address import ENTRY, flow_url_from_env, relay_url
 
 RELAY = "http://flow-module-relay:8080/"
+KRITIS_RELAY = "https://papaia-flow-api:8080/"
 START = operation("start_run", effect="write", via="rest")
 
 
@@ -39,22 +40,23 @@ def unchecked(**fields: Any) -> Entry:
     return Entry(ENTRY, data["kind"], "flow", "1.0.0", None, data["content_hash"], data)
 
 
-def url_of(path: Path, *entries: dict[str, Any], tls: bool = False) -> str:
+def url_of(path: Path, *entries: dict[str, Any]) -> str:
     write(path, *entries)
     catalog = ServicesReader(path).get()
     assert catalog is not None
-    return relay_url(catalog.entry(ENTRY), client="assist-gate", tls=tls)
+    return relay_url(catalog.entry(ENTRY), client="assist-gate")
 
 
 @pytest.mark.req("AR-09", "OP-01")
 def test_the_address_is_the_relay_of_the_catalog_entry(tmp_path: Path) -> None:
     path = tmp_path / "services.json"
     assert url_of(path, flow_runs()) == "http://flow-module-relay:8080"
-    # With the platform PKI every internal listener serves TLS: the relay too.
-    assert url_of(path, flow_runs(), tls=True) == "https://flow-module-relay:8080"
-    # An address the core already renders with https stays https.
-    assert url_of(path, flow_runs(address="https://flow-module-relay:8080/")) == (
-        "https://flow-module-relay:8080"
+    # Under kritis the core renders the relay with https and the name its
+    # certificate covers: scheme and host are taken as the entry names them.
+    assert url_of(path, flow_runs(address=KRITIS_RELAY)) == "https://papaia-flow-api:8080"
+    # A path of the entry is kept.
+    assert url_of(path, flow_runs(address="http://flow-module-relay:8080/relay/")) == (
+        "http://flow-module-relay:8080/relay"
     )
     # The gate is a named caller of the relay: an azp list that names it is fine.
     assert url_of(path, flow_runs(azp=["assist-gate", "papaia-me"])) == (
@@ -83,15 +85,14 @@ def test_the_address_is_the_relay_of_the_catalog_entry(tmp_path: Path) -> None:
 )
 def test_an_entry_that_does_not_fit_gives_no_address(fields: dict[str, Any]) -> None:
     # Checked here as well as by the kit's reader: either one refusing is enough.
-    assert relay_url(unchecked(**fields), client="assist-gate", tls=False) == ""
-    assert relay_url(unchecked(**fields), client="assist-gate", tls=True) == ""
+    assert relay_url(unchecked(**fields), client="assist-gate") == ""
 
 
 @pytest.mark.req("AR-09")
 def test_without_the_entry_there_is_no_address(tmp_path: Path) -> None:
     other = entry("docs.archive", "mcp-docs", operation("search"))
     assert url_of(tmp_path / "services.json", other) == ""
-    assert relay_url(None, client="assist-gate", tls=False) == ""
+    assert relay_url(None, client="assist-gate") == ""
 
 
 def _env(path: Path, **extra: str) -> dict[str, str]:
@@ -103,7 +104,9 @@ def test_the_services_read_the_address_from_the_catalog_of_the_core(tmp_path: Pa
     path = tmp_path / "services.json"
     write(path, flow_runs())
     assert flow_url_from_env(_env(path)) == "http://flow-module-relay:8080"
-    assert flow_url_from_env(_env(path, PAPAIA_PKI_DIR="/pki")) == "https://flow-module-relay:8080"
+    # #18: core 1.13 sets PAPAIA_PKI_DIR on every installation; under standard
+    # the relay serves plain http as the entry says, so the scheme stays http.
+    assert flow_url_from_env(_env(path, PAPAIA_PKI_DIR="/pki")) == "http://flow-module-relay:8080"
     # Flow is installed: workflows can be started and the levels allow up to approval.
     assert main.flow_start_enabled(_env(path)) is True
     assert main.flow_ceilings(_env(path))[1] is True
@@ -137,6 +140,14 @@ def test_kritis_reaches_flow_only_over_tls(tmp_path: Path) -> None:
         flow_url_from_env(kritis)
     with pytest.raises(SystemExit, match="kritis"):
         flow_url_from_env({**kritis, "ASSIST_FLOW_URL": "http://localhost:56843"})
+    # The platform PKI does not turn a plain address of the entry into https.
+    with pytest.raises(SystemExit, match="kritis"):
+        flow_url_from_env({**kritis, "PAPAIA_PKI_DIR": "/pki"})
+    # The entry as the core renders it under kritis.
+    write(path, flow_runs(address=KRITIS_RELAY))
     assert flow_url_from_env({**kritis, "PAPAIA_PKI_DIR": "/pki"}) == (
-        "https://flow-module-relay:8080"
+        "https://papaia-flow-api:8080"
+    )
+    assert flow_url_from_env({**kritis, "ASSIST_FLOW_URL": "https://localhost:56843"}) == (
+        "https://localhost:56843"
     )

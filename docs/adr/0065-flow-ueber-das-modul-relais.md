@@ -70,3 +70,19 @@ rendert den Eintrag `flow.runs` mit der Adresse des Relais in
 - Der Test `make test-core-render` rendert die Überschreibungen mit einem Kern
   und dem Paket von Flow; der Lebendtest `tests/live/test_flow_relay_live.py`
   braucht eine Installation mit beiden.
+
+## Nachtrag 2026-12-14: Schema und Host aus dem Eintrag (#18)
+
+Punkt 3 gilt so nicht mehr. Der Kern 1.13 setzt `PAPAIA_PKI_DIR` auf jeder
+Installation, auch unter `standard`; das Relais dient TLS aber nur unter
+`kritis` (Fidonis/papaia-flow#38). Der Kern rendert den Eintrag `flow.runs`
+entsprechend: unter `standard` `http://flow-module-relay:8080/`, unter
+`kritis` `https://papaia-flow-api:8080/`, mit dem Namen, den das Zertifikat
+deckt. Aus `PAPAIA_PKI_DIR` https abzuleiten, traf unter `standard` ein Relais
+ohne TLS und unter `kritis` einen Namen, den das Zertifikat nicht deckt.
+
+`app.services.flow_address` nimmt Schema, Host, Port und Pfad deshalb so, wie
+der Eintrag sie nennt, und leitet nichts aus `PAPAIA_PKI_DIR` ab. Die CA der
+Plattform (`ASSIST_FLOW_CA_FILE`) prüft weiter jede https-Adresse. Unter
+`kritis` beendet eine Adresse ohne TLS weiterhin den Start, aus dem Katalog wie
+aus `ASSIST_FLOW_URL`.
