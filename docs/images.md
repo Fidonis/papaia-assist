@@ -124,8 +124,9 @@ the package database of the build (`release_images.py packages`) and fails when
 one is missing or older; `make test-image-packages` checks the fixed versions
 of the current step. The step currently takes `libzstd1` 1.5.7+dfsg-1+deb13u1
 (CVE-2026-124851), `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
-(CVE-2026-85091) and `libssl3t64`, `openssl` and `openssl-provider-legacy`
-3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709). It goes once the digest
+(CVE-2026-85091), `libssl3t64`, `openssl` and `openssl-provider-legacy`
+3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709) and `libc6` and `libc-bin`
+2.41-12+deb13u6 (CVE-2026-136270). It goes once the digest
 of the base tag carries all of them: then the base is re-pinned and the step
 removed. The security archive keeps only the
 newest version of a package, so a later fix of the same package makes the build
@@ -337,7 +338,11 @@ On 2026-12-07 the tag still points to the pinned digest (local run of make
 upstream-digests on main d61accfa8014) and the scan of both platforms gives the
 same findings (run 47810527008): all 34 entries are renewed as one new
 submission, added 2026-12-07, ending 2026-12-21, countersigned by the security
-officer on 2026-12-07.
+officer on 2026-12-07. On 2026-12-15 the tag still points to the pinned digest
+and the scan also reports CVE-2026-136270 in `libc-bin`, `libc-l10n`, `libc6`
+and `locales` (2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in
+trixie-security): four entries of a new submission, added 2026-12-15, ending
+2026-12-29, `pending`.
 
 ### Monthly review
 

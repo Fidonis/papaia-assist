@@ -37,12 +37,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # Security fixes the pinned base does not carry yet: CVE-2026-124851 (libzstd1),
-# CVE-2026-85091 (zlib1g) and CVE-2026-107494 and CVE-2026-124709 (libssl3t64,
-# openssl, openssl-provider-legacy). The step upgrades exactly these packages to
-# the fixed versions, from the Debian security archive only and checked with the
-# archive keyring of the base; lists and logs leave the image, so the build stays
-# repeatable. It goes once the digest of the base tag carries all fixes
-# (docs/images.md); `make image-scan` checks the versions in both platforms.
+# CVE-2026-85091 (zlib1g), CVE-2026-107494 and CVE-2026-124709 (libssl3t64,
+# openssl, openssl-provider-legacy) and CVE-2026-136270 (glibc: libc6, libc-bin).
+# The step upgrades exactly these packages to the fixed versions, from the Debian
+# security archive only and checked with the archive keyring of the base; lists
+# and logs leave the image, so the build stays repeatable. It goes once the digest
+# of the base tag carries all fixes (docs/images.md); `make image-scan` checks the
+# versions in both platforms.
 RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \
         'Suites: trixie-security' 'Components: main' \
         'Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp' \
@@ -54,6 +55,7 @@ RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \
         libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
         libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \
         openssl-provider-legacy=3.5.10-1~deb13u1 \
+        libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
     && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \
         /var/cache/ldconfig/aux-cache
 

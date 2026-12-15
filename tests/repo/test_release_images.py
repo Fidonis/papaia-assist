@@ -367,15 +367,17 @@ def test_a_broken_dockerfile_is_reported(tmp_path: Path, old: str, new: str, wor
 # --- Debian security fixes -------------------------------------------------------
 
 # CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
-# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
-# fixed versions of Debian 13. The image must carry at least these on both
-# platforms.
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy) and
+# CVE-2026-136270 (glibc: libc6, libc-bin): the first fixed versions of Debian 13.
+# The image must carry at least these on both platforms.
 FIXED = {
     "libzstd1": "1.5.7+dfsg-1+deb13u1",
     "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
     "libssl3t64": "3.5.10-1~deb13u1",
     "openssl": "3.5.10-1~deb13u1",
     "openssl-provider-legacy": "3.5.10-1~deb13u1",
+    "libc6": "2.41-12+deb13u6",
+    "libc-bin": "2.41-12+deb13u6",
 }
 
 APT_STEP = """\
@@ -390,6 +392,7 @@ RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
         libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \\
         libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \\
         openssl-provider-legacy=3.5.10-1~deb13u1 \\
+        libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \\
     && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \\
         /var/cache/ldconfig/aux-cache
 """
@@ -1525,6 +1528,10 @@ OPENSSL_PACKAGES = {"libssl3t64", "openssl", "openssl-provider-legacy"}
 OPENSSL_IDS = {"CVE-2026-107494", "CVE-2026-124709"}
 OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 7)
 OPENSSL_ENTRY_END = datetime.date(2026, 12, 21)
+# CVE-2026-136270 (glibc) for the same digest: a submission of 2026-12-15.
+GLIBC_PACKAGES = {"libc-bin", "libc-l10n", "libc6", "locales"}
+GLIBC_ENTRY_ADDED = datetime.date(2026, 12, 15)
+GLIBC_ENTRY_END = datetime.date(2026, 12, 29)
 REGISTRY_DATA = ROOT / "tests" / "data" / "registry"
 
 
@@ -1552,7 +1559,8 @@ def _third_party_entries() -> list[dict[str, Any]]:
 
 
 def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
-    entries = [e for e in _third_party_entries() if e["package"] not in OPENSSL_PACKAGES]
+    others = OPENSSL_PACKAGES | GLIBC_PACKAGES
+    entries = [e for e in _third_party_entries() if e["package"] not in others]
     assert entries
     packages: dict[str, set[str]] = {}
     for entry in entries:
@@ -1608,6 +1616,29 @@ def test_the_openssl_entries_hold_the_renewal_of_2026_12_07() -> None:
         assert "3.5.9-1~deb13u1" in statement, where
         assert "3.5.10-1~deb13u1" in statement, where
         assert "DSA-6682-1" in statement, where
+
+
+def test_the_glibc_entries_hold_the_submission_of_2026_12_15() -> None:
+    entries = [e for e in _third_party_entries() if e["package"] in GLIBC_PACKAGES]
+    assert sorted((e["id"], e["package"]) for e in entries) == sorted(
+        ("CVE-2026-136270", package) for package in GLIBC_PACKAGES
+    )
+    for entry in entries:
+        where = f"{entry['id']} {entry['package']}"
+        assert entry["image"] == POSTGRES, where
+        assert entry["added"] == GLIBC_ENTRY_ADDED, where
+        assert entry["expires"] <= GLIBC_ENTRY_END, where
+        signature = str(entry["countersignature"])
+        signed = re.fullmatch(r"signed (\d{4}-\d{2}-\d{2})", signature)
+        assert signature == "pending" or signed, where
+        if signed:
+            assert datetime.date.fromisoformat(signed[1]) >= GLIBC_ENTRY_ADDED, where
+        statement = " ".join(str(entry["statement"]).split())
+        assert "postgres:18.7" in statement, where
+        assert POSTGRES_DIGEST in statement, where
+        assert f"checked {GLIBC_ENTRY_ADDED}" in statement, where
+        assert "linux/amd64" in statement, where
+        assert "linux/arm64" in statement, where
 
 
 def test_a_pending_renewal_stops_the_release_until_it_is_signed() -> None:

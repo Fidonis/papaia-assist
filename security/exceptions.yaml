@@ -43,6 +43,9 @@
 # the same findings (workflow Images run 47810527008): all 34 entries are
 # renewed as one new submission, added 2026-12-07 and ending 2026-12-21,
 # countersigned by the security officer on 2026-12-07.
+# On 2026-12-15 the tag still points to the pinned digest. The scan also reports
+# CVE-2026-136270 (glibc) in libc-bin, libc-l10n, libc6 and locales: four entries
+# of a new submission, ending 2026-12-29, pending until the security officer signs.
 vulnerabilities:
   - id: CVE-2026-124851
     image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
@@ -780,3 +783,71 @@ vulnerabilities:
     added: 2026-12-07
     expires: 2026-12-21
     countersignature: signed 2026-12-07
+  - id: CVE-2026-136270
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libc-bin
+    statement: >-
+      The tag postgres:18.7, checked 2026-12-15, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; scanned on linux/amd64 and linux/arm64 on 2026-12-14
+      (workflow Images run 49316018379). Both platforms carry glibc
+      2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in trixie-security. The
+      finding lets a caller who sets the environment raise its rights through a
+      setuid program of the same container; assist-db runs with
+      no-new-privileges, so a setuid program gains none, and the database is
+      reachable only in the internal network assist-db. Re-pin to the first
+      upstream digest that carries the fix. New submission on 2026-12-15.
+    added: 2026-12-15
+    expires: 2026-12-29
+    countersignature: pending
+  - id: CVE-2026-136270
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libc-l10n
+    statement: >-
+      The tag postgres:18.7, checked 2026-12-15, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; scanned on linux/amd64 and linux/arm64 on 2026-12-14
+      (workflow Images run 49316018379). Both platforms carry glibc
+      2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in trixie-security. The
+      finding lets a caller who sets the environment raise its rights through a
+      setuid program of the same container; assist-db runs with
+      no-new-privileges, so a setuid program gains none, and the database is
+      reachable only in the internal network assist-db. Re-pin to the first
+      upstream digest that carries the fix. New submission on 2026-12-15.
+    added: 2026-12-15
+    expires: 2026-12-29
+    countersignature: pending
+  - id: CVE-2026-136270
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: libc6
+    statement: >-
+      The tag postgres:18.7, checked 2026-12-15, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; scanned on linux/amd64 and linux/arm64 on 2026-12-14
+      (workflow Images run 49316018379). Both platforms carry glibc
+      2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in trixie-security. The
+      finding lets a caller who sets the environment raise its rights through a
+      setuid program of the same container; assist-db runs with
+      no-new-privileges, so a setuid program gains none, and the database is
+      reachable only in the internal network assist-db. Re-pin to the first
+      upstream digest that carries the fix. New submission on 2026-12-15.
+    added: 2026-12-15
+    expires: 2026-12-29
+    countersignature: pending
+  - id: CVE-2026-136270
+    image: "docker.io/library/postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    package: locales
+    statement: >-
+      The tag postgres:18.7, checked 2026-12-15, points to
+      sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328,
+      the pinned digest; scanned on linux/amd64 and linux/arm64 on 2026-12-14
+      (workflow Images run 49316018379). Both platforms carry glibc
+      2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in trixie-security. The
+      finding lets a caller who sets the environment raise its rights through a
+      setuid program of the same container; assist-db runs with
+      no-new-privileges, so a setuid program gains none, and the database is
+      reachable only in the internal network assist-db. Re-pin to the first
+      upstream digest that carries the fix. New submission on 2026-12-15.
+    added: 2026-12-15
+    expires: 2026-12-29
+    countersignature: pending

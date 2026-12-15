@@ -19,14 +19,16 @@ OUT = Path(os.environ.get("IMAGE_OUT", str(ROOT / "dist" / "images")))
 CONFIG = ri.load_config(ROOT)
 (IMAGE,) = CONFIG.images
 # CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
-# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
-# fixed versions of Debian 13.
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy) and
+# CVE-2026-136270 (glibc: libc6, libc-bin): the first fixed versions of Debian 13.
 FIXED = {
     "libzstd1": "1.5.7+dfsg-1+deb13u1",
     "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
     "libssl3t64": "3.5.10-1~deb13u1",
     "openssl": "3.5.10-1~deb13u1",
     "openssl-provider-legacy": "3.5.10-1~deb13u1",
+    "libc6": "2.41-12+deb13u6",
+    "libc-bin": "2.41-12+deb13u6",
 }
 
 pytestmark = [pytest.mark.image, pytest.mark.req("OP-01", "OP-10")]
