@@ -1,8 +1,9 @@
 """Company profile (FA-44): a maintained, versioned source that is part of every mandate.
 
 The profile holds products, locations, business hours, holidays, house style
-and glossary. Like a mandate, a change takes effect only after a second
-person approved its digest. Every run takes the approved profile named by
+and glossary. Like a mandate, a change takes effect only after approval of its
+digest, by a second person while the platform's four-eyes setting is on
+(ADR 0071). Every run takes the approved profile named by
 its mandate and names both digests.
 """
 
@@ -14,6 +15,8 @@ from typing import Any
 import jsonschema
 import yaml
 
+from app.core import four_eyes
+from app.core.governance import Chain
 from app.core.mandate import MandateError, MandateStore, digest
 
 _TEXT = {"type": "string", "minLength": 1, "maxLength": 500}
@@ -64,8 +67,15 @@ class _Versions:
 
 
 class ProfileStore:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        catalog: four_eyes.CatalogSource = four_eyes.no_catalog,
+        chain: Chain | None = None,
+    ) -> None:
         self._p: dict[str, _Versions] = {}
+        self.catalog = catalog
+        self.chain = chain if chain is not None else Chain()
 
     def propose(self, text: str, *, author: str) -> str:
         data = yaml.safe_load(text)
@@ -83,11 +93,19 @@ class ProfileStore:
         v = self._p.get(name)
         if v is None or version not in v.bodies:
             raise ProfileError("no such profile version", "ASSIST-PROFILE-UNKNOWN-VERSION")
-        if v.authors[version] == approver:
+        decision = four_eyes.person_rule(
+            self.catalog, requester=v.authors[version], approver=approver
+        )
+        if not decision.allowed:
             raise ProfileError(
-                "the author cannot approve the own change", "ASSIST-MANDATE-SELF-APPROVAL"
+                "the author cannot approve the own change while four eyes are on",
+                "ASSIST-MANDATE-SELF-APPROVAL",
             )
         v.effective = version
+        facts = {"version": version}
+        if decision.self_approval:
+            facts[four_eyes.SELF_APPROVAL_FACT] = "true"
+        self.chain.append("profile.approved", actor=approver, subject=name, facts=facts)
 
     def effective(self, name: str) -> tuple[str, dict[str, Any]] | None:
         v = self._p.get(name)

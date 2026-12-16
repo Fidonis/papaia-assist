@@ -10,9 +10,9 @@ always in profile `kritis`, the principal is refused (`ASSIST-REVIEW-SELF`)
 and a second editor decides. Off, a principal with the editor role may
 approve, and the audit row carries `selbstfreigabe: true`. The kit fails
 closed: no catalog, an unreadable one or any value but exactly `off` count as
-on. Content from the class confidential up keeps the second person in every
-case (sicherheit 1.3). Every proposal and every decision, refused or not, is
-one `papaia.audit/1` row with the correlation id; never the content.
+on. The class of the content makes no exception (ADR 0071). Every proposal
+and every decision, refused or not, is one `papaia.audit/1` row with the
+correlation id; never the content.
 """
 
 from __future__ import annotations
@@ -23,10 +23,10 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from papaia_kit.catalog import Catalog, four_eyes_required, review_decision
+from papaia_kit.catalog import Catalog, four_eyes_required
 
 from app.auth.audit import AuditLog
-from app.core.content import DataClass
+from app.core import four_eyes
 
 # The subject rule of `papaia.audit/1`: a person id goes into the row as it is.
 _PERSON = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:@|+-]{0,254}")
@@ -63,10 +63,6 @@ def plain_diff(old: str, new: str) -> str:
     return "\n".join(x for x in lines if x[:2] in ("- ", "+ "))
 
 
-def _no_catalog() -> Catalog | None:
-    return None
-
-
 def _person(value: object) -> str:
     if not isinstance(value, str) or not _PERSON.fullmatch(value):
         raise ValueError("the person is not a valid id")
@@ -88,22 +84,12 @@ def _correlation(value: object) -> str:
 class Review:
     target: str
     editors: frozenset[str]
-    # Unknown content counts as the highest class: the second person stays.
-    data_class: DataClass = DataClass.RESTRICTED
-    catalog: Callable[[], Catalog | None] = _no_catalog
+    catalog: Callable[[], Catalog | None] = four_eyes.no_catalog
     audit: AuditLog = field(default_factory=AuditLog)
     _open: dict[str, ReviewTask] = field(default_factory=dict)
 
-    def _platform(self) -> Catalog | None:
-        if self.data_class >= DataClass.CONFIDENTIAL:
-            return None  # no catalog: the kit keeps four eyes on
-        try:
-            return self.catalog()
-        except Exception:  # noqa: BLE001 - an unreadable catalog keeps four eyes on
-            return None
-
     def second_person_required(self) -> bool:
-        return four_eyes_required(self._platform())
+        return four_eyes_required(four_eyes.read(self.catalog))
 
     def open(
         self, *, principal: str, old: str, new: str, correlation_id: str | None = None
@@ -138,7 +124,7 @@ class Review:
         if t is None:
             self._refuse(by, cid, None, "ASSIST-REVIEW-UNKNOWN")
             raise ReviewError("the review task is unknown or decided", "ASSIST-REVIEW-UNKNOWN")
-        decision = review_decision(self._platform(), submitter=t.principal, approver=by)
+        decision = four_eyes.person_rule(self.catalog, requester=t.principal, approver=by)
         if not decision.allowed:
             self._refuse(by, cid, t.id, "ASSIST-REVIEW-SELF")
             raise ReviewError(

@@ -3,8 +3,8 @@
 `approvals.four_eyes` in the platform catalog decides whether the proposer may
 approve her own proposal: on (and always in profile `kritis`) she may not;
 off, a proposer with the editor role may, and the audit row carries
-`selbstfreigabe: true`. Content from the class confidential up keeps the
-second person in every case. Assist keeps no setting of its own.
+`selbstfreigabe: true`. The class of the content makes no exception (ADR 0071).
+Assist keeps no setting of its own.
 """
 
 from __future__ import annotations
@@ -21,7 +21,6 @@ from papaia_kit.catalog import Catalog, parse_services
 from standins.catalog import document
 
 from app.auth.audit import AuditLog
-from app.core.content import DataClass
 from app.core.review import Review, ReviewError
 from app.errors import CATALOG
 
@@ -46,15 +45,8 @@ class Rows:
         self.log = AuditLog(emit=self.rows.append)
 
 
-def review(
-    source: Callable[[], Catalog | None],
-    rows: Rows,
-    *,
-    data_class: DataClass = DataClass.INTERNAL,
-) -> Review:
-    return Review(
-        target=TARGET, editors=EDITORS, data_class=data_class, catalog=source, audit=rows.log
-    )
+def review(source: Callable[[], Catalog | None], rows: Rows) -> Review:
+    return Review(target=TARGET, editors=EDITORS, catalog=source, audit=rows.log)
 
 
 def propose(r: Review) -> str:
@@ -152,26 +144,11 @@ def test_the_default_review_keeps_the_second_person() -> None:
 
 
 @pytest.mark.req("SE-23")
-@pytest.mark.parametrize("cls", [DataClass.CONFIDENTIAL, DataClass.RESTRICTED])
-def test_confidential_content_keeps_the_second_person_with_the_setting_off(
-    cls: DataClass,
-) -> None:
-    r = review(lambda: STANDARD_OFF, Rows(), data_class=cls)
-    task = propose(r)
-    assert r.reviewers("dora") == frozenset({"gerd"})
-    with pytest.raises(ReviewError) as refused:
-        r.approve(task, by="dora")
-    assert refused.value.code == "ASSIST-REVIEW-SELF"
-    assert r.approve(task, by="gerd").approved
-
-
-@pytest.mark.req("SE-23")
 def test_with_the_setting_off_the_proposer_still_needs_the_editor_role() -> None:
     rows = Rows()
     r = Review(
         target=TARGET,
         editors=frozenset({"gerd"}),
-        data_class=DataClass.INTERNAL,
         catalog=lambda: STANDARD_OFF,
         audit=rows.log,
     )

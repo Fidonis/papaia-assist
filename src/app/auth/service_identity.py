@@ -2,7 +2,9 @@
 
 Each such assistant gets its own confidential Keycloak client with a service
 account and no default roles. A role that opens a source is granted only by
-the person responsible for that source and confirmed by a second person.
+the person responsible for that source and confirmed by a second person
+while the platform's four-eyes setting is on; off, the responsible person may
+confirm her own grant and the chain records the self-approval (ADR 0071).
 Broad roles are refused: only roles of the form `src:<source>` or
 `team:<team>` are grantable.
 """
@@ -13,6 +15,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from app.core import four_eyes
 from app.core.governance import Chain
 
 _NARROW = re.compile(r"^(src|team):[a-z0-9][a-z0-9._-]{0,62}$")
@@ -57,6 +60,7 @@ class RoleGrants:
     source_owners: dict[str, str]  # role -> person responsible for the source
     pending: dict[tuple[str, str], _Pending] = field(default_factory=dict)
     granted: dict[str, set[str]] = field(default_factory=dict)
+    catalog: four_eyes.CatalogSource = four_eyes.no_catalog
 
     def request(self, assistant: str, role: str, *, by: str) -> None:
         if not _NARROW.fullmatch(role):
@@ -71,16 +75,18 @@ class RoleGrants:
         p = self.pending.get((assistant, role))
         if p is None:
             raise IdentityError("nothing to confirm", "ASSIST-IDENTITY-NOT-OWNER")
-        if p.granted_by == by:
-            raise IdentityError("a second person must confirm", "ASSIST-MANDATE-SELF-APPROVAL")
+        decision = four_eyes.person_rule(self.catalog, requester=p.granted_by, approver=by)
+        if not decision.allowed:
+            raise IdentityError(
+                "a second person must confirm while four eyes are on",
+                "ASSIST-MANDATE-SELF-APPROVAL",
+            )
         del self.pending[(assistant, role)]
         self.granted.setdefault(assistant, set()).add(role)
-        self.chain.append(
-            "role.granted",
-            actor=by,
-            subject=assistant,
-            facts={"role": role, "granted_by": p.granted_by},
-        )
+        facts = {"role": role, "granted_by": p.granted_by}
+        if decision.self_approval:
+            facts[four_eyes.SELF_APPROVAL_FACT] = "true"
+        self.chain.append("role.granted", actor=by, subject=assistant, facts=facts)
 
     def roles(self, assistant: str) -> frozenset[str]:
         return frozenset(self.granted.get(assistant, set()))
