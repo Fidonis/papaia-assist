@@ -437,6 +437,23 @@ bekannte Schwachstellen; eine behebbare Schwachstelle der Stufe „hoch“ oder
 „kritisch“ hält die Auslieferung an, bis sie behoben oder in
 `security/exceptions.yaml` mit Grund und Ablaufdatum angenommen ist.
 
+## Freigaben und Vier-Augen-Prinzip
+
+Ob eine Freigabe eine zweite Person braucht, entscheidet allein die Einstellung
+`approvals.four_eyes` der Plattform im Katalog (ADR 0071). Sie gilt ohne
+Ausnahme für jede Freigabe in Assistant: Prüfung geteilter Inhalte, Version
+eines Auftrags oder des Unternehmensprofils, Rolle einer Dienstidentität und
+Bestätigung eines Notzugriffs. Assistant hat keine eigene Einstellung.
+
+| Einstellung | Wirkung |
+| --- | --- |
+| `off` (Vorgabe) | Die anfragende Person darf selbst freigeben. Audit-Zeile oder Governance-Kette vermerken `selbstfreigabe`. |
+| `on` | Eine zweite Person gibt frei. |
+| Profil `kritis` | Immer wie `on`. |
+
+Fehlt der Katalog oder ist er nicht lesbar, gilt `on`. Rolle, Begründung, Frist
+und Protokoll prüft Assistant in jedem Fall.
+
 ## Not-Aus
 
 Sofort und vollständig anhalten:

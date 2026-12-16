@@ -8,7 +8,10 @@ not hold; received rights are not passed on; every act is recorded as
 Superiors and administrators see no contents of personal assistants. A
 break-glass access follows Flow ADR 0060: activated by a person with the
 break-glass role (not by the administrator alone), with a reason, for 1 to
-240 minutes, confirmed by a second person before any content is shown; it
+240 minutes, confirmed before any content is shown by a person with a
+confirming role and a reason. That person differs from the one who activated
+it while the platform's four-eyes setting is on; off, the activating person
+may confirm herself and the chain records the self-approval (ADR 0071). It
 enters the governance chain and the affected person is told. Reasons stay
 out of the chain.
 """
@@ -20,6 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
+from app.core import four_eyes
 from app.core.governance import Chain, Entry
 
 MAX_DAYS = 90
@@ -139,6 +143,7 @@ class BreakGlass:
     chain: Chain
     active: list[Activation] = field(default_factory=list)
     notices: list[tuple[str, str]] = field(default_factory=list)
+    catalog: four_eyes.CatalogSource = four_eyes.no_catalog
 
     def activate(
         self,
@@ -171,14 +176,21 @@ class BreakGlass:
         self, activation_id: str, person: str, roles: frozenset[str], *, reason: str, now: datetime
     ) -> None:
         a = next((x for x in self.active if x.id == activation_id and x.until > now), None)
-        if a is None or person == a.person or not roles & CONFIRM_ROLES or not reason.strip():
+        if a is None or not roles & CONFIRM_ROLES or not reason.strip():
             raise DelegationError(
-                "a second person confirms with a reason", "ASSIST-BREAKGLASS-SECOND"
+                "a person with a confirming role confirms with a reason",
+                "ASSIST-BREAKGLASS-SECOND",
+            )
+        decision = four_eyes.person_rule(self.catalog, requester=a.person, approver=person)
+        if not decision.allowed:
+            raise DelegationError(
+                "a second person confirms while four eyes are on", "ASSIST-BREAKGLASS-SECOND"
             )
         a.confirmed_by = person
-        self.chain.append(
-            "breakglass.confirmed", actor=person, subject=a.owner, facts={"activation": a.id}
-        )
+        facts = {"activation": a.id}
+        if decision.self_approval:
+            facts[four_eyes.SELF_APPROVAL_FACT] = "true"
+        self.chain.append("breakglass.confirmed", actor=person, subject=a.owner, facts=facts)
 
     def open_for(self, person: str, owner: str, now: datetime) -> Activation | None:
         return next(
