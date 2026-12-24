@@ -35,6 +35,8 @@ ALIAS = re.compile(r"papaia-[a-z0-9-]{1,40}")
 # range `PAPAIA_ASSIST_MODEL_MAX_CLASS` may take; no ceiling rises above it.
 DECLARED_MAX_CLASS = "confidential"
 CLASS_HEADER = "x-papaia-data-class"
+# Asks the gateway to add what the company keeps, up to the class above (ADR 0071).
+MEMORY_HEADER = "x-papaia-memory"
 ERROR_HEADER = "x-papaia-error-code"
 # The fixed notice of a model route without a valid class (ASS-36-A1), here or at the gateway.
 ROUTE_CLASS_CODE = "ASSIST-MODEL-ROUTE-CLASS"

@@ -119,6 +119,10 @@ read the source; the source's tool server is asked with `check_access`, and a
 remember (`PAPAIA_ASSIST_MEMORY_SUGGESTIONS=on`, default off) are a card for persons
 in learning mode `ask`.
 
+**What the company keeps.** With `PAPAIA_ASSIST_COMPANY_MEMORY=on` (default off)
+the answers may use the company's entries in the memory of the platform; never in
+a room with somebody from outside (ADR 0071).
+
 **Memory in My area.** The person views, corrects, exports and deletes her
 entries in the personal area of the platform ("Gedächtnis"); `assist-api`
 serves the module API of contract version 2 under `/api/v2/me`: the settings

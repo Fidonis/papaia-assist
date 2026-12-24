@@ -481,6 +481,7 @@ services:
       ASSIST_MEMORY_MAX_DAYS: ${PAPAIA_ASSIST_MEMORY_MAX_DAYS:-1095}
       ASSIST_LEAVER_DELETE_DAYS: ${PAPAIA_ASSIST_LEAVER_DELETE_DAYS:-30}
       ASSIST_MEMORY_SUGGESTIONS: ${PAPAIA_ASSIST_MEMORY_SUGGESTIONS:-off}
+      ASSIST_COMPANY_MEMORY: ${PAPAIA_ASSIST_COMPANY_MEMORY:-off}
       # Whether Flow is installed: its entry `flow.runs` in the platform catalog
       # (ADR 0065). Without it no workflow is offered and levels stay below Flow's.
       ASSIST_PLATFORM_CATALOG: /etc/papaia-assist/platform/services.json

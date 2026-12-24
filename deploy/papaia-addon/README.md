@@ -458,6 +458,19 @@ nothing is stored. Values: `on` or `off` (default); any other value stops
 `assist-core` from starting. After a change run
 `papaia-ctl addon start papaia-assist`.
 
+## What the company keeps
+
+`PAPAIA_ASSIST_COMPANY_MEMORY=on` (default `off`) lets the answers use what the
+company keeps in the memory of the platform (ADR 0071). It needs a core with the
+memory; any other core ignores it. The model gateway adds the entries, up to the
+class of the model route; Assistant neither sees nor stores them.
+
+Leave it off when people outside the company use this assistant. In a room with
+somebody who is no known person of the organisation, or whose highest class is
+below the class of the model, Assistant asks for no entries whatever is set. A
+guest account of the realm counts as a person of the organisation. After a
+change run `papaia-ctl addon start papaia-assist`.
+
 ## Reminders and the due service
 
 `assist-timer` makes reminders due (ADR 0041). Every 15 s it takes the jobs whose

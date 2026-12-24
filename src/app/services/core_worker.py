@@ -568,7 +568,10 @@ class Runtime:
         clock: Callable[[], float] = time.time,
         source_check: SourceCheckPort | None = None,
         usage: UsageCounter | None = None,
+        company_planner: Callable[[DataClass], PlannerPort] | None = None,
     ) -> None:
+        # The planner that knows what the company keeps, where it is switched on (ADR 0071).
+        self.company_planner = company_planner
         # Sums of answered steps without the person for the administration (ADR 0056).
         self.usage = usage
         # Whether the person may still see the sources of a memory entry
@@ -768,6 +771,7 @@ class Runtime:
             drafts=self.drafts if mine else None,
             pending_drafts=self.pending_drafts,
             capture=self._capture(gate, memory) if own is not None and e.direct else None,
+            company_planner=self.company_planner,
             writes=self._writes() if platform is not None and mine else None,
             # Wishes for a group room of the window, only for its member's own
             # question there (ADR 0058); assist-api checks membership again.
