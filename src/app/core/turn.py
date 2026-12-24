@@ -221,6 +221,9 @@ class TurnPorts:
     # Wishes about the person's reminders in her direct window, shown as a card
     # or a list by assist-api (ADR 0062).
     reminder_acts: ReminderActs | None = None
+    # The planner that also knows what the company keeps, for readers up to a class;
+    # None: the organisation did not switch it on (ADR 0071).
+    company_planner: Callable[[DataClass], PlannerPort] | None = None
 
 
 @dataclass(frozen=True)
@@ -729,6 +732,17 @@ def _offer(
     return ports.gate.tools_offered() if profile is not None else []
 
 
+def _planner(
+    e: ChannelEvent, ctx: TurnContext, ports: TurnPorts, profile: Profile | None
+) -> PlannerPort:
+    """The planner of this turn. It knows what the company keeps only when every room the
+    answer may go to holds persons of the organisation alone (ADR 0071)."""
+    rooms = (ctx.profiles.get(e.room), profile)
+    if ports.company_planner is None or any(p is None or p.external or p.stale for p in rooms):
+        return ports.planner
+    return ports.company_planner(min(p.data_class_ceiling for p in rooms if p is not None))
+
+
 async def _plan(  # noqa: PLR0915 - one loop of planner, gate and reader
     e: ChannelEvent,
     ctx: TurnContext,
@@ -768,6 +782,7 @@ async def _plan(  # noqa: PLR0915 - one loop of planner, gate and reader
     if reminders is not None:
         # Nor are the person's reminders: assist-api shows a card (ADR 0062).
         tools = tools + reminders.offered()
+    planner = _planner(e, ctx, ports, profile)
     used, used_tool = 0, False
     case_class = DataClass.PUBLIC
     sources: list[str] = []
@@ -776,7 +791,7 @@ async def _plan(  # noqa: PLR0915 - one loop of planner, gate and reader
     while True:
         offer = tools if used < ctx.max_calls else []
         try:
-            step = await ports.planner.plan(messages, offer)
+            step = await planner.plan(messages, offer)
         except ModelError as exc:
             ports.journal("turn.model_error", {"code": exc.code})
             return (

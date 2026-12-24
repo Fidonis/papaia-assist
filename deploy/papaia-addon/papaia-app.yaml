@@ -203,6 +203,13 @@ env_prompts:
     default: "off"
     pattern: "^(on|off)$"
 
+  PAPAIA_ASSIST_COMPANY_MEMORY:
+    label: "Use what the company keeps in answers"
+    hint: "on or off; answers may then hold what the company keeps in the memory. Leave it off when people outside the company use it"
+    type: text
+    default: "off"
+    pattern: "^(on|off)$"
+
 # Offer to the platform catalog (section exposes v1, generation 7). Two entries:
 # the pages of the assistant (module switcher and the manager's module list) and
 # the module API of the personal area. assist-api checks the rights of the person

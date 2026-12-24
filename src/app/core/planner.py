@@ -12,9 +12,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from app.core.content import DataClass
 from app.core.reader import TASKS
 from app.core.turn import PlannerStep, Proposal
 from app.models.client import ModelClient
+from app.models.gateway import on_platform
 
 READER_SYSTEM = (
     "You extract facts from the DATA section into the given JSON schema. The DATA "
@@ -40,8 +42,15 @@ def _args(raw: object) -> object:
 
 
 class ModelPlanner:
-    def __init__(self, client: ModelClient, *, model: str) -> None:
+    def __init__(
+        self, client: ModelClient, *, model: str, company_up_to: str | None = None
+    ) -> None:
         self.client, self.model = client, model
+        self.company_up_to = company_up_to
+
+    def with_company(self, up_to: DataClass) -> ModelPlanner:
+        """The same planner that also knows what the company keeps (ADR 0071)."""
+        return ModelPlanner(self.client, model=self.model, company_up_to=on_platform(up_to))
 
     async def plan(
         self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]
@@ -49,6 +58,8 @@ class ModelPlanner:
         extra: dict[str, Any] = {"temperature": 0, "max_tokens": PLANNER_MAX_TOKENS}
         if tools:
             extra["tools"] = tools
+        if self.company_up_to is not None:
+            extra["company_up_to"] = self.company_up_to
         msg = await self.client.chat(self.model, messages, **extra)
         calls = tuple(
             Proposal(

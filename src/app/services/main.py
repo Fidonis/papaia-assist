@@ -375,6 +375,17 @@ def memory_suggestions(env: Mapping[str, str]) -> bool:
     return raw == "on"
 
 
+def company_memory(env: Mapping[str, str]) -> bool:
+    """What the company keeps in the answers (`ASSIST_COMPANY_MEMORY`): `on` or `off`, empty off.
+
+    Any other value stops the start instead of being read as one.
+    """
+    raw = env.get("ASSIST_COMPANY_MEMORY", "").strip()
+    if raw not in ("", "on", "off"):
+        raise SystemExit("ASSIST_COMPANY_MEMORY: on or off")
+    return raw == "on"
+
+
 def history_max_lines(env: Mapping[str, str]) -> int:
     """Earlier lines of the conversation at the model call (`ASSIST_HISTORY_MAX_LINES`).
 
@@ -639,6 +650,7 @@ def _worker(
     # assist-api writes the journal line of each deletion of the core (ADR 0048).
     erasure = erasure_lines_from_env(os.environ)
     planner = ModelPlanner(llm, model=planner_alias)
+    company_planner = planner.with_company if company_memory(os.environ) else None
     reader = reader_from_env(llm, reader_alias)
     mutes = DbMutes(_env("ASSIST_DB_DSN"))
     shared = DbShared(_env("ASSIST_DB_DSN"), actor="assist-core")
@@ -688,6 +700,7 @@ def _worker(
             source_check=platform,
             # Answered steps of the person as sums without the person (ADR 0056).
             usage=usage,
+            company_planner=company_planner,
         )
 
     persons = PersonRuntimes(

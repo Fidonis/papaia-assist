@@ -24,6 +24,7 @@ from papaia_kit import data_classes
 from app.models.gateway import (
     CLASS_HEADER,
     DECLARED_MAX_CLASS,
+    MEMORY_HEADER,
     NEEDS,
     ModelError,
     check_request,
@@ -96,15 +97,23 @@ class ModelClient:
         messages: list[dict[str, Any]],
         *,
         data_class: str | None = None,
+        company_up_to: str | None = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One request; `data_class` is the class of what it carries when the caller knows it."""
+        """One request; `data_class` is the class of what it carries when the caller knows it.
+
+        `company_up_to`: the class everybody who reads the answer may see. The gateway then
+        adds what the company keeps, unless the request names a higher class (ADR 0071).
+        """
         check_request(model, messages, extra, self.needs)
         header = self._data_class(model, data_class)
+        headers = {"Authorization": f"Bearer {self.key}", CLASS_HEADER: header}
+        if company_up_to is not None and _parse(header) <= _parse(company_up_to):
+            headers[MEMORY_HEADER] = "company"
         try:
             r = await self.http.post(
                 "/v1/chat/completions",
-                headers={"Authorization": f"Bearer {self.key}", CLASS_HEADER: header},
+                headers=headers,
                 json={"model": model, "messages": messages, **extra},
             )
         except httpx.HTTPError as exc:
