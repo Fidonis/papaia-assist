@@ -45,8 +45,8 @@ CHECKS = frozenset(
         "spacing-scale",
         "target-gap",
         "primary-action",
-        "measure",
         "narrow-text",
+        "appearance-label",
         "outline",
         "reflow",
     }
