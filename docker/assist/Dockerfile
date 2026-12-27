@@ -27,7 +27,7 @@ LABEL org.opencontainers.image.title="papaia-assist" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.base.name="docker.io/library/python:3.12.16-slim-trixie" \
       org.opencontainers.image.base.digest="sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b" \
-      de.fidonis.platform-kit="0.1.0"
+      de.fidonis.platform-kit="0.6.0"
 
 # ASSIST_BUILD=release: the test clock of the due service stops the start (ASS-14-A4).
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -77,7 +77,7 @@ WORKDIR /srv
 COPY docker/assist/requirements.txt /srv/requirements.txt
 # papaia-kit has no package index yet: its wheel comes from the repository with
 # the hash of the lockfile (kit.lock, ADR 0045).
-COPY vendor/papaia-kit/0.1.0 /srv/vendor/papaia-kit/0.1.0
+COPY vendor/papaia-kit/0.6.0 /srv/vendor/papaia-kit/0.6.0
 RUN pip install --require-hashes --no-deps --no-compile \
         --index-url https://pypi.org/simple --timeout 60 --retries 10 \
         -r /srv/requirements.txt \

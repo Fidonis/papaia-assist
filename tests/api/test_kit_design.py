@@ -1,4 +1,4 @@
-"""Kit 0.1.0 in the assistant: version stamp, served kit files, brand, macros, design gate.
+"""Kit 0.6.0 in the assistant: version stamp, served kit files, brand, macros, design gate.
 
 PLT-83 (A5: meta `papaia-kit` on every page), PLT-24-A2 (no own value for a kit
 variable, stamp equal to the bill of materials), PLT-25 with Ä-30 (brand label),
@@ -40,7 +40,7 @@ from app.shell import Branding
 from .asgi import Client
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "0.1.0"
+VERSION = "0.6.0"
 STYLESHEET = f"/_kit/{VERSION}/css/papaia-kit.css"
 SPRITE = f"/_kit/{VERSION}/icons/sprite.svg"
 TOKENS = {"t-anna": Caller("anna", frozenset({"assist-member"}), name="Anna Beispiel")}

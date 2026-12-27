@@ -8,8 +8,8 @@
 #   shasum -a 256 vendor/papaia-kit/testing/issuer.py vendor/papaia-kit/testing/LICENSE
 # or, in a kit checkout, `git show <commit>:testing/issuer/issuer.py | shasum -a 256`.
 
-version = "0.1.0"
-commit = "b0d9d819b7eef89ad3efd3c9916d604c776663dc"
+version = "0.6.0"
+commit = "a4323c74623e9545e0b014f4bb838183bb75cb4e"
 
 [[files]]
 path = "vendor/papaia-kit/testing/issuer.py"

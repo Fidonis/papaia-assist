@@ -48,7 +48,13 @@ def as_(who: str, lang: str = "de") -> dict[str, str]:
 def nav_row(html: str, href: str) -> str:
     """The label of the navigation row that leads to `href`, as the frame shows it."""
     nav = html[html.index('data-pk-zone="nav"') :]
-    found = re.search(rf'<a href="{re.escape(href)}"[^>]*>\s*<span class="pk-label">([^<]*)', nav)
+    # Every row starts with its symbol (kit 0.4.0), the label follows it.
+    found = re.search(
+        rf'<a href="{re.escape(href)}"[^>]*>\s*(?:<svg\b.*?</svg>\s*)?'
+        r'<span class="pk-label">([^<]*)',
+        nav,
+        flags=re.S,
+    )
     assert found is not None, href
     return found.group(1).strip()
 

@@ -28,6 +28,8 @@ from papaia_kit.ui.address import target_url
 from papaia_kit.ui.glossary import load_glossary
 from papaia_kit.ui.shell import INPUT_FORMAT
 
+from app import __version__
+
 log = logging.getLogger(__name__)
 
 # The id and symbol of the module in the platform catalog; the glossary names it
@@ -78,6 +80,19 @@ OWN_ROWS = (
 )
 # The row of the conversation with the number of unread deliveries (ASS-42-A1).
 UNREAD = "{label} ({n} unread)"
+# The symbol of the kit sprite each row starts with (shell.md, navigation symbols).
+ROW_SYMBOLS: Mapping[str, str] = {
+    "chat": "chat",
+    "rooms": "messages-square",
+    "abilities": "sparkles",
+    "connections": "plug",
+    "settings": "settings",
+    "transparency": "eye",
+    "workflows": "flow",
+    "toolservers": "server",
+    "memory": "sticky-note",
+    "reminders": "bell",
+}
 # Rows into My area (interface spec 2.5): (label, target of the catalog).
 ME_ROWS = (("Memory", "memory"), ("Reminders", "reminders"))
 ME_LABELS = tuple(label for label, _ in ME_ROWS)
@@ -140,6 +155,8 @@ def own_module() -> dict[str, Any]:
         "id": SURFACE_ID,
         "title": {"de": titles["de"], "en": titles["en"]},
         "icon": SURFACE_ID,
+        # The module's release, the second part of the frame's version line.
+        "version": __version__,
     }
 
 
@@ -196,21 +213,26 @@ def navigation(
         row = tr(TITLES[key])
         if key == "chat" and unread > 0:
             row = tr(UNREAD).format(label=row, n=unread)
-        own.append({"label": row, "href": path})
+        own.append({"label": row, "href": path, "symbol": ROW_SYMBOLS[key]})
     groups: list[dict[str, Any]] = [{"label": own_module()["title"][lang], "items": own}]
     if catalog is not None:
         me_rows = []
         for text, target in ME_ROWS:
             href = target_url(catalog, "me", target, from_value=from_value)
             if href is not None:
-                me_rows.append({"label": tr(text), "href": href, "module": "me"})
+                me_rows.append(
+                    {"label": tr(text), "href": href, "module": "me", "symbol": ROW_SYMBOLS[target]}
+                )
         if me_rows:
             groups.append({"label": tr(NAV_LABELS["me"]), "items": me_rows})
     if ADMIN in roles and admin_rows:
         groups.append(
             {
                 "label": tr(NAV_LABELS["admin"]),
-                "items": [{"label": tr(TITLES[key]), "href": href} for key, href in admin_rows],
+                "items": [
+                    {"label": tr(TITLES[key]), "href": href, "symbol": ROW_SYMBOLS[key]}
+                    for key, href in admin_rows
+                ],
             }
         )
     return {"current": current, "groups": groups}

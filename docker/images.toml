@@ -13,7 +13,7 @@ name = "ghcr.io/fidonis/papaia-assist"
 variable = "PAPAIA_ASSIST_IMAGE"
 dockerfile = "docker/assist/Dockerfile"
 target = "service"
-inputs = ["docker/assist/requirements.txt", "src/app", "vendor/papaia-kit/0.1.0"]
+inputs = ["docker/assist/requirements.txt", "src/app", "vendor/papaia-kit/0.6.0"]
 
 # Every other container runs as a numeric user other than 0 and adds no capability.
 # A writer service of the erasure journal may run as the account that owns the

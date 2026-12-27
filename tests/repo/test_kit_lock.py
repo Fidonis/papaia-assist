@@ -1,4 +1,4 @@
-"""The vendored kit 0.1.0: wheel, npm package and every pin name the same version and digest."""
+"""The vendored kit 0.6.0: wheel, npm package and every pin name the same version and digest."""
 
 from __future__ import annotations
 
@@ -19,18 +19,18 @@ import yaml
 from papaia_kit import contract_dir
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = "0.1.0"
-# The kit's first release (MIT): the files of the release v0.1.0 (version,
-# commit, SOURCE_DATE_EPOCH and the SHA-256 of its SHA256SUMS). The version
-# number alone does not tell it from an earlier build of 0.1.0, so the commit
-# and the digests are pinned here and the vendored files must match them.
-COMMIT = "b0d9d819b7eef89ad3efd3c9916d604c776663dc"
-SOURCE_DATE_EPOCH = 1795884962
+VERSION = "0.6.0"
+# The kit release the repository vendors (MIT): the files of the release v0.6.0
+# (version, commit, SOURCE_DATE_EPOCH and the SHA-256 of its SHA256SUMS). The
+# version number alone does not tell a build from another, so the commit and the
+# digests are pinned here and the vendored files must match them.
+COMMIT = "a4323c74623e9545e0b014f4bb838183bb75cb4e"
+SOURCE_DATE_EPOCH = 1798395509
 WHEEL = f"vendor/papaia-kit/{VERSION}/papaia_kit-{VERSION}-py3-none-any.whl"
 TARBALL = f"vendor/papaia-kit/js/papaia-kit-{VERSION}.tgz"
 RELEASE_SHA256 = {
-    WHEEL: "e95ed57af96e1514b4cc3e5f773aa5b0ffb00478c741c2237833a1b55689a7e2",
-    TARBALL: "a2e2f11b3b85412f4b6dd84804e742d6e3676d6364c04439622da3b1011847ad",
+    WHEEL: "183be0ffb13ba4c50b887849581d8ade1d00d1068fd4df0b9d6cce7688bf282b",
+    TARBALL: "1bfccdf85206eee56368dba2475e4a649e94142bec5ab40403c92641a1f54d1e",
 }
 # Kit files the repository copies from the kit source at COMMIT (kit-testing.lock).
 TESTING = "vendor/papaia-kit/testing"
@@ -181,7 +181,7 @@ def test_the_npm_package_is_the_kits_js_folder_with_its_licence() -> None:
 
 @pytest.mark.req("OP-10")
 def test_the_kit_is_mit_licensed_and_keeps_its_licence_files() -> None:
-    """Kit 0.1.0 is MIT: no NOTICE duty; the vendored wheel and package keep their LICENSE."""
+    """Kit 0.6.0 is MIT: no NOTICE duty; the vendored wheel and package keep their LICENSE."""
     with zipfile.ZipFile(ROOT / WHEEL) as wheel:
         names = set(wheel.namelist())
         meta = wheel.read(f"papaia_kit-{VERSION}.dist-info/METADATA").decode("utf-8")
