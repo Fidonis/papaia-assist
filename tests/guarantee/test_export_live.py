@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import time
 
+import asyncpg
 import pytest
 
 from app.channels.web import CHANNEL, room_of
+from app.core.group_rooms import channel_room
 from app.core.workflow_start import Draft
 from app.db.export import export_person
 from app.db.mutes import DbMutes
@@ -238,7 +240,7 @@ def test_erasure_removes_the_halt_and_the_direct_chat_of_a_leaver() -> None:
             await stops.set("action", "mail.send", by="anna")
             await _keep_direct_chat(db, "anna")
             await _keep_direct_chat(db, "ben")
-            # Not the assistant of the rows: they go by the room of her direct chat.
+            # The recorded assistant plays no part: the rows go by the room of her chat.
             await owner.execute(
                 "SELECT assist.person_deactivate('anna', now() - interval '2 days',"
                 " '@anna:x', 'other')"
@@ -260,5 +262,57 @@ def test_erasure_removes_the_halt_and_the_direct_chat_of_a_leaver() -> None:
         ]
         assert [r["room"] for r in mutes] == [room_of("ben")]
         assert [r["room"] for r in drafts] == [room_of("ben")]
+
+    run(body)
+
+
+async def _keep_room(owner: asyncpg.Connection, room_id: str, *members: str) -> None:
+    """A group room of the chat window with these members, the first one its creator."""
+    await owner.execute(
+        "INSERT INTO assist.rooms (id, name, owner, created_at) VALUES ($1, 'R', $2, now())",
+        room_id,
+        members[0],
+    )
+    for person in members:
+        await owner.execute(
+            "INSERT INTO assist.room_members (room, person, name, joined_at)"
+            " VALUES ($1, $2, $2, now())",
+            room_id,
+            person,
+        )
+
+
+@pytest.mark.req("DS-03")
+def test_erasure_of_a_leaver_keeps_what_others_hold_with_the_same_assistant() -> None:
+    # One core serves all persons with one assistant (ADR 0060): its id says
+    # nothing about whose row it is.
+    async def body(db: str) -> None:
+        owner, core = await _as(db, OWNER[0]), await _as(db, "assist_core")
+        shared, alone = "a" * 32, "b" * 32
+        try:
+            await _keep_room(owner, shared, "anna", "ben")
+            await _keep_room(owner, alone, "anna")
+            mutes = DbMutes(_dsn(db, "assist_core"))
+            for room_id in (shared, alone):
+                await mutes.set("fido", CHANNEL, channel_room(room_id), on=True)
+            await _keep_direct_chat(db, "anna")
+            await _keep_direct_chat(db, "ben")
+            await owner.execute(
+                "SELECT assist.person_deactivate('anna', now() - interval '2 days',"
+                " '@anna:x', 'fido')"
+            )
+            async with core.transaction():
+                await core.execute("SELECT set_config('assist.principal', 'anna', true)")
+                counts = json.loads(await core.fetchval("SELECT assist.person_erase(now(), 1)"))
+            muted = await owner.fetch("SELECT room FROM assist.room_mutes")
+            drafts = await owner.fetch("SELECT room FROM assist.workflow_drafts")
+        finally:
+            await owner.close()
+            await core.close()
+        # The mute of a room somebody is left in protects everyone in it and stays;
+        # the room that goes with her takes its mute along.
+        assert sorted(r["room"] for r in muted) == [channel_room(shared), room_of("ben")]
+        assert [r["room"] for r in drafts] == [room_of("ben")]
+        assert [counts[t] for t in ("rooms", "room_mutes", "workflow_drafts")] == [1, 2, 1]
 
     run(body)

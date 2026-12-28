@@ -16,6 +16,7 @@ import pytest
 from repo.test_person_tables import PERSON_TABLES
 
 from app.channels.web import ROOM_PREFIX
+from app.core.group_rooms import ROOM_PREFIX as GROUP_PREFIX
 from app.core.memory import LABELS, PURPOSES, STATES
 from app.core.shared import ERASED_TABLES
 from app.db.migrate import down_migrations, migrations
@@ -195,9 +196,10 @@ def test_only_the_core_runs_retention_and_no_service_marks_a_leaver() -> None:
 
 
 @pytest.mark.req("DS-03", "AR-10")
-def test_the_erasure_keys_cases_drafts_and_mutes_by_what_the_operator_recorded() -> None:
-    # The core sets the person freely; channel principal and assistant come
-    # from the operator's record of the leaver, never from the caller.
+def test_the_erasure_keys_cases_by_the_record_and_drafts_and_mutes_by_the_room() -> None:
+    # The core sets the person freely; the channel principal comes from the
+    # operator's record of the leaver, never from the caller. All persons share
+    # one assistant (ADR 0060), so the id of the record selects no rows.
     sql = " ".join(_sql().split())
     assert "channel_principal text NOT NULL" in sql
     assert "assistant text NOT NULL" in sql
@@ -206,9 +208,12 @@ def test_the_erasure_keys_cases_drafts_and_mutes_by_what_the_operator_recorded()
     )
     body = " ".join(_erase_body().split())
     assert "DELETE FROM assist.cases WHERE principal = v_left.channel_principal;" in body
-    keys = f"assistant = v_left.assistant OR room = '{ROOM_PREFIX}' || v_person;"
-    assert f"workflow_drafts WHERE {keys}" in body
-    assert f"room_mutes WHERE {keys}" in body
+    direct = f"room = '{ROOM_PREFIX}' || v_person"
+    assert f"workflow_drafts WHERE {direct};" in body
+    # Of the group rooms only the mutes of those that just went.
+    assert f"array_agg('{GROUP_PREFIX}' || gone.id)" in body
+    assert f"room_mutes WHERE {direct} OR room = ANY (v_rooms);" in body
+    assert "v_left.assistant" not in body
     assert "p_channel" not in body and "p_assistant" not in body
     deactivate = re.search(r"FUNCTION assist\.person_deactivate\(.*?\$\$(.*?)\$\$", sql)
     assert deactivate is not None

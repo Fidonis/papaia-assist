@@ -161,7 +161,7 @@ def test_label_expiry_and_erasure_in_the_database() -> None:
                     == 1
                 )
                 await con.execute(
-                    "SELECT assist.person_deactivate('anna', $1, '@anna:x', 'vera-anna')",
+                    "SELECT assist.person_deactivate('anna', $1, '@anna:x', 'vera')",
                     _ts(AT),
                 )
             finally:
@@ -200,7 +200,8 @@ async def _erase_leaver(db: str, core: DbShared) -> None:
         )
         await con.execute(
             "INSERT INTO assist.room_mutes (assistant, instance, room)"
-            " VALUES ('vera-anna', 'i1', 'r1'), ('vera-ben', 'i1', 'r1')"
+            " VALUES ('vera', 'web', 'web:anna'), ('vera', 'web', 'web:ben'),"
+            " ('vera', 'web', 'room:r1')"
         )
     finally:
         await con.close()
@@ -230,7 +231,9 @@ async def _erase_leaver(db: str, core: DbShared) -> None:
     con = await _owner(db)
     try:
         assert await con.fetchval("SELECT count(*) FROM assist.cases") == 1
-        assert await con.fetchval("SELECT count(*) FROM assist.room_mutes") == 1
+        # The same assistant for all (ADR 0060): only her direct chat went.
+        muted = await con.fetch("SELECT room FROM assist.room_mutes ORDER BY room")
+        assert [r["room"] for r in muted] == ["room:r1", "web:ben"]
         raw = await con.fetchval("SELECT counts FROM assist.erasure_proofs")
         assert json.loads(raw) == counts
         assert await con.fetchval("SELECT count(*) FROM assist.erasure_proofs") == 1

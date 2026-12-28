@@ -175,7 +175,7 @@ An vier Stellen steht die Person in einem Wert:
 Migration 0043 ändert beide Funktionen. Der Export liefert diese Zeilen. Die
 Löschung eines Ausscheidens entfernt den Nothalt der Person, mit eigener Anzahl
 `stops` im Nachweis, und die Entwürfe und Stummschaltungen ihres
-Direktgesprächs auch dann, wenn der Vermerk einen anderen Assistenten nennt.
+Direktgesprächs.
 Zu Punkt 8: Von den Nothalten bleiben nur die der Organisation, auch die, die
 die ausscheidende Person selbst gesetzt hat. Die Governance-Kette bleibt
 unverändert (SE-52).
@@ -185,3 +185,28 @@ Nicht geändert: Der Publikumsstempel einer Antwort an eine andere Person
 der Aufbewahrung der Raumzeilen; der Export eines Mitglieds bleibt nach ADR 0054
 Punkt 5 bei den eigenen Zeilen. Prüfsummen über die Kennung (`channel_tests`,
 `usage_seen`, `web_sessions`) gibt der Export nicht aus.
+
+## Nachtrag 2026-12-28: Entwürfe und Stummschaltungen gehen nach dem Raum
+
+Punkt 8 ließ `workflow_drafts` und `room_mutes` über die Kennung des
+Assistenten löschen. Seit ADR 0060 bedient ein Kern alle Personen mit einem
+Assistenten, die Zeilen aller tragen also dieselbe Kennung: Die Löschung eines
+Ausscheidens entfernte die Entwürfe und Stummschaltungen aller, und
+Gruppenräume waren danach nicht mehr stumm. Seit Migration 0044 entscheidet der
+Raum:
+
+- Entwürfe: nur die des Direktgesprächs (`web:<Person>`). Ein Start eines
+  Workflows wird nur dort vorgemerkt (ADR 0029 Punkt 7), ein Gruppenraum hat
+  keine Entwürfe.
+- Stummschaltungen: die des Direktgesprächs. Die eines Gruppenraums gehört dem
+  Raum: Jede Person darin darf sie setzen, sie wirkt für alle (ADR 0017 Punkt 5)
+  und nennt niemanden. Sie bleibt, auch wenn die ausscheidende Person sie
+  gesetzt hat.
+- Geht ein Gruppenraum mit der Löschung, weil niemand mehr darin ist, geht seine
+  Stummschaltung mit.
+
+Die Kennung des Assistenten steht weiter im Vermerk (`person_deactivate` bleibt
+unverändert), wählt aber keine Zeilen mehr aus. Direktgespräche gibt es in
+dieser Version nur im Gesprächsfenster (ADR 0060). Eine Kanalbrücke mit eigenen
+Direkträumen muss ihre Räume der Auskunft und der Löschung nennen.
+
