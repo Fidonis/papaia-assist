@@ -13,7 +13,7 @@ from app.channels.matrix import MARK_KEY, MatrixProvider
 
 from .suite import run
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 HS = "http://127.0.0.1:56601"
 REG_TOKEN = "dev-only-matrix"  # fixed value of spikes/s4-channels/docker-compose.yml

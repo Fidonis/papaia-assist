@@ -3,7 +3,8 @@
 The pipeline is green only with lint, tests, the license check against the
 platform policy, the secret scan over the full history, the vulnerability
 scan, the static conformance suite of the kit, the word check and the commit
-and title checks. Tests that need a running stack are not part of it.
+and title checks. Tests that need the development stack are not part of it; the
+database tests start their own PostgreSQL.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ KIT_WHEEL = (
 REQUIRED_JOBS = {
     "lint",
     "test",
+    "database",
     "licenses",
     "static",
     "secrets",
@@ -135,11 +137,24 @@ def test_live_tests_run_as_their_own_named_workflow() -> None:
 
 
 @pytest.mark.req("OP-10")
+def test_the_database_job_runs_every_live_test_that_needs_no_more_than_the_database() -> None:
+    # A new live test runs here unless it says that it needs more (mark `stack`),
+    # so export and erasure cannot drift unnoticed.
+    run = _run_lines(_workflow(CI)["jobs"]["database"])
+    assert run.index("make dev-db") < run.index("make test-db")
+    assert 'pytest -m "live and not stack and not model"' in _make_recipe("test-db")
+    start = _make_recipe("dev-db")
+    assert "up -d --wait assist-db\n" in start
+    assert "app.services.main assist-migrate" in start
+
+
+@pytest.mark.req("OP-10")
 def test_each_job_calls_the_make_target_that_runs_locally() -> None:
     jobs = _workflow(CI)["jobs"]
     expected = {
         "lint": "make lint",
         "test": "make test",
+        "database": "make test-db",
         "licenses": "make check-license-policy",
         "static": "make check-static",
         "secrets": "make secrets",

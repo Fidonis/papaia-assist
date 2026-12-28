@@ -31,7 +31,7 @@ from app.auth.sealed import SealedStore
 
 from .test_connect_live import ISSUER, _person
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 PORT = 56541
 

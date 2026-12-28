@@ -155,6 +155,7 @@ def test_display_name_never_links() -> None:
 
 @pytest.mark.live
 @pytest.mark.req("SE-02", "SE-03", "T-01", "T-02")
+@pytest.mark.stack
 def test_live_exchange_yields_single_audience_tokens() -> None:  # pragma: no cover - live
     with KeycloakExchange.from_dev_values() as ex:
         grant = ex.grant_for_dev_user("anna")

@@ -282,7 +282,8 @@ image.
 | `make test-images` | release round trip on a throwaway registry (Docker, buildx) |
 | `make ci` | every required CI job |
 | `make test-roundtrip` | install, backup and restore round trip of the add-on's database on an empty host (Docker; job `roundtrip` of `live.yml`) |
-| `make test-live` | tests against `make dev-up` (workflow `live.yml`, started by hand) |
+| `make dev-db`, `make test-db` | the live tests that need only PostgreSQL: migrations, row rules, export and erasure (Docker; job `database` of `ci.yml`) |
+| `make test-live` | every live test against `make dev-up` (workflow `live.yml`, started by hand) |
 | `make collections` | rights, audience and attack collections |
 | `make demo` | assist-api with page sign-in on http://localhost:56500 |
 | `make traceability` | regenerate requirement list and traceability matrix |

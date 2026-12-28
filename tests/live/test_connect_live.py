@@ -28,7 +28,7 @@ from app.connectors.connect import ConnectClient, ServiceToken
 from app.connectors.registry_workspace import RegistryWorkspace
 from app.core.turn_gate import SourceUnavailableError
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 REGISTRY = "http://127.0.0.1:56520"
 ISSUER = "http://localhost:56080/realms/papaia"

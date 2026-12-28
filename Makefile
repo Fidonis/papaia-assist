@@ -11,6 +11,12 @@ UV_RUN ?= uv run --locked
 
 DEV_DIR := docker/dev
 DEV_COMPOSE := docker compose -f $(DEV_DIR)/docker-compose.yml --env-file $(DEV_DIR)/dev-values.conf
+# Owner login and role passwords of the development database (dev-values.conf, ADR 0004).
+DEV_DB_ENV = PYTHONPATH=src \
+	ASSIST_DB_OWNER_DSN=postgresql://assist_owner:dev-only-db@127.0.0.1:$${ASSIST_DEV_DB_PORT:-56432}/assist \
+	ASSIST_DB_PASSWORD_ASSIST_API=dev-only-db ASSIST_DB_PASSWORD_ASSIST_CORE=dev-only-db \
+	ASSIST_DB_PASSWORD_ASSIST_READER=dev-only-db ASSIST_DB_PASSWORD_ASSIST_GATE=dev-only-db \
+	ASSIST_DB_PASSWORD_ASSIST_TIMER=dev-only-db
 
 SHELLCHECK_IMAGE ?= docker.io/koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d
 # A local shellcheck is used when installed; otherwise the pinned container.
@@ -206,6 +212,10 @@ test-core-render: ## Join overrides rendered by a core checkout with Flow's bund
 .PHONY: test-live
 test-live: ## Tests against the local development stack (make dev-up first)
 	$(UV_RUN) pytest -m "live and not model"
+
+.PHONY: test-db
+test-db: ## Live tests that need only the database (make dev-db first; job of ci.yml)
+	$(UV_RUN) pytest -m "live and not stack and not model"
 
 .PHONY: test-roundtrip
 test-roundtrip: ## Install, backup and restore round trip of the add-on's database (Docker; ASS-41)
@@ -406,6 +416,11 @@ image-verify: ## Verify signature and CycloneDX lists of the pinned image with C
 dev-up: ## Start PostgreSQL, Keycloak, LiteLLM, local model, mail and channel stand-ins
 	$(DEV_COMPOSE) up -d --wait
 	$(UV_RUN) python $(DEV_DIR)/keycloak/setup_realm.py
+
+.PHONY: dev-db
+dev-db: ## Start only the development database and apply the migrations
+	$(DEV_COMPOSE) up -d --wait assist-db
+	$(DEV_DB_ENV) $(UV_RUN) python -m app.services.main assist-migrate
 
 .PHONY: dev-down
 dev-down: ## Stop the development stack (volumes are kept)

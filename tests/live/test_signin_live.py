@@ -19,7 +19,7 @@ from app.services.main import realm_from_env
 
 from .test_oidc_live import ISSUER, VALUES
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 
 def _verifier() -> Any:

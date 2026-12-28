@@ -11,6 +11,7 @@ merge: squash
 required_checks:
   - Lint and repository checks (OP-10, OS-02, OS-03, OS-04, OS-06)
   - Tests
+  - Database tests (migrations, row rules, export and erasure)
   - Design check (kit pk-conform --design, PLT-83)
   - DCO and Conventional Commits
   - License check against the platform policy (OS-06, PLT-40)

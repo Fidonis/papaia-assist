@@ -17,7 +17,7 @@ import pytest
 
 from app.connectors.imap_workspace import ImapWorkspace
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 HOST, IMAP, SMTP, PW = "127.0.0.1", 56143, 56025, "dev-only-mail"
 ANNA = "ben@example.test"  # the person of these tests; see the docstring

@@ -24,7 +24,7 @@ from app.core.content import DataClass
 from app.core.platform_tools import ALL, PERSONS, Server, ToolError
 from app.services.gate_tools import MemoryToolStore, ToolLink
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 ISSUER = "http://localhost:56080/realms/papaia"
 URL = "https://localhost:56843/mcp/use"

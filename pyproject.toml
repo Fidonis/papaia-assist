@@ -97,7 +97,8 @@ filterwarnings = ["error"]
 markers = [
     "req(*ids): requirement or test IDs of the specification this test accepts",
     "sector(*ids): sector scenarios of docs/sectors.yaml this test checks",
-    "live: needs the local development stack (make dev-up)",
+    "live: needs running containers; the development database alone unless marked stack",
+    "stack: needs more of the development stack than its database (make dev-up)",
     "model: needs a local model behind LiteLLM",
     "docker: needs a local container engine (pinned scanner images)",
     "registry: release round trip on a throwaway registry (make test-images; Docker and buildx)",

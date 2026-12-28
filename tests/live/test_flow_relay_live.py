@@ -25,7 +25,7 @@ from typing import Any
 
 import pytest
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 PROBE = Path(__file__).with_name("relay_probe.py")
 

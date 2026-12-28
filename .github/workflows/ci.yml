@@ -61,6 +61,28 @@ jobs:
       - name: Every MUSS criterion proven by a passing test
         run: make check-must-run JUNIT="${RUNNER_TEMP}/tests.junit.xml"
 
+  database:
+    name: Database tests (migrations, row rules, export and erasure)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked
+      # Only the PostgreSQL of the development stack. A live test that needs more
+      # carries the mark `stack`; every other one runs here.
+      - name: make dev-db test-db
+        run: |
+          make dev-db
+          make test-db
+
   design:
     name: Design check (kit pk-conform --design, PLT-83)
     runs-on: ubuntu-latest
