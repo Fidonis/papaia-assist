@@ -431,7 +431,7 @@ def test_the_cli_reads_the_pinned_images_of_the_delivery(
 # The PostgreSQL image the delivery pins (same constant as in test_release_images.py).
 PINNED_POSTGRES = (
     "docker.io/library/postgres:18.7"
-    "@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+    "@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
 )
 
 

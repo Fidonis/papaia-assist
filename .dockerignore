@@ -3,7 +3,7 @@
 **
 !docker/assist/requirements.txt
 !src/app
-!vendor/papaia-kit/0.1.0
+!vendor/papaia-kit/0.6.0
 **/__pycache__
 **/*.pyc
 **/.DS_Store

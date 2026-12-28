@@ -8,16 +8,16 @@
 # unchanged; it carries the kit's LICENSE (MIT) and THIRD_PARTY_LICENSES.md in
 # its dist-info. tests/repo/test_kit_lock.py checks that this file, the folder,
 # uv.lock and the image pins agree. Check by hand with:
-#   shasum -a 256 vendor/papaia-kit/0.1.0/papaia_kit-0.1.0-py3-none-any.whl
-# or, in a kit checkout, `make release-verify TAG=v0.1.0 REGISTRY=<release>`.
+#   shasum -a 256 vendor/papaia-kit/0.6.0/papaia_kit-0.6.0-py3-none-any.whl
+# or, in a kit checkout, `make release-verify TAG=v0.6.0 REGISTRY=<release>`.
 #
 # The kit's browser tools for the design check are pinned separately in
 # vendor/papaia-kit/js/kit-js.lock; they never go into the image.
 
-version = "0.1.0"
-commit = "b0d9d819b7eef89ad3efd3c9916d604c776663dc"
-source_date_epoch = 1795884962
+version = "0.6.0"
+commit = "a4323c74623e9545e0b014f4bb838183bb75cb4e"
+source_date_epoch = 1798395509
 
 [[files]]
-path = "vendor/papaia-kit/0.1.0/papaia_kit-0.1.0-py3-none-any.whl"
-sha256 = "e95ed57af96e1514b4cc3e5f773aa5b0ffb00478c741c2237833a1b55689a7e2"
+path = "vendor/papaia-kit/0.6.0/papaia_kit-0.6.0-py3-none-any.whl"
+sha256 = "183be0ffb13ba4c50b887849581d8ade1d00d1068fd4df0b9d6cce7688bf282b"

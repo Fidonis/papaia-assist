@@ -20,7 +20,7 @@ dependencies = [
     "jinja2>=3.1.6",
     "jsonschema>=4.25",
     # Platform kit: frame, fixed texts and patterns of every page (ASS-44, PLT-24).
-    "papaia-kit==0.1.0",
+    "papaia-kit==0.6.0",
     "pydantic>=2.11",
     "pyjwt>=2.10",
     "python-multipart>=0.0.20",
@@ -42,7 +42,7 @@ override-dependencies = ["cryptography>=45"]
 # The kit has no public package index yet. Its wheel is kept under
 # vendor/papaia-kit/<version>/ with its SHA-256 in kit.lock (and in uv.lock);
 # it is never resolved from an index.
-papaia-kit = { path = "vendor/papaia-kit/0.1.0/papaia_kit-0.1.0-py3-none-any.whl" }
+papaia-kit = { path = "vendor/papaia-kit/0.6.0/papaia_kit-0.6.0-py3-none-any.whl" }
 
 [dependency-groups]
 dev = [

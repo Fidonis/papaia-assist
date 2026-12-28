@@ -12,10 +12,9 @@ Two things, and nothing else is taken from the file:
 
 The rules are those of the kit's `resolve_from`, `delegation_url` and
 `resolve_lifetime` and are held to the shared vectors in
-`tests/data/from_vectors.json`. The vendored kit 0.1.0 does not carry them
-yet and its reader refuses the `delegations` block, so the file is read here
-under the same limits (1 MiB, strict UTF-8 and JSON, no duplicate member,
-64 levels); every field used is checked before use. A file that breaks a
+`tests/data/from_vectors.json`. The module reads the file itself, under the
+same limits (1 MiB, strict UTF-8 and JSON, no duplicate member, 64 levels);
+every field used is checked before use. A file that breaks a
 rule is refused as a whole and the last good one stays in use.
 """
 

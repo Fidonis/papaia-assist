@@ -11,11 +11,10 @@
 # as hash-based files that stay valid whatever the file times are and need no
 # write access at run time.
 #
-# Only two steps reach the network: the dependency step, and only the package
-# index; it waits for a slow index and asks again (--timeout, --retries); and
-# the apt step of the security fixes, and only the Debian security archive.
-# Every other step runs without network (make check-images).
-FROM python:3.12.16-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS service
+# Only the dependency step reaches the network, and only the package index; it
+# waits for a slow index and asks again (--timeout, --retries). Every other step
+# runs without network (make check-images).
+FROM python:3.12.16-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS service
 
 ARG VERSION=0.0.0
 ARG SOURCE_DATE_EPOCH=0
@@ -26,8 +25,8 @@ LABEL org.opencontainers.image.title="papaia-assist" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.base.name="docker.io/library/python:3.12.16-slim-trixie" \
-      org.opencontainers.image.base.digest="sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b" \
-      de.fidonis.platform-kit="0.1.0"
+      org.opencontainers.image.base.digest="sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76" \
+      de.fidonis.platform-kit="0.6.0"
 
 # ASSIST_BUILD=release: the test clock of the due service stops the start (ASS-14-A4).
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -35,29 +34,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     ASSIST_BUILD=release \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
-
-# Security fixes the pinned base does not carry yet: CVE-2026-124851 (libzstd1),
-# CVE-2026-85091 (zlib1g), CVE-2026-107494 and CVE-2026-124709 (libssl3t64,
-# openssl, openssl-provider-legacy) and CVE-2026-136270 (glibc: libc6, libc-bin).
-# The step upgrades exactly these packages to the fixed versions, from the Debian
-# security archive only and checked with the archive keyring of the base; lists
-# and logs leave the image, so the build stays repeatable. It goes once the digest
-# of the base tag carries all fixes (docs/images.md); `make image-scan` checks the
-# versions in both platforms.
-RUN printf '%s\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \
-        'Suites: trixie-security' 'Components: main' \
-        'Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp' \
-        > /tmp/debian-security.sources \
-    && apt-get update -o Dir::Etc::SourceList=/tmp/debian-security.sources \
-        -o Dir::Etc::SourceParts=/dev/null \
-    && apt-get install --yes --no-install-recommends --only-upgrade \
-        -o Dir::Etc::SourceList=/tmp/debian-security.sources -o Dir::Etc::SourceParts=/dev/null \
-        libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
-        libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \
-        openssl-provider-legacy=3.5.10-1~deb13u1 \
-        libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
-    && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \
-        /var/cache/ldconfig/aux-cache
 
 # /keys is the mount point of the gate's key volume: a fresh named volume takes
 # this owner and mode, so the one-shot key step (uid 10001) can write the key.
@@ -77,7 +53,7 @@ WORKDIR /srv
 COPY docker/assist/requirements.txt /srv/requirements.txt
 # papaia-kit has no package index yet: its wheel comes from the repository with
 # the hash of the lockfile (kit.lock, ADR 0045).
-COPY vendor/papaia-kit/0.1.0 /srv/vendor/papaia-kit/0.1.0
+COPY vendor/papaia-kit/0.6.0 /srv/vendor/papaia-kit/0.6.0
 RUN pip install --require-hashes --no-deps --no-compile \
         --index-url https://pypi.org/simple --timeout 60 --retries 10 \
         -r /srv/requirements.txt \
