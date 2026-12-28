@@ -39,8 +39,8 @@
 # still ships gosu built with go1.24.6, so its 30 findings are a new
 # submission (26 of them were listed in the submission of 2026-12-07, ended
 # on 2026-12-21; 4 are new), added 2026-12-28 and ending 2027-01-11,
-# pending until the security officer signs. Any other fixable finding fails the
-# gate.
+# countersigned by the security officer on 2026-12-28. Any other fixable finding
+# fails the gate.
 vulnerabilities:
   - id: CVE-2025-61726
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
@@ -64,7 +64,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2025-61729
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -87,7 +87,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2025-68121
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -110,7 +110,7 @@ vulnerabilities:
       new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-25679
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -133,7 +133,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-27145
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -156,7 +156,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-32280
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -179,7 +179,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-32281
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -202,7 +202,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-32283
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -225,7 +225,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-33811
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -248,7 +248,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-33814
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -271,7 +271,7 @@ vulnerabilities:
       the rebuild still carries the finding; new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-33818
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -294,7 +294,7 @@ vulnerabilities:
       new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-39820
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -317,7 +317,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-39821
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -341,7 +341,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-39822
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -364,7 +364,7 @@ vulnerabilities:
       the rebuild still carries the finding; new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-39836
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -387,7 +387,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-42499
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -410,7 +410,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-42504
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -433,7 +433,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-56853
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -456,7 +456,7 @@ vulnerabilities:
       on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-56858
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -479,7 +479,7 @@ vulnerabilities:
       new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-56859
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -502,7 +502,7 @@ vulnerabilities:
       new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-56860
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -525,7 +525,7 @@ vulnerabilities:
       on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-56862
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -548,7 +548,7 @@ vulnerabilities:
       new submission on 2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-78667
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -571,7 +571,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-78669
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -595,7 +595,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-97031
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -618,7 +618,7 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-97044
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -641,7 +641,7 @@ vulnerabilities:
       those of 2026-12-07.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-97048
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -663,7 +663,7 @@ vulnerabilities:
       those of 2026-12-07.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-97049
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -684,7 +684,7 @@ vulnerabilities:
       the finding was not among those of 2026-12-07.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-97053
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -705,7 +705,7 @@ vulnerabilities:
       finding was not among those of 2026-12-07.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
   - id: CVE-2026-111943
     image: "docker.io/library/postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
     package: stdlib
@@ -728,4 +728,4 @@ vulnerabilities:
       2026-12-28.
     added: 2026-12-28
     expires: 2027-01-11
-    countersignature: pending
+    countersignature: signed 2026-12-28
