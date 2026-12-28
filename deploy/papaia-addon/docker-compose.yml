@@ -347,7 +347,9 @@ services:
       # Delivery by the person's preference (ADR 0053), on the platform
       # http://prefs:8080; empty: chat window only.
       ASSIST_PREFS_URL: ${PAPAIA_ASSIST_PREFS_URL:-}
-      ASSIST_NOTIFY_CLIENT_SECRET: ${PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET:-}
+      # The key of svc-assist-notify in the folder the core keeps for the account;
+      # read for each token request, since the core makes it after the first start.
+      ASSIST_NOTIFY_CLIENT_KEY_FILE: /run/papaia-assist/notify-account/private-key.pem
       ASSIST_SMTP_HOST: ${PAPAIA_ASSIST_SMTP_HOST:-}
       ASSIST_SMTP_PORT: ${PAPAIA_ASSIST_SMTP_PORT:-587}
       ASSIST_MAIL_FROM: ${PAPAIA_ASSIST_MAIL_FROM:-}
@@ -391,6 +393,17 @@ services:
       - type: bind
         source: ${PAPAIA_CONFIG_DIR:?set by the core}/security/erasure-hmac
         target: /run/papaia-assist/erasure-hmac
+        read_only: true
+        bind:
+          create_host_path: false
+      # The key folder of the service account svc-assist-notify (ADR 0053), owned
+      # like the installation key by the account that owns the configuration. The
+      # folder, not the file: the core makes it empty before `up`, its realm sync
+      # puts the key in afterwards, and a rotation replaces the file. Read-only,
+      # never created here: Docker would make it for root.
+      - type: bind
+        source: ${PAPAIA_CONFIG_DIR:?set by the core}/security/service-accounts/svc-assist-notify
+        target: /run/papaia-assist/notify-account
         read_only: true
         bind:
           create_host_path: false

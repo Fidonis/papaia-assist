@@ -9,15 +9,21 @@ the person can no longer open is never shown, not even by its title.
 from __future__ import annotations
 
 import asyncio
+import base64
+import json
 import os
 from collections.abc import Coroutine
 from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
+from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs
 from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 from papaia_kit.ui.mail import render_notification
 
 from app.channels.web import MemoryWebChat
@@ -522,7 +528,33 @@ def test_a_reference_is_exactly_its_three_parts_and_at_most_three(value: object)
 # --- reading the preference ------------------------------------------------------
 
 
-def test_the_preference_is_read_as_the_notify_account_with_the_five_fields_and_kept_300_s() -> None:
+ISSUER = "https://id.example.org/realms/papaia"
+
+
+def _account_key(path: Path) -> str:
+    """A new key of the account at `path`, as the core writes it."""
+    pem = ec.generate_private_key(ec.SECP256R1()).private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    fresh = path.with_suffix(".new")
+    fresh.write_bytes(pem)
+    fresh.chmod(0o600)
+    fresh.replace(path)
+    return str(path)
+
+
+def _part(assertion: str, index: int) -> dict[str, Any]:
+    raw = assertion.split(".")[index]
+    doc = json.loads(base64.urlsafe_b64decode(raw + "=" * (-len(raw) % 4)))
+    assert isinstance(doc, dict)
+    return doc
+
+
+def test_the_preference_is_read_as_the_notify_account_with_the_five_fields_and_kept_300_s(
+    tmp_path: Path,
+) -> None:
     # ASS-16-A5: the assistant keeps no preference of its own and reads the one of
     # the platform, which Flow follows too: one order and one quiet time for both.
     calls: list[httpx.Request] = []
@@ -531,9 +563,14 @@ def test_the_preference_is_read_as_the_notify_account_with_the_five_fields_and_k
     def handle(request: httpx.Request) -> httpx.Response:
         calls.append(request)
         if request.url.path.endswith("/token"):
-            assert b"client_id=svc-assist-notify" in request.content
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            assert form["grant_type"] == "client_credentials"
             # The store takes only tokens for its own audience.
-            assert b"audience=papaia-prefs" in request.content
+            assert form["scope"] == "aud-papaia-prefs"
+            assert "client_secret" not in form
+            claims = _part(form["client_assertion"], 1)
+            assert claims["iss"] == claims["sub"] == "svc-assist-notify"
+            assert claims["aud"] == ISSUER
             return httpx.Response(200, json={"access_token": "tok", "expires_in": 3600})
         return httpx.Response(200, json=_doc(preferred_channel="mail", fallback_channel="none"))
 
@@ -541,8 +578,9 @@ def test_the_preference_is_read_as_the_notify_account_with_the_five_fields_and_k
         httpx.AsyncClient(transport=httpx.MockTransport(handle)),
         base_url="https://me.example.org",
         token_url="https://id.example.org/token",
+        issuer=ISSUER,
         client_id="svc-assist-notify",
-        client_secret="s" * 32,
+        key_file=_account_key(tmp_path / "private-key.pem"),
         clock=lambda: now[0],
     )
     first = _run(prefs.prefs("anna"))
@@ -561,7 +599,43 @@ def test_the_preference_is_read_as_the_notify_account_with_the_five_fields_and_k
     assert len(calls) == 3
 
 
-def test_a_refused_or_wider_answer_of_the_store_is_not_taken() -> None:
+def test_the_key_of_the_account_may_come_later_and_change_without_a_restart(
+    tmp_path: Path,
+) -> None:
+    # The core makes the key with the realm sync after the first start and replaces
+    # it at a rotation. Without a key nothing is asked of the identity provider.
+    kids: list[str] = []
+    now = [1000.0]
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/token"):
+            form = parse_qs(request.content.decode())
+            kids.append(_part(form["client_assertion"][0], 0)["kid"])
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 60})
+        return httpx.Response(200, json=_doc())
+
+    path = tmp_path / "private-key.pem"
+    prefs = HttpPrefs(
+        httpx.AsyncClient(transport=httpx.MockTransport(handle)),
+        base_url="https://me.example.org",
+        token_url="https://id.example.org/token",
+        issuer=ISSUER,
+        client_id="svc-assist-notify",
+        key_file=str(path),
+        clock=lambda: now[0],
+    )
+    with pytest.raises(PrefsError, match="key"):
+        _run(prefs.prefs("anna"))
+    assert kids == []
+    _account_key(path)
+    _run(prefs.prefs("anna"))
+    _account_key(path)
+    now[0] += 3600
+    _run(prefs.prefs("anna"))
+    assert len(kids) == 2 and kids[0] != kids[1]
+
+
+def test_a_refused_or_wider_answer_of_the_store_is_not_taken(tmp_path: Path) -> None:
     def handle(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("/token"):
             return httpx.Response(200, json={"access_token": "tok"})
@@ -573,8 +647,9 @@ def test_a_refused_or_wider_answer_of_the_store_is_not_taken() -> None:
         httpx.AsyncClient(transport=httpx.MockTransport(handle)),
         base_url="https://me.example.org",
         token_url="https://id.example.org/token",
+        issuer=ISSUER,
         client_id="svc-assist-notify",
-        client_secret="s" * 32,
+        key_file=_account_key(tmp_path / "private-key.pem"),
     )
     for person in ("anna", "ben"):
         with pytest.raises(PrefsError):
@@ -654,11 +729,19 @@ def test_a_mail_the_relay_refused_may_be_sent_again_and_a_sent_one_not() -> None
 @pytest.fixture
 def notify_env(monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
     monkeypatch.setenv("ASSIST_OIDC_TOKEN_URL", "https://id.example.org/token")
-    monkeypatch.setenv("ASSIST_NOTIFY_CLIENT_SECRET", "s" * 32)
+    monkeypatch.setenv("ASSIST_OIDC_ISSUER", ISSUER)
+    monkeypatch.setenv("ASSIST_NOTIFY_CLIENT_KEY_FILE", "/run/notify/private-key.pem")
     return {
         "ASSIST_OIDC_TOKEN_URL": "https://id.example.org/token",
-        "ASSIST_NOTIFY_CLIENT_SECRET": "s" * 32,
+        "ASSIST_OIDC_ISSUER": ISSUER,
+        "ASSIST_NOTIFY_CLIENT_KEY_FILE": "/run/notify/private-key.pem",
     }
+
+
+def test_a_client_secret_left_over_stops_the_start(notify_env: dict[str, str]) -> None:
+    env = {**notify_env, "ASSIST_PREFS_URL": "http://prefs:8080"}
+    with pytest.raises(SystemExit, match="ASSIST_NOTIFY_CLIENT_SECRET"):
+        delivery_settings({**env, "ASSIST_NOTIFY_CLIENT_SECRET": "s" * 32})
 
 
 @pytest.mark.parametrize(

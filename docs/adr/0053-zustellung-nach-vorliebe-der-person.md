@@ -37,6 +37,15 @@ Verweis gespeichert und bei der Zustellung mit den Rechten der Person geprüft.
    `kritis`; jede andere Adresse muss https sein. Das Token nennt die
    Zielgruppe `papaia-prefs`; der Speicher prüft zusätzlich den Client gegen
    seine Freigabeliste.
+   Das Konto steht im Manifest (`service_accounts`, Rolle `prefs-read`,
+   Zielgruppe `papaia-prefs`, Wirkung `read`): Der Realm-Abgleich des Kerns legt
+   es an, trägt es in die Freigabeliste ein und verwaltet seinen Schlüssel. Es
+   meldet sich mit `private_key_jwt` an, nie mit einem Geheimnis. `assist-api`
+   bindet den Ordner des Schlüssels
+   (`$PAPAIA_CONFIG_DIR/security/service-accounts/svc-assist-notify`) nur lesend
+   ein und liest ihn bei jeder Token-Anfrage: Der Schlüssel entsteht erst beim
+   Abgleich nach dem ersten Start, und ein Wechsel wirkt ohne Neustart. Fehlt er,
+   gilt die Vorliebe als nicht lesbar.
 2. **Keine eigene Kanaleinstellung.** Die Einstellung `contact` entfällt aus
    den persönlichen Einstellungen, der Deklaration des persönlichen Bereichs
    und den Startprofilen (ASS-16-A4).

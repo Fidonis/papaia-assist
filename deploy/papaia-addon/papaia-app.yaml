@@ -27,18 +27,22 @@ requires:
   #      sets `PAPAIA_MODE=suite` for add-ons and creates the clients of the
   #      names the papaia-kit register adds (`papaia-flow-use`,
   #      `papaia-flow-me`)
-  #      Named alone: core 1.10.0 lacks it and must refuse the manifest
-  #      instead of running it without.
-  addon_api: [20]
+  #      Core 1.10.0 lacks it.
+  # 32  the generation of core 1.16.0, the first core that makes the key folder
+  #      of a declared service account before the containers start. assist-api
+  #      mounts the folder of svc-assist-notify, and Docker refuses a bind
+  #      source that does not exist. Named alone, so an older core refuses the
+  #      manifest instead of failing at the start.
+  addon_api: [32]
   # Flow is an optional neighbour (workflow start, notices): the core installs,
   # starts and upgrades the assistant after Flow when Flow is there, and without
   # it the assistant runs all the same. Me is a profile of the core and always
   # comes before every add-on.
   addons:
     - {name: papaia-flow, optional: true}
-# Fallback for cores that do not read `requires` yet: 1.10.1 is the first core
-# serving addon_api 20.
-papaia_compat: ">=1.10.1"
+# Fallback for cores that do not read `requires` yet: 1.16.0 is the first core
+# serving addon_api 32.
+papaia_compat: ">=1.16.0"
 description: "Team assistant for every person of the installation, with rights checked by the target systems"
 
 components:
@@ -156,10 +160,19 @@ env_prompts:
     type: url
     pattern: "^https://[^/]+$"
 
-  PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET:
-    label: "Client secret of svc-assist-notify"
-    hint: "Credentials tab of the service account svc-assist-notify (role prefs-read); reads the notification preference of a person"
-    secret: true
+  # Responsible persons of the service account svc-assist-notify: the realm sync
+  # records them at the account and refuses one person for both.
+  PAPAIA_ASSIST_NOTIFY_OWNER:
+    label: "Owner of the service account svc-assist-notify (Keycloak user id)"
+    hint: "Person responsible for the account that reads the notification preference of a person"
+    type: text
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+
+  PAPAIA_ASSIST_NOTIFY_DEPUTY:
+    label: "Deputy of the service account svc-assist-notify (Keycloak user id)"
+    hint: "Deputy of the owner of svc-assist-notify; another person than the owner"
+    type: text
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
 
   PAPAIA_ASSIST_MODEL_MAX_CLASS:
     label: "Highest data class the model may see"
@@ -262,6 +275,22 @@ exposes:
       purposes: [assist.event, assist.tools, assist.room-check]
       max_idle_days: 30
       max_age_days: 180
+    # The service account of the reminders (ADR 0053): the realm sync of the core
+    # creates it with the read right on the notification preference and nothing
+    # else and keeps its key in the core's configuration folder, which assist-api
+    # mounts read-only.
+    service_accounts:
+      - id: svc-assist-notify
+        purpose:
+          de: "Benachrichtigungsvorliebe lesen"
+          en: "Read notification preferences"
+        owner_sub: ${PAPAIA_ASSIST_NOTIFY_OWNER}
+        deputy_sub: ${PAPAIA_ASSIST_NOTIFY_DEPUTY}
+        roles: [prefs-read]
+        audiences: [papaia-prefs]
+        effects: [read]
+        realm_management_roles: []
+        credential: private_key_jwt
     # Planner and functions on papaia-chat; reader and intent on papaia-structured.
     # The core gives the module one key for exactly these aliases. max_class is the
     # top of PAPAIA_ASSIST_MODEL_MAX_CLASS: every request names its own class in
@@ -761,6 +790,13 @@ install_notes:
   - >-
     Set ASSISTANT_HOST to the public https origin of the assistant; the core's proxy serves it
     and the catalog links to it. No service of the assistant publishes a port.
+  - >-
+    Set PAPAIA_ASSIST_NOTIFY_OWNER and PAPAIA_ASSIST_NOTIFY_DEPUTY to two persons
+    responsible for the service account svc-assist-notify, which the realm sync creates with
+    the read right on the notification preference only. The core keeps its key;
+    papaia-ctl service-account rotate svc-assist-notify replaces it without a restart of the
+    assistant. Set PAPAIA_ASSIST_PREFS_URL to http://prefs:8080 (profile me of the core) to
+    deliver reminders by that preference; while it is empty they go to the chat window.
   - >-
     The model key PAPAIA_MODEL_KEY is made by the core at addon start for the aliases
     papaia-chat and papaia-structured; leave it empty.

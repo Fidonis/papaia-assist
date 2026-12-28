@@ -158,11 +158,11 @@ def assertion(auth: PrivateKeyJwt, client_id: str, audience: str, now: float) ->
     return form
 
 
-def client_auth_from_env(env: Mapping[str, str], key_var: str) -> PrivateKeyJwt:
-    """The client's key file named by `key_var` (`ASSIST_<X>_CLIENT_KEY_FILE`).
+def refuse_client_secret(env: Mapping[str, str], key_var: str) -> None:
+    """Stop the start on a client secret left over from an earlier release.
 
-    A client secret left over from an earlier release (`ASSIST_<X>_CLIENT_SECRET`) stops
-    the start, so no installation runs on with a secret it no longer uses.
+    `ASSIST_<X>_CLIENT_SECRET` beside `key_var` (`ASSIST_<X>_CLIENT_KEY_FILE`): no
+    installation runs on with a secret it no longer uses.
     """
     if not key_var.endswith("_CLIENT_KEY_FILE"):
         raise ValueError(f"{key_var} names no client key file")
@@ -172,6 +172,11 @@ def client_auth_from_env(env: Mapping[str, str], key_var: str) -> PrivateKeyJwt:
             f"{secret_var}: the client authenticates with private_key_jwt only; "
             f"remove the secret and set {key_var}"
         )
+
+
+def client_auth_from_env(env: Mapping[str, str], key_var: str) -> PrivateKeyJwt:
+    """The client's key file named by `key_var` (`ASSIST_<X>_CLIENT_KEY_FILE`)."""
+    refuse_client_secret(env, key_var)
     path = env.get(key_var, "")
     if not path:
         raise SystemExit(f"{key_var} must be set")

@@ -6,6 +6,12 @@ store of the platform with the service account `svc-assist-notify` (role
 notification fields and nothing else. The token names the audience
 `papaia-prefs`; the store also checks the client against its allow list.
 
+The account signs in with `private_key_jwt`. The core makes its key when the
+realm sync creates the account the manifest declares, and replaces it at a
+rotation. So the key is read for each token request: a key that comes after
+the start, or a new one, takes effect without a restart. Without a usable key
+there is no preference, and the reminder goes to the chat window.
+
 `SmtpMailer` hands a finished mail to the mail relay of the platform, which
 sends every mail of the installation under one sender and refuses
 attachments (W-24, KE-25).
@@ -21,12 +27,16 @@ from email.message import EmailMessage
 from urllib.parse import quote
 
 import httpx
+from papaia_kit.names import exchange_scope
 
+from app.auth.client_key import ClientKeyError, assertion, client_auth
 from app.core.delivery import PREFS_TTL_S, MailError, Prefs, PrefsError, parse_prefs
 
 TOKEN_MARGIN_S = 30
-# The store takes only tokens issued for its audience (realm mapper, CORE-006).
+# The store takes only tokens issued for its audience. The realm sync gives the
+# account the scope of each audience it declares; the account asks for it by name.
 AUDIENCE = "papaia-prefs"
+SCOPE = exchange_scope(AUDIENCE)
 SUBJECT_MAX = 255
 SMTP_TIMEOUT_S = 10
 # Only the notification fields; the store refuses any other (PLT-84-A3).
@@ -40,12 +50,15 @@ class HttpPrefs:
         *,
         base_url: str,
         token_url: str,
+        issuer: str,
         client_id: str,
-        client_secret: str,
+        key_file: str,
         clock: Callable[[], float] = time.monotonic,
+        wall: Callable[[], float] = time.time,
     ) -> None:
         self.http, self.base_url, self.token_url = http, base_url.rstrip("/"), token_url
-        self.client_id, self._secret, self.clock = client_id, client_secret, clock
+        self.issuer, self.client_id, self.key_file = issuer, client_id, key_file
+        self.clock, self.wall = clock, wall
         self._token, self._until = "", 0.0
         self._cache: dict[str, tuple[float, Prefs]] = {}
 
@@ -53,14 +66,13 @@ class HttpPrefs:
         if self._token and self.clock() < self._until - TOKEN_MARGIN_S:
             return self._token
         try:
+            signed = assertion(client_auth(self.key_file), self.client_id, self.issuer, self.wall())
+        except ClientKeyError:
+            raise PrefsError("key") from None
+        try:
             r = await self.http.post(
                 self.token_url,
-                data={
-                    "grant_type": "client_credentials",
-                    "client_id": self.client_id,
-                    "client_secret": self._secret,
-                    "audience": AUDIENCE,
-                },
+                data={"grant_type": "client_credentials", "scope": SCOPE, **signed},
             )
             body = r.json()
         except (httpx.HTTPError, ValueError):
@@ -80,11 +92,13 @@ class HttpPrefs:
         if kept is not None and now - kept[0] < PREFS_TTL_S:
             return kept[1]
         url = f"{self.base_url}/api/v1/preferences/{quote(person, safe='')}"
+        # Before the try: PrefsError is a ValueError, and its reason is kept.
+        bearer = await self._bearer()
         try:
             r = await self.http.get(
                 url,
                 params={"fields": FIELDS},
-                headers={"Authorization": f"Bearer {await self._bearer()}"},
+                headers={"Authorization": f"Bearer {bearer}"},
             )
             doc = r.json()
         except (httpx.HTTPError, ValueError):

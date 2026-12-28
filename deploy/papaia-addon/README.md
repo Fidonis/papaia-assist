@@ -1,6 +1,6 @@
 # papaia Assist add-on
 
-The assistant as an add-on of the papaia platform (contract generation 13).
+The assistant as an add-on of the papaia platform (contract generation 32).
 One installation serves every person of the realm; no setting names a person.
 
 ## Contents
@@ -32,7 +32,10 @@ papaia-ctl addon start papaia-assist
 ```
 
 `install` seeds the `.env`, generates the database passwords and the signing
-secrets, and asks for `ASSISTANT_HOST`. The realm sync of the core creates the
+secrets, and asks for `ASSISTANT_HOST` and for the two persons responsible for
+the service account `svc-assist-notify` (`PAPAIA_ASSIST_NOTIFY_OWNER`,
+`PAPAIA_ASSIST_NOTIFY_DEPUTY`: Keycloak user ids, two different persons). `start`
+stops while one of them is missing. The realm sync of the core creates the
 clients `assist-api` (sign-in of the pages, audience of the module API) and
 `assist-gate` (the only holder of grants and exchanged tokens), the roles
 `assist-member` and `assist-admin`, the optional scope `aud-assist-api` at
@@ -136,6 +139,15 @@ changed password takes effect at the next `addon start`.
 generation 13): `assist-db-data` is backed up, `assist-delegation-key`,
 `assist-api-client-key`, `assist-gate-client-key`, `assist-api-audit-client`
 and `papaia-erasure` never.
+
+**From 0.1.0: the account `svc-assist-notify`.** Upgrade the core to 1.16.0
+first. The upgrade asks for `PAPAIA_ASSIST_NOTIFY_OWNER` and
+`PAPAIA_ASSIST_NOTIFY_DEPUTY`; the realm sync of the next `papaia-ctl start` (or
+`papaia-ctl realm sync`) then creates the account. An account of that name made
+by hand is taken over under its name: it gets the settings, the one role and the
+one audience of the declaration, an audience mapper made by hand goes, and the
+sign-in with a client secret ends. Remove `PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET`
+from the `.env` of the add-on; nothing reads it any more.
 
 **Erasure journal.** Every deletion a person makes and every delivery of a
 reminder is first a line in the erasure journal
@@ -569,16 +581,23 @@ lifts it.
 A due reminder follows the preference the person sets in My area under
 "Notifications" (ADR 0053); the assistant has no channel setting of its own.
 
-- `PAPAIA_ASSIST_PREFS_URL` with `PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET`:
-  `assist-api` reads the five notification fields as `svc-assist-notify` (role
-  `prefs-read`, audience `papaia-prefs`) and keeps each answer at most 300 s.
-  Without them, or while the store does not answer, every reminder goes to the
-  chat window. On the platform the address is `http://prefs:8080`: the core
-  attaches its preference store `prefs` to the add-on network. Plain http is
-  taken only for such a service name without a dot, and not under the security
-  profile `kritis`; any other address must be https. The realm needs the
-  client `svc-assist-notify` with an audience mapper for `papaia-prefs`, and
-  the allow list of the store (`PREFS_AZP_ALLOWLIST_FILE`) must name it.
+- `PAPAIA_ASSIST_PREFS_URL`: `assist-api` reads the five notification fields
+  as `svc-assist-notify` (role `prefs-read`, audience `papaia-prefs`) and
+  keeps each answer at most 300 s. While the address is empty, the account has
+  no key or the store does not answer, every reminder goes to the chat window.
+  On the platform the address is `http://prefs:8080`: the core attaches its
+  preference store `prefs` to the add-on network. Plain http is taken only for
+  such a service name without a dot, and not under the security profile
+  `kritis`; any other address must be https.
+- The account needs no step at the identity provider: the manifest declares it
+  in `service_accounts`, and the realm sync of the core creates it and puts it on
+  the allow list of the store with the effect read. It signs in with
+  `private_key_jwt`. The core keeps its key in
+  `$PAPAIA_CONFIG_DIR/security/service-accounts/svc-assist-notify/`;
+  `assist-api`, which runs as the account that owns the configuration, mounts
+  that folder read-only and reads the key for each token request. The first realm
+  sync runs after the first start, so the key arrives then, and
+  `papaia-ctl service-account rotate svc-assist-notify` needs no restart.
 - Quiet hours hold every channel: a reminder due in them is delivered once at
   their end, with its original due time.
 - Not opened in the preferred channel within the waiting time (2 to 60 minutes),

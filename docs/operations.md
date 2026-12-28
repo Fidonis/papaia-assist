@@ -40,9 +40,10 @@ docker volume ls --filter label=com.docker.compose.volume=assist-delegation-key 
 
 Voraussetzungen:
 
-- Kern ab Version 1.10.1 mit Vertragsgeneration 20: darin 14 (Wiederherstellung
+- Kern ab Version 1.16.0 mit Vertragsgeneration 32: darin 14 (Wiederherstellung
   spielt das Löschjournal ein), 16 (abgeschottetes Netz des Lesers) und 20 (der
-  Kern stellt das Audit-Zertifikat des Add-ons vor dem Start aus).
+  Kern stellt das Audit-Zertifikat des Add-ons vor dem Start aus). Erst 1.16.0
+  legt den Schlüsselordner eines deklarierten Dienstkontos vor dem Start an.
   `papaia-ctl addon check` zeigt nach der Installation, ob Kern und Add-on
   zusammenpassen; ein älterer Kern nennt die fehlende Generation.
 - Prüfen, dass der Leser nur LiteLLM erreicht:
@@ -76,7 +77,10 @@ Schritte:
    ```
 
    Die Installation legt die `.env` an, erzeugt die Passwörter der Datenbank und
-   die gemeinsamen Geheimnisse und fragt nach `ASSISTANT_HOST`. Der Kern legt die
+   die gemeinsamen Geheimnisse und fragt nach `ASSISTANT_HOST` sowie nach den
+   zwei Verantwortlichen des Dienstkontos `svc-assist-notify`
+   (`PAPAIA_ASSIST_NOTIFY_OWNER`, `PAPAIA_ASSIST_NOTIFY_DEPUTY`: Kennungen im
+   Identitätsanbieter, zwei verschiedene Personen). Der Kern legt die
    Clients `assist-api` und `assist-gate`, die beiden Rollen und die Scopes im
    Realm an. Beide Clients haben kein Geheimnis: Sie melden sich mit einem
    eigenen Schlüssel an (`private_key_jwt`). In der Konsole des
@@ -141,6 +145,15 @@ Installation legt nur die Dienste, Volumes und Netze des Add-ons an; Dienste und
 Daten des Kerns und der anderen Module bleiben unverändert.
 
 ## Update
+
+Von 0.1.0 auf 0.2.0: zuerst den Kern auf 1.16.0 bringen. Das Update des Add-ons
+fragt nach `PAPAIA_ASSIST_NOTIFY_OWNER` und `PAPAIA_ASSIST_NOTIFY_DEPUTY`. Ein
+von Hand angelegtes Dienstkonto `svc-assist-notify` übernimmt der Realm-Abgleich
+unter seinem Namen und stellt es auf die Deklaration um: Anmeldung mit Schlüssel
+statt Geheimnis, Rolle `prefs-read`, Zielgruppe `papaia-prefs`, alles andere
+entfällt. Danach das Client-Geheimnis des Kontos aus der `.env` des Add-ons
+entfernen (Name in dessen README, Abschnitt „Upgrade, backup and restore“); nichts
+liest es mehr.
 
 Das Schema der Datenbank folgt der Version des Add-ons. `assist-migrate` läuft
 vor jedem Start und bringt die Datenbank ohne Handarbeit auf den Stand der

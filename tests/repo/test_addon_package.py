@@ -162,11 +162,12 @@ def test_manifest_names_the_module_and_contract_generation(manifest: dict[str, A
     # the reserved actions erasure-replay and post-restore (ADR 0048); 16: the isolated
     # network of the reader (ADR 0064); 17: assist-gate joins the network Flow offers
     # for modules (ADR 0065); 20: the core issues the audit client certificate of the
-    # add-on before `up`. Generations are additive, and a core below 20 must refuse
-    # the manifest, so 20 alone is named. Flow is an optional neighbour: the core
-    # starts and upgrades the assistant after it, never requires it.
+    # add-on before `up`; 32: core 1.16.0, the first to make the key folder of a
+    # declared service account before `up`. Generations are additive, and a core
+    # below 32 must refuse the manifest, so 32 alone is named. Flow is an optional
+    # neighbour: the core starts and upgrades the assistant after it, never requires it.
     assert manifest["requires"] == {
-        "addon_api": [20],
+        "addon_api": [32],
         "addons": [{"name": "papaia-flow", "optional": True}],
     }
     for entry in manifest["exposes"]:
@@ -717,6 +718,55 @@ def test_the_clients_of_the_identity_provider_trust_its_local_ca(
             assert seen == [certs], name
         else:
             assert "SSL_CERT_FILE" not in env and not seen, name
+
+
+@pytest.mark.req("OP-01")
+def test_the_account_that_reads_the_preference_is_declared_and_has_no_secret(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    # The realm sync turns off a service account no manifest declares. The declared
+    # one gets one role, one audience and the effect read, and its key from the core.
+    declared = [a for entry in manifest["exposes"] for a in entry.get("service_accounts", [])]
+    account = dict(*declared)
+    assert set(account.pop("purpose")) == {"de", "en"}
+    assert account == {
+        "id": "svc-assist-notify",
+        "owner_sub": "${PAPAIA_ASSIST_NOTIFY_OWNER}",
+        "deputy_sub": "${PAPAIA_ASSIST_NOTIFY_DEPUTY}",
+        "roles": ["prefs-read"],
+        "audiences": ["papaia-prefs"],
+        "effects": ["read"],
+        "realm_management_roles": [],
+        "credential": "private_key_jwt",
+    }
+    seeded = ENV_EXAMPLE.read_text(encoding="utf-8")
+    for name in ("PAPAIA_ASSIST_NOTIFY_OWNER", "PAPAIA_ASSIST_NOTIFY_DEPUTY"):
+        assert f"\n{name}=CHANGE_ME\n" in seeded
+        prompt = manifest["env_prompts"][name]
+        assert prompt["type"] == "text" and "secret" not in prompt
+        assert re.fullmatch(prompt["pattern"], "0b9f7a52-6f0e-4d5e-9d5b-1f2a3c4d5e6f")
+        assert not re.fullmatch(prompt["pattern"], "anna")
+    assert "NOTIFY_CLIENT_SECRET" not in seeded
+    assert "NOTIFY_CLIENT_SECRET" not in COMPOSE.read_text(encoding="utf-8")
+    # The folder, never the file: the core puts the key in after the start and
+    # replaces it at a rotation. Only assist-api sees it.
+    folder = {
+        "type": "bind",
+        "source": "${PAPAIA_CONFIG_DIR:?set by the core}"
+        "/security/service-accounts/svc-assist-notify",
+        "target": "/run/papaia-assist/notify-account",
+        "read_only": True,
+        "bind": {"create_host_path": False},
+    }
+    for name, service in compose["services"].items():
+        env = service.get("environment", {})
+        seen = [m for m in _mounts(service) if "/security/service-accounts" in m["source"]]
+        if name == "assist-api":
+            assert seen == [folder]
+            assert service["user"] == CONFIG_OWNER
+            assert env["ASSIST_NOTIFY_CLIENT_KEY_FILE"] == f"{folder['target']}/private-key.pem"
+        else:
+            assert not seen and "ASSIST_NOTIFY_CLIENT_KEY_FILE" not in env, name
 
 
 @pytest.mark.req("OP-01")

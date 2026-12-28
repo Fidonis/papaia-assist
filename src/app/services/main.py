@@ -34,7 +34,7 @@ from app.api.signin import WebSignIn
 from app.api.state import Installation
 from app.auth.assist_context import ContextError, ContextSigner
 from app.auth.audit import AuditLog
-from app.auth.client_key import client_auth_from_env
+from app.auth.client_key import client_auth_from_env, refuse_client_secret
 from app.auth.realm import (
     AUDIENCE,
     AllowListFile,
@@ -1155,13 +1155,13 @@ def delivery_settings(env: Mapping[str, str], *, refs: Any = None) -> dict[str, 
     """Delivery by the person's preference (F-ASS-15, ADR 0053).
 
     `ASSIST_PREFS_URL` (on the platform `http://prefs:8080`) with
-    `ASSIST_NOTIFY_CLIENT_SECRET` reads the preference as `svc-assist-notify`
-    (`ASSIST_NOTIFY_CLIENT_ID`); without them every reminder goes to the chat
-    window. `refs` checks a linked source at the gate before it is delivered;
-    without it every reference shows the fixed notice (ASS-17). `ASSIST_SMTP_HOST` (port
-    `ASSIST_SMTP_PORT`, empty: 587) with `ASSIST_MAIL_FROM` makes mail a
-    channel; the sender name is `ASSIST_INSTALLATION_NAME`. Values that do not
-    fit stop the start.
+    `ASSIST_NOTIFY_CLIENT_KEY_FILE` reads the preference as `svc-assist-notify`
+    (`ASSIST_NOTIFY_CLIENT_ID`, private_key_jwt); without the address, and while
+    the key is missing, every reminder goes to the chat window. `refs` checks a
+    linked source at the gate before it is delivered; without it every reference
+    shows the fixed notice (ASS-17). `ASSIST_SMTP_HOST` (port `ASSIST_SMTP_PORT`,
+    empty: 587) with `ASSIST_MAIL_FROM` makes mail a channel; the sender name is
+    `ASSIST_INSTALLATION_NAME`. Values that do not fit stop the start.
     """
     from app.core.delivery import Delivery, MemoryAddresses, mail_settings  # noqa: PLC0415
     from app.services.notify import HttpPrefs, SmtpMailer  # noqa: PLC0415
@@ -1169,12 +1169,14 @@ def delivery_settings(env: Mapping[str, str], *, refs: Any = None) -> dict[str, 
     out: dict[str, Any] = {"refs": refs}
     addresses = MemoryAddresses({})
     if env.get("ASSIST_PREFS_URL"):
+        refuse_client_secret(env, "ASSIST_NOTIFY_CLIENT_KEY_FILE")
         out["prefs"] = HttpPrefs(
             httpx.AsyncClient(timeout=10),
             base_url=_prefs_origin(env),
             token_url=_env("ASSIST_OIDC_TOKEN_URL"),
+            issuer=_env("ASSIST_OIDC_ISSUER"),
             client_id=env.get("ASSIST_NOTIFY_CLIENT_ID") or "svc-assist-notify",
-            client_secret=_env("ASSIST_NOTIFY_CLIENT_SECRET"),
+            key_file=_env("ASSIST_NOTIFY_CLIENT_KEY_FILE"),
         )
     if env.get("ASSIST_SMTP_HOST"):
         from email.errors import HeaderParseError  # noqa: PLC0415
