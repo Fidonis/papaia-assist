@@ -783,12 +783,14 @@ scenarios:
     status: partly
     case: >-
       Wer den Katalog pflegt, wer Rechte vergibt und Protokoll-Prüfer sind getrennte Rollen;
-      Selbstfreigabe ist ausgeschlossen.
+      mit `approvals.four_eyes: on` und immer im Profil `kritis` ist Selbstfreigabe ausgeschlossen,
+      sonst vermerkt das Protokoll sie.
     expect: "Rollenmatrix-Test"
     basis: "A.5.3, A.8.2"
     note: >-
-      Kern ruft, Verwaltung gibt frei; niemand gibt die eigene Änderung frei. Getrennte Rollen für
-      Katalog, Rechte und Prüfung fehlen.
+      Kern ruft, Verwaltung gibt frei. Die Vorgabe `off` der Plattform lässt die Freigabe der eigenen
+      Änderung zu (ADR 0071); solange die Dienste den Katalog nicht übergeben, braucht jede Freigabe
+      eine zweite Person. Getrennte Rollen für Katalog, Rechte und Prüfung fehlen.
   - id: E-18
     sector: haertung
     prio: Muss

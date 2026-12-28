@@ -30,7 +30,7 @@ requirements:
   - {id: SE-20, ms: M1, status: done, title: "Sechs Stufen je Aktionsart und Ziel"}
   - {id: SE-21, ms: M1, status: done, title: "Obergrenzen der Organisation und Voreinstellung"}
   - {id: SE-22, ms: M4, status: standin, title: "Zwei Freigabewege, Entscheidung an Hash der Parameter gebunden"}
-  - {id: SE-23, ms: M4, status: standin, title: "Prüfung durch zweite Person, im Wiki voreingestellt"}
+  - {id: SE-23, ms: M4, status: standin, title: "Prüfung durch zweite Person, wenn die Vier-Augen-Einstellung an ist (Vorgabe aus)"}
   - {id: SE-24, ms: M2, status: done, title: "Regeln des eigenen Bereichs, Journal mit Rückgängig"}
   - {id: SE-25, ms: M1, status: done, title: "Stufen über 2 nur mit Flow, ab 4 nur mit geeignetem Modell"}
   - {id: SE-26, ms: M2, status: done, title: "Anweisung im Gespräch genügt im eigenen Bereich"}
