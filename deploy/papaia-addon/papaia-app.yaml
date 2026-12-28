@@ -1,5 +1,5 @@
 name: papaia-assist
-version: 0.1.0
+version: 0.2.0
 addon_repo: papaia-assist
 requires:
   # Contract generations of the core this manifest builds on. Generations are
@@ -51,7 +51,7 @@ components:
     role: primary
     kind: fidonis
     image_var: PAPAIA_ASSIST_IMAGE
-    version: "0.1.0"
+    version: "0.2.0"
     source: https://github.com/Fidonis/papaia-assist
   - id: postgres
     name: PostgreSQL

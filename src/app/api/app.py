@@ -316,7 +316,7 @@ def create_app(  # noqa: C901, PLR0915
     state: Installation, verifier: Verifier, *, signin: WebSignIn | None = None
 ) -> FastAPI:
     app = FastAPI(
-        title="assist-api", version="0.1.0", openapi_url=None, docs_url=None, redoc_url=None
+        title="assist-api", version="0.2.0", openapi_url=None, docs_url=None, redoc_url=None
     )
 
     def _stop_row(request: Request, caller: Caller, name: str, refused: str | None = None) -> None:

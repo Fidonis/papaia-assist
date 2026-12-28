@@ -10,7 +10,7 @@ Flow after her confirmation. It never sees or does more than the person it
 works for: rights are checked by the target systems and by pure functions
 before any model sees content.
 
-> Status: version 0.1.0, the add-on `papaia-assist` for contract generation 32
+> Status: version 0.2.0, the add-on `papaia-assist` for contract generation 32
 > of the core. `docs/spec/STATUS.md` lists the delivered state per requirement
 > area and the open SOLL and KANN items.
 
@@ -156,7 +156,7 @@ named by `PAPAIA_ASSIST_OCCASION_ARCHIVE`; `assist-gate` asks it every
 delegation, and a document she cannot read gives no line (ADR 0047). "Tell me
 when run X is finished" needs papaia Flow and Flow's notices at `/hooks/flow`,
 which assist-api accepts only with the shared secret `ASSIST_FLOW_NOTICE_SECRET`
-(ADR 0034, 0066); the add-on package of 0.1.0 does not pass that secret on, so
+(ADR 0034, 0066); the add-on package of 0.2.0 does not pass that secret on, so
 this occasion is not available in the default installation.
 
 **Group rooms.** On the page "Rooms" a person creates a room, adds members

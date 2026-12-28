@@ -1,6 +1,6 @@
 # Status
 
-Ausgelieferter Stand: Version 0.1.0 des Add-ons `papaia-assist`
+Ausgelieferter Stand: Version 0.2.0 des Add-ons `papaia-assist`
 (`deploy/papaia-addon/`), Vertragsgeneration 32 des Kerns. Flow ist ein
 optionaler Nachbar; ohne Flow läuft Assistant ohne Abläufe.
 
@@ -20,7 +20,7 @@ braucht.
   `assist-writer-init`, `assist-audit-init`.
 - Kanäle: Chatfenster (Direktgespräch und Gruppenräume) und Mail-Ausgang für
   Benachrichtigungen.
-- Image `ghcr.io/fidonis/papaia-assist:0.1.0` für amd64 und arm64, mit Digest
+- Image `ghcr.io/fidonis/papaia-assist:0.2.0` für amd64 und arm64, mit Digest
   gepinnt, signiert, mit CycloneDX-Liste (`docs/images.md`).
 - Betriebshandbuch: `docs/operations.md`.
 
@@ -54,7 +54,7 @@ braucht.
 |---|---|---|
 | ASS-13 Erinnerung in natürlicher Sprache anlegen | geliefert | – |
 | ASS-14 Fälligkeitsdienst | geliefert | – |
-| ASS-15 Anlassbezogene Erinnerungen | geliefert | Dokumenteingang: Archiv-Werkzeugserver im Katalog, benannt in `PAPAIA_ASSIST_OCCASION_ARCHIVE`. Ende eines Flow-Laufs: Flow und das Geheimnis `ASSIST_FLOW_NOTICE_SECRET` an `assist-api`; das Paket des Add-ons reicht es in 0.1.0 nicht durch |
+| ASS-15 Anlassbezogene Erinnerungen | geliefert | Dokumenteingang: Archiv-Werkzeugserver im Katalog, benannt in `PAPAIA_ASSIST_OCCASION_ARCHIVE`. Ende eines Flow-Laufs: Flow und das Geheimnis `ASSIST_FLOW_NOTICE_SECRET` an `assist-api`; das Paket des Add-ons reicht es in 0.2.0 nicht durch |
 | ASS-16 Zustellung über Vorzugskanal, Ausweichkanal, Ruhezeiten | geliefert | Mail als Ausweichkanal: `PAPAIA_ASSIST_SMTP_HOST` und `PAPAIA_ASSIST_MAIL_FROM` |
 | ASS-17 Verweise statt Inhalte, Rechteprüfung bei Zustellung | geliefert | – |
 | ASS-18 Auflisten, Ändern, Verschieben, Absagen | geliefert | – |
@@ -103,7 +103,7 @@ braucht.
 | ASS-46 Erst-, Leer- und Fehlerzustände | geliefert | – |
 | ASS-47 Merken und Erinnern ohne Sprachverständnis des Modells | geliefert | – |
 
-## Nicht Teil von 0.1.0
+## Nicht Teil von 0.2.0
 
 Benannte Team- und Funktionsassistenzen mit eigener Dienstidentität,
 Mail-Eingang und Kalenderregeln, weitere Messenger, selbstständiges Handeln

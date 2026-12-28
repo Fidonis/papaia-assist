@@ -6,6 +6,107 @@ the version of the add-on manifest (`deploy/papaia-addon/papaia-app.yaml`), of
 `pyproject.toml` and of the image tag. An entry reads `Unreleased` until its
 tag `vX.Y.Z` exists.
 
+## [0.2.0] - 2026-12-29
+
+Corrections to the export and the erasure of a person, answers that may use what
+the company keeps, workflows of Flow in the security profile `standard`, and
+reminders by the person's preference without an account made by hand. The add-on
+needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
+
+**Before the upgrade**
+
+- Upgrade the core to 1.16.0 first; an older core refuses this version.
+- Make a backup. `assist-migrate` applies the migrations 0042 to 0044 before the
+  start. They change functions of the database and drop one check; no row is
+  changed or removed.
+- If a leaver was erased with 0.1.0, see "Fixed": group rooms that were muted
+  then have to be muted again.
+- The upgrade asks for two persons, `PAPAIA_ASSIST_NOTIFY_OWNER` and
+  `PAPAIA_ASSIST_NOTIFY_DEPUTY` (Keycloak user ids, two different persons): they
+  are responsible for the service account `svc-assist-notify`. An account of that
+  name made by hand is taken over by the realm sync and signs in with a key from
+  then on. Remove `PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET` from the `.env` of the
+  add-on; nothing reads it any more.
+- The setting `PAPAIA_ASSIST_COMPANY_MEMORY` is new; without it nothing changes.
+
+### Added
+
+- **What the company keeps, in answers** (#22). With
+  `PAPAIA_ASSIST_COMPANY_MEMORY=on` (default `off`; any other value stops the
+  start) the model gateway of the core adds the entries of the company from the
+  memory of the platform to a request, up to its data class. The assistant never
+  receives the entries themselves. It does not ask for them in a room with an
+  unknown person or a lower ceiling, so for now they reach answers in the direct
+  conversation only. Needs core 1.16.0 with the profile `memory`; without it the
+  setting has no effect. Leave it off when people outside the company use the
+  assistant: a guest account of the realm counts as a person of the organisation
+  (ADR 0072).
+- **Database tests in CI** (#30): the live tests of migrations, row rules, export
+  and erasure run against PostgreSQL on every pull request (`make test-db`).
+
+### Changed
+
+- **One switch for the second person** (#21). Every approval in the assistant
+  follows `approvals.four_eyes` of the platform, without an exception for a data
+  class: with `off` the requesting person may approve alone and the record says
+  so (`selbstfreigabe`), with `on`, in the profile `kritis` and without a
+  readable catalog a second person is needed. Approvals of mandates, company
+  profiles, roles and emergency access are lines of the governance chain. The
+  running services do not hand the catalog to the approvals yet: every approval
+  needs two persons in this version, whatever the setting says (ADR 0071).
+- **A muted room** (#29). Anyone in a group room may mute the assistant and
+  anyone in it may lift the mute, as the chat window has always allowed; the
+  reply to a mute now says so. Before, it named only the person the assistant
+  works for (ADR 0017).
+- The pages are built from papaia-kit 0.6.0 in place of 0.1.0.
+
+### Fixed
+
+- **The service account of the reminders is declared** (#8). The manifest names
+  `svc-assist-notify` with the right to read the notification preference and
+  nothing else, an owner and a deputy; the realm sync of the core creates it and
+  keeps its key. Before, the next realm sync turned off the account made by hand,
+  and every reminder went to the chat window. The account signs in with
+  `private_key_jwt` in place of a client secret, and
+  `papaia-ctl service-account rotate svc-assist-notify` needs no restart of the
+  assistant (ADR 0053).
+- **Erasing a leaver keeps what others hold** (#28). In 0.1.0 the erasure of one
+  leaver also removed the drafts of workflow starts and the room mutes of every
+  other person. Now only the draft and the mute of the leaver's own direct
+  conversation go, and the mute of a group room that ends because nobody is left
+  in it. An upgrade does not bring back rows an earlier erasure removed: a draft
+  has to be made again, and a room that was muted has to be muted again.
+- **Export and erasure reach a person named inside a value** (#27). The export of
+  a person now holds a halt the administration set for them, the governance lines
+  of that halt and of tools granted to or revoked from them, and the workflow
+  start and the mute of their direct conversation. The erasure of a leaver
+  removes the halt; halts of the organisation stay.
+- **Workflows of papaia Flow** (#18). The address of Flow's module relay is taken
+  from the catalog entry as it stands. Before, the assistant called it over https
+  on every installation with a platform PKI, and the call failed where the relay
+  speaks plain http, as in the profile `standard`.
+
+### Security
+
+- The base image `python:3.12.16-slim-trixie` and `postgres:18.7` are re-pinned to
+  their rebuilds of 2026-12-19, which carry the Debian fixes of glibc, zstd,
+  openssl and shadow; the separate step of the image for these fixes is gone
+  (#26).
+- The fixable findings left in the database image are those of the Go standard
+  library in `gosu`, whose newest release is built with an older Go. Each is listed for
+  this digest with its reason in `security/exceptions.yaml` until 2027-01-11,
+  countersigned on 2026-12-28.
+
+### Known issues
+
+- The running services do not hand the catalog of the platform to the approvals
+  yet. Every approval therefore needs two persons, also with
+  `approvals.four_eyes: off`; nobody can approve their own request (#21).
+- A guest account of the realm counts as a person of the organisation for the
+  memory of the company (#22). Leave `PAPAIA_ASSIST_COMPANY_MEMORY` off while
+  guests use the assistant.
+- What "Not part of this release" and "Known issues" of 0.1.0 say still applies.
+
 ## [0.1.0] - 2026-12-05
 
 First release of the assistant module as the add-on `papaia-assist` for
