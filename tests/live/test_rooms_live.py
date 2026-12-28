@@ -20,7 +20,7 @@ import pytest
 
 from app.core.group_rooms import GroupRooms, Stamp
 from app.core.turn import WITHHELD_PART
-from app.db.migrate import ROLES, downgrade, migrate
+from app.db.migrate import ROLES, downgrade, migrate, migrations
 from app.db.rooms import DbRoomStore
 
 pytestmark = pytest.mark.live
@@ -242,9 +242,10 @@ def test_the_deletion_run_removes_old_lines_and_the_step_back_works() -> None:
         assert [s.text for s in await g.view(room.id, "anna")] == ["neu"]
         con = await _owner(db)
         try:
-            assert await downgrade(con, to=29) == [33, 32, 31, 30]
+            later = [v for v, _ in migrations() if v > 29]
+            assert await downgrade(con, to=29) == later[::-1]
             assert await con.fetchval("SELECT to_regclass('assist.rooms')") is None
-            assert await migrate(con, PASSWORDS) == [30, 31, 32, 33]
+            assert await migrate(con, PASSWORDS) == later
         finally:
             await con.close()
 

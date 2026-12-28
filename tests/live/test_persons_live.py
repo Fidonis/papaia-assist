@@ -12,7 +12,7 @@ import pytest
 from guarantee.test_db_live import HOST, OWNER, PASSWORDS, PORT, _as, run
 
 from app.db.export import export_person
-from app.db.migrate import downgrade, migrate
+from app.db.migrate import downgrade, migrate, migrations
 from app.db.persons import DbPersons
 
 pytestmark = pytest.mark.live
@@ -99,9 +99,10 @@ def test_the_erasure_of_a_leaver_empties_her_entry_and_the_step_back_drops_the_r
         assert await persons.known(DORA)
         owner = await _owner(db)
         try:
-            assert await downgrade(owner, to=35) == [36]
+            later = [v for v, _ in migrations() if v > 35]
+            assert await downgrade(owner, to=35) == later[::-1]
             assert await owner.fetchval("SELECT to_regclass('assist.persons')") is None
-            assert await migrate(owner, PASSWORDS) == [36]
+            assert await migrate(owner, PASSWORDS) == later
         finally:
             await owner.close()
 

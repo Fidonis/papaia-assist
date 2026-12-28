@@ -11,7 +11,7 @@ import pytest
 from guarantee.test_db_live import OWNER, _as, run
 
 from app.db.export import export_person
-from app.db.migrate import downgrade
+from app.db.migrate import downgrade, migrations
 from app.db.web_chat import DbWebChat
 
 from .test_flow_notice_live import FACTS, _dsn
@@ -64,7 +64,7 @@ def test_the_step_back_removes_studio_notices_and_keeps_those_of_flow() -> None:
         await chat.notice("anna", "App", "", "notice-1", STUDIO, origin="studio")
         owner = await _as(db, OWNER[0])
         try:
-            assert await downgrade(owner, to=30) == [31]
+            assert await downgrade(owner, to=30) == [v for v, _ in migrations() if v > 30][::-1]
             rows = await owner.fetch("SELECT key FROM assist.web_chat_lines ORDER BY seq")
             assert [r["key"] for r in rows] == ["flow:notice-1"]
             kept = await owner.fetch("SELECT * FROM assist.flow_notices")
