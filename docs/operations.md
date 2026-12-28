@@ -643,10 +643,11 @@ Ablehnung protokolliert das Gateway selbst (`papaia.audit/1`, Schreiber
 ### Wissen des Unternehmens in Antworten
 
 `PAPAIA_ASSIST_COMPANY_MEMORY=on` (Vorgabe `off`) lässt Antworten verwenden, was
-das Unternehmen im Gedächtnis der Plattform hinterlegt hat (ADR 0071). Lassen
+das Unternehmen im Gedächtnis der Plattform hinterlegt hat (ADR 0072). Lassen
 Sie die Einstellung aus, wenn Personen außerhalb des Unternehmens diesen
 Assistenten nutzen. Das Modell-Gateway ergänzt die Einträge bis zur Klasse der
-Anfrage; Assistant sieht und speichert sie nicht. Ohne Gedächtnis im Kern hat
+Anfrage; Assistant bekommt sie nicht. Was eine Antwort daraus nennt, steht wie
+jede Antwort im Verlauf. Ohne Gedächtnis im Kern hat
 die Einstellung keine Wirkung.
 
 In einem Raum mit einer unbekannten Person oder mit einer Obergrenze unter der
@@ -654,6 +655,10 @@ Klasse des Modells fragt Assistant nie danach. Ein Gastkonto im Realm zählt als
 Person der Organisation. Nennt eine Antwort eine Zeit oder einen Betrag aus dem
 Gedächtnis, steht darunter der Hinweis, dass Assistant ihn in keiner gelesenen
 Quelle fand. Jeder andere Wert als `on` oder `off` verhindert den Start.
+
+Assistant kennt heute nur die fragende Person: Ein Raum mit weiteren Mitgliedern
+zählt deshalb als Raum mit Unbekannten, die Einträge erreichen nur Antworten im
+Direktraum.
 
 ## Nutzungsauswertung
 

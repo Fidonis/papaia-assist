@@ -103,7 +103,7 @@ class ModelClient:
         """One request; `data_class` is the class of what it carries when the caller knows it.
 
         `company_up_to`: the class everybody who reads the answer may see. The gateway then
-        adds what the company keeps, unless the request names a higher class (ADR 0071).
+        adds what the company keeps, unless the request names a higher class (ADR 0072).
         """
         check_request(model, messages, extra, self.needs)
         header = self._data_class(model, data_class)

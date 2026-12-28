@@ -1,4 +1,4 @@
-"""What the company keeps in answers (ADR 0071): asked for only where it is switched on and
+"""What the company keeps in answers (ADR 0072): asked for only where it is switched on and
 only where everybody who reads the answer belongs to the organisation."""
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import pytest
 from standins.routes import Routes
 
 from app.channels.addressing import Addressing
+from app.channels.codec import DirectRoom, EventPerson
 from app.channels.contract import ChannelEvent
 from app.core.audience import Member, Profile, Room, room_profile
 from app.core.content import DataClass
@@ -20,6 +21,7 @@ from app.core.turn import TurnPorts, handle_message
 from app.core.turn_gate import LocalGate, TurnContext
 from app.models.client import ModelClient
 from app.models.gateway import CHAT, MEMORY_HEADER, STRUCTURED
+from app.services.core_worker import AssistantConfig, PersonRuntimes, Runtime
 from app.services.main import company_memory
 
 ANNA, BEN, BOT = "@anna:example.test", "@ben:example.test", "@vera:example.test"
@@ -109,6 +111,58 @@ def test_a_room_below_the_class_of_the_request_gets_none() -> None:
     assert _asked({DM: _room(DM, cls=DataClass.PUBLIC)}) == [None]
     mixed = {DM: _room(DM), GROUP: replace(_room(GROUP), data_class_ceiling=DataClass.PUBLIC)}
     assert _asked(mixed, GROUP) == [None]
+
+
+def _worker_asks(members: tuple[str, ...], *, direct: bool) -> list[str | None]:
+    """The memory header through the running worker, configured as for a real event."""
+    seen: list[str | None] = []
+
+    def gateway(request: httpx.Request) -> httpx.Response:
+        seen.append(request.headers.get(MEMORY_HEADER))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "Gern."}}]})
+
+    async def stops(action: str) -> frozenset[str]:
+        return frozenset()
+
+    routes = Routes(chat="internal")
+    http = httpx.AsyncClient(transport=httpx.MockTransport(gateway), base_url="http://llm")
+    client = ModelClient(http, key="k", routes=routes.route)
+    planner = ModelPlanner(client, model=CHAT)
+    base = AssistantConfig(assistant="vera", name="Vera", principal="", own_id=BOT, roles={})
+    event = ChannelEvent(
+        instance="matrix",
+        room=DM if direct else GROUP,
+        sender_id=ANNA,
+        display_name=ANNA,
+        kind="message",
+        message_id="m1",
+        text="Vera, wann ist Inventur?",
+        direct=direct,
+    )
+
+    def journal(kind: str, facts: dict[str, Any]) -> None: ...
+
+    persons = PersonRuntimes(base, lambda cfg: runtime, journal, sources=frozenset())
+    runtime = Runtime(
+        persons.config_for(event, EventPerson("anna", STAFF)),
+        planner,
+        ModelReader(client, model=STRUCTURED),
+        _Workspace(),
+        journal,
+        stops=stops,
+        routes=routes,
+        company_planner=planner.with_company,
+    )
+    asyncio.run(runtime.turn(event, members, None if direct else DirectRoom(DM, (ANNA, BOT))))
+    assert seen, "no model was asked"
+    return seen
+
+
+@pytest.mark.req("SE-10", "SE-14")
+def test_the_worker_asks_in_the_direct_room_and_not_beside_other_members() -> None:
+    """Assistant knows only the person who asks, so another member is a stranger to it."""
+    assert set(_worker_asks((ANNA, BOT), direct=True)) == {"company"}
+    assert set(_worker_asks((ANNA, BEN, BOT), direct=False)) == {None}
 
 
 @pytest.mark.req("AR-04")

@@ -461,15 +461,19 @@ nothing is stored. Values: `on` or `off` (default); any other value stops
 ## What the company keeps
 
 `PAPAIA_ASSIST_COMPANY_MEMORY=on` (default `off`) lets the answers use what the
-company keeps in the memory of the platform (ADR 0071). It needs a core with the
+company keeps in the memory of the platform (ADR 0072). It needs a core with the
 memory; any other core ignores it. The model gateway adds the entries, up to the
-class of the model route; Assistant neither sees nor stores them.
+class of the model route; Assistant does not receive them. What an answer quotes
+from them stays in the conversation history like any answer.
 
 Leave it off when people outside the company use this assistant. In a room with
 somebody who is no known person of the organisation, or whose highest class is
 below the class of the model, Assistant asks for no entries whatever is set. A
-guest account of the realm counts as a person of the organisation. After a
-change run `papaia-ctl addon start papaia-assist`.
+guest account of the realm counts as a person of the organisation.
+
+Today Assistant knows only the person who asks, so a room with further members
+counts as a room with strangers: the entries reach answers in the direct room
+only. After a change run `papaia-ctl addon start papaia-assist`.
 
 ## Reminders and the due service
 

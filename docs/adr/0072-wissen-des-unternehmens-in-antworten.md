@@ -1,5 +1,5 @@
 ---
-adr: 0071
+adr: 0072
 title: Wissen des Unternehmens in Antworten nur unter Personen der Organisation
 status: Proposed
 date: 2026-12-24
@@ -12,7 +12,7 @@ supersedes: null
 superseded_by: null
 ---
 
-# 0071. Wissen des Unternehmens in Antworten nur unter Personen der Organisation
+# 0072. Wissen des Unternehmens in Antworten nur unter Personen der Organisation
 
 ## Kontext
 
@@ -36,8 +36,9 @@ Fähigkeitsprüfung.
    Organisation sind, die Mitgliederliste frisch ist und die Klasse der Anfrage
    nicht über der Obergrenze eines der Räume liegt. Ein Raum ohne Profil zählt
    als Nein. Die Einstellung kann das nicht aufheben.
-4. **Nur der Kopf.** Assistant sieht, speichert und protokolliert keinen
-   Eintrag. Die Klasse der Anfrage ändert sich nicht.
+4. **Nur der Kopf.** Assistant bekommt die Einträge nicht und speichert oder
+   protokolliert sie nicht für sich. Was eine Antwort aus ihnen nennt, steht wie
+   jede Antwort im Verlauf. Die Klasse der Anfrage ändert sich nicht.
 
 ## Folgen
 
@@ -49,6 +50,9 @@ Fähigkeitsprüfung.
 - Ein Gastkonto im Realm gilt als Person der Organisation; das kann Assistant
   nicht unterscheiden. Die Anleitung sagt es.
 - Persönliche Einträge und die der Teams sind nicht Teil dieser Entscheidung.
+- Assistant kennt heute nur die fragende Person. Ein Raum mit weiteren
+  Mitgliedern gilt deshalb als Raum mit Außenstehenden: Die Einträge erreichen
+  nur Antworten auf Fragen im Direktraum.
 
 ## Verworfene Alternativen
 

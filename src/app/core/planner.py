@@ -49,7 +49,7 @@ class ModelPlanner:
         self.company_up_to = company_up_to
 
     def with_company(self, up_to: DataClass) -> ModelPlanner:
-        """The same planner that also knows what the company keeps (ADR 0071)."""
+        """The same planner that also knows what the company keeps (ADR 0072)."""
         return ModelPlanner(self.client, model=self.model, company_up_to=on_platform(up_to))
 
     async def plan(

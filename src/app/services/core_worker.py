@@ -570,7 +570,7 @@ class Runtime:
         usage: UsageCounter | None = None,
         company_planner: Callable[[DataClass], PlannerPort] | None = None,
     ) -> None:
-        # The planner that knows what the company keeps, where it is switched on (ADR 0071).
+        # The planner that knows what the company keeps, where it is switched on (ADR 0072).
         self.company_planner = company_planner
         # Sums of answered steps without the person for the administration (ADR 0056).
         self.usage = usage

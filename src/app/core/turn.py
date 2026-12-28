@@ -222,7 +222,7 @@ class TurnPorts:
     # or a list by assist-api (ADR 0062).
     reminder_acts: ReminderActs | None = None
     # The planner that also knows what the company keeps, for readers up to a class;
-    # None: the organisation did not switch it on (ADR 0071).
+    # None: the organisation did not switch it on (ADR 0072).
     company_planner: Callable[[DataClass], PlannerPort] | None = None
 
 
@@ -736,7 +736,7 @@ def _planner(
     e: ChannelEvent, ctx: TurnContext, ports: TurnPorts, profile: Profile | None
 ) -> PlannerPort:
     """The planner of this turn. It knows what the company keeps only when every room the
-    answer may go to holds persons of the organisation alone (ADR 0071)."""
+    answer may go to holds persons of the organisation alone (ADR 0072)."""
     rooms = (ctx.profiles.get(e.room), profile)
     if ports.company_planner is None or any(p is None or p.external or p.stale for p in rooms):
         return ports.planner
