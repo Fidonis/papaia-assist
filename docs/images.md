@@ -318,31 +318,18 @@ a term: an entry carried over to the new digest keeps its `added` and
 `expires`.
 
 Current entries: `postgres:18.7` is pinned at
-`sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328`
-(Debian 13.8, checked 2026-11-29, scanned on linux/amd64 and linux/arm64).
-The tag moved on 2026-11-29 with the same linux/amd64 and linux/arm64 images
-(only linux/riscv64 was rebuilt), so the entries were carried over with their
-term. Its fixable findings are CVE-2026-124851 in `libzstd1` and `zstd`
-(1.5.7+dfsg-1; the fix is only in trixie-security) and 26 findings of the Go
-standard library in gosu (go1.24.6). The entries of 2026-11-25 (signed under
-the pre-approval of the security officer, ending 2026-12-09) are renewed on
-2026-11-29 until 2026-12-13, since no upstream digest carries the fixes yet;
-the renewal is `pending` until the security officer signs it, and
-`make release-check` refuses a release until then. Any other fixable finding
-fails the gate and needs a new submission. Since 2026-12-04 the scan also
-reports CVE-2026-107494 and CVE-2026-124709 (DSA-6682-1) in `libssl3t64`,
-`openssl` and `openssl-provider-legacy` (3.5.9-1~deb13u1; the fix
-3.5.10-1~deb13u1 is only in trixie-security): six entries of a new
-submission, added 2026-12-04, ending 2026-12-18, countersigned on 2026-12-04.
-On 2026-12-07 the tag still points to the pinned digest (local run of make
-upstream-digests on main d61accfa8014) and the scan of both platforms gives the
-same findings (run 47810527008): all 34 entries are renewed as one new
-submission, added 2026-12-07, ending 2026-12-21, countersigned by the security
-officer on 2026-12-07. On 2026-12-15 the tag still points to the pinned digest
-and the scan also reports CVE-2026-136270 in `libc-bin`, `libc-l10n`, `libc6`
-and `locales` (2.41-12+deb13u5; the fix 2.41-12+deb13u6 is only in
-trixie-security): four entries of a new submission, added 2026-12-15, ending
-2026-12-29, `pending`.
+`sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc`
+(upstream rebuild of 2026-12-19, Debian 13.8; checked and scanned on
+linux/amd64 and linux/arm64 on 2026-12-28). The rebuild carries the Debian
+fixes of zstd, openssl and glibc that earlier entries waited for, and that of
+shadow (CVE-2026-150246), so those entries are gone. Its fixable findings are
+30 of the Go standard library in gosu 1.20, the newest gosu release, built
+with go1.24.6. None is reached: the binary links none of the packages the Go
+vulnerability database names for 29 of them, and none of the affected
+functions of `os` for CVE-2026-39822. The 30 entries are a new submission,
+added 2026-12-28, ending 2027-01-11, `pending`: `make release-check` refuses a
+release until the security officer signs. Any other fixable finding fails the
+gate and needs a new submission.
 
 ### Monthly review
 

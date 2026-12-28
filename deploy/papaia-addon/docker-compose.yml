@@ -53,7 +53,7 @@ name: papaia-assist
 services:
   assist-db:
     image: "${PAPAIA_ASSIST_POSTGRES_IMAGE:-docker.io/library/postgres:18.7@sha256:\
-      64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328}"
+      6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc}"
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
