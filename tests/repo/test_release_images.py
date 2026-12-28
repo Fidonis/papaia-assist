@@ -369,7 +369,7 @@ def test_a_broken_dockerfile_is_reported(tmp_path: Path, old: str, new: str, wor
 # CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
 # CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy) and
 # CVE-2026-136270 (glibc: libc6, libc-bin): the first fixed versions of Debian 13.
-# The image must carry at least these on both platforms.
+# The step of the cases below takes exactly these.
 FIXED = {
     "libzstd1": "1.5.7+dfsg-1+deb13u1",
     "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
@@ -564,14 +564,17 @@ def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
     assert "linux/amd64" not in out.err
 
 
-def test_the_image_takes_the_fixed_debian_packages() -> None:
-    """The apt step pins at least the fixed versions of FIXED, and nothing else."""
-    pinned = ri.apt_versions((ROOT / IMAGE.dockerfile).read_text(encoding="utf-8"))
-    for name, fixed in FIXED.items():
-        assert name in pinned, name
-        assert ri.debian_compare(pinned[name], fixed) >= 0, name
-    # The step takes nothing else along.
-    assert set(pinned) == set(FIXED)
+# The digest of python:3.12.16-slim-trixie of 2026-12-19. It carries the fixes of
+# FIXED and of CVE-2026-150246 (passwd, login.defs) on both platforms, so the
+# image takes no package of its own (`make test-image-packages` reads them).
+BASE_DIGEST = "sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
+
+
+def test_the_image_takes_the_fixed_debian_packages_from_its_base() -> None:
+    text = (ROOT / IMAGE.dockerfile).read_text(encoding="utf-8")
+    assert f"python:3.12.16-slim-trixie@{BASE_DIGEST} AS service" in text
+    assert f'org.opencontainers.image.base.digest="{BASE_DIGEST}"' in text
+    assert ri.apt_versions(text) == {}
 
 
 def test_the_scan_checks_the_installed_packages_first() -> None:

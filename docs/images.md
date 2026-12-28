@@ -122,15 +122,15 @@ the image, so the build stays repeatable. `make check-images` refuses any other
 form, and `make image-scan` first lists the pinned packages per platform from
 the package database of the build (`release_images.py packages`) and fails when
 one is missing or older; `make test-image-packages` checks the fixed versions
-of the current step. The step currently takes `libzstd1` 1.5.7+dfsg-1+deb13u1
-(CVE-2026-124851), `zlib1g` 1:1.3.dfsg+really1.3.1-1+deb13u1
-(CVE-2026-85091), `libssl3t64`, `openssl` and `openssl-provider-legacy`
-3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709) and `libc6` and `libc-bin`
-2.41-12+deb13u6 (CVE-2026-136270). It goes once the digest
-of the base tag carries all of them: then the base is re-pinned and the step
-removed. The security archive keeps only the
-newest version of a package, so a later fix of the same package makes the build
-fail until the step names it.
+in the built image. The step goes once the digest of the base tag carries all
+of its versions: then the base is re-pinned and the step removed. The security
+archive keeps only the newest version of a package, so a later fix of the same
+package makes the build fail until the step names it.
+
+At present there is no such step: the base digest of 2026-12-19 carries the
+fixes the step of the earlier builds took (`libzstd1`, `zlib1g`, `libssl3t64`,
+`openssl`, `openssl-provider-legacy`, `libc6` and `libc-bin`) and that of
+`passwd` and `login.defs` (CVE-2026-150246).
 
 ### Pin on release branches
 
