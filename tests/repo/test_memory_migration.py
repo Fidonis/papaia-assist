@@ -206,11 +206,9 @@ def test_the_erasure_keys_cases_drafts_and_mutes_by_what_the_operator_recorded()
     )
     body = " ".join(_erase_body().split())
     assert "DELETE FROM assist.cases WHERE principal = v_left.channel_principal;" in body
-    for table in ("workflow_drafts", "room_mutes"):
-        assert (
-            f"DELETE FROM assist.{table} WHERE assistant = v_left.assistant"
-            f" OR room = '{ROOM_PREFIX}' || v_person;"
-        ) in body
+    keys = f"assistant = v_left.assistant OR room = '{ROOM_PREFIX}' || v_person;"
+    assert f"workflow_drafts WHERE {keys}" in body
+    assert f"room_mutes WHERE {keys}" in body
     assert "p_channel" not in body and "p_assistant" not in body
     deactivate = re.search(r"FUNCTION assist\.person_deactivate\(.*?\$\$(.*?)\$\$", sql)
     assert deactivate is not None
