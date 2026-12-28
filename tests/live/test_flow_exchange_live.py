@@ -17,7 +17,7 @@ from dev_identity import KeycloakExchange, dev_auth
 from app.auth.registry_grant import GateExchange, MemoryGrantStore, RegistryGrants
 from app.auth.sealed import SealedStore
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 ISSUER = "http://localhost:56080/realms/papaia"
 

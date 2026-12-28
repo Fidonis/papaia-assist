@@ -11,7 +11,7 @@ import pytest
 from guarantee.test_db_live import HOST, OWNER, PORT, _as, run
 
 from app.db.export import export_person
-from app.db.migrate import downgrade
+from app.db.migrate import downgrade, migrations
 from app.db.web_chat import DbWebChat
 
 pytestmark = pytest.mark.live
@@ -90,7 +90,7 @@ def test_the_step_back_removes_notices_and_keeps_the_conversation() -> None:
         await chat.notice("anna", "Angebot", "", "flow-notification-1", FACTS)
         owner = await _as(db, OWNER[0])
         try:
-            assert await downgrade(owner, to=14) == [17, 16, 15]
+            assert await downgrade(owner, to=14) == [v for v, _ in migrations() if v > 14][::-1]
             rows = await owner.fetch("SELECT sender, body FROM assist.web_chat_lines")
             assert [tuple(r) for r in rows] == [("person", "Hallo")]
             assert not await owner.fetchval("SELECT to_regclass('assist.flow_notices')")

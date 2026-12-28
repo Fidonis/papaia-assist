@@ -33,6 +33,7 @@ API_DSN = "postgresql://assist_api:dev-only-db@127.0.0.1:56432/assist"
 
 
 @pytest.mark.req("SE-02", "SE-03", "SE-04")
+@pytest.mark.stack
 def test_fido_reads_the_mailbox_with_the_persons_token_through_the_gate() -> None:  # noqa: PLR0915 - one run end to end
     try:
         httpx.get(f"{REGISTRY}/healthz", timeout=2).raise_for_status()

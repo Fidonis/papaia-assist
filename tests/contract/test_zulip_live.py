@@ -14,7 +14,7 @@ from app.channels.zulip import ZulipProvider
 
 from .suite import run
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 BASE = "http://localhost:56603"
 HOST = {"Host": "zulip.localhost:56603"}

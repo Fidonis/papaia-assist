@@ -22,7 +22,7 @@ from app.auth.sealed import SealedStore
 from app.core.workflow_start import Draft, WorkflowError, offer_from
 from app.services.gate_flow import FlowLink, MemoryReleases
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 ISSUER = "http://localhost:56080/realms/papaia"
 FLOW = "https://localhost:56843"

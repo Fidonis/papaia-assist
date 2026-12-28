@@ -12,7 +12,7 @@ from app.channels.talk import API, TalkProvider
 
 from .suite import run
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 BASE = "http://localhost:56602"
 PW = "dev-only-user"  # fixed test accounts of spikes/s4-channels/README.md

@@ -45,6 +45,7 @@ def test_database_answers() -> None:
 
 
 @pytest.mark.req("OP-09")
+@pytest.mark.stack
 def test_identity_service_has_the_realm_with_synthetic_persons() -> None:
     r = httpx.get("http://localhost:56080/realms/papaia/.well-known/openid-configuration")
     assert r.status_code == 200
@@ -63,6 +64,7 @@ def test_identity_service_has_the_realm_with_synthetic_persons() -> None:
 
 
 @pytest.mark.req("OP-09")
+@pytest.mark.stack
 def test_model_gateway_offers_the_local_routes() -> None:
     r = httpx.get(
         "http://localhost:56400/v1/models",
@@ -73,6 +75,7 @@ def test_model_gateway_offers_the_local_routes() -> None:
 
 
 @pytest.mark.req("OP-09")
+@pytest.mark.stack
 def test_mail_stand_in_accepts_smtp_and_imap() -> None:
     with smtplib.SMTP("127.0.0.1", 56025, timeout=10) as s:
         assert s.noop()[0] == 250

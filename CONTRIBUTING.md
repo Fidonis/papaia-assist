@@ -33,9 +33,11 @@ papaia Assist is built under clean-room rules. Read the engineering rules in
    scan; the last two need Docker). The install, backup and restore round
    trip (`make test-roundtrip`, Docker) is the job `roundtrip` of the workflow
    `live.yml`; it runs on every change of `main` and of each `releases/*`
-   branch. Tests against the development stack (`make test-live`) are not a
-   required job; they run by hand in `live.yml` and in the joint tests of the
-   platform.
+   branch. The live tests that need only PostgreSQL are the job `database` of
+   `ci.yml` (`make dev-db test-db`, Docker). A live test that needs more of the
+   development stack carries the mark `stack`. `make test-live` runs those too,
+   by hand in `live.yml` and in the joint tests of the platform; it is not a
+   required job.
 7. PRs are squash-merged; the PR title becomes the commit message. `main` and
    the `releases/*` branches merge only with every required check green; the
    rule and its checks are in [`.github/branch-rules.yml`](.github/branch-rules.yml).

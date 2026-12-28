@@ -19,7 +19,7 @@ from app.api.auth import AuthError
 from app.auth.client_key import assertion
 from app.services.main import realm_from_env
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 
 def _verifier() -> Any:

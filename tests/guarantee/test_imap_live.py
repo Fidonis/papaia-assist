@@ -16,7 +16,7 @@ import pytest
 from app.connectors.imap_mailbox import ImapMailbox, close
 from app.core.own_area import OwnArea, OwnAreaError, Step
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 HOST, IMAP_PORT, SMTP_PORT = "127.0.0.1", 56143, 56025
 USER, PASSWORD = "ben@example.test", "dev-only-mail"

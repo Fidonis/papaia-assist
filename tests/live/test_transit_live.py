@@ -15,7 +15,7 @@ import pytest
 from app.auth.sealed import SealError
 from app.auth.transit import TransitSealer
 
-pytestmark = pytest.mark.live
+pytestmark = [pytest.mark.live, pytest.mark.stack]
 
 BAO, TOKEN = "http://127.0.0.1:56782", "dev-only-bao"
 
