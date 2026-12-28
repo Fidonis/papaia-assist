@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from app.core.company import ProfileError, ProfileStore, run_context
+from app.core.governance import Chain
 from app.core.levels import default_ceilings
 from app.core.mandate import MandateStore, load_mandate
 from app.core.templates import TEMPLATES, render
@@ -33,7 +34,8 @@ def mandate_text() -> str:
 
 
 def stores() -> tuple[MandateStore, ProfileStore]:
-    m, p = MandateStore(), ProfileStore()
+    chain = Chain()
+    m, p = MandateStore(chain=chain), ProfileStore(chain=chain)
     v = m.propose(mandate_text(), author="anna", ceilings=default_ceilings())
     m.approve("mira", v, approver="dora")
     return m, p

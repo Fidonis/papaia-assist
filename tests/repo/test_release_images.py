@@ -367,15 +367,17 @@ def test_a_broken_dockerfile_is_reported(tmp_path: Path, old: str, new: str, wor
 # --- Debian security fixes -------------------------------------------------------
 
 # CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g) and CVE-2026-107494 and
-# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy): the first
-# fixed versions of Debian 13. The image must carry at least these on both
-# platforms.
+# CVE-2026-124709 (libssl3t64, openssl, openssl-provider-legacy) and
+# CVE-2026-136270 (glibc: libc6, libc-bin): the first fixed versions of Debian 13.
+# The step of the cases below takes exactly these.
 FIXED = {
     "libzstd1": "1.5.7+dfsg-1+deb13u1",
     "zlib1g": "1:1.3.dfsg+really1.3.1-1+deb13u1",
     "libssl3t64": "3.5.10-1~deb13u1",
     "openssl": "3.5.10-1~deb13u1",
     "openssl-provider-legacy": "3.5.10-1~deb13u1",
+    "libc6": "2.41-12+deb13u6",
+    "libc-bin": "2.41-12+deb13u6",
 }
 
 APT_STEP = """\
@@ -390,6 +392,7 @@ RUN printf '%s\\n' 'Types: deb' 'URIs: http://deb.debian.org/debian-security' \\
         libzstd1=1.5.7+dfsg-1+deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \\
         libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \\
         openssl-provider-legacy=3.5.10-1~deb13u1 \\
+        libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \\
     && rm -rf /tmp/debian-security.sources /var/lib/apt/lists/* /var/log/apt/* /var/log/dpkg.log \\
         /var/cache/ldconfig/aux-cache
 """
@@ -561,14 +564,17 @@ def test_the_command_line_lists_and_checks_the_packages_of_each_platform(
     assert "linux/amd64" not in out.err
 
 
-def test_the_image_takes_the_fixed_debian_packages() -> None:
-    """The apt step pins at least the fixed versions of FIXED, and nothing else."""
-    pinned = ri.apt_versions((ROOT / IMAGE.dockerfile).read_text(encoding="utf-8"))
-    for name, fixed in FIXED.items():
-        assert name in pinned, name
-        assert ri.debian_compare(pinned[name], fixed) >= 0, name
-    # The step takes nothing else along.
-    assert set(pinned) == set(FIXED)
+# The digest of python:3.12.16-slim-trixie of 2026-12-19. It carries the fixes of
+# FIXED and of CVE-2026-150246 (passwd, login.defs) on both platforms, so the
+# image takes no package of its own (`make test-image-packages` reads them).
+BASE_DIGEST = "sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
+
+
+def test_the_image_takes_the_fixed_debian_packages_from_its_base() -> None:
+    text = (ROOT / IMAGE.dockerfile).read_text(encoding="utf-8")
+    assert f"python:3.12.16-slim-trixie@{BASE_DIGEST} AS service" in text
+    assert f'org.opencontainers.image.base.digest="{BASE_DIGEST}"' in text
+    assert ri.apt_versions(text) == {}
 
 
 def test_the_scan_checks_the_installed_packages_first() -> None:
@@ -1505,26 +1511,19 @@ def test_other_shapes_of_the_exception_file_are_refused() -> None:
 
 # --- pinned database image, release without pending entries, upstream tag ---------
 
-# The PostgreSQL image the delivery pins: the rebuild of postgres:18.7 on Debian
-# 13.8 (Kerberos and zlib fixed upstream), at the digest the tag names since
-# 2026-11-29 (linux/amd64 and linux/arm64 unchanged, linux/riscv64 rebuilt). A
-# re-pin changes this constant.
+# The PostgreSQL image the delivery pins: the upstream rebuild of postgres:18.7 of
+# 2026-12-19 (Debian 13.8 with the security updates of zstd, openssl, glibc and
+# shadow). A re-pin changes this constant.
 POSTGRES_TAG = "docker.io/library/postgres:18.7"
-POSTGRES_DIGEST = "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+POSTGRES_DIGEST = "sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
 POSTGRES = f"{POSTGRES_TAG}@{POSTGRES_DIGEST}"
 # The digest pinned before the tag moved: no entry may name it any more.
-POSTGRES_OLD = "sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b"
-# The renewal of 2026-12-07 of the entries of 2026-11-29 (ending 2026-12-13): added on
-# the day of the check, 14 days at most, pending until the security officer signs.
-POSTGRES_ENTRY_ADDED = datetime.date(2026, 12, 7)
+POSTGRES_OLD = "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+# The submission of 2026-12-28 for the findings of gosu in this digest: 14 days at
+# most, pending until the security officer signs.
+POSTGRES_ENTRY_ADDED = datetime.date(2026, 12, 28)
 # The last day of a third-party entry for this digest; a re-pin never extends it.
-POSTGRES_ENTRY_END = datetime.date(2026, 12, 21)
-# DSA-6682-1 (CVE-2026-107494, CVE-2026-124709) for the same digest: a new
-# submission of 2026-12-04, renewed with the others on 2026-12-07.
-OPENSSL_PACKAGES = {"libssl3t64", "openssl", "openssl-provider-legacy"}
-OPENSSL_IDS = {"CVE-2026-107494", "CVE-2026-124709"}
-OPENSSL_ENTRY_ADDED = datetime.date(2026, 12, 7)
-OPENSSL_ENTRY_END = datetime.date(2026, 12, 21)
+POSTGRES_ENTRY_END = datetime.date(2027, 1, 11)
 REGISTRY_DATA = ROOT / "tests" / "data" / "registry"
 
 
@@ -1551,15 +1550,16 @@ def _third_party_entries() -> list[dict[str, Any]]:
     return [entry for entry in _committed_exceptions() if "image" in entry]
 
 
-def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
-    entries = [e for e in _third_party_entries() if e["package"] not in OPENSSL_PACKAGES]
+def test_the_postgres_entries_are_the_gosu_findings_of_the_pinned_digest() -> None:
+    # zstd, openssl and glibc are fixed in this digest: only gosu is left.
+    entries = _third_party_entries()
     assert entries
-    packages: dict[str, set[str]] = {}
+    ids = [entry["id"] for entry in entries]
+    assert len(ids) == len(set(ids))
     for entry in entries:
         where = f"{entry['id']} {entry['package']}"
         assert entry["image"] == POSTGRES, where
-        assert entry["package"] in {"libzstd1", "zstd", "stdlib"}, where
-        packages.setdefault(entry["package"], set()).add(entry["id"])
+        assert entry["package"] == "stdlib", where
         assert entry["added"] == POSTGRES_ENTRY_ADDED, where
         assert entry["expires"] <= POSTGRES_ENTRY_END, where
         signature = str(entry["countersignature"])
@@ -1574,40 +1574,11 @@ def test_the_postgres_entries_are_the_renewal_for_the_pinned_digest() -> None:
         assert f"checked {POSTGRES_ENTRY_ADDED}" in statement, where
         assert "linux/amd64" in statement, where
         assert "linux/arm64" in statement, where
-        assert "Renewal of the entry of 2026-11-29" in statement, where
-        if entry["package"] == "stdlib":
-            assert "gosu" in statement, where
-            assert "go1.24.6" in statement, where
-        else:
-            assert "1.5.7+dfsg-1" in statement, where
-    assert packages["libzstd1"] == packages["zstd"] == {"CVE-2026-124851"}
-    assert "CVE-2025-68121" in packages["stdlib"]
-
-
-def test_the_openssl_entries_hold_the_renewal_of_2026_12_07() -> None:
-    entries = [e for e in _third_party_entries() if e["package"] in OPENSSL_PACKAGES]
-    found = sorted((e["id"], e["package"]) for e in entries)
-    assert found == sorted((i, p) for i in OPENSSL_IDS for p in OPENSSL_PACKAGES)
-    for entry in entries:
-        where = f"{entry['id']} {entry['package']}"
-        assert entry["image"] == POSTGRES, where
-        assert entry["added"] == OPENSSL_ENTRY_ADDED, where
-        assert entry["expires"] <= OPENSSL_ENTRY_END, where
-        signature = str(entry["countersignature"])
-        signed = re.fullmatch(r"signed (\d{4}-\d{2}-\d{2})", signature)
-        assert signature == "pending" or signed, where
-        if signed:
-            assert datetime.date.fromisoformat(signed[1]) >= OPENSSL_ENTRY_ADDED, where
-        statement = " ".join(str(entry["statement"]).split())
-        # Rule R1: the checked tag, its current digest and the day of the check.
-        assert "postgres:18.7" in statement, where
-        assert POSTGRES_DIGEST in statement, where
-        assert f"checked {OPENSSL_ENTRY_ADDED}" in statement, where
-        assert "linux/amd64" in statement, where
-        assert "linux/arm64" in statement, where
-        assert "3.5.9-1~deb13u1" in statement, where
-        assert "3.5.10-1~deb13u1" in statement, where
-        assert "DSA-6682-1" in statement, where
+        assert "gosu" in statement, where
+        assert "go1.24.6" in statement, where
+        # Why each finding is not reached: its entry of the Go vulnerability database.
+        assert re.search(r"Not reached: GO-\d{4}-\d+ ", statement), where
+    assert "CVE-2025-68121" in ids
 
 
 def test_a_pending_renewal_stops_the_release_until_it_is_signed() -> None:

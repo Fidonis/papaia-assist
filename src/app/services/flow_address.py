@@ -10,9 +10,12 @@ not installed and nothing of Flow is offered (ASS-31-A4).
 
 The entry is checked before it is used: kind `rest`, the person's token,
 audience `flow`, the gate a named caller where the entry names callers, and an
-address of scheme, host and port only. With the platform PKI every internal
-listener serves TLS, the relay too, so the address is taken with https; under
-`kritis` a plain address stops the start (ASS-39-A5).
+address of scheme, host and port only. Scheme, host, port and path are taken
+as the entry names them: the core renders the relay with https and a name its
+certificate covers where the relay serves TLS (`kritis`, host
+`papaia-flow-api`), and with plain http otherwise (host `flow-module-relay`).
+`PAPAIA_PKI_DIR` says nothing about the relay; core 1.13 sets it on every
+installation. Under `kritis` a plain address stops the start (ASS-39-A5).
 
 The services decide at their start: the core joins the network when it starts
 the assistant, so a Flow installed later needs `papaia-ctl addon start
@@ -39,7 +42,7 @@ _PATH = re.compile(r"(?:/[A-Za-z0-9_~-][A-Za-z0-9._~-]*)*/?")
 LOG = logging.getLogger("assist.flow")
 
 
-def relay_url(entry: Entry | None, *, client: str, tls: bool) -> str:
+def relay_url(entry: Entry | None, *, client: str) -> str:
     """The base address of Flow's relay from the entry; empty when it cannot be used."""
     if entry is None:
         return ""
@@ -75,8 +78,7 @@ def relay_url(entry: Entry | None, *, client: str, tls: bool) -> str:
     ):
         LOG.warning("catalog entry %s has no usable address", ENTRY)
         return ""
-    scheme = "https" if tls or parts.scheme == "https" else "http"
-    return f"{scheme}://{host}:{port}{parts.path.rstrip('/')}"
+    return f"{parts.scheme}://{host}:{port}{parts.path.rstrip('/')}"
 
 
 def flow_url_from_env(env: Mapping[str, str]) -> str:
@@ -92,7 +94,6 @@ def flow_url_from_env(env: Mapping[str, str]) -> str:
         url = relay_url(
             catalog.entry(ENTRY) if catalog is not None else None,
             client=env.get("ASSIST_GATE_CLIENT_ID") or GATE_CLIENT,
-            tls=bool(env.get("PAPAIA_PKI_DIR", "").strip()),
         )
     try:
         kritis = profile_of(env) == "kritis"

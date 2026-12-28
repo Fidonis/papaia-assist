@@ -780,6 +780,11 @@
   "kind": "text"
  },
  {
+  "key": "text.30b23d35478579e8",
+  "text": "Emergency access is confirmed with a reason by a person with the confirming role; while four eyes are on, by a second person.",
+  "kind": "text"
+ },
+ {
   "key": "text.30e0df5c4b78be1e",
   "text": "Assist wants to use your accounts with your own sign-in for a limited time. Confirm only if your chat shows the same code.",
   "kind": "text"
@@ -2437,11 +2442,6 @@
  {
   "key": "text.a4706c0fe734ba74",
   "text": "I checked: this tool only reads.",
-  "kind": "text"
- },
- {
-  "key": "text.a610527c7b38b7ba",
-  "text": "Emergency access is confirmed by a second person with a reason.",
   "kind": "text"
  },
  {

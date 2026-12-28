@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.core.governance import Chain
 from app.core.levels import EffectClass, default_ceilings
 from app.core.mandate import (
     MandateError,
@@ -91,7 +92,7 @@ def test_disclosure_cannot_be_switched_off() -> None:
 
 @pytest.mark.req("FA-71")
 def test_change_without_approval_does_not_take_effect() -> None:
-    store = MandateStore()
+    store = MandateStore(chain=Chain())
     v1 = store.propose(YAML, author="erik", ceilings=default_ceilings())
     assert store.effective("mira") is None
     store.approve("mira", v1, approver="dora")
@@ -110,7 +111,7 @@ def test_change_without_approval_does_not_take_effect() -> None:
 @pytest.mark.req("FA-71")
 @pytest.mark.sector("E-17")
 def test_author_cannot_approve_own_change() -> None:
-    store = MandateStore()
+    store = MandateStore(chain=Chain())
     v1 = store.propose(YAML, author="erik", ceilings=default_ceilings())
     with pytest.raises(MandateError) as err:
         store.approve("mira", v1, approver="erik")
@@ -119,7 +120,7 @@ def test_author_cannot_approve_own_change() -> None:
 
 @pytest.mark.req("FA-71")
 def test_approval_is_bound_to_the_digest() -> None:
-    store = MandateStore()
+    store = MandateStore(chain=Chain())
     store.propose(YAML, author="erik", ceilings=default_ceilings())
     with pytest.raises(MandateError) as err:
         store.approve("mira", "sha256:" + "0" * 64, approver="dora")
@@ -128,7 +129,7 @@ def test_approval_is_bound_to_the_digest() -> None:
 
 @pytest.mark.req("AR-05")
 def test_changed_tool_schema_blocks_the_tool() -> None:
-    store = MandateStore()
+    store = MandateStore(chain=Chain())
     v1 = store.propose(YAML, author="erik", ceilings=default_ceilings())
     store.approve("mira", v1, approver="dora")
     approved = {"type": "object", "properties": {"need": {"type": "string"}}, "required": ["need"]}

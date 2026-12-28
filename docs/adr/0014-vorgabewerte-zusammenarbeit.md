@@ -38,8 +38,9 @@ Notzugriff.
    assist-api und nur für die angemeldete Person.
 6. **Mindestgruppe** für Kennzahlen: 5 Personen.
 7. **Notzugriff:** Er braucht die Rolle `assist-breakglass`, eine Begründung und
-   1 bis 240 Minuten. Bestätigen muss eine zweite Person mit `assist-admin` oder
-   `assist-breakglass`. Die Begründung steht nicht in der Kette.
+   1 bis 240 Minuten. Bestätigen muss eine Person mit `assist-admin` oder
+   `assist-breakglass`, eine zweite, solange `approvals.four_eyes` an ist
+   (ADR 0071). Die Begründung steht nicht in der Kette.
 
 ## Verworfene Alternativen
 

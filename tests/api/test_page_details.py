@@ -60,7 +60,11 @@ def nav_of(html: str) -> list[str]:
     return [
         label.strip()
         for href, label in re.findall(
-            r'<a[^>]*href="(/[^"]*)"[^>]*>\s*<span class="pk-label">([^<]+)</span>', frame
+            # Every row starts with its symbol (kit 0.4.0), the label follows it.
+            r'<a[^>]*href="(/[^"]*)"[^>]*>\s*(?:<svg\b.*?</svg>\s*)?'
+            r'<span class="pk-label">([^<]+)</span>',
+            frame,
+            flags=re.S,
         )
     ]
 

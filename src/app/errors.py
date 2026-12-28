@@ -44,8 +44,8 @@ CATALOG = MappingProxyType(
         "ASSIST-BLOCK-UNAPPROVED": "The building block is not approved.",
         "ASSIST-BLOCK-VALUE": "A value does not fit its field.",
         "ASSIST-BREAKGLASS-ROLE": "Emergency access needs the emergency access role.",
-        "ASSIST-BREAKGLASS-SECOND": "Emergency access is confirmed by a second person with a "
-        "reason.",
+        "ASSIST-BREAKGLASS-SECOND": "Emergency access is confirmed with a reason by a person "
+        "with the confirming role; while four eyes are on, by a second person.",
         "ASSIST-BREAKGLASS-TERMS": "Emergency access needs a reason and lasts 1 to 240 minutes.",
         "ASSIST-CASE-CEILING": "This channel may not carry the data class of the case.",
         "ASSIST-CONNECTIONS-INVALID": "The account is not complete or not valid.",

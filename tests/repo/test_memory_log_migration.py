@@ -39,6 +39,10 @@ def _grants(sql: str) -> list[str]:
 def test_the_outbox_tables_are_the_kits_in_the_schema_of_the_module() -> None:
     sql = _tight(_sql())
     for statement in outbox_ddl("postgres"):
+        # The quarantine's two tables belong to a writer that sets `source` (contract
+        # audit.md); the module's writer does not, so its schema has no quarantine.
+        if re.search(r"\baudit_outbox_(quarantine|breaker)\b", statement):
+            continue
         ours = _tight(statement).replace("IF NOT EXISTS ", "")
         ours = re.sub(r"\b(audit_outbox(?:_state)?)\b", r"assist.\1", ours)
         assert ours in sql, statement

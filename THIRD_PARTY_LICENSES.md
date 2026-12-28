@@ -25,7 +25,7 @@ instead of own code.
 | typing_extensions, typing-inspection, annotated-types, annotated-doc | PSF-2.0, MIT | Typing helpers of pydantic and fastapi |
 | click | BSD-3-Clause | Transitive (uvicorn) |
 | opentelemetry-api | Apache-2.0 | Transitive (fastapi); trace context (AR-16) |
-| papaia-kit 0.1.0 (MIT, vendored) | MIT | Platform contract: audit writer, frame and macros of the pages, catalog reader, platform halt guard (PLT-61); the kit's release build, unchanged, with its `LICENSE` and `THIRD_PARTY_LICENSES.md` in the dist-info; wheel under `vendor/papaia-kit/`, commit and SHA-256 in `kit.lock`. MIT asks only for the copyright and permission text, which the vendored wheel keeps |
+| papaia-kit 0.6.0 (MIT, vendored) | MIT | Platform contract: audit writer, frame and macros of the pages, catalog reader, platform halt guard (PLT-61); the kit's release build, unchanged, with its `LICENSE` and `THIRD_PARTY_LICENSES.md` in the dist-info; wheel under `vendor/papaia-kit/`, commit and SHA-256 in `kit.lock`. MIT asks only for the copyright and permission text, which the vendored wheel keeps |
 
 ## Development and CI only (never in an artefact)
 
@@ -56,7 +56,7 @@ instead of own code.
 ## Front end assets
 
 The frame of every page, its stylesheet, script, symbols and fonts come from
-papaia-kit 0.1.0 (MIT, vendored wheel under `vendor/papaia-kit/`, see
+papaia-kit 0.6.0 (MIT, vendored wheel under `vendor/papaia-kit/`, see
 `kit.lock`); the kit lists the licenses of what it ships in its own
 `THIRD_PARTY_LICENSES.md`. The module adds only
 its own `chat.js` and `assist.css`, no third-party front end code.
@@ -69,7 +69,7 @@ file, so the repository and the image carry none; Apache-2.0 packages that ship
 a `NOTICE` keep it in their installed metadata in the image.
 
 The design check (`make design`, CI only, not part of the image) uses the
-kit's npm package `@papaia/kit` 0.1.0 (MIT, `vendor/papaia-kit/js/` with its `LICENSE`, see
+kit's npm package `@papaia/kit` 0.6.0 (MIT, `vendor/papaia-kit/js/` with its `LICENSE`, see
 `kit-js.lock`) with `playwright-core` (Apache-2.0) and `axe-core` (MPL-2.0),
 locked in `scripts/design/package-lock.json` and installed into `.pk/`.
 

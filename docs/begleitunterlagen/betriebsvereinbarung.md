@@ -62,6 +62,9 @@ alle ihre Daten in einem Schritt exportieren (DS-08).
 Ein Zugriff auf Inhalte einer persönlichen Assistenz ist nur im Notfall zulässig:
 mit Begründung, befristet auf höchstens vier Stunden, bestätigt durch eine zweite
 Person, und die betroffene Person sowie der Betriebsrat werden unterrichtet (SE-41).
+Die Plattform erzwingt die zweite Person, wenn die Einstellung
+`approvals.four_eyes` an ist oder das Sicherheitsprofil `kritis` gilt; der
+Arbeitgeber hält die Einstellung für die Dauer dieser Vereinbarung an.
 
 ## § 9 Kontrolle durch den Betriebsrat
 

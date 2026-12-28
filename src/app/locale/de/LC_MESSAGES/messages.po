@@ -709,8 +709,8 @@ msgstr "Ein Notzugriff braucht die Rolle für Notzugriffe."
 msgid "Emergency access needs a reason and lasts 1 to 240 minutes."
 msgstr "Ein Notzugriff braucht eine Begründung und gilt 1 bis 240 Minuten."
 
-msgid "Emergency access is confirmed by a second person with a reason."
-msgstr "Einen Notzugriff bestätigt eine zweite Person mit Begründung."
+msgid "Emergency access is confirmed with a reason by a person with the confirming role; while four eyes are on, by a second person."
+msgstr "Einen Notzugriff bestätigt eine Person mit Bestätigungsrolle und Begründung; bei eingeschaltetem Vier-Augen-Prinzip eine zweite Person."
 
 msgid "The contents of a personal assistant are visible only to its person."
 msgstr "Die Inhalte eines persönlichen Assistants sieht nur seine Person."

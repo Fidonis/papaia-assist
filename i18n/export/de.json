@@ -780,6 +780,11 @@
   "kind": "text"
  },
  {
+  "key": "text.30b23d35478579e8",
+  "text": "Einen Notzugriff bestätigt eine Person mit Bestätigungsrolle und Begründung; bei eingeschaltetem Vier-Augen-Prinzip eine zweite Person.",
+  "kind": "text"
+ },
+ {
   "key": "text.30e0df5c4b78be1e",
   "text": "Assistant möchte Ihre Konten für eine begrenzte Zeit mit Ihrer eigenen Anmeldung nutzen. Bestätigen Sie nur, wenn Ihr Chat denselben Code zeigt.",
   "kind": "text"
@@ -2437,11 +2442,6 @@
  {
   "key": "text.a4706c0fe734ba74",
   "text": "Ich habe geprüft: Dieses Werkzeug liest nur.",
-  "kind": "text"
- },
- {
-  "key": "text.a610527c7b38b7ba",
-  "text": "Einen Notzugriff bestätigt eine zweite Person mit Begründung.",
   "kind": "text"
  },
  {
