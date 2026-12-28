@@ -68,14 +68,11 @@ class _Versions:
 
 class ProfileStore:
     def __init__(
-        self,
-        *,
-        catalog: four_eyes.CatalogSource = four_eyes.no_catalog,
-        chain: Chain | None = None,
+        self, *, chain: Chain, catalog: four_eyes.CatalogSource = four_eyes.no_catalog
     ) -> None:
         self._p: dict[str, _Versions] = {}
         self.catalog = catalog
-        self.chain = chain if chain is not None else Chain()
+        self.chain = chain
 
     def propose(self, text: str, *, author: str) -> str:
         data = yaml.safe_load(text)

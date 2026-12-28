@@ -176,7 +176,7 @@ class BreakGlass:
         self, activation_id: str, person: str, roles: frozenset[str], *, reason: str, now: datetime
     ) -> None:
         a = next((x for x in self.active if x.id == activation_id and x.until > now), None)
-        if a is None or not roles & CONFIRM_ROLES or not reason.strip():
+        if a is None or a.confirmed_by or not roles & CONFIRM_ROLES or not reason.strip():
             raise DelegationError(
                 "a person with a confirming role confirms with a reason",
                 "ASSIST-BREAKGLASS-SECOND",

@@ -173,6 +173,19 @@ def test_with_four_eyes_off_the_activating_person_still_needs_a_confirming_role(
     assert a.confirmed_by is None
 
 
+@pytest.mark.req("SE-41")
+def test_a_confirmed_emergency_access_is_not_confirmed_again() -> None:
+    chain = Chain()
+    bg = BreakGlass(chain, catalog=OFF["off"])
+    a = bg.activate("dora", BREAKGLASS, owner="anna", reason="Verdacht", minutes=60, now=NOW)
+    bg.confirm(a.id, "gerd", BREAKGLASS, reason="bestätigt", now=NOW)
+    with pytest.raises(DelegationError) as refused:
+        bg.confirm(a.id, "dora", BREAKGLASS, reason="noch einmal", now=NOW)
+    assert refused.value.code == "ASSIST-BREAKGLASS-SECOND"
+    assert a.confirmed_by == "gerd"
+    assert _entry(chain, "breakglass.confirmed")["activation"] == a.id
+
+
 @pytest.mark.req("SE-05")
 def test_with_four_eyes_off_only_the_responsible_person_requests_a_role() -> None:
     grants = RoleGrants(Chain(), {ROLE: "dora"}, catalog=OFF["off"])

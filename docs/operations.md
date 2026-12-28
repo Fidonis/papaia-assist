@@ -454,6 +454,10 @@ Bestätigung eines Notzugriffs. Assistant hat keine eigene Einstellung.
 Fehlt der Katalog oder ist er nicht lesbar, gilt `on`. Rolle, Begründung, Frist
 und Protokoll prüft Assistant in jedem Fall.
 
+Stand dieser Version: Die Regel steht im Code der Freigaben, die laufenden
+Dienste übergeben ihr den Katalog aber noch nicht. Die Einstellung zu ändern
+wirkt sich in Assistant deshalb noch nicht aus.
+
 ## Not-Aus
 
 Sofort und vollständig anhalten:

@@ -174,14 +174,11 @@ class MandateStore:
     """In-memory store; the database repository keeps the same contract."""
 
     def __init__(
-        self,
-        *,
-        catalog: four_eyes.CatalogSource = four_eyes.no_catalog,
-        chain: Chain | None = None,
+        self, *, chain: Chain, catalog: four_eyes.CatalogSource = four_eyes.no_catalog
     ) -> None:
         self._entries: dict[str, _Entry] = {}
         self.catalog = catalog
-        self.chain = chain if chain is not None else Chain()
+        self.chain = chain
 
     def propose(self, text: str, *, author: str, ceilings: Ceilings) -> str:
         mandate = load_mandate(text, ceilings=ceilings)
