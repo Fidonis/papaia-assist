@@ -29,7 +29,13 @@ from app.channels.codec import (
 )
 from app.channels.contract import ChannelEvent
 from app.core.turn import Outgoing, TurnResult
-from app.services.core_worker import AssistantConfig, PersonRuntimes, Runtime, Worker
+from app.services.core_worker import (
+    AssistantConfig,
+    MemoryMutes,
+    PersonRuntimes,
+    Runtime,
+    Worker,
+)
 
 WEB = "assist-web"
 OWN = "fido"
@@ -65,7 +71,7 @@ BASE = AssistantConfig(
 
 
 def persons_worker(
-    inbox: Inbox,
+    inbox: Inbox, *, mutes: MemoryMutes | None = None
 ) -> tuple[Worker, Sender, list[AssistantConfig], list[dict[str, Any]], list[Any]]:
     built: list[AssistantConfig] = []
     rows: list[dict[str, Any]] = []
@@ -84,6 +90,7 @@ def persons_worker(
             lambda k, f: journal.append((k, f)),
             stops=no_stops,
             routes=Routes(),
+            mutes=mutes,
         )
 
     persons = PersonRuntimes(
@@ -263,3 +270,38 @@ def test_a_slow_answer_to_one_person_does_not_hold_up_another() -> None:
     asyncio.run(go())
     assert [t for _, t, _ in sender.sent] == ["re hallo", "re eins", "re zwei"]
     assert slow.order == ["ben:hallo", "anna:eins", "anna:zwei"]
+
+
+GROUP = "room:" + "a" * 32
+
+
+def room_event(person: str, text: str, *, mid: str) -> dict[str, Any]:
+    """A message of `person` in a group room of the window that anna and ben share."""
+    e = ChannelEvent("web", GROUP, person, person, "message", mid, text, direct=False)
+    return encode_event(
+        e,
+        source=WEB,
+        members=("anna", "ben", OWN),
+        dm=DirectRoom(f"web:{person}", (person, OWN)),
+        person=EventPerson(person, MEMBER),
+    )
+
+
+@pytest.mark.req("FA-03")
+def test_any_member_lifts_the_mute_of_a_group_room() -> None:
+    # One core for all persons (ADR 0060): the mute is the room's own switch.
+    mutes = MemoryMutes()
+    inbox = Inbox(
+        room_event("anna", "Fido, stumm", mid="a1"),
+        room_event("ben", "Fido, was steht an?", mid="b1"),
+        room_event("ben", "Fido, sprich wieder", mid="b2"),
+    )
+    w, sender, _, _, _ = persons_worker(inbox, mutes=mutes)
+    asyncio.run(w.drain())
+    assert inbox.rows == {}
+    assert not asyncio.run(mutes.muted(BASE.assistant, "web", GROUP))
+    # Silent in between: only the two commands were answered, each in the room.
+    assert [room for room, _, _ in sender.sent] == [GROUP, GROUP]
+    muted, lifted = (text for _, text, _ in sender.sent)
+    assert "Jede Person hier" in muted
+    assert "wieder" in lifted

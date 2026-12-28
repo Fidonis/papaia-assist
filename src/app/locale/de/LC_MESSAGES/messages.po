@@ -787,8 +787,8 @@ msgstr "Die Nachricht wurde an den Kanal übergeben."
 msgid "It is unclear whether the channel delivered the message; it is not sent again."
 msgstr "Ob der Kanal die Nachricht zugestellt hat, ist unklar; sie wird nicht erneut gesendet."
 
-msgid "I am silent in this room now. The person I work for can lift this with \"{name}, unmute\"."
-msgstr "Ich bin in diesem Raum jetzt still. Die Person, für die ich arbeite, kann das mit „{name}, sprich wieder“ aufheben."
+msgid "I am silent in this room now. Anyone here can lift this with \"{name}, unmute\"."
+msgstr "Ich bin in diesem Raum jetzt still. Jede Person hier kann das mit „{name}, sprich wieder“ aufheben."
 
 msgid "I answer in this room again."
 msgstr "Ich antworte in diesem Raum wieder."

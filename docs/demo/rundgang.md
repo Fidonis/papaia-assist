@@ -72,7 +72,8 @@ Was zu sehen ist:
   - Ben schreibt „Vera, stumm“; Vera bestätigt.
   - Annas Frage danach bleibt unbeantwortet.
   - Bens „Vera, sprich wieder“ wirkt nicht; nur Anna kann die Stummschaltung
-    aufheben.
+    aufheben. (So in diesem Lauf. Seit 2026-12-28 darf das jede Person im Raum,
+    ADR 0017.)
   - Die Stummschaltung liegt in der Datenbank und überdauert einen Neustart.
 
 ## 3. Einstellungen (Web)

@@ -60,7 +60,7 @@ ONLY_PRINCIPAL = "I am a personal assistant and only take work from the person I
 NOT_SENDABLE = "I cannot send this answer in this room."
 UNFINISHED = "I could not finish this. Please ask again in smaller steps."
 COMMAND_LATER = "This command is not available in this channel yet."
-MUTED = 'I am silent in this room now. The person I work for can lift this with "{name}, unmute".'
+MUTED = 'I am silent in this room now. Anyone here can lift this with "{name}, unmute".'
 UNMUTED = "I answer in this room again."
 UNSUPPORTED = "Note: {items} is in no source I read; please check."
 STEERING = (
@@ -380,10 +380,10 @@ async def handle_message(  # noqa: PLR0915 - the steps of spec 10.2 in their ord
         return send.result
 
     cmd = command_of(e.text, ctx.addressing)
-    # The mute protects everyone in the room: anyone may set it, only the
-    # person may lift it, and while it holds nothing else is read (FA-03).
+    # The mute is the room's own switch: anyone in the room may set it and
+    # lift it, and while it holds nothing else is read (FA-03, ADR 0017).
     if ctx.muted:
-        if cmd == "unmute" and e.sender_id == ctx.principal:
+        if cmd == "unmute":
             send.result.mute = False
             send(e.room, translate(UNMUTED, ctx.lang), "cmd")
         return send.result

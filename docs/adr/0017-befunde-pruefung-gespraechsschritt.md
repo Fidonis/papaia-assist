@@ -59,7 +59,8 @@ Prüfskript nachgewiesen und war von keinem Test abgedeckt. Dazu kamen:
    bei Wiederholung zurück. Unbekannt heißt 409, also „prüfen“.
 5. **Stumm wirkt und überdauert einen Neustart.**
    - Jede Person im Raum darf die Assistenz stumm schalten.
-   - Aufheben darf nur die Person, für die sie arbeitet („Vera, sprich wieder“).
+   - Aufheben darf nur die Person, für die sie arbeitet („Vera, sprich wieder“);
+     überholt durch den Nachtrag 2026-12-28.
    - Solange die Stummschaltung gilt, wird im Raum nichts gelesen.
    - Gespeichert wird sie in `assist.room_mutes` (Migration 0008), nur mit der
      Raumkennung.
@@ -107,3 +108,24 @@ Alle Fälle aus der Prüfung stehen als Tests in:
 
 Alle Fälle sind gegen Nachbau geprüft, nicht am lebenden System. Die
 Datenbanktabelle ist gegen die Entwicklungsdatenbank geprüft.
+
+## Nachtrag 2026-12-28: Jede Person im Raum darf die Stummschaltung aufheben
+
+Punkt 5 setzt voraus, dass die Assistenz im Raum für eine bestimmte Person
+arbeitet. Seit ADR 0060 bedient ein Kern alle Personen und rechnet jede
+Nachricht für die Person, die sie geschrieben hat; die Bedingung traf damit auf
+jede Person zu, die Antwort nannte aber weiter eine einzelne.
+
+Entschieden: Die Stummschaltung ist ein Schalter des Raums. Jede Person darin
+darf sie setzen („Vera, stumm“) und aufheben („Vera, sprich wieder“). Solange
+sie gilt, wird im Raum nichts gelesen. Sie hält nicht gegen andere Mitglieder.
+Gespeichert wird weiter nur die Raumkennung.
+
+Verworfen:
+
+- Nur die Verwaltung des Raums: Verwaltet nur, wer den Raum angelegt hat, ohne
+  Nachfolge; wer stummschaltet, könnte es oft nicht zurücknehmen.
+- Nur wer stummgeschaltet hat: Eine Person könnte die Assistenz für den ganzen
+  Raum stilllegen, und zur Stummschaltung müsste erstmals eine Person
+  gespeichert werden, mit Auskunft und Löschung.
+

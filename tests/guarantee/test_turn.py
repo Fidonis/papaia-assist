@@ -464,7 +464,7 @@ def test_a_stop_on_one_action_is_asked_at_the_decision() -> None:
 
 
 @pytest.mark.req("FA-03", "FA-05")
-def test_anyone_in_the_room_can_mute_and_only_the_person_can_lift_it() -> None:
+def test_anyone_in_the_room_can_mute_and_anyone_can_lift_it() -> None:
     r, *_ = run(
         event("Vera, stumm", room=GROUP, sender=BEN), ctx(disclosed=frozenset({GROUP})), Planner()
     )
@@ -473,10 +473,9 @@ def test_anyone_in_the_room_can_mute_and_only_the_person_can_lift_it() -> None:
     planner = Planner(PlannerStep("Antwort", ()))
     r, *_ = run(event("Vera, was steht an?", room=GROUP), muted, planner)
     assert r.outgoing == [] and planner.seen == []
-    r, *_ = run(event("Vera, sprich wieder", room=GROUP, sender=BEN), muted, Planner())
-    assert r.outgoing == [] and r.mute is None
-    r, *_ = run(event("Vera, sprich wieder", room=GROUP), muted, Planner())
-    assert r.mute is False and len(texts(r, GROUP)) == 1
+    for sender in (BEN, ANNA):
+        r, *_ = run(event("Vera, sprich wieder", room=GROUP, sender=sender), muted, Planner())
+        assert r.mute is False and len(texts(r, GROUP)) == 1
 
 
 @pytest.mark.req("SE-51", "FA-60")

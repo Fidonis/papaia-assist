@@ -1960,11 +1960,6 @@
   "kind": "text"
  },
  {
-  "key": "text.84e057f41edb1bde",
-  "text": "Ich bin in diesem Raum jetzt still. Die Person, für die ich arbeite, kann das mit „{name}, sprich wieder“ aufheben.",
-  "kind": "text"
- },
- {
   "key": "text.857cbadc036c195f",
   "text": "Eine Karte schlägt vor, das zu merken.",
   "kind": "message"
@@ -3322,6 +3317,11 @@
  {
   "key": "text.e5aa929f66b0633f",
   "text": "Nur Sie sehen diese Liste. Sie nennt, was mit Ihren Einträgen geschah, und jeden Versuch einer anderen Person, einen davon zu öffnen, nie deren Inhalt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5ad626aa1d88104",
+  "text": "Ich bin in diesem Raum jetzt still. Jede Person hier kann das mit „{name}, sprich wieder“ aufheben.",
   "kind": "text"
  },
  {

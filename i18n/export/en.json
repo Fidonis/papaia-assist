@@ -1960,11 +1960,6 @@
   "kind": "text"
  },
  {
-  "key": "text.84e057f41edb1bde",
-  "text": "I am silent in this room now. The person I work for can lift this with \"{name}, unmute\".",
-  "kind": "text"
- },
- {
   "key": "text.857cbadc036c195f",
   "text": "A card suggests remembering this.",
   "kind": "message"
@@ -3322,6 +3317,11 @@
  {
   "key": "text.e5aa929f66b0633f",
   "text": "Only you see this list. It names what happened to your entries and every attempt by someone else to open one, never their content.",
+  "kind": "text"
+ },
+ {
+  "key": "text.e5ad626aa1d88104",
+  "text": "I am silent in this room now. Anyone here can lift this with \"{name}, unmute\".",
   "kind": "text"
  },
  {
