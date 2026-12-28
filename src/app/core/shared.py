@@ -76,6 +76,7 @@ ERASED_TABLES = (
     "tool_persons",
     "tool_off",
     "tool_usage",
+    "stops",
     "room_notices",
     "room_reads",
     "room_memory",

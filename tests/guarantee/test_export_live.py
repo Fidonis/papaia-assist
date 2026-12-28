@@ -2,11 +2,20 @@
 
 from __future__ import annotations
 
+import json
+import time
+
 import pytest
 
+from app.channels.web import CHANNEL, room_of
+from app.core.workflow_start import Draft
 from app.db.export import export_person
+from app.db.mutes import DbMutes
+from app.db.stops import DbStopRegistry
+from app.db.tools import DbToolStore
+from app.db.workflows import DbDrafts
 
-from .test_db_live import OWNER, _as, run
+from .test_db_live import HOST, OWNER, PORT, _as, run
 
 pytestmark = pytest.mark.live
 PERSON_COLUMNS = {
@@ -23,7 +32,12 @@ PERSON_COLUMNS = {
     "delegator",
     "released_by",
     "decided_by",
+    "created_by",
+    "changed_by",
+    "asked_by",
 }
+# Tables that name a person only through the room of her direct chat.
+BY_DIRECT_ROOM = {"room_mutes", "workflow_drafts"}
 SECRET = {"ciphertext", "nonce", "wrapped_key", "key_nonce"}
 
 
@@ -54,7 +68,7 @@ def test_export_covers_every_table_that_names_a_person() -> None:
                     " AND c.column_name = ANY($1::text[])",
                     sorted(PERSON_COLUMNS),
                 )
-            }
+            } | BY_DIRECT_ROOM
             out = await export_person(api, caller="anna", person="anna")
             assert set(out["tables"]) == tables
             assert [r["content"] for r in out["tables"]["memory_entries"]] == ["Kaffee schwarz"]
@@ -81,12 +95,20 @@ WITHOUT_PERSON = {
     "audit_outbox": "audit rows until papaia-audit acknowledged them; the store holds them"
     " (GV-01, ADR 0051)",
     "audit_outbox_state": "the one counter of the audit outbox",
+    "channel_tests": "a digest of the person and the time of a test message; deleted at the next"
+    " count after 10 minutes (F-ASS-15, MF-12)",
     "erasure_proofs": "a digest of an erased person, time and counts only (ASS-11-A3)",
+    "erasure_state": "the applied position of the erasure journal (ADR 0048)",
     "inbox": "event content only while it waits; emptied when handled (NF-09)",
     "inlet_seen": "webhook ids of due events for 24 hours; names no person (ADR 0041)",
     "reminder_deliveries": "keys of deliveries; the reminder is exported, deleting it deletes them",
-    "room_mutes": "room identifiers of a mute only; who set it is not stored (FA-03)",
-    "workflow_drafts": "values of a start not yet confirmed, per room; gone at its end (SE-22)",
+    "room_checks": "a group room, a time and a number of rights checks; deleted after a minute"
+    " (ASS-22-A11)",
+    "room_mail_claims": "digests of sent room notices; they name neither reminder nor person"
+    " (ADR 0058)",
+    "usage_daily": "sums per day and function with a number of persons, never who (ADR 0056)",
+    "usage_seen": "a digest of day, function, entry and person that counts a person once per row;"
+    " deleted after two days by the counter (ADR 0056)",
     "web_sessions": "digests and sealed tokens of a page session; gone at its end (ADR 0061)",
 }
 
@@ -145,8 +167,98 @@ def test_every_table_without_a_person_column_is_named_with_a_reason() -> None:
                 " GROUP BY t.table_name"
             )
             without = {r["table_name"] for r in rows if not PERSON_COLUMNS & set(r["cols"])}
-            assert without == set(WITHOUT_PERSON)
+            assert without - BY_DIRECT_ROOM == set(WITHOUT_PERSON)
         finally:
             await owner.close()
+
+    run(body)
+
+
+def _dsn(db: str, role: str) -> str:
+    return f"postgresql://{role}:dev-only-db@{HOST}:{PORT}/{db}"
+
+
+async def _keep_direct_chat(db: str, person: str) -> None:
+    """A mute and a workflow start not yet confirmed in the person's direct chat."""
+    core = _dsn(db, "assist_core")
+    await DbMutes(core).set("fido", CHANNEL, room_of(person), on=True)
+    draft = Draft(workflow="order", expires=time.time() + 600)
+    await DbDrafts(core).put("fido", room_of(person), draft)
+
+
+@pytest.mark.req("DS-08", "DS-06")
+def test_export_names_the_rows_that_hold_the_person_inside_a_value() -> None:
+    async def body(db: str) -> None:
+        api = await _as(db, "assist_api")
+        try:
+            stops = DbStopRegistry(api)
+            await stops.set("installation", "*", by="erik")
+            await stops.set("person", "anna", by="erik")
+            await stops.lift("person", "anna", by="erik")
+            await stops.set("person", "anna", by="erik")
+            # A longer id that ends like hers is someone else.
+            await stops.set("person", "joanna", by="erik")
+            tools = DbToolStore(_dsn(db, "assist_gate"))
+            await tools.release("wiki", "search", "sha256:a", "persons", "erik")
+            await tools.settle("wiki", "search", "anna", "erik", grant=True)
+            await tools.settle("wiki", "search", "anna", "erik", grant=False)
+            await tools.settle("wiki", "search", "joanna", "erik", grant=True)
+            await _keep_direct_chat(db, "anna")
+            await _keep_direct_chat(db, "joanna")
+            anna = (await export_person(api, caller="anna", person="anna"))["tables"]
+            ben = (await export_person(api, caller="ben", person="ben"))["tables"]
+        finally:
+            await api.close()
+        assert [(r["scope"], r["value"]) for r in anna["stops"]] == [("person", "anna")]
+        assert sorted(r["action"] for r in anna["governance"]) == [
+            "stop.lifted",
+            "stop.set",
+            "stop.set",
+            "tool.granted",
+            "tool.revoked",
+        ]
+        assert [r["room"] for r in anna["room_mutes"]] == [room_of("anna")]
+        assert [r["room"] for r in anna["workflow_drafts"]] == [room_of("anna")]
+        for table in ("stops", "governance", "room_mutes", "workflow_drafts"):
+            assert ben[table] == [], table
+
+    run(body)
+
+
+@pytest.mark.req("DS-03")
+def test_erasure_removes_the_halt_and_the_direct_chat_of_a_leaver() -> None:
+    async def body(db: str) -> None:
+        owner, api = await _as(db, OWNER[0]), await _as(db, "assist_api")
+        core = await _as(db, "assist_core")
+        try:
+            stops = DbStopRegistry(api)
+            await stops.set("person", "anna", by="erik")
+            await stops.set("person", "ben", by="erik")
+            # A halt of the organisation stays, whoever set it.
+            await stops.set("action", "mail.send", by="anna")
+            await _keep_direct_chat(db, "anna")
+            await _keep_direct_chat(db, "ben")
+            # Not the assistant of the rows: they go by the room of her direct chat.
+            await owner.execute(
+                "SELECT assist.person_deactivate('anna', now() - interval '2 days',"
+                " '@anna:x', 'other')"
+            )
+            async with core.transaction():
+                await core.execute("SELECT set_config('assist.principal', 'anna', true)")
+                counts = json.loads(await core.fetchval("SELECT assist.person_erase(now(), 1)"))
+            halts = await owner.fetch("SELECT scope, value FROM assist.stops")
+            mutes = await owner.fetch("SELECT room FROM assist.room_mutes")
+            drafts = await owner.fetch("SELECT room FROM assist.workflow_drafts")
+        finally:
+            await owner.close()
+            await api.close()
+            await core.close()
+        assert [counts[t] for t in ("stops", "room_mutes", "workflow_drafts")] == [1, 1, 1]
+        assert sorted((r["scope"], r["value"]) for r in halts) == [
+            ("action", "mail.send"),
+            ("person", "ben"),
+        ]
+        assert [r["room"] for r in mutes] == [room_of("ben")]
+        assert [r["room"] for r in drafts] == [room_of("ben")]
 
     run(body)

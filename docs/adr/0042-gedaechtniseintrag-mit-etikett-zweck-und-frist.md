@@ -158,3 +158,30 @@ Spezifikation verlangt beides (ASS-06, ASS-11, Wortlaut ISB-B06, ISB-B07).
   persönlich.
 - Eigene Schleife mit Warten im Kern: widerspricht ADR 0041 (ein
   Fälligkeitsdienst, kein weiterer Zeitgeber).
+
+## Nachtrag 2026-12-28: Personen, die in einem Wert stehen
+
+Auskunft (DS-08) und Löschung suchten nach Spalten, die eine Person benennen.
+An vier Stellen steht die Person in einem Wert:
+
+- `stops.value`: der Nothalt für eine Person, auch wenn ihn die Verwaltung
+  gesetzt hat,
+- `governance`: bei `stop.set` und `stop.lifted` dieses Nothalts steht die
+  Kennung in `detail`, bei `tool.granted` und `tool.revoked` am Ende von
+  `object` (`server/tool:<Person>`),
+- `workflow_drafts.room` und `room_mutes.room`: der Raum des Direktgesprächs
+  heißt `web:<Person>`.
+
+Migration 0043 ändert beide Funktionen. Der Export liefert diese Zeilen. Die
+Löschung eines Ausscheidens entfernt den Nothalt der Person, mit eigener Anzahl
+`stops` im Nachweis, und die Entwürfe und Stummschaltungen ihres
+Direktgesprächs auch dann, wenn der Vermerk einen anderen Assistenten nennt.
+Zu Punkt 8: Von den Nothalten bleiben nur die der Organisation, auch die, die
+die ausscheidende Person selbst gesetzt hat. Die Governance-Kette bleibt
+unverändert (SE-52).
+
+Nicht geändert: Der Publikumsstempel einer Antwort an eine andere Person
+(`room_messages.audience`, `room_asks.members`) nennt die Kennung bis zum Ende
+der Aufbewahrung der Raumzeilen; der Export eines Mitglieds bleibt nach ADR 0054
+Punkt 5 bei den eigenen Zeilen. Prüfsummen über die Kennung (`channel_tests`,
+`usage_seen`, `web_sessions`) gibt der Export nicht aus.

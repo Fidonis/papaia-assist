@@ -15,6 +15,7 @@ import re
 import pytest
 from repo.test_person_tables import PERSON_TABLES
 
+from app.channels.web import ROOM_PREFIX
 from app.core.memory import LABELS, PURPOSES, STATES
 from app.core.shared import ERASED_TABLES
 from app.db.migrate import down_migrations, migrations
@@ -96,7 +97,6 @@ NO_PERSON = {
     " of a leaver are handled without an answer",
     "erasure_state": "applied position of the erasure journal (ADR 0048); names no person",
     "mandates": "mandates of the organisation",
-    "stops": "emergency stops of the organisation",
     "usage_daily": "sums per day, function and catalog entry with the number of different"
     " persons, never who (ASS-37, ADR 0056)",
     "usage_seen": "digest of day, function, entry and person that counts a person once per"
@@ -206,12 +206,31 @@ def test_the_erasure_keys_cases_drafts_and_mutes_by_what_the_operator_recorded()
     )
     body = " ".join(_erase_body().split())
     assert "DELETE FROM assist.cases WHERE principal = v_left.channel_principal;" in body
-    assert "DELETE FROM assist.workflow_drafts WHERE assistant = v_left.assistant;" in body
-    assert "DELETE FROM assist.room_mutes WHERE assistant = v_left.assistant;" in body
+    for table in ("workflow_drafts", "room_mutes"):
+        assert (
+            f"DELETE FROM assist.{table} WHERE assistant = v_left.assistant"
+            f" OR room = '{ROOM_PREFIX}' || v_person;"
+        ) in body
     assert "p_channel" not in body and "p_assistant" not in body
     deactivate = re.search(r"FUNCTION assist\.person_deactivate\(.*?\$\$(.*?)\$\$", sql)
     assert deactivate is not None
     assert "channel_principal, assistant" in deactivate.group(1)
+
+
+@pytest.mark.req("DS-03", "DS-08")
+def test_export_and_erasure_reach_a_person_named_inside_a_value() -> None:
+    # tests/guarantee/test_export_live.py shows both on a database; it runs by hand.
+    [*_, export] = re.findall(
+        r"CREATE OR REPLACE FUNCTION assist\.export_person\(.*?\$\$(.*?)\$\$", _sql(), re.DOTALL
+    )
+    export = " ".join(export.split())
+    assert f"format('room = %L || $1', '{ROOM_PREFIX}')" in export
+    assert "c.table_name IN ('room_mutes', 'workflow_drafts')" in export
+    assert "(scope = ''person'' AND value = $1)" in export
+    assert "detail ->> ''value'' = $1" in export
+    assert "right(object, length($1) + 1) = '':'' || $1" in export
+    erase = " ".join(_erase_body().split())
+    assert "DELETE FROM assist.stops WHERE scope = 'person' AND value = v_person;" in erase
 
 
 @pytest.mark.req("AR-10")
