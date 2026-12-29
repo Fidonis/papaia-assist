@@ -14,8 +14,14 @@
   // The newest line stays in view.
   function toEnd(box) { if (box) { box.scrollTop = box.scrollHeight; } }
 
-  // A redraw brings the lines and the place of a form card below them.
-  function swap(html) {
+  // The newest line that ends a form card, when this place was drawn.
+  function closed(place) { return parseInt(place.getAttribute("data-as-closed"), 10) || 0; }
+
+  // A redraw brings the lines and the place of a form card below them. The answer
+  // to a message of this window decides about the card. An answer to the window's
+  // own asking never has one: it removes a card only when a line came after the
+  // card that ends it (a message or a saved card, from here or from another tab).
+  function swap(html, sent) {
     var box = current();
     var scratch = document.createElement("div");
     scratch.innerHTML = html;
@@ -23,7 +29,10 @@
     var cards = document.getElementById("as-cards");
     var nextCards = scratch.querySelector("#as-cards");
     if (box && next) { box.replaceWith(next); toEnd(next); }
-    if (cards && nextCards) { cards.replaceWith(nextCards); }
+    if (cards && nextCards &&
+        (sent || !cards.firstElementChild || closed(nextCards) > closed(cards))) {
+      cards.replaceWith(nextCards);
+    }
     schedule();
   }
 
@@ -48,7 +57,7 @@
       if (sessionEnded(r)) { showExpired(); return null; }
       if (r.status === 204) { schedule(); return null; }
       return r.ok ? r.text() : null;
-    }).then(function (html) { if (html) { swap(html); } })
+    }).then(function (html) { if (html) { swap(html, false); } })
       .catch(function () { schedule(); });
   }
 
@@ -68,7 +77,7 @@
       if (sessionEnded(r)) { showExpired(); return null; }
       return r.ok ? r.text() : null;
     }).then(function (html) {
-      if (html) { swap(html); if (clear && field.value === text) { field.value = ""; } }
+      if (html) { swap(html, true); if (clear && field.value === text) { field.value = ""; } }
     }).catch(function () { schedule(); });
   }
 

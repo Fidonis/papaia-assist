@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Browser journeys of the chat window (ASS-42-A2, ASS-42-A5, ASS-44-A5, ASS-46-A1).
+# Browser journeys of the chat window (ASS-42-A2, ASS-42-A5, ASS-44-A5, ASS-46-A1, ASS-47-A2).
 #
 # Serves assist-api with the stand-ins of the tests on 127.0.0.1
 # (tests/design_serve.py, with Dora for the first use and a trigger file for a

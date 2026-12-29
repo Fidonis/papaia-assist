@@ -258,6 +258,12 @@ def _buttons(lines: list[ChatLine], *, now: int) -> str:
     return "all"
 
 
+def _card_closed(lines: list[ChatLine]) -> int:
+    """The newest line that ends a form card: a message of the person or a saved card."""
+    ends = (ln.seq for ln in lines if ln.sender == "person" or ln.key.startswith(ui_cards.SAVED))
+    return max(ends, default=0)
+
+
 def _unread_count(n: int, tr: Callable[[str], str]) -> str:
     """The note at the top of the window: how many deliveries she has not seen yet."""
     if n <= 0:
@@ -354,6 +360,7 @@ def register(app: FastAPI, state: Installation) -> None:  # noqa: PLR0915
             "examples": [tr(x) for x in EXAMPLES],
             # A card of remembering or a reminder under the lines (ASS-47): never stored.
             "card": card,
+            "card_closed": _card_closed(found),
             "unread": frozenset(unseen),
             "unread_first": min(unseen, default=0),
             "unread_count": _unread_count(len(unseen), tr),

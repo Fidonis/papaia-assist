@@ -64,5 +64,7 @@
 </div>
 {#- The form card of remembering or a reminder (ASS-47) stands below the lines,
     outside their scrolling box and its live region: inside, the box scrolled to
-    its end and cut the first bubble, and every keystroke's form was announced. -#}
-<div id="as-cards">{% if card %}{% include "partials/card.html" %}{% endif %}</div>
+    its end and cut the first bubble, and every keystroke's form was announced.
+    It is not stored, so a redraw keeps it until a line newer than
+    data-as-closed ends it (chat.js). -#}
+<div id="as-cards" data-as-closed="{{ card_closed }}">{% if card %}{% include "partials/card.html" %}{% endif %}</div>

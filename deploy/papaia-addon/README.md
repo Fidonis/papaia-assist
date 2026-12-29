@@ -393,10 +393,10 @@ removing an add-on changes the list within 60 s; no file of the assistant is
 edited and nothing is restarted. An invalid catalog keeps the last valid one.
 
 **Which servers the assistant reaches in this version.** `assist-gate` is on the
-network of papaia Flow (`flow.use`) and, once the pairing with `mcp-qdrant` or
-`mcp-qdrant-ingest` is confirmed, reaches the document search of the core. It
-shares no network with the other tool servers of the catalog (papaia Data,
-papaia Studio, Paperless, web search, knowledge map). They appear on the page
+network of papaia Flow (`flow.use`). The document search of the core needs a
+pairing with `assist-gate` that the suite 1.16.0 does not name, and is not tested
+with the assistant. `assist-gate` shares no network with the other tool servers of
+the catalog (papaia Data, papaia Studio, Paperless, web search, knowledge map). They appear on the page
 and can be released, but no call arrives: the person reads that the server
 cannot be reached, and `assist-gate` logs the name of the server and the kind of
 error (`assist.tools`), never content.

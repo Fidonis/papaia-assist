@@ -1226,8 +1226,8 @@ msgstr "verfügbar"
 msgid "Systems of the platform the assistant may use. You release single functions, for everyone or on request. The assistant always uses the sign-in of the person it works for; a function that changes something runs only after the person confirms a card."
 msgstr "Systeme der Plattform, die Assistant nutzen darf. Sie geben einzelne Funktionen frei, für alle oder auf Anfrage. Assistant nutzt immer die Anmeldung der Person, für die er arbeitet; eine Funktion, die etwas ändert, läuft erst, wenn die Person eine Karte bestätigt."
 
-msgid "In this version the assistant reaches papaia Flow and, once paired, the document search. The functions of other servers can be released here, but no call arrives there yet."
-msgstr "In dieser Version erreicht Assistant papaia Flow und, nach der Kopplung, die Dokumentensuche. Funktionen anderer Server lassen sich hier freigeben, aber noch kommt dort kein Aufruf an."
+msgid "In this version the assistant works with papaia Flow. The functions of other servers can be released here, but the assistant does not reach them yet."
+msgstr "In dieser Version arbeitet Assistant mit papaia Flow. Funktionen anderer Server lassen sich hier freigeben, aber Assistant erreicht sie noch nicht."
 
 msgid "The platform catalog names no tool server."
 msgstr "Der Katalog der Plattform nennt keinen Werkzeugserver."

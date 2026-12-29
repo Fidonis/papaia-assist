@@ -4,7 +4,10 @@ It reads German expressions of time in the zone of the person: today,
 tomorrow and the day after, "in N minutes/hours/days/weeks", weekdays,
 "next week", dates (`3.12.`, `3. Dezember`, ISO), "um HH(:MM) Uhr",
 "halb", "viertel nach/vor", "end of week/month" and parts of the day with
-fixed hours. A duration is exact; a day and an hour mean the wall clock of
+fixed hours. The English forms the window offers and their near relatives are
+read as their German ones: today, tomorrow, weekdays, "at H(:MM)" with am or
+pm, "in the morning/afternoon/evening" and "in N minutes/hours/days/weeks".
+A duration is exact; a day and an hour mean the wall clock of
 the person, so the summer time changes count. Whatever it cannot read gives
 None, and the caller asks: a local time that does not exist, or exists twice,
 an hour that clashes with the part of the day ("um 12 abends") and the twelve
@@ -47,6 +50,24 @@ _UNITS = {
     "tag": ("d", 1), "tage": ("d", 1), "tagen": ("d", 1), "woche": ("d", 7), "wochen": ("d", 7),
 }  # fmt: skip
 
+# English forms as the German ones below read them; "am" is English only after "at"
+# or written to the number, as "9 am Freitag" is German.
+_EN_DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_EN_WORDS = {
+    "today": "heute", "tomorrow": "morgen",
+    "morning": "morgens", "afternoon": "nachmittags", "evening": "abends",
+    "next": "nächsten", "this": "diesen", **dict(zip(_EN_DAYS, _WEEKDAYS, strict=True)),
+}  # fmt: skip
+_EN_UNITS = {"minute": "minuten", "hour": "stunden", "day": "tagen", "week": "wochen"}
+_EN_RELATIVE = re.compile(r"in (\d{1,2}|an?|one|two|three) (minute|hour|day|week)s?")
+_EN_NUMBERS = {"a": "1", "an": "1", "one": "1", "two": "2", "three": "3"}
+_EN_HALF_DAY = re.compile(
+    r"\bat (\d{1,2})(?::(\d{2}))? ?([ap])\.?m\b\.?|\b(\d{1,2})(?::(\d{2}))?(?:(a)m| ?(p)\.?m)\b\.?"
+)
+_EN_AT = re.compile(r"\bat (?=\d)")
+_EN_PHRASE = re.compile(rf"\b(?:in the (?=morning|afternoon|evening)|on (?={'|'.join(_EN_DAYS)}))")
+_EN_WORD = re.compile(rf"\b({'|'.join(_EN_WORDS)})\b")
+
 _WORD = r"\d{1,2}|[a-zäöüß]+"
 _RELATIVE = re.compile(
     rf"in (?:(?P<n>{_WORD}) )?(?P<half>halben? )?(?P<unit>minuten?|stunden?|tagen?|tag|wochen?)"
@@ -76,6 +97,23 @@ def _number(word: str | None) -> int | None:
 def _normal(text: str) -> str:
     text = text.lower().replace(",", " ")
     return " ".join(text.split()).rstrip("!?").strip()
+
+
+def _half_day(m: re.Match[str]) -> str:
+    """An hour with am or pm on the 24 hour clock; "13 pm" is none."""
+    hour, minute = int(m[1] or m[4]), m[2] or m[5] or "00"
+    if not 1 <= hour <= 12:  # noqa: PLR2004
+        return "um 99 uhr"
+    return f"um {hour % 12 + (12 if m[3] == 'p' or m[7] else 0)}:{minute}"
+
+
+def _german(text: str) -> str:
+    """The English forms of a normal text as the German ones the reader knows."""
+    m = _EN_RELATIVE.fullmatch(text)
+    if m is not None:
+        return f"in {_EN_NUMBERS.get(m[1], m[1])} {_EN_UNITS[m[2]]}"
+    text = _EN_AT.sub("um ", _EN_HALF_DAY.sub(_half_day, text))
+    return _EN_WORD.sub(lambda w: _EN_WORDS[w[1]], _EN_PHRASE.sub("", text))
 
 
 def _local(day: date, hour: int, minute: int, zone: ZoneInfo) -> datetime | None:
@@ -197,7 +235,7 @@ def resolve(expression: str, *, now: datetime, zone: ZoneInfo) -> datetime | Non
         raise ValueError("expected an aware clock")
     if len(expression) > MAX_LEN:
         return None
-    text = _normal(expression)
+    text = _german(_normal(expression))
     if not text:
         return None
     if text.startswith("in "):

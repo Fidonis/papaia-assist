@@ -11,6 +11,7 @@ empty and the person names them. A moment already past is never filled in.
 from __future__ import annotations
 
 import functools
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -38,6 +39,12 @@ _LEADS = {
 }
 _PUNCT = " :,;-–—"
 _OCCASION = ("wenn ", "sobald ", "falls ", "when ", "once ", "as soon as ")
+# An English repetition is not read: the person names the moment, instead of a
+# reminder that comes once.
+_EVERY = re.compile(
+    r"\b(?:every|each) (?:other |single )?(?:day|week|month|year|morning|afternoon|evening|hour|"
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)day)|\b(?:daily|weekly|monthly) at\b"
+)
 # Forms of the repetition field of the card (ASS-20); the rule names the form first.
 FORMS = ("none", "daily", "weekdays", "weekly", "monthly")
 
@@ -112,6 +119,8 @@ def _split(
     words: list[str], now: datetime, zone: ZoneInfo
 ) -> tuple[str, tuple[datetime, str] | None]:
     """The text without its stretch of time: the longest at the start, else at the end."""
+    if _EVERY.search(" ".join(words).lower()):
+        return " ".join(words), None
     for cut in range(len(words), 0, -1):
         found = _moment(words[:cut], now, zone)
         if found is not None:

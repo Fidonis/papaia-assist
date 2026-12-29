@@ -159,3 +159,50 @@ def test_an_hour_that_fits_the_part_of_the_day_is_kept(text: str, expected: str)
     moment = resolve(text, now=FRIDAY, zone=BERLIN)
     assert moment is not None
     assert moment.astimezone(BERLIN).isoformat(timespec="minutes") == expected
+
+
+@pytest.mark.req("FA-24")
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("tomorrow at 9", "2026-11-21T09:00+01:00"),
+        ("Tomorrow at 9:30", "2026-11-21T09:30+01:00"),
+        ("at 9 tomorrow", "2026-11-21T09:00+01:00"),
+        ("tomorrow", "2026-11-21T09:00+01:00"),
+        ("today at 17:00", "2026-11-20T17:00+01:00"),
+        ("at 18:15", "2026-11-20T18:15+01:00"),
+        ("on Monday at 8", "2026-11-23T08:00+01:00"),
+        ("Friday at 17", "2026-11-20T17:00+01:00"),
+        ("next Tuesday", "2026-11-24T09:00+01:00"),
+        ("tomorrow at 5 pm", "2026-11-21T17:00+01:00"),
+        ("tomorrow at 5:30 p.m", "2026-11-21T17:30+01:00"),
+        ("tomorrow 5pm", "2026-11-21T17:00+01:00"),
+        ("tomorrow at 9 am", "2026-11-21T09:00+01:00"),
+        ("tomorrow at 12 am", "2026-11-21T00:00+01:00"),
+        ("tomorrow at 12 pm", "2026-11-21T12:00+01:00"),
+        ("tomorrow evening at 8", "2026-11-21T20:00+01:00"),
+        ("tomorrow at 8 in the evening", "2026-11-21T20:00+01:00"),
+        ("tomorrow morning", "2026-11-21T08:00+01:00"),
+        ("tomorrow morning at 7", "2026-11-21T07:00+01:00"),
+        ("in 30 minutes", "2026-11-20T15:30+01:00"),
+        ("in an hour", "2026-11-20T16:00+01:00"),
+        ("in 2 hours", "2026-11-20T17:00+01:00"),
+        ("in 3 days", "2026-11-23T15:00+01:00"),
+        # German stays German: this "am" belongs to the day.
+        ("um 9 am Montag", "2026-11-23T09:00+01:00"),
+        ("9:30 am Montag", "2026-11-23T09:30+01:00"),
+    ],
+)
+def test_the_english_forms_the_window_offers_are_read(text: str, expected: str) -> None:
+    moment = resolve(text, now=FRIDAY, zone=BERLIN)
+    assert moment is not None, text
+    assert moment.astimezone(BERLIN).isoformat(timespec="minutes") == expected
+
+
+@pytest.mark.req("FA-24")
+@pytest.mark.parametrize(
+    "text",
+    ["tomorrow at 25", "at 13 pm", "in the office", "some day", "tomorrow morning at 5 pm"],
+)
+def test_an_english_expression_that_is_not_clear_gives_no_moment(text: str) -> None:
+    assert resolve(text, now=FRIDAY, zone=BERLIN) is None

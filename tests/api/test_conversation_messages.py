@@ -264,7 +264,7 @@ def test_ass_46_a3_case_7_the_limit_of_open_reminders_has_its_own_message() -> N
     _full(s)
     typed = "Erinnere mich morgen um 9 an den Anruf."
     r = c.post("/chat", headers=fragment(), data={"csrf": TOKEN, "text": typed})
-    assert r.status_code == 200 and '<div id="as-cards"></div>' in r.text
+    assert r.status_code == 200 and re.search(r'<div id="as-cards"[^>]*></div>', r.text)
     check_window(
         c,
         "ASSIST-REMINDER-LIMIT-REACHED",

@@ -12,6 +12,8 @@
 //              puts one into the field and sends nothing (ASS-46-A1)
 //   live       a reminder that becomes due appears in the open window without a
 //              reload (ASS-42-A2)
+//   card       the card of a typed reminder stays while the window redraws its lines,
+//              and goes once it was saved, in another tab too (ASS-47-A2)
 //
 // Usage: node tests/browser/journeys.mjs BASE_URL PAGES STATE FRESH_STATE TRIGGER REPORT
 // Exit 0: every journey passed; 1: a journey failed; 2: wrong use.
@@ -191,10 +193,71 @@ async function live(browser) {
   await ctx.close();
 }
 
+// The window learns of its own message over the stream and asks for the lines with the
+// mark it had before; that answer has no card. Both answers are held here so that it
+// always arrives after the one of the message, as it does in an installation.
+async function card(browser) {
+  const ctx = await contextFor(browser, stateFile, DESKTOP);
+  const page = await ctx.newPage();
+  await page.goto(baseUrl + "/chat");
+  await page.waitForTimeout(1500);
+  const limit = (ms) => new Promise((done) => setTimeout(() => done(false), ms));
+  let asked, answered;
+  const polled = new Promise((done) => { asked = done; });
+  const shown = new Promise((done) => { answered = done; });
+  await page.route((url) => url.pathname === "/chat/lines", async (route) => {
+    const response = await route.fetch();
+    asked(true);
+    await shown;
+    await route.fulfill({ response });
+  });
+  let order = false;
+  await page.route((url) => url.pathname === "/chat", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    const response = await route.fetch();
+    order = await Promise.race([polled, limit(10000)]);
+    await route.fulfill({ response });
+  });
+  const redrawn = page.waitForResponse((r) => r.url().includes("/chat/lines"), { timeout: 15000 });
+  await page.fill("#as-text", "Remind me tomorrow at 9 to call the office.");
+  await page.press("#as-text", "Enter");
+  const form = page.locator("#as-cards form[action='/chat/reminders']");
+  const opened = await form.waitFor({ timeout: 15000 }).then(() => true, () => false);
+  answered();
+  const late = await redrawn.then((r) => r.status(), () => 0);
+  await page.waitForTimeout(500);
+  check("card", "/chat", opened && order && late === 200, `card shown ${opened}, lines asked for before the card ${order}, answered after it ${late}`);
+  const values = (await form.count()) ? await form.evaluate((f) => [f.text.value, f.date.value, f.time.value]) : [];
+  check("card", "/chat", values[0] === "call the office" && values[1] && values[2] === "09:00", `after the redraw: ${JSON.stringify(values)}`);
+  await page.unrouteAll({ behavior: "wait" });
+  if (!values.length) { await ctx.close(); return; }
+  // Another line arrives: the card and what was typed into it stay.
+  await form.locator("[name=text]").fill("call Ben");
+  const before = await page.locator("#lines", { hasText: LIVE_TEXT }).locator(`text=${LIVE_TEXT}`).count();
+  writeFileSync(trigger, "due\n");
+  const came = await page.waitForFunction(
+    ([text, n]) => document.getElementById("lines").textContent.split(text).length - 1 > n, [LIVE_TEXT, before], { timeout: 10000 },
+  ).then(() => true, () => false);
+  const kept = (await form.count()) ? await form.locator("[name=text]").inputValue() : null;
+  check("card", "/chat", came && kept === "call Ben", `a delivery arrived ${came}, the card holds: ${kept}`);
+  // Saved in this tab: gone here and in a second tab that shows a card.
+  const second = await ctx.newPage();
+  await second.goto(baseUrl + "/chat?card=reminder");
+  await second.waitForTimeout(1500);
+  const open = await second.locator("#as-cards form").count();
+  await form.locator("button[type=submit]").click();
+  await page.waitForLoadState("load");
+  const gone = await second.waitForFunction(() => !document.querySelector("#as-cards form"), null, { timeout: 10000 }).then(() => true, () => false);
+  check("card", "/chat", (await page.locator("#as-cards form").count()) === 0, "saved: no card left in this tab");
+  check("card", "/chat?card=reminder", open === 1 && gone, `second tab: card before ${open}, gone after saving ${gone}`);
+  await ctx.close();
+}
+
 const browser = await chromium.launch({ args: ["--lang=de-DE"] });
 try {
   // Live first: the phone journey sends a message, and an awaited answer makes the window ask often.
   await live(browser);
+  await card(browser);
   await phone(browser);
   await keyboard(browser);
   await firstUse(browser);

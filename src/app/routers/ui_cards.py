@@ -66,6 +66,8 @@ CARD_PROPOSED = "ASSIST-REMINDER-CARD-PROPOSED"
 CARD_MOVE = "ASSIST-REMINDER-CARD-MOVE"
 CARD_CODES = (CARD_PROPOSED, CARD_MOVE)
 CARD_LABEL = "reminder"
+# Key of the line that says a form card was saved: it ends the card in every open window.
+SAVED = "card-saved:"
 _ID = re.compile(r"[0-9a-f]{32}")
 _VERSION = re.compile(r"[1-9][0-9]{0,8}")
 _STAMP = "%Y-%m-%dT%H:%M:%SZ"
@@ -323,8 +325,8 @@ def register(app: FastAPI, state: Installation, show: Show) -> None:  # noqa: PL
             object_ref=object_ref,
         )
 
-    async def said(person: str, text: str) -> None:
-        await state.chat.add(person, "assistant", text, uuid.uuid4().hex)
+    async def saved_line(person: str, text: str) -> None:
+        await state.chat.add(person, "assistant", text, SAVED + uuid.uuid4().hex)
 
     async def error(request: Request, code: str, params: dict[str, str] | None = None) -> None:
         """A message of pattern 8 in the person's conversation: code, reference and values."""
@@ -364,7 +366,7 @@ def register(app: FastAPI, state: Installation, show: Show) -> None:  # noqa: PL
         if state.shared is None:
             # Without assist-db the row goes to the service's audit log (stand-in).
             state.audit(created.completed(entry=str(eid)).event)
-        await said(person, translate(STORED, lang))
+        await saved_line(person, translate(STORED, lang))
         return RedirectResponse("/chat", 303)
 
     async def reminder_post(request: Request) -> Response:
@@ -410,7 +412,7 @@ def register(app: FastAPI, state: Installation, show: Show) -> None:  # noqa: PL
             return await show(request, CardView("reminder", values), 409)
         audit(request, "reminder_create", {"type": "reminder", "id": saved.id})
         when = format_moment(saved.due_at, kind="reminder", lang=lang, time_zone=saved.tz).text
-        await said(person, translate(PLANNED, lang).format(when=when))
+        await saved_line(person, translate(PLANNED, lang).format(when=when))
         if await state.delivery.mail_missing(person):
             # Mail is her channel, but there is no mail exit: it comes in the chat
             # (ASS-16-A6), and she is told so (F-ASS-06 case 6).

@@ -17,6 +17,8 @@ import pytest
 from app.channels.addressing import Addressing
 from app.channels.intro import remember_of
 from app.core import triggers
+from app.i18n.catalog import translate
+from app.routers.ui_chat import EXAMPLES
 
 ROOT = Path(__file__).resolve().parents[2]
 LISTS = ROOT / "src" / "app" / "channels" / "triggers"
@@ -87,6 +89,25 @@ def test_a_wish_to_remember_is_recognised_with_its_text(said: str, text: str) ->
             "weekly",
         ),
         ("Erinnere mich an die Rechnung", "die Rechnung", "", "", "none"),
+        (
+            "Remind me tomorrow at 9 to call the office.",
+            "call the office",
+            "2026-11-21",
+            "09:00",
+            "none",
+        ),
+        ("Remind me to call Ben on Monday at 5 p.m.", "call Ben", "2026-11-23", "17:00", "none"),
+        ("Remind me to call Ben daily at 9", "call Ben daily at 9", "", "", "none"),
+        (
+            "Remind me tomorrow at 9 to send the weekly report",
+            "send the weekly report",
+            "2026-11-21",
+            "09:00",
+            "none",
+        ),
+        ("Remind me in 2 hours to call Ben", "call Ben", "2026-11-20", "17:00", "none"),
+        # An English repetition is not read; a reminder that comes once would be wrong.
+        ("Remind me to call Ben every Monday at 9", "call Ben every Monday at 9", "", "", "none"),
         # A moment already past is not filled in: the person names it.
         ("Erinnere mich heute um 8 an den Anruf", "den Anruf", "", "", "none"),
     ],
@@ -98,6 +119,17 @@ def test_a_wish_to_be_reminded_fills_date_and_time_only_when_the_code_reads_them
     assert wish is not None and wish.kind == "erinnern"
     fields = triggers.reminder_fields(wish, now=FRIDAY, zone=BERLIN)
     assert (fields.text, fields.date, fields.time, fields.repeat) == (text, date, time, repeat)
+
+
+@pytest.mark.req("FA-24", "AR-18")
+def test_the_reminder_the_window_offers_as_an_example_is_read() -> None:
+    [offered] = [x for x in EXAMPLES if x.startswith("Remind me")]
+    for sentence in (offered, translate(offered, "de")):
+        wish = triggers.recognise(sentence)
+        assert wish is not None, sentence
+        fields = triggers.reminder_fields(wish, now=FRIDAY, zone=BERLIN)
+        assert (fields.date, fields.time) == ("2026-11-21", "09:00"), sentence
+        assert fields.text
 
 
 @pytest.mark.req("FA-51")

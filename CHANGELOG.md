@@ -65,6 +65,14 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 
 ### Fixed
 
+- **A reminder typed into the chat can be saved.** The window redraws its lines when a new
+  one comes, and each redraw removed the card "Create a reminder?" a moment after it had
+  appeared. A card stays now until the person saves or discards it or writes another
+  message; a saved card goes in every open window.
+- The sentences the window offers as an example of a reminder open the card in both
+  languages: "Erinnern Sie mich …" is a fixed phrase now, and the time reader reads the
+  English forms: today, tomorrow, weekdays, "at 9", "at 5:30 pm", "in the evening", "in 2
+  hours". An English repetition ("every Monday") is not read; the card asks for the moment.
 - **A delegation can be granted in an installation.** The sign-in asked for the scope
   `aud-assist-gate`, which only the development realm had; the core creates none, because
   its realm gives no client that exchanges tokens an audience of its own. Keycloak refused
@@ -177,10 +185,11 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - The running services do not hand the catalog of the platform to the approvals
   yet. Every approval therefore needs two persons, also with
   `approvals.four_eyes: off`; nobody can approve their own request (#21).
-- Of the tool servers in the platform catalog the assistant reaches papaia Flow and, once
-  paired, the document search of the core. papaia Data, papaia Studio, Paperless, web
-  search and the knowledge map share no network with it: their tools can be released, but
-  the person reads that the server cannot be reached.
+- Of the tool servers in the platform catalog the assistant works with papaia Flow. The
+  document search of the core needs a pairing the suite 1.16.0 does not name, and is not
+  tested with the assistant. papaia Data, papaia Studio, Paperless, web search and the
+  knowledge map share no network with it: their tools can be released, but the person
+  reads that the server cannot be reached.
 - The check of foreign text for instructions can warn although the text is harmless. With
   Qwen3.8 27B as the model for `papaia-structured` it did so for short results of tools.
   The answer comes all the same; the warning stands beside it.

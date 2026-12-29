@@ -433,3 +433,46 @@ def test_the_personal_area_stores_nothing_with_memory_off() -> None:
     r = c.post(ITEMS, headers=h(t, **{"Idempotency-Key": key()}), json={"text": "Kurz."})
     assert r.status_code == 409 and r.json()["module_code"] == "ASSIST-MEMORY-OFF"
     assert memory(s) == []
+
+
+def _place(html: str) -> tuple[int, bool]:
+    """The place of a form card: the newest line that ends one, and whether it holds one."""
+    found = re.search(r'<div id="as-cards" data-as-closed="(\d+)">(.?)', html, re.DOTALL)
+    assert found is not None, html[-300:]
+    return int(found[1]), "data-as-card=" in html
+
+
+@pytest.mark.req("AR-18", "FA-51")
+def test_only_a_message_or_a_saved_card_ends_the_form_card_of_a_window() -> None:
+    """The page script keeps an unanswered card while this number stays (static/chat.js)."""
+    c, s, _ = client()
+    fragment = as_("anna", **{"X-Assist-Fragment": "lines"})
+    said = {"csrf": TOKEN, "text": "Erinnere mich morgen um 9 an die Rechnung"}
+    card, shown = _place(c.post("/chat", headers=fragment, data=said).text)
+    assert shown
+
+    def asked(have: str = "0-0") -> tuple[int, bool]:
+        r = c.get(f"/chat/lines?have={have}", headers=fragment)
+        assert r.status_code == 200
+        return _place(r.text)
+
+    # The window asks with the mark from before the message: no card, but nothing ended it.
+    assert asked() == (card, False)
+    # A notice, an answer and a due reminder end nothing.
+    asyncio.run(s.chat.add("anna", "assistant", "Erinnerung: Angebot", "reminder-x"))
+    asyncio.run(s.chat.add("anna", "error", "PK-INTERNAL-001 c-1", "e-1"))
+    asyncio.run(s.chat.notice("anna", "Fertig", "", "d-1", {}))
+    assert asked() == (card, False)
+    # Saved here or in another tab: the card goes in every window.
+    form = {"csrf": TOKEN, "text": "die Rechnung", "date": "2026-11-21", "time": "09:00"}
+    assert c.post("/chat/reminders", headers=as_(), data=form).status_code == 303
+    saved, _ = asked()
+    assert saved > card
+    assert (
+        c.post("/chat/memory", headers=as_(), data={"csrf": TOKEN, "text": "X"}).status_code == 303
+    )
+    remembered, _ = asked()
+    assert remembered > saved
+    # So does the person's next message.
+    c.post("/chat", headers=fragment, data={"csrf": TOKEN, "text": "Hallo"})
+    assert asked()[0] > remembered

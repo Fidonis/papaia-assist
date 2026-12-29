@@ -240,11 +240,6 @@
   "kind": "text"
  },
  {
-  "key": "text.0d67c16593893184",
-  "text": "In this version the assistant reaches papaia Flow and, once paired, the document search. The functions of other servers can be released here, but no call arrives there yet.",
-  "kind": "text"
- },
- {
   "key": "text.0d9543772530e1a3",
   "text": "This account does not exist or is not yours.",
   "kind": "text"
@@ -2837,6 +2832,11 @@
  {
   "key": "text.c3812fc4acb861d5",
   "text": "Remove",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3a2139f737ce988",
+  "text": "In this version the assistant works with papaia Flow. The functions of other servers can be released here, but the assistant does not reach them yet.",
   "kind": "text"
  },
  {

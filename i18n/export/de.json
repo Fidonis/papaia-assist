@@ -240,11 +240,6 @@
   "kind": "text"
  },
  {
-  "key": "text.0d67c16593893184",
-  "text": "In dieser Version erreicht Assistant papaia Flow und, nach der Kopplung, die Dokumentensuche. Funktionen anderer Server lassen sich hier freigeben, aber noch kommt dort kein Aufruf an.",
-  "kind": "text"
- },
- {
   "key": "text.0d9543772530e1a3",
   "text": "Dieses Konto gibt es nicht oder es gehört nicht Ihnen.",
   "kind": "text"
@@ -2837,6 +2832,11 @@
  {
   "key": "text.c3812fc4acb861d5",
   "text": "Entfernen",
+  "kind": "text"
+ },
+ {
+  "key": "text.c3a2139f737ce988",
+  "text": "In dieser Version arbeitet Assistant mit papaia Flow. Funktionen anderer Server lassen sich hier freigeben, aber Assistant erreicht sie noch nicht.",
   "kind": "text"
  },
  {

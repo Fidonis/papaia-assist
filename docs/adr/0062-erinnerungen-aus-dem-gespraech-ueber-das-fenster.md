@@ -41,7 +41,8 @@ vorschlagen, und Auflisten und Verschieben im Gespräch gab es nicht
 3. **Zeit vom Zeitleser.** assist-api löst den Zeitausdruck mit
    `app.core.when` in der Zone der Installation auf, nie mit einem Zeitpunkt
    des Modells. Das Modell gibt den Ausdruck in deutschen Worten weiter, weil
-   der Zeitleser Deutsch liest. Nicht lesbar oder vergangen: eine Rückfrage,
+   der Zeitleser Deutsch liest (seit 0.2.0 dazu die englischen Formen, die das
+   Fenster als Beispiel anbietet, und ihre nahen Verwandten). Nicht lesbar oder vergangen: eine Rückfrage,
    keine Karte.
 4. **Karte als Gesprächszeile.** Die Karte „Erinnerung anlegen?“ (Text,
    aufgelöster Zeitpunkt; Speichern, Ändern, Verwerfen) und die Karte
