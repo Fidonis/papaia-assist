@@ -50,6 +50,10 @@ codes:
     what: Assistant merkt sich nichts über {topic}.
     consequence: not_saved
     todo: Notieren Sie es außerhalb von Assistant, wenn Sie es behalten möchten.
+  # The step may have done something before it failed, so no consequence is named.
+  ASSIST-TURN-FAILED:
+    what: Bei Ihrer letzten Nachricht ist ein Fehler aufgetreten, deshalb hat Assistant sie nicht beantwortet.
+    todo: Prüfen Sie, ob schon etwas davon erledigt ist, bevor Sie es noch einmal schreiben.
 notes:
   # Without the model the two buttons at the field still work (ASS-47-A3).
   ASSIST-MODEL-UNAVAILABLE: Merken und Erinnerungen gehen weiterhin über die Schaltflächen ‚Merken‘ und ‚Erinnerung‘.

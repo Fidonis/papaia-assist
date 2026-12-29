@@ -420,6 +420,11 @@
   "kind": "text"
  },
  {
+  "key": "text.17f41646b5c2184d",
+  "text": "Assistant nutzt diesen Eintrag nicht, weil sich die Quelle einer früheren Antwort nicht prüfen lässt. Speichern Sie ihn stattdessen über die Schaltfläche ‚Merken‘, dann wird er genutzt.",
+  "kind": "text"
+ },
+ {
   "key": "text.181fdd46fc4a7246",
   "text": "Herkunft",
   "kind": "text"
@@ -637,6 +642,11 @@
  {
   "key": "text.27c2730ab6e373be",
   "text": "Die Karte des Assistants ist nicht von dieser Installation signiert.",
+  "kind": "text"
+ },
+ {
+  "key": "text.28275ead9c4711dc",
+  "text": "Gespeichert, aber nicht genutzt.",
   "kind": "text"
  },
  {
@@ -1700,6 +1710,11 @@
   "kind": "text"
  },
  {
+  "key": "text.704058d43ec3cbe7",
+  "text": "Diesen Eintrag löschen? „{text}“ {label} Antworten Sie „Löschen“ oder „Behalten“.",
+  "kind": "text"
+ },
+ {
   "key": "text.7103476775933e09",
   "text": "Dieser Zeitpunkt liegt in der Vergangenheit. Wann soll ich Sie erinnern?",
   "kind": "text"
@@ -2315,6 +2330,11 @@
   "kind": "message"
  },
  {
+  "key": "text.99657f8d7029a228",
+  "text": "Gesperrter Eintrag vom {date}",
+  "kind": "text"
+ },
+ {
   "key": "text.997dc06d5a13800f",
   "text": "Antworten Sie „Ausführen“ oder „Abbrechen“.",
   "kind": "text"
@@ -2367,6 +2387,11 @@
  {
   "key": "text.9bfed24c8e4acda7",
   "text": "Jede Meldung sagt, was geschah und was Sie als Nächstes tun können. Nennen Sie Ihrer Ansprechstelle die angezeigte Kennung, wenn Sie Hilfe brauchen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9c23f52e15146fd9",
+  "text": "Gespeichert, aber nicht genutzt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘. „{text}“ {label} Antworten Sie innerhalb von 15 Sekunden „Rückgängig“ oder „Ändern:“ mit dem neuen Text.",
   "kind": "text"
  },
  {
@@ -2582,6 +2607,11 @@
  {
   "key": "text.b0a7e96d544d7ff6",
   "text": "Eine Merkkarte je Nachricht.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0d71c00b18797e5",
+  "text": "Bei Ihrer letzten Nachricht ist ein Fehler aufgetreten, deshalb hat Assistant sie nicht beantwortet. Prüfen Sie, ob schon etwas davon erledigt ist, bevor Sie es noch einmal schreiben.",
   "kind": "message"
  },
  {
@@ -3020,6 +3050,11 @@
   "kind": "text"
  },
  {
+  "key": "text.cf145556c0b9ba08",
+  "text": "Merken? „{text}“ {label} Antworten Sie „Speichern“, „Verwerfen“ oder „Ändern:“ mit dem neuen Text.",
+  "kind": "text"
+ },
+ {
   "key": "text.cf333b7a750a943d",
   "text": "Handeln und melden",
   "kind": "text"
@@ -3415,6 +3450,11 @@
   "kind": "text"
  },
  {
+  "key": "text.e890f0bd62d1a1a4",
+  "text": "Soll ich mir das merken? „{text}“ {label} Antworten Sie „Ja“ oder „Nein“.",
+  "kind": "text"
+ },
+ {
   "key": "text.e8ef39bd41d63aba",
   "text": "Diese Karte ist unbekannt oder nicht mehr gültig. Es wurde nichts geändert.",
   "kind": "message"
@@ -3502,6 +3542,11 @@
  {
   "key": "text.f03c1c5bb6ec953f",
   "text": "Die Erinnerung wurde zugestellt.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0805d54709ef467",
+  "text": "Wird nicht mehr genutzt, weil Sie die Quelle nicht mehr sehen dürfen.",
   "kind": "text"
  },
  {

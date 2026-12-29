@@ -26,6 +26,7 @@ from papaia_kit.catalog import Catalog
 
 from app.auth.registry_grant import GrantMissingError
 from app.core.delivery import Ref, parse_refs
+from app.core.memory import is_resource
 from app.core.platform_tools import ToolError
 from app.core.ref_links import link_of
 
@@ -125,7 +126,7 @@ class GateRefCheck:
         self.gate, self.catalog, self.timeout_s = gate, catalog, timeout_s
 
     async def link(self, person: str, ref: Ref) -> str | None:
-        link = link_of(self.catalog(), ref)
+        link = link_of(self.catalog(), ref) if is_resource(ref) else None
         if link is None:
             # Nothing to open: the gate is not asked.
             return None

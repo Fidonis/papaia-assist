@@ -2469,3 +2469,32 @@ msgstr "Dies ist eine Testnachricht von {name}."
 #. ASSIST-TEST-SENT
 msgid "The test message is in your conversation."
 msgstr "Die Testnachricht steht in Ihrem Gespräch."
+
+#. memory card of an entry that is not used (ADR 0046, ADR 0049)
+msgid "Remember? \"{text}\" {label} Answer \"Save\", \"Discard\" or \"Change:\" followed by the new text."
+msgstr "Merken? „{text}“ {label} Antworten Sie „Speichern“, „Verwerfen“ oder „Ändern:“ mit dem neuen Text."
+
+msgid "Shall I remember this? \"{text}\" {label} Answer \"Yes\" or \"No\"."
+msgstr "Soll ich mir das merken? „{text}“ {label} Antworten Sie „Ja“ oder „Nein“."
+
+msgid "Delete this entry? \"{text}\" {label} Answer \"Delete\" or \"Keep it\"."
+msgstr "Diesen Eintrag löschen? „{text}“ {label} Antworten Sie „Löschen“ oder „Behalten“."
+
+msgid "Saved, but not used. You find it in My area under 'Memory'. \"{text}\" {label} Answer \"Undo\" within 15 seconds or \"Change:\" followed by the new text."
+msgstr "Gespeichert, aber nicht genutzt. Sie finden es in Mein Bereich unter ‚Gedächtnis‘. „{text}“ {label} Antworten Sie innerhalb von 15 Sekunden „Rückgängig“ oder „Ändern:“ mit dem neuen Text."
+
+msgid "Saved, but not used."
+msgstr "Gespeichert, aber nicht genutzt."
+
+msgid "Assistant does not use this entry, because it cannot check the source of an earlier answer. Save it with the button 'Remember' instead, then it is used."
+msgstr "Assistant nutzt diesen Eintrag nicht, weil sich die Quelle einer früheren Antwort nicht prüfen lässt. Speichern Sie ihn stattdessen über die Schaltfläche ‚Merken‘, dann wird er genutzt."
+
+msgid "No longer used, because you may no longer see the source."
+msgstr "Wird nicht mehr genutzt, weil Sie die Quelle nicht mehr sehen dürfen."
+
+msgid "Locked entry of {date}"
+msgstr "Gesperrter Eintrag vom {date}"
+
+#. ASSIST-TURN-FAILED
+msgid "Something went wrong with your last message, so Assistant did not answer it. Check whether any of it is already done before you write it again."
+msgstr "Bei Ihrer letzten Nachricht ist ein Fehler aufgetreten, deshalb hat Assistant sie nicht beantwortet. Prüfen Sie, ob schon etwas davon erledigt ist, bevor Sie es noch einmal schreiben."

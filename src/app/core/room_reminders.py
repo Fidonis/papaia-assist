@@ -40,6 +40,7 @@ from app.core.delivery import (
     quiet_end,
 )
 from app.core.group_rooms import GroupRooms, RoomError, Stamp
+from app.core.memory import is_resource
 from app.core.reminders import EARLY_S, LATE_S, Job, Outcome, Stopped, clean_text, stamp
 from app.i18n.catalog import translate
 
@@ -248,7 +249,7 @@ async def room_text(due: RoomDue, delivery: Delivery, *, lang: str, now: datetim
     """The room's line: the creator's text, sources every member may open, else a notice."""
     r = due.reminder
     lines = [translate(LINE, lang).format(text=r.text)]
-    links = [await _sees_all(delivery, due.members, ref) for ref in r.refs]
+    links = [await _sees_all(delivery, due.members, ref) for ref in r.refs if is_resource(ref)]
     lines += [translate(LINKED, lang).format(link=link) for link in links if link]
     if any(link is None for link in links):
         lines.append(translate(LEFT_OUT, lang))
@@ -262,7 +263,7 @@ async def notice_text(
 ) -> str:
     r = due.reminder
     lines = [translate(NOTICE, lang).format(room=due.room_name, text=r.text)]
-    links = [await _own(delivery, person, ref) for ref in r.refs]
+    links = [await _own(delivery, person, ref) for ref in r.refs if is_resource(ref)]
     lines += [translate(LINKED, lang).format(link=link) for link in links if link]
     if any(link is None for link in links):
         lines.append(translate(UNREACHABLE, lang))

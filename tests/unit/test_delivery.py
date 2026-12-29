@@ -812,3 +812,30 @@ def test_mail_is_a_channel_only_with_my_area_for_the_footer(
     delivery = delivery_settings(dict(os.environ))["delivery"]
     assert delivery.mail_ready
     assert delivery.mail == SETTINGS
+
+
+@pytest.mark.req("FA-41")
+def test_a_call_the_text_was_written_after_is_no_closed_source() -> None:
+    # A tool whose catalog entry names no resource: nobody can check its call.
+    call = Ref("flow-use", "find_workflows", "flow-use.find_workflows.1")
+    rights = Rights({"anna": set()})
+    asked: list[Ref] = []
+    answer = rights.link
+
+    async def link(person: str, ref: Ref) -> str | None:
+        asked.append(ref)
+        return await answer(person, ref)
+
+    rights.link = link  # type: ignore[method-assign]
+    stage = Stage(rights=rights)
+    stage.remind(EVENING, refs=(call,))
+    stage.tick(EVENING)
+    assert stage.lines() == ["Erinnerung: Rechnung Y prüfen"] and asked == []
+    # A real source beside it keeps its check and its notice.
+    later = EVENING + timedelta(days=1)
+    stage.remind(later, "Akte prüfen", refs=(call, DOC))
+    stage.tick(later)
+    assert stage.lines()[-1] == (
+        "Erinnerung: Akte prüfen\nEine verknüpfte Quelle ist für Sie nicht mehr zugänglich."
+    )
+    assert asked == [DOC]

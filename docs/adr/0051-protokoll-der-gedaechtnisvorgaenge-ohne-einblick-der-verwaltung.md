@@ -186,3 +186,13 @@ im Lebendtest war keine zu finden.
 Verworfen: die Zeile vor der Antwort in einer eigenen Transaktion schreiben. Eine
 Störung von assist-db machte dann jede dieser Handlungen unmöglich, auch den Entzug
 einer Vollmacht.
+
+## Nachtrag 2026-12-29: Ändern und Rückgängig auf der Karte
+
+14. **Auch diese Schritte im selben Vorgang.** „Ändern“ (`changed`, Audit
+    `memory_correct`) und „Rückgängig“ (`deleted`, Audit `memory_undo`) auf der
+    Karte schreiben Protokollzeile und Audit-Zeile in der Transaktion der
+    Änderung, ebenso „vergiss das“. Vorher gab es nur die Audit-Zeile danach.
+15. **Rechte geprüft.** `tests/repo/test_service_rights.py` vergleicht das SQL jedes
+    Dienstes mit den Rechten seiner Rolle aus den Migrationen. Dreimal fehlte ein
+    Recht, das erst im Betrieb auffiel (Migrationen 0046 bis 0048).

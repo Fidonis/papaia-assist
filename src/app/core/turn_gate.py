@@ -34,7 +34,7 @@ from app.core.content import DataClass
 from app.core.gate import Decision, GateFacts, Outcome, Session, decide
 from app.core.levels import ACTION_TYPES, Ceilings, EffectClass, Limits, default_ceilings
 from app.core.mandate import tool_hash
-from app.core.memory import SourceRef
+from app.core.memory import SourceRef, call_id
 from app.core.output_check import check_output
 from app.core.platform_tools import PlatformTool, ToolError
 from app.core.trust import Trust
@@ -431,7 +431,7 @@ class LocalGate:
         checks = out.get("checks")
         self.limited_in_room |= isinstance(checks, Mapping) and checks.get("limited") is True
         item = MailItem(
-            id=f"{t.server}.{t.tool}.{self.remote_calls}",
+            id=call_id(t.server, t.tool, self.remote_calls),
             sender="",
             subject="",
             body=str(out.get("text") or ""),

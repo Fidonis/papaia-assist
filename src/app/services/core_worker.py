@@ -83,9 +83,11 @@ from app.core.usage import CONVERSATIONS, UsageCounter
 from app.core.usage import count as usage_count
 from app.core.workflow_start import WorkflowPort
 from app.core.write_card import PendingWrites, WriteCards
+from app.errors import message
 from app.models.capability import Capability
 from app.models.routes import RouteCeilings, RoutePort
 from app.ops.erasure import LEAVER, PERSON_REQUEST
+from app.states import TURN_FAILED
 
 Journal = Callable[[str, dict[str, Any]], None]
 
@@ -272,14 +274,14 @@ class Worker:
             self.journal("worker.refused", {"code": exc.code})
             await self.inbox.done(source, eid)
             return
-        turn, silenced = self.turn, self.silenced
+        turn, silenced, lang = self.turn, self.silenced, "de"
         if self.persons is not None:
             runtime = await self.persons.runtime_for(event, e)
             if runtime is None:
                 await self.sender.stop_typing(e.room, f"typing-{eid}")
                 await self.inbox.done(source, eid)
                 return
-            turn, silenced = runtime.turn, runtime.silenced
+            turn, silenced, lang = runtime.turn, runtime.silenced, runtime.cfg.lang
         assert turn is not None  # noqa: S101 - checked when the worker was made
         answered = False
         try:
@@ -306,11 +308,32 @@ class Worker:
         except Exception as exc:  # noqa: BLE001 - one broken event must not stop the worker
             # No retry: a repeated turn could act twice. The person can ask again.
             self.journal("worker.failed", {"error": type(exc).__name__})
+            if e.direct and not answered:
+                answered = await self._say_failed(e, eid, lang, silenced)
         if not answered:
             # The provider showed the typing indicator on receipt (NF-01); no
             # answer comes there, e.g. in a muted room (FA-03).
             await self.sender.stop_typing(e.room, f"typing-{eid}")
         await self.inbox.done(source, eid)
+
+    async def _say_failed(
+        self,
+        e: ChannelEvent,
+        eid: str,
+        lang: str,
+        silenced: Callable[[], Awaitable[bool]] | None,
+    ) -> bool:
+        """Tell the person in her own conversation that the step failed; True when sent."""
+        try:
+            if silenced is not None and await silenced():
+                return False
+            text = message(TURN_FAILED, lang)
+            outcome = await self.sender.send(e.room, text, f"failed-{eid}", code=TURN_FAILED)
+        except Exception as exc:  # noqa: BLE001 - the worker goes on
+            self.journal("worker.failed", {"error": type(exc).__name__})
+            return False
+        self.journal("worker.sent", {"outcome": outcome.value})
+        return True
 
 
 class PersonRuntimes:
@@ -888,6 +911,10 @@ class Runtime:
             recent = await shared.recent_sources(person, room, turns=turns)
             return list(dict.fromkeys([*recent, *gate.sources]))
 
+        async def erase(entry_id: int) -> None:
+            assert self.erasure is not None  # noqa: S101 - only passed with a journal
+            await self.erasure.memory(person, entry_id, reason=PERSON_REQUEST)
+
         return Capture(
             shared,
             person,
@@ -902,6 +929,7 @@ class Runtime:
             audit=self.audit,
             suggestions=self.cfg.memory_suggestions,
             used=tuple(used),
+            erase=erase if self.erasure is not None else None,
         )
 
     def _writes(self) -> WriteCards:
@@ -1064,5 +1092,13 @@ class Runtime:
         newest = max(i for i, _ in mine)
         if self.erasure is not None:
             await self.erasure.memory(self.cfg.person, newest, reason=PERSON_REQUEST)
-        await self.shared.forget(self.cfg.person, newest)
+        deleted = memory_log.by_service(
+            memory_log.DELETED,
+            person=self.cfg.person,
+            service=SERVICE,
+            correlation_id=new_correlation_id(),
+            at=self.clock(),
+            entry=str(newest),
+        )
+        await self.shared.forget(self.cfg.person, newest, deleted)
         return True

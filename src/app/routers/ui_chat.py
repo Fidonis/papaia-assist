@@ -64,7 +64,7 @@ from app.channels.contract import ChannelEvent, ContractError
 from app.channels.web import CHANNEL, MAX_TEXT, SOURCE, ChatLine, person_of, room_of
 from app.core import triggers
 from app.core.group_rooms import RoomError, room_of_channel
-from app.core.memory_capture import CARD_CODES, LABEL_TEXT, UNDO_S
+from app.core.memory_capture import CARD_CODES, LABEL_TEXT, UNDO_S, UNUSED
 from app.core.reminder_intents import ReminderAction
 from app.core.room_intents import RoomAction
 from app.core.stops import StopTarget
@@ -210,14 +210,13 @@ class _CardLine:
 
     sender = "card"
 
-    def __init__(self, line: ChatLine, kind: str, label: str, content: str) -> None:
-        self.seq, self.at, self.kind, self.label, self.content = (
-            line.seq,
-            line.at,
-            kind,
-            label,
-            content,
-        )
+    def __init__(
+        self, line: ChatLine, kind: str, label: str, content: str, *, unused: bool = False
+    ) -> None:
+        self.seq, self.at, self.kind = line.seq, line.at, kind
+        self.label, self.content = label, content
+        # The label is a sentence then: the entry is not used, and why.
+        self.unused = unused
 
 
 class _WriteCardLine:
@@ -241,7 +240,8 @@ def _card(line: ChatLine, lang: str) -> Any:
         return _WriteCardLine(line, content.split(SEP))
     if code not in CARD_CODES or label not in LABEL_TEXT or not content:
         return ChatLine(line.seq, "assistant", content or line.text, line.at)
-    return _CardLine(line, _CARD_KINDS[code], translate(LABEL_TEXT[label], lang), content)
+    text = translate(LABEL_TEXT[label], lang)
+    return _CardLine(line, _CARD_KINDS[code], text, content, unused=label in UNUSED)
 
 
 def _buttons(lines: list[ChatLine], *, now: int) -> str:
@@ -474,6 +474,9 @@ def register(app: FastAPI, state: Installation) -> None:  # noqa: PLR0915
             operation="conversation_delete",
             effect="delete",
         )
+        if state.shared is not None:
+            # After the lines: until both are gone, a new entry keeps the stricter label.
+            await state.shared.clear_sources(caller.subject, room_of(caller.subject))
         return RedirectResponse("/chat", 303)
 
     async def live(request: Request) -> Response:

@@ -54,6 +54,7 @@ from app.core.delivery import (
     quiet_end,
     source_lines,
 )
+from app.core.memory import is_resource
 from app.core.when import resolve
 from app.errors import message
 from app.i18n.catalog import translate
@@ -866,8 +867,9 @@ async def _send(  # noqa: PLR0913 - one delivery in one channel
     """Deliver in one channel; False when it cannot take it now, None for a repeat."""
     if channel == CHAT:
         lines = [delivery_text(due, lang)]
-        if due.refs:
-            lines += source_lines(await _links(delivery, due.owner, due.refs), lang, due.refs)
+        # A call the text was written after is no source to open: no link, no notice.
+        if refs := tuple(filter(is_resource, due.refs)):
+            lines += source_lines(await _links(delivery, due.owner, refs), lang, refs)
         # The key makes a second line impossible even when the step after is lost.
         line = await chat.add(due.owner, "assistant", "\n".join(lines), due.key)
         return None if line is None else True

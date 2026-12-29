@@ -162,3 +162,14 @@ def test_the_card_of_a_send_request_is_read_only_when_it_is_valid() -> None:
             "web:anna", "t", "k", source="assist-core", code=CARD_SAVED, card=content, label=label
         )
         assert send_card(bad) is None
+
+
+@pytest.mark.req("FA-52", "FA-54")
+def test_the_card_of_an_entry_that_is_not_used_says_so_and_names_the_way() -> None:
+    c, _, _ = client()
+    for code in (CARD_PROPOSED, CARD_SAVED):
+        assert card(c, code, X, f"k-{code}", label="quelle-ungeprueft") == 200
+    page = c.get("/chat", headers=as_("anna")).text
+    assert "Gespeichert, aber nicht genutzt." in page and "Gemerkt." not in page
+    assert "Speichern Sie ihn stattdessen über die Schaltfläche ‚Merken‘" in page
+    assert "quelle-ungeprueft" not in page and "Gilt: Assistant" not in page

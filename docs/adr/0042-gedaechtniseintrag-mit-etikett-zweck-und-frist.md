@@ -41,8 +41,8 @@ Spezifikation verlangt beides (ASS-06, ASS-11, Wortlaut ISB-B06, ISB-B07).
    (`ASSIST_HISTORY_MAX_LINES`), mindestens aber die letzten zehn Schritte des
    Raums. Das Fenster hängt nicht am Verlauf für das Modell: Ohne Verlauf
    (Matrix, Zulip, Talk) oder mit 0 Zeilen hat die Person die Quelle trotzdem
-   gesehen. Jeder Schritt hat mindestens eine Zeile, die Zählung ist also eher
-   zu weit als zu eng. Die Marken überstehen einen Neustart.
+   gesehen (Löschen des Gesprächs: Nachtrag 2026-12-29). Jeder Schritt hat
+   mindestens eine Zeile, die Zählung ist also eher zu weit als zu eng. Die Marken überstehen einen Neustart.
 3. **Verwendung.** Persönliche Einträge nur im Direktgespräch, Raumeinträge
    nur in ihrem Raum. Einträge mit `quelle` werden nicht verwendet, bis die
    Sichtbarkeitsprüfung der Quellen für alle Anwesenden besteht; bis dahin
@@ -213,3 +213,19 @@ unverändert), wählt aber keine Zeilen mehr aus. Direktgespräche gibt es in
 dieser Version nur im Gesprächsfenster (ADR 0060). Eine Kanalbrücke mit eigenen
 Direkträumen muss ihre Räume der Auskunft und der Löschung nennen.
 
+## Nachtrag 2026-12-29: Marken gehen mit dem Gespräch
+
+„Gespräch löschen“ löschte die Zeilen, nicht die Quellenmarken: Ein danach
+gemerkter Satz trug weiter die Quellen der gelöschten Schritte.
+
+10. **Marken des Gesprächs.** `assist-api` löscht mit den Zeilen auch die
+    Quellenmarken des Direktgesprächs (Migration 0048: `DELETE` und `SELECT` nur
+    auf `person` und `room`; die Verweise liest `assist-api` nicht). Das ändert
+    Punkt 2: Dort zählt, was die Person gesehen hat, auch wenn das Modell es nicht
+    mehr bekommt. Nach dem Löschen steht der Text weder dem Modell noch der Person
+    vor Augen. Schreibt sie danach etwas auf, was sie gelesen hat, ist es wie ein
+    Eintrag über die Schaltfläche „Merken“ ihre eigene Angabe und nur in ihrem
+    Direktgespräch wirksam (ADR 0052 Punkt 6).
+11. **Offene Karte.** Eine Karte behält die Quellen, mit denen sie vorgeschlagen
+    wurde. „Speichern“ und „Ändern“ rechnen sie mit denen der letzten Schritte
+    zusammen; das Löschen des Gesprächs dazwischen ändert das Etikett nicht.

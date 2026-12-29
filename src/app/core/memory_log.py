@@ -171,16 +171,20 @@ _PERSON = {
     DELETED: ("me_memory_delete", "delete"),
     EXPORTED: ("me_data_export", "read"),
 }
+# Undoing a saved card: a deletion in the person's log, with a name of its own in the audit.
+UNDONE = "undone"
 # What assist-core does for the person in a step.
 _SERVICE = {
     CREATED: ("memory_create", "write"),
     USED: ("memory_use", "read"),
+    CHANGED: ("memory_correct", "write"),
+    UNDONE: ("memory_undo", "delete"),
     # Deleted from the conversation after the person's yes on the card (ASS-08-A5).
     DELETED: ("memory_delete", "delete"),
 }
 _REFUSED = "me_memory_item"
 # The audit operations whose row the transaction of the effect writes (ADR 0051). Every
-# other one is written once it is done: undoing and correcting a card, for example.
+# other one is written once it is done.
 WITH_EFFECT = frozenset({_REFUSED, *(name for name, _ in (*_PERSON.values(), *_SERVICE.values()))})
 
 
@@ -236,7 +240,8 @@ def by_service(
         entry=entry,
         count=1,
     )
-    return Note(operation, entry, 1, at, event["correlation_id"], new_operation_id(), event)
+    logged = DELETED if operation == UNDONE else operation
+    return Note(logged, entry, 1, at, event["correlation_id"], new_operation_id(), event)
 
 
 def refused(

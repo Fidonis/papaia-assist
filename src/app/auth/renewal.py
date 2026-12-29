@@ -50,6 +50,8 @@ from app.auth.sealed import SealedRow, SealError
 PROVIDER_S = 12.0
 STORE_S = 8.0
 WAIT_S = 25.0
+# Waits before each further try to end a session nobody uses any more: a day in all.
+END_AGAIN_S = (5.0, 30.0, 60.0, 300.0, 900.0, *(3600.0,) * 23)
 
 log = logging.getLogger(__name__)
 
@@ -180,6 +182,7 @@ class GrantSessions:
     ) -> None:
         self.sealed, self.provider = sealed, provider
         self.lost = lost  # told of every grant that ended without the person
+        self._ending: set[asyncio.Task[None]] = set()
 
     async def _lose(self, rows: HeldRows, held: Held) -> None:
         await rows.drop(held, lost=True)
@@ -238,7 +241,36 @@ class GrantSessions:
             async with store.locked(person) as rows:
                 last = await self.last(rows, person, token)
         if last:
-            await self.provider.end(token)
+            await self.finish(store, person, token)
+
+    async def finish(self, store: HeldStore, person: str, token: str) -> None:
+        """End a session whose last grant is gone; if the provider does not, try again.
+
+        The grant itself ended before, whatever becomes of this. The token waits in the
+        memory of this process alone, for at most a day (`END_AGAIN_S`): after a restart
+        nobody holds it, and the session runs out at the provider.
+        """
+        if await self.provider.end(token) is not None:
+            task = asyncio.create_task(self._finish_later(store, person, token))
+            self._ending.add(task)
+            task.add_done_callback(self._ending.discard)
+
+    async def _finish_later(self, store: HeldStore, person: str, token: str) -> None:
+        session = session_of(token)
+        for wait in END_AGAIN_S:
+            await asyncio.sleep(wait)
+            try:
+                if session is not None:
+                    async with store.locked(person) as rows:
+                        if await self._sharing(rows, person, session):
+                            return  # given again in the same session: it ends with that one
+            except Exception as exc:  # noqa: BLE001 - unread rows end no session
+                log.warning("grants of a session not readable (%s)", type(exc).__name__)
+                continue
+            if await self.provider.end(token) is None:
+                log.info("a session was ended on a later try")
+                return
+        log.error("a session was not ended: it runs out at the identity provider")
 
     async def leave(self, store: HeldStore, person: str) -> None:
         """The person left: every session is ended at the provider, then every row goes.

@@ -30,6 +30,7 @@ from typing import Protocol
 
 from app.core.delivery import Ref, RefCheck
 from app.core.group_rooms import GroupRooms, RoomError
+from app.core.memory import is_resource
 
 TEXT_MAX = 2000
 # Entries of one room at most; and how many go into one model request (ASS-07-A5).
@@ -130,7 +131,7 @@ class RoomMemory:
     async def sees(self, person: str, refs: Iterable[Ref]) -> bool:
         """Whether the person may open every source now; unchecked counts as no."""
         for ref in refs:
-            if self.refs is None:
+            if self.refs is None or not is_resource(ref):
                 return False
             try:
                 link = await self.refs.link(person, ref)

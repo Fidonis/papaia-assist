@@ -206,3 +206,10 @@ Folgen:
 - **Neutral**: Eine geänderte `UID`/`GID` übernimmt `assist-writer-init` für
   die Ordner beim nächsten Start; Dateien, die unter der alten uid entstanden,
   behalten ihren Eigentümer.
+
+## Nachtrag 2026-12-29: Karte des Gedächtnisses
+
+Punkt 2 gilt auch für „Löschen“ und „Rückgängig“ auf der Karte eines
+Gedächtniseintrags (ADR 0049). Beide löschten ohne Zeile; eine Wiederherstellung
+hätte den Eintrag zurückgebracht. Ohne Zeile wird nicht gelöscht, und die Person
+erfährt, dass der Schritt fehlgeschlagen ist.

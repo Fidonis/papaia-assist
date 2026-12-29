@@ -368,6 +368,19 @@ class DbShared:
         refs = [ref for r in reversed(rows) for ref in _refs(r["refs"])]
         return list(dict.fromkeys(refs))
 
+    async def clear_sources(self, person: str, room: str) -> None:
+        con = await self._con()
+        try:
+            async with con.transaction():
+                await con.execute("SELECT set_config('assist.principal', $1, true)", person)
+                await con.execute(
+                    "DELETE FROM assist.memory_source_marks WHERE person = $1 AND room = $2",
+                    person,
+                    room,
+                )
+        finally:
+            await con.close()
+
     async def block_memory(self, person: str, entry_id: int) -> bool:
         con = await self._con()
         try:

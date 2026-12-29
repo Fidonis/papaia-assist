@@ -420,6 +420,11 @@
   "kind": "text"
  },
  {
+  "key": "text.17f41646b5c2184d",
+  "text": "Assistant does not use this entry, because it cannot check the source of an earlier answer. Save it with the button 'Remember' instead, then it is used.",
+  "kind": "text"
+ },
+ {
   "key": "text.181fdd46fc4a7246",
   "text": "origin",
   "kind": "text"
@@ -637,6 +642,11 @@
  {
   "key": "text.27c2730ab6e373be",
   "text": "The card of the assistant is not signed by this installation.",
+  "kind": "text"
+ },
+ {
+  "key": "text.28275ead9c4711dc",
+  "text": "Saved, but not used.",
   "kind": "text"
  },
  {
@@ -1700,6 +1710,11 @@
   "kind": "text"
  },
  {
+  "key": "text.704058d43ec3cbe7",
+  "text": "Delete this entry? \"{text}\" {label} Answer \"Delete\" or \"Keep it\".",
+  "kind": "text"
+ },
+ {
   "key": "text.7103476775933e09",
   "text": "This moment has already passed. When should I remind you?",
   "kind": "text"
@@ -2315,6 +2330,11 @@
   "kind": "message"
  },
  {
+  "key": "text.99657f8d7029a228",
+  "text": "Locked entry of {date}",
+  "kind": "text"
+ },
+ {
   "key": "text.997dc06d5a13800f",
   "text": "Answer \"Execute\" or \"Cancel\".",
   "kind": "text"
@@ -2367,6 +2387,11 @@
  {
   "key": "text.9bfed24c8e4acda7",
   "text": "Every message says what happened and what you can do next. Give the reference shown with it to your contact person if you need help.",
+  "kind": "text"
+ },
+ {
+  "key": "text.9c23f52e15146fd9",
+  "text": "Saved, but not used. You find it in My area under 'Memory'. \"{text}\" {label} Answer \"Undo\" within 15 seconds or \"Change:\" followed by the new text.",
   "kind": "text"
  },
  {
@@ -2582,6 +2607,11 @@
  {
   "key": "text.b0a7e96d544d7ff6",
   "text": "One card to remember per message.",
+  "kind": "message"
+ },
+ {
+  "key": "text.b0d71c00b18797e5",
+  "text": "Something went wrong with your last message, so Assistant did not answer it. Check whether any of it is already done before you write it again.",
   "kind": "message"
  },
  {
@@ -3020,6 +3050,11 @@
   "kind": "text"
  },
  {
+  "key": "text.cf145556c0b9ba08",
+  "text": "Remember? \"{text}\" {label} Answer \"Save\", \"Discard\" or \"Change:\" followed by the new text.",
+  "kind": "text"
+ },
+ {
   "key": "text.cf333b7a750a943d",
   "text": "Do and report",
   "kind": "text"
@@ -3415,6 +3450,11 @@
   "kind": "text"
  },
  {
+  "key": "text.e890f0bd62d1a1a4",
+  "text": "Shall I remember this? \"{text}\" {label} Answer \"Yes\" or \"No\".",
+  "kind": "text"
+ },
+ {
   "key": "text.e8ef39bd41d63aba",
   "text": "This card is unknown or no longer valid. Nothing was changed.",
   "kind": "message"
@@ -3502,6 +3542,11 @@
  {
   "key": "text.f03c1c5bb6ec953f",
   "text": "The reminder was delivered.",
+  "kind": "text"
+ },
+ {
+  "key": "text.f0805d54709ef467",
+  "text": "No longer used, because you may no longer see the source.",
   "kind": "text"
  },
  {

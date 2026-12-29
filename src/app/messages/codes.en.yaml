@@ -50,6 +50,10 @@ codes:
     what: Assistant remembers nothing about {topic}.
     consequence: not_saved
     todo: Note it outside Assistant if you want to keep it.
+  # The step may have done something before it failed, so no consequence is named.
+  ASSIST-TURN-FAILED:
+    what: Something went wrong with your last message, so Assistant did not answer it.
+    todo: Check whether any of it is already done before you write it again.
 notes:
   # Without the model the two buttons at the field still work (ASS-47-A3).
   ASSIST-MODEL-UNAVAILABLE: Remembering and reminders still work with the buttons 'Remember' and 'Reminder'.

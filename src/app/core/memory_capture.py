@@ -27,6 +27,7 @@ import unicodedata
 import uuid
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from papaia_kit.correlation import new_correlation_id
@@ -45,6 +46,7 @@ from app.core.memory import (
     SourceRef,
     Statement,
     blocked_topic,
+    is_resource,
     label_for,
     learn,
 )
@@ -73,8 +75,12 @@ CARD_SUGGESTED = "ASSIST-MEMORY-CARD-SUGGESTED"
 CARD_SAVED = "ASSIST-MEMORY-CARD-SAVED"
 CARD_DELETE = "ASSIST-MEMORY-CARD-DELETE"
 CARD_CODES = (CARD_PROPOSED, CARD_SUGGESTED, CARD_SAVED, CARD_DELETE)
+# Labels of a card alone, never of an entry: what the rights label means for the use.
+# An entry with a reference to a call is not used (ADR 0046 point 6); a locked one no more.
+UNCHECKED, LOCKED = "quelle-ungeprueft", "quelle-gesperrt"
+UNUSED = (UNCHECKED, LOCKED)
 # The labels a card may name; `oeffentlich` is never set by the code.
-CARD_LABELS = (PERSONAL, SOURCE, ROOM)
+CARD_LABELS = (PERSONAL, SOURCE, ROOM, *UNUSED)
 
 PROPOSED = (
     'Remember? "{text}" Applies: {label}. Answer "Save", "Discard" or "Change:" followed by'
@@ -85,11 +91,27 @@ SAVED = (
     'Remembered. You find it in My area under \'Memory\'. "{text}" Answer "Undo" within'
     ' 15 seconds or "Change:" followed by the new text.'
 )
+# For an entry that is not used, `label` is a sentence of its own.
+PROPOSED_UNUSED = (
+    'Remember? "{text}" {label} Answer "Save", "Discard" or "Change:" followed by the new text.'
+)
+SUGGESTED_UNUSED = 'Shall I remember this? "{text}" {label} Answer "Yes" or "No".'
+DELETE_UNUSED = 'Delete this entry? "{text}" {label} Answer "Delete" or "Keep it".'
+SAVED_UNUSED = (
+    "Saved, but not used. You find it in My area under 'Memory'. \"{text}\" {label}"
+    ' Answer "Undo" within 15 seconds or "Change:" followed by the new text.'
+)
 LABEL_TEXT = {
     PERSONAL: "Only for you",
     SOURCE: "Only while you may see the source",
     ROOM: "For everyone in the room",
+    UNCHECKED: (
+        "Assistant does not use this entry, because it cannot check the source of an earlier"
+        " answer. Save it with the button 'Remember' instead, then it is used."
+    ),
+    LOCKED: "No longer used, because you may no longer see the source.",
 }
+LOCKED_ENTRY = "Locked entry of {date}"
 DELETE_CARD = 'Delete this entry? "{text}" Answer "Delete" or "Keep it".'
 FORGOTTEN = "Deleted. The entry is gone."
 KEPT = "Kept. Nothing was deleted."
@@ -234,6 +256,13 @@ def from_content(text: str, seen: list[str]) -> bool:
     return any(any(tuple(r[i : i + n]) in grams for i in range(len(r) - n + 1)) for r in read)
 
 
+def card_label(refs: tuple[SourceRef, ...], room: str) -> str:
+    """What a card in a direct conversation says of an entry with these sources."""
+    if not all(map(is_resource, refs)):
+        return UNCHECKED
+    return label_for(refs, room=room, room_is_group=False).label
+
+
 def reply_of(text: str) -> tuple[str, str | None] | None:
     """The answer to a card: save, discard, undo, delete, keep or change with the new text."""
     m = _CHANGE.match(text)
@@ -275,6 +304,9 @@ class Card:
     shown_at: float
     label: str = PERSONAL
     entry_id: int | None = None
+    # Sources in the context when the text was proposed. They stay with the card, also
+    # when the conversation that showed them is deleted before the answer (ADR 0042).
+    refs: tuple[SourceRef, ...] = ()
 
 
 @dataclass
@@ -304,6 +336,8 @@ class Capture:
     # The entries this turn uses: the only texts a listing in the conversation
     # shows, as they reach the model anyway (ASS-08-A5, ASS-11-A2).
     used: tuple[tuple[int, MemoryEntry], ...] = ()
+    # Writes the line of the erasure journal before an entry is deleted (ADR 0048).
+    erase: Callable[[int], Awaitable[None]] | None = None
 
     def _t(self, source: str, **values: str) -> str:
         return translate(source, self.lang).format(**values)
@@ -345,9 +379,11 @@ class Capture:
         if from_content(text, seen):
             return self._deny("ASSIST-MEMORY-FROM-CONTENT", self._t(NOT_SAVED_READ))
         kind: Kind = "suggested" if name == SUGGEST else "proposed"
-        label = await self._label(room)
+        refs = await self._seen(room)
         now = self.clock()
-        self.pending.open[room] = Card(kind, text, room, message_id, int(now), now, label)
+        self.pending.open[room] = Card(
+            kind, text, room, message_id, int(now), now, card_label(refs, room), refs=refs
+        )
         self.journal("memory.card", {"kind": kind})
         return {"outcome": "card", "code": "ASSIST-MEMORY-CARD"}, self._card(
             self.pending.open[room]
@@ -397,7 +433,7 @@ class Capture:
         found = [
             (i, e)
             for i, e in await self._own()
-            if e.state == ACTIVE and e.label in CARD_LABELS and wanted in e.content.casefold()
+            if e.label in CARD_LABELS and wanted in e.content.casefold()
         ]
         if not found:
             return self._deny("ASSIST-MEMORY-NO-MATCH", self._t(NO_MATCH))
@@ -405,7 +441,15 @@ class Capture:
             return self._deny("ASSIST-MEMORY-MANY", self._t(MANY_MATCH))
         [(eid, e)] = found
         now = self.clock()
-        card = Card("delete", e.content, room, message_id, int(now), now, e.label, eid)
+        text, label = e.content, e.label
+        if e.state != ACTIVE:
+            # The text of a locked entry comes from a source she may no longer see.
+            day = datetime.fromtimestamp(e.created_at or e.origin_at, UTC)
+            shown = day.strftime("%d.%m.%Y" if self.lang == "de" else "%Y-%m-%d")
+            text, label = self._t(LOCKED_ENTRY, date=shown), LOCKED
+        elif not all(map(is_resource, e.source_refs)):
+            label = UNCHECKED
+        card = Card("delete", text, room, message_id, int(now), now, label, eid)
         self.pending.open[room] = card
         self.journal("memory.card", {"kind": "delete"})
         return {"outcome": "card", "code": "ASSIST-MEMORY-CARD"}, self._card(card)
@@ -419,21 +463,33 @@ class Capture:
         if action != "delete":
             self.journal("memory.card_dropped", {"kind": card.kind})
             return None
-        deleted = memory_log.by_service(
-            memory_log.DELETED,
-            person=self.person,
-            service="assist-core",
-            correlation_id=new_correlation_id(),
-            at=self.clock(),
-            entry=str(card.entry_id),
-        )
         try:
-            await self.shared.forget(self.person, card.entry_id, deleted)
+            await self._erased(card.entry_id, memory_log.DELETED)
         except KeyError:
             return Said(self._t(CHANGE_FAILED))
         self._audit("memory_delete", "delete")
         self.journal("memory.deleted", {})
         return Said(self._t(FORGOTTEN))
+
+    def _note(self, operation: str, entry_id: int) -> memory_log.Note:
+        return memory_log.by_service(
+            operation,
+            person=self.person,
+            service="assist-core",
+            correlation_id=new_correlation_id(),
+            at=self.clock(),
+            entry=str(entry_id),
+        )
+
+    async def _erased(self, entry_id: int, operation: str) -> None:
+        """Delete an entry of the person; KeyError when it is gone already.
+
+        First its line in the erasure journal, so no restore brings it back
+        (ADR 0048): without the line nothing is deleted.
+        """
+        if self.erase is not None:
+            await self.erase(entry_id)
+        await self.shared.forget(self.person, entry_id, self._note(operation, entry_id))
 
     async def fixed(self, text: str, *, room: str, message_id: str) -> Said:
         """A fixed phrase of remembering (ASS-47-A1): the same card, without the model.
@@ -477,8 +533,9 @@ class Capture:
                 )
         return None
 
-    async def _label(self, room: str) -> str:
-        return label_for(await self.sources(room), room=room, room_is_group=False).label
+    async def _seen(self, room: str, known: tuple[SourceRef, ...] = ()) -> tuple[SourceRef, ...]:
+        """The sources of a text: those it was proposed with and those shown until now."""
+        return tuple(dict.fromkeys([*known, *await self.sources(room)]))
 
     def _card(self, card: Card) -> Said:
         code = {
@@ -487,11 +544,12 @@ class Capture:
             "saved": CARD_SAVED,
             "delete": CARD_DELETE,
         }
+        unused = card.label in UNUSED
         template = {
-            "proposed": PROPOSED,
-            "suggested": SUGGESTED,
-            "saved": SAVED,
-            "delete": DELETE_CARD,
+            "proposed": PROPOSED_UNUSED if unused else PROPOSED,
+            "suggested": SUGGESTED_UNUSED if unused else SUGGESTED,
+            "saved": SAVED_UNUSED if unused else SAVED,
+            "delete": DELETE_UNUSED if unused else DELETE_CARD,
         }[card.kind]
         label = self._t(LABEL_TEXT[card.label])
         return Said(
@@ -534,7 +592,9 @@ class Capture:
         refused = await self._screen(text)
         if refused is not None:
             return refused[1]
-        changed = replace(card, text=text, shown_at=now, label=await self._label(card.room))
+        refs = await self._seen(card.room, card.refs)
+        label = card_label(refs, card.room)
+        changed = replace(card, text=text, shown_at=now, label=label, refs=refs)
         self.pending.open[card.room] = changed
         return self._card(changed)
 
@@ -542,13 +602,14 @@ class Capture:
         if await self.mode() is LearningMode.OFF:
             return Said(message("ASSIST-MEMORY-OFF", self.lang))
         stmt = Statement(card.text, "principal", card.room, card.message_id, card.origin_at)
+        refs = await self._seen(card.room, card.refs)
         try:
             out = learn(
                 stmt,
                 owner=self.person,
                 mode=LearningMode.ASK,
                 known_persons=self.others,
-                sources=await self.sources(card.room),
+                sources=refs,
                 policy=self.policy,
             )
         except MemoryEntryError as exc:
@@ -568,7 +629,8 @@ class Capture:
         eid = await self.shared.remember(entry, created)
         self._audit("memory_create", "write")
         self.journal("memory.saved", {"kind": card.kind})
-        saved = replace(card, kind="saved", shown_at=now, entry_id=eid, label=entry.label)
+        label = card_label(refs, card.room)
+        saved = replace(card, kind="saved", shown_at=now, entry_id=eid, label=label, refs=refs)
         self.pending.open[card.room] = saved
         return self._card(saved)
 
@@ -581,7 +643,7 @@ class Capture:
                 self.pending.open[card.room] = card
                 return Said(self._t(TOO_LATE))
             try:
-                await self.shared.forget(self.person, card.entry_id)
+                await self._erased(card.entry_id, memory_log.UNDONE)
             except KeyError:
                 return Said(self._t(CHANGE_FAILED))
             self._audit("memory_undo", "delete")
@@ -598,7 +660,8 @@ class Capture:
         if refused is not None:
             self.pending.open[card.room] = card
             return refused[1]
-        if not await self.shared.correct(self.person, card.entry_id, card.text, text):
+        changed_note = self._note(memory_log.CHANGED, card.entry_id)
+        if not await self.shared.correct(self.person, card.entry_id, card.text, text, changed_note):
             return Said(self._t(CHANGE_FAILED))
         self._audit("memory_correct", "write")
         changed = replace(card, text=text)

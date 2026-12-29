@@ -32,6 +32,7 @@ from papaia_kit.exchange import ExchangeClient, ExchangeError, PrivateKeyJwt
 from papaia_kit.names import InvalidName, exchange_scope
 
 from app.auth.client_key import assertion
+from app.auth.endpoints import back_channel
 from app.auth.renewal import (
     PROVIDER_S,
     REGISTRY_GRANT,
@@ -283,6 +284,7 @@ class GateExchange:
         self.clock = clock
         self._keys: dict[str, Any] = {}
         # Endpoints on the internal network; empty: the issuer's.
+        self._endpoint = back_channel(self.issuer, token_url)
         self._token_url = token_url or f"{self._endpoint}/token"
         self._jwks_url = jwks_url or f"{self._endpoint}/certs"
         # The kit names the issuer as the assertion's audience; the transport posts
@@ -295,10 +297,6 @@ class GateExchange:
             transport=self._transport,
             clock=clock,
         )
-
-    @property
-    def _endpoint(self) -> str:
-        return f"{self.issuer}/protocol/openid-connect"
 
     async def _post(self, path: str, data: dict[str, str]) -> httpx.Response:
         # One assertion per request, its audience the issuer at every endpoint of the
@@ -590,7 +588,7 @@ class RegistryGrants:
             raise
         self.forget(person)
         if ending is not None:
-            await self.exchange.end(ending)
+            await self.sessions.finish(self.store, person, ending)
 
     def _mine(self, standing: list[Held]) -> Held | None:
         """The registry grant among the person's tokens, one that no longer runs too."""
@@ -660,7 +658,7 @@ class RegistryGrants:
                     token = None
         self.forget(person)
         if token is not None:
-            await self.exchange.end(token)
+            await self.sessions.finish(self.store, person, token)
 
     async def leave(self, person: str) -> None:
         """The person left: every session of theirs ends, delegations included."""

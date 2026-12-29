@@ -31,6 +31,8 @@ from cryptography.hazmat.primitives import hpke
 from cryptography.hazmat.primitives.asymmetric import ec, mlkem
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
+from app.auth.endpoints import back_channel
+
 CONTEXT = b"papaia-connect/hand-over/v3"
 SUITE_NAME = "hpke-mlkem1024-p384-hkdf-sha384-aes-256-gcm"
 SUITE = hpke.Suite(hpke.KEM.MLKEM1024_P384, hpke.KDF.HKDF_SHA384, hpke.AEAD.AES_256_GCM)
@@ -224,8 +226,9 @@ class ServiceToken:
         client_id: str,
         client_secret: str,
         clock: Callable[[], float] = time.monotonic,
+        token_url: str = "",
     ) -> None:
-        self.http, self.url = http, f"{issuer}/protocol/openid-connect/token"
+        self.http, self.url = http, f"{back_channel(issuer, token_url)}/token"
         self.client_id, self._secret, self.clock = client_id, client_secret, clock
         self._token, self._until = "", 0.0
 

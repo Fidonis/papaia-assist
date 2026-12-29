@@ -21,7 +21,8 @@ from app.api.auth import Caller, StaticVerifier
 from app.api.state import Installation
 from app.auth.audit import AuditLog
 from app.channels.web import MemoryWebChat
-from app.core.memory import MemoryEntry
+from app.core.content import DataClass
+from app.core.memory import MemoryEntry, SourceRef
 from app.core.shared import MemoryShared
 
 from .asgi import Client
@@ -165,6 +166,18 @@ def test_a_person_deletes_her_conversation_and_only_her_own() -> None:
     assert row["correlation_id"] == "0f0e0d0c-0b0a-4908-8706-050403020100"
     assert "Bitte" not in json.dumps(rows) and "MARKE" not in json.dumps(rows)
     assert "t-anna" not in json.dumps(rows)
+
+
+@pytest.mark.req("FA-52", "FA-50")
+def test_the_deleted_conversation_takes_its_source_references_along() -> None:
+    c, s, _, _ = _client(shared=True)
+    assert s.shared is not None
+    ref = SourceRef("docs", "page", "p-1", DataClass.INTERNAL)
+    for person in ("anna", "ben"):
+        asyncio.run(s.shared.mark_sources(person, f"web:{person}", (ref,)))
+    assert c.post("/chat/clear", headers=_page("anna"), data={"csrf": "c1"}).status_code == 303
+    assert asyncio.run(s.shared.recent_sources("anna", "web:anna", turns=5)) == []
+    assert asyncio.run(s.shared.recent_sources("ben", "web:ben", turns=5)) == [ref]
 
 
 @pytest.mark.req("SE-56")

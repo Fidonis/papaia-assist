@@ -81,3 +81,30 @@ ohne Titel (Vertrag V-05 des Kits).
   Server und Minute.
 - Die Obergrenze je Schritt ordnet nach Anlagezeit, weil die letzte
   Verwendung noch nicht gespeichert wird.
+
+## Nachtrag 2026-12-29: Ein Verweis auf einen Aufruf wird nie gefragt
+
+Punkt 6 nennt den Verweis auf den Aufruf nicht prüfbar. Der Code fragte trotzdem:
+Der Server kannte die Kennung nicht, antwortete „nicht erlaubt“, und Punkt 4 sperrte
+den Eintrag für immer. Im Lebendtest traf das jeden Satz, der nach einem Werkzeug von
+Flow gemerkt wurde.
+
+9. **Kein Aufruf in der Prüfung.** `app.core.memory.is_resource` erkennt den Verweis
+   an seiner Form (`<Server>.<Werkzeug>.<Nummer>`, gebildet in `call_id`) und
+   entscheidet für jede Stelle, die nach gespeicherten Quellen fragt: Gedächtnis,
+   Erinnerungen, Räume. Niemand fragt nach einem Aufruf, und kein eigener Eintrag
+   wird deswegen gesperrt. Ein Eintrag mit einem solchen Verweis wird nicht verwendet;
+   seine übrigen Quellen werden weiter geprüft und können ihn sperren. Ein Eintrag
+   eines Raums mit einem solchen Verweis bleibt, wie bisher, für jedes Mitglied
+   verdeckt, weil niemand prüfen kann, wer ihn lesen darf; jedes Mitglied kann ihn
+   löschen.
+   Eine Erinnerung wird ohne Hinweis dazu zugestellt; vorher stand dort „nicht mehr
+   zugänglich“, obwohl sich nichts geändert hatte.
+10. **Die Karte sagt es.** Vor und nach dem Speichern steht auf der Karte, dass der
+    Eintrag nicht genutzt wird, warum, und dass die Schaltfläche „Merken“ einen Eintrag
+    anlegt, der genutzt wird (ADR 0052 Punkt 6). Das Etikett `quelle` bleibt: Die Regel
+    aus ADR 0052 Punkt 2 gilt auch für einen Satz, den die Person selbst tippt. Mein
+    Bereich unterscheidet die beiden Fälle noch nicht.
+11. **Bereits gesperrte Einträge bleiben gesperrt** (Punkt 4). Die Person sieht sie in
+    Mein Bereich und kann sie dort oder mit einem Satz im Gespräch löschen. Die Karte
+    der Löschung zeigt das Datum, nicht den Text.

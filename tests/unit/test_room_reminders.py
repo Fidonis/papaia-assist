@@ -351,3 +351,19 @@ def test_a_failed_mail_frees_its_claim_and_an_undelivered_notice_is_reported() -
         assert again == "delivered" and len(mailer.sent) == 2 and missed == ["anna"]
 
     run(go())
+
+
+@pytest.mark.req("FA-61")
+def test_a_call_the_text_was_written_after_gives_no_notice_in_a_room() -> None:
+    call = Ref("flow-use", "find_workflows", "flow-use.find_workflows.1")
+
+    async def go() -> None:
+        s = Setup()
+        rid = await s.room("ben")
+        await s.reminders.plan(rid, "anna", "Angebot prüfen", DUE, tz="Europe/Berlin", refs=(call,))
+        await s.fire(ROOM_DUE, DUE)
+        assert await s.room_lines(rid, "ben") == ["Room reminder: Angebot prüfen"]
+        [notice] = await s.notices("anna")
+        assert "no longer accessible" not in notice
+
+    run(go())

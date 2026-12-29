@@ -12,6 +12,10 @@ as an argument; nothing here reads or writes.
 | `raum`        | the group room the entry belongs to                              |
 | `oeffentlich` | always                                                           |
 
+A reference to a call of a tool (`is_resource`) names nothing a server knows, so no
+server is asked about it: an entry with one is never used and never blocked for
+it (ADR 0046 point 6).
+
 A `quelle` entry whose source cannot be checked (no tool server offers
 `check_access` for it, the server is down) is not used, but not blocked
 either: only a "not allowed" blocks it. `effective_entries` never gives a
@@ -25,7 +29,16 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable, Iterable, Mapping
 from dataclasses import dataclass
 
-from app.core.memory import ACTIVE, PERSONAL, PUBLIC, ROOM, SOURCE, MemoryEntry, SourceRef
+from app.core.memory import (
+    ACTIVE,
+    PERSONAL,
+    PUBLIC,
+    ROOM,
+    SOURCE,
+    MemoryEntry,
+    SourceRef,
+    is_resource,
+)
 
 # A check result is used for at most this long (KE-12, ISB-P07).
 CHECK_MAX_AGE_S = 60
@@ -64,7 +77,7 @@ def to_check(
         if e.state != ACTIVE or e.label != SOURCE:
             continue
         for ref in e.source_refs:
-            if not _fresh(checks.get(key_of(ref)), now):
+            if is_resource(ref) and not _fresh(checks.get(key_of(ref)), now):
                 out.setdefault(key_of(ref), ref)
     return list(out.values())
 
@@ -79,7 +92,10 @@ def revoked(
         if e.state == ACTIVE
         and e.label == SOURCE
         and any(
-            _fresh(c := checks.get(key_of(r)), now) and c is not None and not c.allowed
+            is_resource(r)
+            and _fresh(c := checks.get(key_of(r)), now)
+            and c is not None
+            and not c.allowed
             for r in e.source_refs
         )
     ]
@@ -98,7 +114,10 @@ def _usable(
         return True
     if e.label == SOURCE:
         return all(
-            _fresh(c := checks.get(key_of(r)), now) and c is not None and c.allowed
+            is_resource(r)
+            and _fresh(c := checks.get(key_of(r)), now)
+            and c is not None
+            and c.allowed
             for r in e.source_refs
         )
     return False
@@ -143,7 +162,11 @@ async def room_entries(
         raise ValueError(f"entries per step are 1 to {PER_STEP_MAX}")
     present = sorted(set(members))
     candidates = sorted(
-        ((eid, e) for eid, e in entries if e.state == ACTIVE and e.label == SOURCE),
+        (
+            (eid, e)
+            for eid, e in entries
+            if e.state == ACTIVE and e.label == SOURCE and all(map(is_resource, e.source_refs))
+        ),
         key=lambda p: (p[1].created_at, p[0]),
         reverse=True,
     )

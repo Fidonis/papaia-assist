@@ -18,6 +18,8 @@ from typing import Any
 import httpx
 import jwt
 
+from app.auth.endpoints import back_channel
+
 ALGORITHMS = ["RS256", "ES256", "PS256"]
 NOTIFY_PATH = "/ciba/notify"
 MESSAGE_MAX = 64
@@ -44,15 +46,20 @@ class Approvals:
         issuer: str,
         gate_client: str,
         clock: Callable[[], float] = time.time,
+        token_url: str = "",
+        jwks_url: str = "",
     ) -> None:
         self.http, self.issuer, self.gate_client = http, issuer.rstrip("/"), gate_client
+        # Endpoints on the internal network; empty: the issuer's.
+        self._endpoint = back_channel(issuer, token_url)
+        self._jwks_url = jwks_url or f"{self._endpoint}/certs"
         self.clock = clock
         self._keys: dict[str, Any] = {}
         self._pending: dict[str, Pending] = {}
 
     async def _key(self, kid: str) -> Any:
         if kid not in self._keys:
-            r = await self.http.get(f"{self.issuer}/protocol/openid-connect/certs")
+            r = await self.http.get(self._jwks_url)
             r.raise_for_status()
             self._keys = {
                 k["kid"]: jwt.PyJWK(k).key
@@ -104,7 +111,7 @@ class Approvals:
             raise ApprovalError("no such request of this person")
         del self._pending[request_id]
         r = await self.http.post(
-            f"{self.issuer}/protocol/openid-connect/ext/ciba/auth/callback",
+            f"{self._endpoint}/ext/ciba/auth/callback",
             headers={"Authorization": f"Bearer {pending.token}"},
             json={"status": "SUCCEED" if allow else "UNAUTHORIZED"},
         )

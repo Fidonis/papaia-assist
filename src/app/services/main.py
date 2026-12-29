@@ -262,6 +262,7 @@ def _workspace(person: str, tls: ssl.SSLContext | bool | None) -> Any:
         _env("ASSIST_OIDC_ISSUER"),
         client_id=os.environ.get("ASSIST_CORE_CLIENT_ID", "assist-core"),
         client_secret=_env("ASSIST_CORE_CLIENT_SECRET"),
+        token_url=os.environ.get("ASSIST_OIDC_TOKEN_URL", ""),
     )
     fallback_ok = service_token_allowed(os.environ)
     if os.environ.get("ASSIST_GATE_URL"):
@@ -1054,6 +1055,8 @@ def installation_from_env(audit: Callable[[dict[str, Any]], None] | None = None)
             httpx.AsyncClient(timeout=10),
             issuer=_env("ASSIST_OIDC_ISSUER"),
             gate_client=os.environ.get("ASSIST_GATE_CLIENT_ID", "assist-gate"),
+            token_url=os.environ.get("ASSIST_OIDC_TOKEN_URL", ""),
+            jwks_url=os.environ.get("ASSIST_OIDC_JWKS_URL", ""),
         )
         if os.environ.get("ASSIST_PLATFORM_CATALOG"):
             from app.api.delegation_flow import DelegationFlow  # noqa: PLC0415

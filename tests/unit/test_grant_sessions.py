@@ -305,3 +305,90 @@ def test_an_old_token_that_cannot_be_read_stops_the_new_grant_before_it_is_store
         assert list(g.delegated.rows) == [did]
 
     run(go())
+
+
+INTERNAL = "https://keycloak:8443/realms/papaia/protocol/openid-connect"
+
+
+@pytest.mark.req("SE-03", "NF-07")
+def test_the_last_purpose_ends_the_session_at_the_internal_address() -> None:
+    """The public address of the provider is not reachable from a container."""
+
+    async def go() -> None:
+        g = Gate()
+
+        def wire(request: httpx.Request) -> httpx.Response:
+            if request.url.host != "keycloak":
+                raise httpx.ConnectError("the browser's address")
+            assert str(request.url).startswith(INTERNAL)
+            return g._wire(request)
+
+        exchange = GateExchange(
+            httpx.AsyncClient(transport=httpx.MockTransport(wire)),
+            ISSUER,
+            *GATE,
+            token_url=f"{INTERNAL}/token",
+            jwks_url=f"{INTERNAL}/certs",
+        )
+        g.exchange = g.delegations.provider = g.delegations.sessions.provider = exchange
+        did = await g.delegate(EVENT, ROOMS)
+        assert await g.delegations.revoke("anna", did, EVENT)
+        assert g.revoked == [] and g.kc.offline  # the other purpose uses the session
+        assert await g.delegations.subject("anna", ROOMS)
+        assert await g.delegations.revoke("anna", did, ROOMS)
+        assert len(g.revoked) == 1 and not g.alive
+        # The approval on another device is asked for beside it.
+        rid, _, _ = await exchange.ciba_start("anna", "Assist-1")
+        assert rid in g.kc.ciba
+
+    run(go())
+
+
+async def _settle(ready: Any) -> None:
+    for _ in range(200):
+        if ready():
+            return
+        await asyncio.sleep(0.005)
+    raise AssertionError("nothing happened")
+
+
+@pytest.mark.req("SE-03", "NF-07")
+def test_a_session_the_provider_did_not_end_is_ended_on_a_later_try(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("app.auth.renewal.END_AGAIN_S", (0.01,) * 50)
+
+    async def go() -> None:
+        g = Gate()
+        did = await g.delegate(EVENT)
+        g.down = True
+        assert await g.delegations.revoke("anna", did)
+        # The purpose is gone at once, the session is not.
+        assert await g.delegations.list("anna") == [] and g.alive
+        assert await g.delegations.subject("anna", EVENT) is None
+        await asyncio.sleep(0.03)
+        assert g.revoked == []
+        g.down = False
+        await _settle(lambda: not g.alive)
+        assert len(g.revoked) == 1
+
+    run(go())
+
+
+@pytest.mark.req("SE-03", "NF-07")
+def test_a_later_try_leaves_a_session_that_a_new_grant_uses(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("app.auth.renewal.END_AGAIN_S", (0.02,) * 3)
+
+    async def go() -> None:
+        g = Gate()
+        did = await g.delegate(EVENT)
+        g.down = True
+        await g.delegations.revoke("anna", did)
+        await g.delegate(EVENT)  # again in the same browser session
+        g.down = False
+        await _settle(lambda: not g.delegations.sessions._ending)
+        assert g.revoked == [] and await g.delegations.subject("anna", EVENT)
+
+    run(go())

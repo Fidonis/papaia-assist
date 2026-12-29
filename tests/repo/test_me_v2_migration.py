@@ -24,7 +24,7 @@ def _function(sql: str, name: str) -> str:
 
 def _latest(name: str) -> tuple[int, str]:
     for version, sql in reversed(migrations()):
-        if re.search(rf"FUNCTION assist\.{name}\(", sql):
+        if re.search(rf"CREATE (?:OR REPLACE )?FUNCTION assist\.{name}\(", sql):
             return version, sql
     raise AssertionError(name)
 

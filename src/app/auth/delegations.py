@@ -281,7 +281,7 @@ class GateDelegations:
             await self.sessions.discard(self.store, person, offline)  # nobody would hold it
             raise
         if ending is not None:
-            await self.provider.end(ending)
+            await self.sessions.finish(self.store, person, ending)
         return row
 
     async def list(self, person: str) -> list[Delegation]:
@@ -359,7 +359,7 @@ class GateDelegations:
             # The provider follows with the last grant of the session.
             last = token is not None and await self.sessions.last(rows, person, token)
         if token is not None and last:
-            await self.provider.end(token)
+            await self.sessions.finish(self.store, person, token)
         return True
 
     async def leave(self, person: str) -> None:

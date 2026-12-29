@@ -849,3 +849,45 @@ def test_a_reminder_wish_leaves_the_worker_only_from_the_persons_own_window() ->
             assert sent == [("!dm", {"kind": "reminder_list", "lang": "de"})]
         else:
             assert sent == []
+
+
+@pytest.mark.req("AR-15", "NF-09")
+@pytest.mark.parametrize("direct", [True, False])
+def test_a_failed_step_gives_the_person_an_answer_and_a_room_none(direct: bool) -> None:
+    async def turn(*_: Any, **__: Any) -> Any:
+        raise PermissionError("permission denied for function memory_correct")
+
+    journal: list[Any] = []
+    inbox, sender = Inbox(ev("Ändern: neu", room="!dm" if direct else "!g")), Sender()
+    asyncio.run(Worker(inbox, turn, sender, lambda k, f: journal.append((k, f))).drain())
+    assert ("worker.failed", {"error": "PermissionError"}) in journal
+    if direct:
+        [(_, text, key)] = sender.sent
+        assert sender.codes == ["ASSIST-TURN-FAILED"] and key.startswith("failed-")
+        # No text of the error, and a hint to look before trying again.
+        assert "permission" not in text and "Prüfen Sie" in text
+        assert sender.typing_off == []
+    else:
+        assert sender.sent == [] and len(sender.typing_off) == 1
+    assert len(inbox.done_keys) == 1
+
+
+@pytest.mark.req("AR-15", "FA-73")
+def test_a_failed_step_says_nothing_under_a_stop_or_when_the_channel_fails() -> None:
+    async def turn(*_: Any, **__: Any) -> Any:
+        raise ValueError("no")
+
+    async def stopped() -> bool:
+        return True
+
+    inbox, sender = Inbox(ev("Hallo")), Sender()
+    asyncio.run(Worker(inbox, turn, sender, lambda k, f: None, silenced=stopped).drain())
+    assert sender.sent == [] and len(sender.typing_off) == 1
+
+    class Down(Sender):
+        async def send(self, *_: Any, **__: Any) -> SendOutcome:
+            raise ConnectionError("down")
+
+    inbox = Inbox(ev("Hallo"))
+    asyncio.run(Worker(inbox, turn, Down(), lambda k, f: None).drain())
+    assert len(inbox.done_keys) == 1

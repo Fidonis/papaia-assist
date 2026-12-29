@@ -152,6 +152,10 @@ class Shared(Protocol):
 
     async def recent_sources(self, person: str, room: str, *, turns: int) -> list[SourceRef]: ...
 
+    async def clear_sources(self, person: str, room: str) -> None:
+        """Forget which sources the turns of `room` showed: its lines are deleted (ADR 0042)."""
+        ...
+
     async def expire_memory(self, person: str, *, now: float, max_days: int) -> int: ...
 
     async def deactivated(self, person: str) -> int | None: ...
@@ -319,6 +323,9 @@ class MemoryShared:
             return []
         mine = [refs for p, r, refs in self._marks if (p, r) == (person, room)][-turns:]
         return list(dict.fromkeys(ref for refs in mine for ref in refs))
+
+    async def clear_sources(self, person: str, room: str) -> None:
+        self._marks = [m for m in self._marks if m[:2] != (person, room)]
 
     async def expire_memory(self, person: str, *, now: float, max_days: int) -> int:
         policy = MemoryPolicy(max_days)

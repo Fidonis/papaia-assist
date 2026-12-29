@@ -16,9 +16,11 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 **Before the upgrade**
 
 - Upgrade the core to 1.16.0 first; an older core refuses this version.
-- Make a backup. `assist-migrate` applies the migrations 0042 to 0047 before the
+- Make a backup. `assist-migrate` applies the migrations 0042 to 0048 before the
   start. They change functions of the database, drop one check, add one
-  column and give the gate rights on four tables; no row is changed or removed.
+  column, give the gate rights on four tables and the chat the rights to change an
+  entry and to forget the sources of a deleted conversation; no row is changed or
+  removed.
 - If a leaver was erased with 0.1.0, see "Fixed": group rooms that were muted
   then have to be muted again.
 - The upgrade asks for two persons, `PAPAIA_ASSIST_NOTIFY_OWNER` and
@@ -169,6 +171,34 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   call for a mail failed or ran into its time limit, the person got no answer at
   all. The mail is now left out and the answer comes, as for the results of tools.
 
+- **"Change: ..." on a saved memory entry works.** `assist-core` had no right to it in
+  the database, and the person got no answer. A test compares now what every service does
+  in the database with the rights of its role (migration 0048).
+- **An entry remembered after a tool was used is no longer locked.** The result of a tool
+  whose catalog entry names no resource is known by its call alone; the assistant asked
+  the tool server about that call, was told "not allowed" and locked the entry. It asks
+  no more. Such an entry is kept but not used, and the card says so, says why and names
+  the button "Remember", see "Known issues". An entry locked before stays locked: the
+  person can delete it and have it remembered again.
+- **A reminder made after a tool was used no longer says that a source is closed.** It took
+  the call for a source and delivered "A linked source is no longer accessible to you"
+  although nothing had changed. A reminder with a real source is checked as before.
+- **"Delete conversation" also forgets the sources of its turns.** An entry remembered
+  afterwards carried them on.
+- **A locked entry can be deleted in the chat**; before, only "My area" could, and
+  papaia Me did not show it.
+- **Deleting and undoing on the card of a memory entry survive a restore.** Both write
+  the line of the erasure journal first, as every other deletion does. Changing and
+  undoing are lines in the person's own log, too (ADR 0048, ADR 0051).
+- **A step that fails gets an answer.** The person reads in the direct conversation that
+  something went wrong and that part of it may be done already; before, there was silence.
+- **The session at the identity provider ends with the last purpose.** `assist-gate` sent
+  the end of a session, and the request for an approval on another device, to the address
+  of the browser, which a container may not reach. Every call of a service goes to the
+  internal address of the core now. If the identity provider does not answer, the purpose
+  is withdrawn all the same and the gate tries to end the session again for a day; a
+  restart of the gate in that time ends the tries, and the session runs out by itself.
+
 ### Security
 
 - The base image `python:3.12.16-slim-trixie` and `postgres:18.7` are re-pinned to
@@ -193,6 +223,11 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - The check of foreign text for instructions can warn although the text is harmless. With
   Qwen3.8 27B as the model for `papaia-structured` it did so for short results of tools.
   The answer comes all the same; the warning stands beside it.
+- An entry remembered in the conversation after a tool was used is saved but not used when
+  the source of the tool's result cannot be checked, which is so for the tools of papaia
+  Flow. The card says so. An entry made with the button "Remember" is used. My area lists
+  both and does not tell them apart. An entry kept for a group room after such a tool is
+  locked for every member; a member can delete it.
 - A model call ends after 30 s. The add-on has no setting for the limit.
 - A guest account of the realm counts as a person of the organisation for the
   memory of the company (#22). Leave `PAPAIA_ASSIST_COMPANY_MEMORY` off while

@@ -5,9 +5,10 @@
 {% import "pk/components.html" as ui with context %}
 {%- macro memory_card(line, live) -%}
 {%- set titles = {"proposed": _("Remember?"), "suggested": _("Shall I remember this?"), "saved": _("Remembered."), "delete": _("Delete this entry?")} -%}
-{%- set title = titles[line.kind] -%}
+{%- set title = _("Saved, but not used.") if line.unused and line.kind == "saved" else titles[line.kind] -%}
+{%- set foot = line.label if line.unused else _("Applies: {label}").replace("{label}", line.label) -%}
 <div data-as-card="{{ line.kind }}">
-{% call ui.card(title, "as-card-" ~ line.seq, foot=_("Applies: {label}").replace("{label}", line.label) | shown) %}
+{% call ui.card(title, "as-card-" ~ line.seq, foot=foot | shown) %}
   {% if line.kind == "saved" %}
   <p role="status">{{ _("You find it in My area under 'Memory'.") }}</p>
   {% endif %}

@@ -241,6 +241,8 @@ CATALOG = MappingProxyType(
         "ASSIST-WORKFLOW-NOT-RELEASED": "The organisation has not released this workflow.",
         "ASSIST-WORKFLOW-REFUSED": "Flow refused to start the workflow.",
         "ASSIST-WORKFLOW-UNREACHABLE": "Flow does not answer right now.",
+        "ASSIST-TURN-FAILED": "Something went wrong with your last message, so Assistant did not "
+        "answer it. Check whether any of it is already done before you write it again.",
         "ASSIST-TOOLS-CHANGED": "The tool changed since the organisation released it.",
         "ASSIST-TOOLS-DENIED": "The target system did not give you access to this.",
         "ASSIST-TOOLS-FAILED": "The tool server reported an error.",

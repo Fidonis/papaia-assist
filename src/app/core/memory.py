@@ -19,6 +19,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from enum import Enum
+from typing import Protocol
 
 from app.core import blocklist
 from app.core.content import DataClass
@@ -145,6 +146,33 @@ class SourceRef:
         if isinstance(dc, bool) or not isinstance(dc, int) or dc not in set(DataClass):
             raise ValueError("a source reference needs a known data class")
         return cls(raw["catalog_id"], raw["resource_type"], raw["resource_id"], DataClass(dc))
+
+
+def call_id(server: str, tool: str, n: int) -> str:
+    """The id of a result when the catalog names no resource for the read: its call."""
+    return f"{server}.{tool}.{n}"
+
+
+class Reference(Protocol):
+    """A stored reference to a source: of a memory entry, a reminder or a room."""
+
+    @property
+    def catalog_id(self) -> str: ...
+    @property
+    def resource_type(self) -> str: ...
+    @property
+    def resource_id(self) -> str: ...
+
+
+def is_resource(ref: Reference) -> bool:
+    """Whether the reference names a resource of its server, not a call (`call_id`).
+
+    The one place that decides it. Of a call no server can say whether the person may
+    still see it, so nobody is asked about one (`check_access`, ADR 0046 point 9).
+    """
+    prefix = f"{ref.catalog_id}.{ref.resource_type}."
+    n = ref.resource_id.removeprefix(prefix)
+    return not (ref.resource_id.startswith(prefix) and n.isascii() and n.isdigit())
 
 
 @dataclass(frozen=True)

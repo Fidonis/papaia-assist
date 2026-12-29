@@ -158,3 +158,18 @@ Einwilligung des Clients.
     oder lehnt er das Tor als Client ab, wartet die Löschung dieser Person auf den nächsten
     Lauf (`retention.held` mit dem Grund), höchstens sieben Tage; danach wird gelöscht und die
     Sitzung läuft von selbst aus (`retention.sessions_left`).
+
+## Nachtrag 2026-12-29: Ende der Sitzung über die interne Adresse
+
+10. **Adressen.** Jeder Aufruf eines Dienstes geht an die Endpunkte neben
+    `ASSIST_OIDC_TOKEN_URL` (`app.auth.endpoints.back_channel`), auch `revoke` und
+    die Anfrage einer Freigabe (CIBA). Vorher gingen diese beiden an den Issuer,
+    also die Adresse des Browsers; ein Container erreicht sie nicht überall, und
+    die Sitzung aus Punkt 5 blieb am Anmeldedienst stehen. Seiten für den Browser
+    und die Prüfung von `iss` und `aud` bleiben beim Issuer.
+11. **Neuer Versuch.** Endet die Sitzung nicht, versucht das Tor es einen Tag lang
+    erneut (`END_AGAIN_S`). Der Zweck ist sofort entzogen. Vor jedem Versuch prüft
+    das Tor unter der Sperre der Person, dass keine neue Vollmacht dieselbe Sitzung
+    nutzt. Das Token wartet nur im Arbeitsspeicher; nach einem Neustart des Tors hält
+    es niemand mehr, und die Sitzung läuft am Anmeldedienst ab. Eine Ablage in
+    `assist-db` wäre dauerhaft, hielte aber ein entzogenes Token vor.
