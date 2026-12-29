@@ -13,7 +13,7 @@ import pytest
 
 from app.auth.audit import AuditLog, for_papaia_audit
 from app.auth.delegations import audit_row
-from app.core.memory_log import OPERATIONS
+from app.core.memory_log import WITH_EFFECT
 from app.db.audit_outbox import Outbox
 from app.db.audit_queue import AuditQueue, close_all
 
@@ -139,7 +139,12 @@ def test_a_row_outside_the_format_does_not_hold_the_next(
 
 
 @pytest.mark.parametrize(
-    "refusal", [asyncpg.NotNullViolationError("body"), asyncpg.DataError("invalid json")]
+    "refusal",
+    [
+        asyncpg.NotNullViolationError("body"),
+        asyncpg.DataError("invalid json"),
+        UnicodeEncodeError("utf-8", "body \ud800", 5, 6, "surrogates not allowed"),
+    ],
 )
 def test_a_row_the_database_refuses_does_not_hold_the_next(
     db: Db, caplog: pytest.LogCaptureFixture, refusal: Exception
@@ -150,7 +155,7 @@ def test_a_row_the_database_refuses_does_not_hold_the_next(
     q.put(row(2))
     q.close()
     assert [r["correlation_id"] for r in db.rows] == ["c-2"]
-    assert f"refuses an audit row: {type(refusal).__name__}" in caplog.text
+    assert f"an audit row cannot be stored: {type(refusal).__name__}" in caplog.text
     assert "body" not in caplog.text and "invalid json" not in caplog.text
 
 
@@ -171,8 +176,25 @@ def test_every_row_is_in_the_log_and_the_ones_that_matter_go_to_papaia_audit() -
     log(audit_row("delegation_redeemed", "anna", "d1", "assist.tools"))
     log(audit_row("delegation_revoked", "anna", "d1"))
     log({"operation": "request", "result": "denied"})  # refused without a sign-in
-    for operation in sorted(OPERATIONS):
+    for operation in sorted(WITH_EFFECT):
         log({"operation": operation, "result": "denied"})  # written with its effect
-    assert len(logged) == 3 + len(OPERATIONS)
+    assert len(logged) == 3 + len(WITH_EFFECT)
     assert [r["event"] for r in stored] == ["delegation_redeemed", "delegation_revoked"]
     assert not for_papaia_audit({"operation": "request"})
+
+
+def test_a_done_write_is_recorded_whatever_the_target_is_called() -> None:
+    """An id no encoding takes is left out; the call it names is done and stays done."""
+    logged: list[dict[str, Any]] = []
+    AuditLog(emit=logged.append).tool_write(
+        sub="anna",
+        correlation_id="c-1",
+        catalog_id="flow.use",
+        aud="papaia-flow-use",
+        operation="run_workflow",
+        effect="write",
+        object_ref={"type": "workflow", "id": "x\ud800"},
+        refused=None,
+    )
+    [row] = logged
+    assert (row["operation"], row["object_ref"], row["result"]) == ("run_workflow", None, "allowed")

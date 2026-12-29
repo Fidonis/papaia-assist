@@ -178,6 +178,10 @@ _SERVICE = {
     # Deleted from the conversation after the person's yes on the card (ASS-08-A5).
     DELETED: ("memory_delete", "delete"),
 }
+_REFUSED = "me_memory_item"
+# The audit operations whose row the transaction of the effect writes (ADR 0051). Every
+# other one is written once it is done: undoing and correcting a card, for example.
+WITH_EFFECT = frozenset({_REFUSED, *(name for name, _ in (*_PERSON.values(), *_SERVICE.values()))})
 
 
 def by_person(  # noqa: PLR0913 - the parts of one note
@@ -249,7 +253,7 @@ def refused(
         sub=sub,
         identity="person",
         azp=azp,
-        operation="me_memory_item",
+        operation=_REFUSED,
         effect="read",
         entry=entry,
         count=0,

@@ -144,6 +144,10 @@ Eine bestehende Plattform ohne Assistant wird genauso erweitert. Die
 Installation legt nur die Dienste, Volumes und Netze des Add-ons an; Dienste und
 Daten des Kerns und der anderen Module bleiben unverändert.
 
+Werkzeugserver über https prüft `assist-gate` gegen die CA, die ihr Katalogeintrag
+nennt (der Kern setzt sie nur unter `kritis`), sonst gegen den Standardspeicher und
+die CA der Plattform-PKI (`ASSIST_FLOW_CA_FILE`).
+
 ## Update
 
 Von 0.1.0 auf 0.2.0: zuerst den Kern auf 1.16.0 bringen. Das Update des Add-ons

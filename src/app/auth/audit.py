@@ -23,7 +23,7 @@ from typing import Any
 
 from papaia_kit.audit import AUDIT_FORMAT, AuditEventError, validate_event
 
-from app.core.memory_log import OPERATIONS as MEMORY_OPERATIONS
+from app.core.memory_log import WITH_EFFECT
 from app.core.room_checks import LIMIT_CODE
 from app.models.routes import ROUTE_CLASS_CODE
 
@@ -47,11 +47,11 @@ def _now() -> str:
 def for_papaia_audit(row: Mapping[str, Any]) -> bool:
     """Whether a row goes to papaia-audit through the outbox, besides the log.
 
-    Not a memory operation: its transaction wrote the row already. Not a request
+    Not a memory operation whose transaction wrote the row already. Not a request
     the check chain refused (`operation: request`): anybody can cause those without
     a sign-in and would fill the store.
     """
-    return row.get("operation") not in {*MEMORY_OPERATIONS, "request"}
+    return row.get("operation") not in {*WITH_EFFECT, "request"}
 
 
 class AuditLog:
@@ -559,6 +559,6 @@ def _fits(part: dict[str, Any]) -> bool:
     }
     try:
         validate_event(sample)
-    except AuditEventError:
+    except (AuditEventError, ValueError):  # ValueError: text no encoding takes
         return False
     return True

@@ -124,9 +124,13 @@ class AuditQueue:
                 except AuditEventError as exc:
                     # The kit's message names fields, never values.
                     log.warning("an audit row does not fit the format: %s", exc)
-                except (asyncpg.DataError, asyncpg.IntegrityConstraintViolationError) as exc:
+                except (
+                    ValueError,  # text no encoding takes, before it reaches the database
+                    asyncpg.DataError,
+                    asyncpg.IntegrityConstraintViolationError,
+                ) as exc:
                     # Trying again cannot help, and the next rows would wait for ever.
-                    log.warning("assist-db refuses an audit row: %s", type(exc).__name__)
+                    log.warning("an audit row cannot be stored: %s", type(exc).__name__)
                 except Exception as exc:  # noqa: BLE001 - whatever fails, the thread goes on
                     if not waiting:
                         log.warning("audit rows wait for assist-db: %s", type(exc).__name__)

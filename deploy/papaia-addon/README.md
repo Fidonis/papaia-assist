@@ -424,6 +424,9 @@ error (`assist.tools`), never content.
   again. papaia Flow 0.3.0 changes the address of its tools, so they have to be
   released once more after its upgrade. When the server offers other inputs than its entry names, it is not
   called.
+- For a server over https `assist-gate` trusts the CA its catalog entry names, which
+  the core sets under `kritis` only; for every other server the default trust store
+  and the CA of the platform PKI.
 - Every call uses the person's own token for exactly the server's audience,
   exchanged by `assist-gate`; there is no service account. A refusal of the
   target system (error class of the kit) is shown as a message, never as the

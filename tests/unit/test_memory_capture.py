@@ -28,6 +28,7 @@ from app.core.memory_capture import (
     CARD_PROPOSED,
     CARD_SAVED,
     CARD_SUGGESTED,
+    FORGET,
     REMEMBER,
     SUGGEST,
     UNDO_S,
@@ -93,6 +94,7 @@ class Setup:
         self.planner, self.chat, self.shared = Script(*steps), MemoryWebChat(), MemoryShared()
         self.clock = Clock()
         self.audit: list[dict[str, Any]] = []
+        self.queued: list[dict[str, Any]] = []
         self.log: list[tuple[str, dict[str, Any]]] = []
         self.checked: list[str] = []
 
@@ -124,7 +126,11 @@ class Setup:
             sensitive=second_check,
             history=ChatHistory(self.chat),
             memory_policy=MemoryPolicy(max_days=365),
-            audit=AuditLog(writer="papaia-assist/assist-core", emit=self.audit.append),
+            audit=AuditLog(
+                writer="papaia-assist/assist-core",
+                emit=self.audit.append,
+                store=self.queued.append,
+            ),
             clock=self.clock,
         )
         self.n = 0
@@ -148,6 +154,11 @@ class Setup:
 
     def memory(self) -> list[tuple[int, MemoryEntry]]:
         return asyncio.run(self.shared.memory("anna"))
+
+    def stored(self) -> list[str]:
+        """Writes that reach papaia-audit: rows of a transaction and rows of the queue."""
+        rows = (*self.shared.outbox, *self.queued)
+        return sorted(r["operation"] for r in rows if r["operation"] != "memory_use")
 
     def ops(self) -> list[tuple[str, str]]:
         return [(r["operation"], r["effect"]) for r in self.audit]
@@ -250,6 +261,38 @@ def test_undo_deletes_the_entry_and_the_deletion_log_keeps_it() -> None:
     ]
     assert "gelöscht" in text.lower()
     assert s.ops() == [("memory_create", "write"), ("memory_undo", "delete")]
+
+
+@pytest.mark.req("SE-02", "SE-41")
+def test_each_step_on_a_card_reaches_papaia_audit_once() -> None:
+    s = Setup(
+        remember(),
+        PlannerStep("Gern.", ()),
+        remember("Kunde Y zahlt per Lastschrift."),
+        PlannerStep("Gern.", ()),
+        PlannerStep(None, (Proposal(FORGET, {"ziel": "dienstags"}),)),
+        PlannerStep("Gern.", ()),
+    )
+    s.say("Behalt das bitte im Kopf.")
+    s.say("speichern")
+    assert s.stored() == ["memory_create"]
+    s.say("ändern: Kunde Z möchte nur dienstags angerufen werden.")
+    assert s.stored() == ["memory_correct", "memory_create"]
+    s.say("Behalt auch das bitte im Kopf.")
+    s.say("speichern")
+    s.say("rückgängig")
+    assert s.stored() == ["memory_correct", "memory_create", "memory_create", "memory_undo"]
+    s.say("Vergiss bitte den Eintrag zu Kunde Z.")
+    s.say("löschen")
+    assert s.stored() == [
+        "memory_correct",
+        "memory_create",
+        "memory_create",
+        "memory_delete",
+        "memory_undo",
+    ]
+    # The container log has every one of them too.
+    assert sorted(o for o, _ in s.ops()) == s.stored()
 
 
 @pytest.mark.req("FA-52")
