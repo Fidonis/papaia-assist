@@ -16,9 +16,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 **Before the upgrade**
 
 - Upgrade the core to 1.16.0 first; an older core refuses this version.
-- Make a backup. `assist-migrate` applies the migrations 0042 to 0046 before the
+- Make a backup. `assist-migrate` applies the migrations 0042 to 0047 before the
   start. They change functions of the database, drop one check, add one
-  column and give the gate rights on two tables; no row is changed or removed.
+  column and give the gate rights on four tables; no row is changed or removed.
 - If a leaver was erased with 0.1.0, see "Fixed": group rooms that were muted
   then have to be muted again.
 - The upgrade asks for two persons, `PAPAIA_ASSIST_NOTIFY_OWNER` and
@@ -27,6 +27,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   name made by hand is taken over by the realm sync and signs in with a key from
   then on. Remove `PAPAIA_ASSIST_NOTIFY_CLIENT_SECRET` from the `.env` of the
   add-on; nothing reads it any more.
+- With papaia Flow, release its tools once more on the page "Tool servers" after both
+  upgrades: Flow 0.3.0 changes their address, and a release holds the address it was
+  given for.
 - The setting `PAPAIA_ASSIST_COMPANY_MEMORY` is new; without it nothing changes.
 
 ### Added
@@ -103,6 +106,25 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - **Every redemption and every loss of a delegation is in the audit log**, as
   `delegation_redeemed` with its purpose and as `delegation_revoked` with the operation
   `delegation.lost`; before, only grant and revocation by the person were.
+- **Audit rows arrive.** Every row outside the memory (a delegation granted, redeemed,
+  lost or revoked, a release of a tool, a confirmed call, a stop, an ended session) was
+  dropped, because no service had set up the log it went to. Each is one line of JSON in
+  the container log now and goes to papaia-audit through the outbox, without making a
+  request wait. Refused requests are in the container log only (migration 0047,
+  ADR 0051).
+- **A revoked person is refused before their token ends.** The manifest did not ask the
+  core for the signed revocation list, so `assist-api` never had one. It does now, and a
+  new key of the list after a restore is taken without a restart. A list that is there but
+  has never verified refuses requests with 503.
+- **The page "Standing grants" shows the delegations of the person.** It read a list that
+  stays empty in an installation and said that nothing was lent. It shows what the gate
+  holds, withdraws a delegation per purpose, and says so when it cannot read them.
+- **A tool server that cannot be reached is named.** The person reads that it does not
+  answer, in place of "I have no such tool", and the log names the server and the kind of
+  error. When the delegation for tools is missing, the person gets the card that leads to
+  it.
+- **A model that takes too long is no longer called unreachable.** The person reads that
+  the model did not answer, and the log says `ASSIST-MODEL-TIMEOUT`.
 - **The service account of the reminders is declared** (#8). The manifest names
   `svc-assist-notify` with the right to read the notification preference and
   nothing else, an owner and a deputy; the realm sync of the core creates it and
@@ -155,6 +177,14 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - The running services do not hand the catalog of the platform to the approvals
   yet. Every approval therefore needs two persons, also with
   `approvals.four_eyes: off`; nobody can approve their own request (#21).
+- Of the tool servers in the platform catalog the assistant reaches papaia Flow and, once
+  paired, the document search of the core. papaia Data, papaia Studio, Paperless, web
+  search and the knowledge map share no network with it: their tools can be released, but
+  the person reads that the server cannot be reached.
+- The check of foreign text for instructions can warn although the text is harmless. With
+  Qwen3.8 27B as the model for `papaia-structured` it did so for short results of tools.
+  The answer comes all the same; the warning stands beside it.
+- A model call ends after 30 s. The add-on has no setting for the limit.
 - A guest account of the realm counts as a person of the organisation for the
   memory of the company (#22). Leave `PAPAIA_ASSIST_COMPANY_MEMORY` off while
   guests use the assistant.

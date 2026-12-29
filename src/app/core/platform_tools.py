@@ -69,12 +69,20 @@ def effect_of(value: object) -> str:
     return value if isinstance(value, str) and value in EFFECTS else "write"
 
 
-class ToolError(Exception):
-    """A refusal on the way to a tool server, with its catalogue code."""
+# The code a tool names when its server gave no list; empty when it did.
+AWAY = re.compile(r"(ASSIST-[A-Z-]{1,60})?")
 
-    def __init__(self, code: str) -> None:
+
+class ToolError(Exception):
+    """A refusal on the way to a tool server, with its catalogue code.
+
+    `cause` is the class of the failure below it for the log, such as
+    `ConnectError`; never its text, which can hold an address or content.
+    """
+
+    def __init__(self, code: str, *, cause: str = "") -> None:
         super().__init__(code)
-        self.code = code
+        self.code, self.cause = code, cause
 
 
 @dataclass(frozen=True)
@@ -297,6 +305,9 @@ class PlatformTool:
     # Released for the person, but her grant at the gate is missing (ASS-29-A5):
     # the planner may name it, nothing is called, and she gets the card to grant it.
     grant_missing: bool = False
+    # Released for the person, but its server gave no list of tools now: the code of
+    # that failure. The planner may name the tool, nothing is called, and she reads why.
+    unavailable: str = ""
 
     @property
     def name(self) -> str:
@@ -332,6 +343,8 @@ class PlatformTool:
             out["titles"] = {"tool": dict(self.titles), "server": dict(self.server_titles)}
         if self.grant_missing:
             out["grant"] = GRANT_MISSING
+        if self.unavailable:
+            out["unavailable"] = self.unavailable
         return out
 
     @classmethod
@@ -349,6 +362,9 @@ class PlatformTool:
         grant = data.get("grant", "")
         if grant not in ("", GRANT_MISSING):
             raise ValueError("a tool's grant is missing or not named")
+        unavailable = data.get("unavailable", "")
+        if not isinstance(unavailable, str) or not AWAY.fullmatch(unavailable):
+            raise ValueError("a tool names why its server is away by a code")
         # A tool the gate hands on without an effect counts as writing (ASS-30-A6).
         effect = effect_of(data.get("effect"))
         titles = data.get("titles", {}) if effect != "read" else {}
@@ -365,6 +381,7 @@ class PlatformTool:
             titles=_titles(titles.get("tool") if isinstance(titles, Mapping) else None),
             server_titles=_titles(titles.get("server") if isinstance(titles, Mapping) else None),
             grant_missing=grant == GRANT_MISSING,
+            unavailable=unavailable,
         )
 
 

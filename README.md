@@ -174,7 +174,9 @@ lines after her read mark with a link to the message behind every statement
 (ADR 0057). Members keep entries and reminders "for the room" (ADR 0058).
 Room lines are kept `PAPAIA_ASSIST_ROOM_LINES_DAYS` days (default 90).
 
-**Tool servers of the platform catalog.** The administration releases each
+**Tool servers of the platform catalog.** In this version the assistant reaches
+those of papaia Flow and, once paired, the document search of the core; the others
+of the catalog share no network with it. The administration releases each
 tool of a catalog server for everyone or on request; the person turns it on
 for herself. Every call carries the person's own token for that server alone
 (ADR 0032). A tool that writes, sends or deletes is never called from the

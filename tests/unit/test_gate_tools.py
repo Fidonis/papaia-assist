@@ -342,13 +342,14 @@ def test_calls_are_limited_per_person_and_day() -> None:
 
 @pytest.mark.req("FA-11")
 @pytest.mark.sector("E-11")
-def test_a_server_out_of_reach_takes_only_its_own_tools_away() -> None:
+def test_a_server_out_of_reach_marks_only_its_own_tools() -> None:
     r = Rig()
     run(r.api.tool_release("erik", "wiki", "search_pages", scope=ALL, reads_only=True))
     run(r.api.tool_release("erik", "erp", "stock", scope=ALL, reads_only=True))
     r.now += 120
     r.wiki.down = True
-    assert r.names() == ["erp__stock"]
+    offers = {o["tool"]: o.get("unavailable", "") for o in run(r.core.tool_offers("anna"))}
+    assert offers == {"stock": "", "search_pages": "ASSIST-TOOLS-UNREACHABLE"}
     with pytest.raises(ToolError) as down:
         run(r.core.tool_call("anna", "wiki", "search_pages", pin_of(SEARCH), {"query": "x"}))
     assert down.value.code == "ASSIST-TOOLS-UNREACHABLE"

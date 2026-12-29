@@ -293,7 +293,7 @@ def test_the_first_conversation_offers_examples_that_fill_the_field_only() -> No
 @pytest.mark.parametrize(
     ("path", "text"),
     [
-        ("/transparency", "Sie haben Ihrem Assistant keine Rechte geliehen."),
+        ("/transparency", "Sie haben Ihrem Assistant keine Vollmacht erteilt."),
         ("/connections", "Noch kein Konto."),
     ],
 )
@@ -340,7 +340,7 @@ def test_after_30_seconds_the_window_stops_waiting_and_says_why(
     html = c.get("/chat/lines", headers=as_()).text
     assert "data-waiting" not in html
     assert 'data-as-code="ASSIST-MODEL-UNAVAILABLE"' in html
-    assert "weil das Modell nicht erreichbar ist" in html
+    assert "weil das Modell nicht geantwortet hat" in html
 
 
 # --- errors in the conversation (pattern 8) ------------------------------------

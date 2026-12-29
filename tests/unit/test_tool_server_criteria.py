@@ -552,3 +552,55 @@ def test_the_rig_refuses_a_token_that_reached_another_server_than_its_audience(
     r.received[-1] = (audience, {**claims, "aud": "mcp-wiki"})
     with pytest.raises(AssertionError):
         r.only_persons()
+
+
+# -- a tool server that cannot be used now ----------------------------------------
+
+
+@pytest.mark.req("AR-05", "FA-76")
+@pytest.mark.parametrize(
+    ("fault", "code", "cause"),
+    [
+        ("down", "ASSIST-TOOLS-UNREACHABLE", "ConnectError"),
+        ("404", "ASSIST-TOOLS-PROTOCOL", "HTTP 404"),
+        ("502", "ASSIST-TOOLS-FAILED", "HTTP 502"),
+    ],
+)
+def test_a_server_that_cannot_be_reached_is_logged_and_its_tools_are_named_as_away(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture, fault: str, code: str, cause: str
+) -> None:
+    """The operator finds the server and the failure; the turn knows the tool and the reason."""
+    r = Rig(tmp_path, DOCS, WIKI)
+    release(r, "docs-archive", "search_documents")
+    release(r, "wiki-pages", "search_pages")
+    if fault == "down":
+        r.docs.down = True
+    else:
+        r.docs.status = int(fault)
+    offers = {o["tool"]: PlatformTool.from_json(o) for o in run(r.core.tool_offers("anna"))}
+    assert offers["search_documents"].unavailable == code
+    assert not offers["search_documents"].grant_missing
+    # The other server is offered as always.
+    assert offers["search_pages"].unavailable == ""
+    [line] = [x for x in caplog.records if x.name == "assist.tools"]
+    assert line.levelname == "WARNING"
+    assert line.getMessage() == f"tool server docs-archive cannot be used now: {code} ({cause})"
+    r.only_persons()
+
+
+@pytest.mark.req("AR-05")
+def test_a_server_that_fails_at_the_call_is_logged_without_content(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    r = Rig(tmp_path, DOCS)
+    release(r, "docs-archive", "search_documents")
+    [offer] = run(r.core.tool_offers("anna"))
+    assert caplog.records == [] or not [x for x in caplog.records if x.name == "assist.tools"]
+    r.docs.down = True
+    args = {"query": "Kuendigung Meier"}
+    with pytest.raises(ToolError) as no:
+        run(r.core.tool_call("anna", offer["server"], offer["tool"], offer["pin"], args))
+    assert no.value.code == "ASSIST-TOOLS-UNREACHABLE"
+    [line] = [x for x in caplog.records if x.name == "assist.tools"]
+    assert "docs-archive" in line.getMessage() and "ConnectError" in line.getMessage()
+    assert "Meier" not in caplog.text and "anna" not in line.getMessage()

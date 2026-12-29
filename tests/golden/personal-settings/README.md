@@ -10,7 +10,7 @@ Regenerate after an intended change:
     ASSIST_UPDATE_GOLDEN=1 uv run --locked pytest -q tests/api/test_personal_settings_golden.py
 
 Each file is `{request: {method, path, headers, body?}, status, headers, body}`;
-`request.headers` holds only `If-Match` when it was sent, the answer headers only
+`request.headers` holds only `If-Match` and `Idempotency-Key` when they were sent, the answer headers only
 `content-type`, `cache-control` and `etag` when present.
 
 There are no placeholders: the person is the fixed id
@@ -27,3 +27,6 @@ over the group and its values, so it is the same on every run.
 | `put-403-step-up.json` | widening `approvals` without a fresh sign-in |
 | `summary.json` | `GET /api/v1/me/data/summary` with titled categories |
 | `v2-summary.json` | `GET /api/v2/me/data/summary`: categories with count, purpose and retention (default periods) |
+| `delegations.json` | `GET /api/v1/me/delegations`: what assist-gate holds for the person, with its purposes |
+| `delegation-revoke-204.json` | `DELETE /api/v1/me/delegations/{id}/{purpose}`: one purpose withdrawn, no body |
+| `delegation-revoke-404.json` | the same for a delegation that is not the person's |

@@ -13,7 +13,7 @@ cases:
     title: Modell nicht erreichbar
     status: done
     code: ASSIST-MODEL-UNAVAILABLE
-    # Also after 30 seconds without an answer (pattern 7).
+    # Also after the time limit of a model call; the sentence is true for both (pattern 7).
   - case: 2
     title: Budget erschöpft
     status: done

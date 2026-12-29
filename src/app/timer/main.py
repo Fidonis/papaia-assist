@@ -116,6 +116,5 @@ async def _serve(s: TimerSettings, verify: ssl.SSLContext | bool) -> None:
 
 
 def serve(env: Mapping[str, str], *, verify: ssl.SSLContext | bool = True) -> int:
-    logging.basicConfig(level=logging.INFO)
     asyncio.run(_serve(settings(env), verify))
     return 0

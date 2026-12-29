@@ -28,6 +28,7 @@ requires:
   #      names the papaia-kit register adds (`papaia-flow-use`,
   #      `papaia-flow-me`)
   #      Core 1.10.0 lacks it.
+  # 27  `revocations:`, the signed revocation list of papaia-lifecycle
   # 32  the generation of core 1.16.0, the first core that makes the key folder
   #      of a declared service account before the containers start. assist-api
   #      mounts the folder of svc-assist-notify, and Docker refuses a bind
@@ -83,8 +84,8 @@ networks:
     - network: "${PAPAIA_PROJECT:-papaia}-papaia-assist-reader-net"
       attach: [litellm]
   # Flow offers its API to modules only through its relay on this internal
-  # network (catalog entry `flow.runs`, address flow-module-relay:8080); its app
-  # network is refused. The core joins assist-gate alone to it while Flow is
+  # network (catalog entries `flow.runs` and `flow.use`, address
+  # flow-module-relay:8080); its app network is refused. The core joins assist-gate alone to it while Flow is
   # installed and active, and skips the entry without Flow (generation 17).
   join_addons:
     - addon: papaia-flow
@@ -704,6 +705,12 @@ personal_settings:
         en: >-
           You have no reminders planned. Create one here or write in the conversation, for
           example 'Remind me tomorrow at 9 about the invoice.'
+
+# assist-api checks every token of a person and is the only service that does; the
+# core mounts the signed revocation list of papaia-lifecycle into it, read-only, while
+# the profile `lifecycle` is on, and names the folder in PAPAIA_REVOCATIONS_DIR
+# (generation 27). The compose file mounts nothing for it: the core refuses that.
+revocations: [assist-api]
 
 # What a backup of the platform takes of the assistant (generation 13; read by
 # `papaia-ctl backup`): every volume of the compose file, with what it holds.

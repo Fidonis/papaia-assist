@@ -165,6 +165,7 @@ CATALOG = MappingProxyType(
         "ASSIST-MODEL-REQUEST": "This request to the language model is not allowed.",
         "ASSIST-MODEL-ROUTE-CLASS": "The platform names no valid data class for the language "
         "model in use, so Assistant does not use it. Please tell the administration.",
+        "ASSIST-MODEL-TIMEOUT": "The language model did not answer in time.",
         "ASSIST-MODEL-UNFIT": "The model in use is not suitable for conversations with "
         "functions. Remembering and reminders by buttons keep working; the administration "
         "sees what the model lacks.",
@@ -219,6 +220,8 @@ CATALOG = MappingProxyType(
         "ASSIST-DELEGATION-GRANT": "The delegation was not granted.",
         "ASSIST-DELEGATION-LIFETIME": "The lifetime of delegations is not set correctly.",
         "ASSIST-DELEGATION-PURPOSE": "Assistant holds only its own purposes of a delegation.",
+        "ASSIST-DELEGATION-UNREAD": "Your delegations cannot be read right now. Please try again "
+        "later.",
         "ASSIST-DELEGATION-UNKNOWN": "This delegation does not exist.",
         "ASSIST-DELEGATION-UNAVAILABLE": "Delegations cannot be granted right now. Please try "
         "again later.",
@@ -379,6 +382,8 @@ CATALOG = MappingProxyType(
         "ASSIST-TOKEN-SUBJECT": "The token is not for the person of the grant.",
         "ASSIST-API-UNAUTHENTICATED": "Please sign in.",
         "ASSIST-API-FORBIDDEN": "You lack the role for this operation.",
+        "ASSIST-API-UNAVAILABLE": "Sign-ins cannot be checked right now. Please try again in a "
+        "few minutes.",
         "ASSIST-API-IDEMPOTENCY": "This idempotency key was used with a different request.",
         "ASSIST-API-IDEMPOTENCY-MISSING": "Write requests need an idempotency key.",
         "ASSIST-API-NOT-FOUND": "Not found.",

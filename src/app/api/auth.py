@@ -14,7 +14,8 @@ from typing import Protocol
 
 
 class AuthError(Exception):
-    """Refused sign-in; `status` 401 (no valid identity) or 403 (no module role, effect)."""
+    """Refused sign-in; `status` 401 (no valid identity), 403 (no module role, effect)
+    or 503 (sign-ins cannot be checked now)."""
 
     def __init__(self, message: str = "", *, status: int = 401) -> None:
         super().__init__(message)

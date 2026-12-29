@@ -195,6 +195,19 @@ module's audit outbox in assist-db, in the transaction of the operation
 source from the client certificate and stores a row only when its writer names
 the same source.
 
+The other rows belong to no such transaction: a delegation granted, redeemed,
+lost or revoked, a release of a tool and a decision about a person, a confirmed
+call of a tool, a stop, the end of a session. Each is one line of JSON in the
+container log of the service that writes it (logger `papaia.audit`, standard
+output) and goes to papaia-audit through the same outbox. A request does not
+wait for the outbox and does not fail with it: while assist-db does not answer,
+up to 1000 rows per service wait in memory; a row beyond that, or one that waits
+when the service ends, is in the container log only, and the log says so.
+
+Two kinds of rows are not in papaia-audit: a refused request, which anybody can
+cause without a sign-in, is in the container log only. A tool that only reads is
+called without a row of the assistant; the server that answers writes its own.
+
 - `assist-api` alone delivers the rows, in order, to
   `https://papaia-audit:8443/v1/ingest` (`PAPAIA_AUDIT_INGEST_URL`, https only)
   on the add-on network, which the core attaches `papaia-audit` to, and deletes
@@ -378,6 +391,15 @@ the assistant's own tools, or when two entries share a name. Installing or
 removing an add-on changes the list within 60 s; no file of the assistant is
 edited and nothing is restarted. An invalid catalog keeps the last valid one.
 
+**Which servers the assistant reaches in this version.** `assist-gate` is on the
+network of papaia Flow (`flow.use`) and, once the pairing with `mcp-qdrant` or
+`mcp-qdrant-ingest` is confirmed, reaches the document search of the core. It
+shares no network with the other tool servers of the catalog (papaia Data,
+papaia Studio, Paperless, web search, knowledge map). They appear on the page
+and can be released, but no call arrives: the person reads that the server
+cannot be reached, and `assist-gate` logs the name of the server and the kind of
+error (`assist.tools`), never content.
+
 - The page "Tool servers" (`assist-admin`) shows each server with the title,
   data class and effect of each tool from the catalog entry. The server itself
   is not asked for this list.
@@ -398,15 +420,16 @@ edited and nothing is restarted. An invalid catalog keeps the last valid one.
   (also per server, `tool.write:<server>`) ends waiting cards.
 - A release holds the pin of the catalog operation with the server's address
   and audience. When the operation changes, the tool rests until it is released
-  again. When the server offers other inputs than its entry names, it is not
+  again. papaia Flow 0.3.0 changes the address of its tools, so they have to be
+  released once more after its upgrade. When the server offers other inputs than its entry names, it is not
   called.
 - Every call uses the person's own token for exactly the server's audience,
   exchanged by `assist-gate`; there is no service account. A refusal of the
   target system (error class of the kit) is shown as a message, never as the
   server's own text.
 - Every change of a release, a decision about a person, a request and a switch
-  writes one `papaia.audit/1` row (writer `papaia-assist/assist-gate`) to the
-  log `papaia.audit` of `assist-gate`, besides the governance chain.
+  writes one `papaia.audit/1` row (writer `papaia-assist/assist-gate`), besides
+  the governance chain; see "Audit rows".
 
 Operator note: the administration releases writing tools one by one on the
 page "Werkzeugserver" with "Mit Bestätigung freigeben". Every call then needs
@@ -459,13 +482,17 @@ only.
 - The person is the token's `sub`. Roles are the realm roles `assist-member`
   (use) and `assist-admin` (manage) in the flat `roles` claim; client roles
   are not read.
-- The signed revocation list of `papaia-lifecycle` is read from
-  `ASSIST_REVOCATIONS_DIR` (default `/run/papaia/security-state`, the
-  read-only volume `papaia-security-state`) at least every 15 s and checked
-  against the pinned key `ASSIST_REVOCATIONS_KEY_FILE` (default
-  `revocations.pub.pem` in that folder). A revoked person is refused on the
-  next request after the reload. Until the key and the list exist, no list is
-  loaded and the check is skipped.
+- The manifest names `assist-api` under `revocations:`. While the core runs the
+  profile `lifecycle`, it mounts the signed revocation list of
+  `papaia-lifecycle` with its public key read-only into `assist-api` and names
+  the folder in `PAPAIA_REVOCATIONS_DIR`. `assist-api` reads the list at least
+  every 15 s; a token of a revoked person issued before the revocation is
+  refused on the next request after that. Without the profile, or before the
+  first list, there is none and the check is skipped. A list that is there but
+  has never verified refuses every request with 503. When a later list is
+  missing, damaged or old, the last good one stays in force. A new key after a
+  restore is taken without a restart. `assist-api` checks every token of a
+  person; no other service of the add-on takes one.
 - Back-channel logout: the core's realm sync sets the client's back-channel
   logout URL `<ASSISTANT_HOST>/signin/backchannel-logout`, with the session
   required, from `client_addresses` of the manifest, together with the redirect
@@ -474,8 +501,8 @@ only.
   earlier session of the person) in `assist-api`; each end writes one
   `papaia.audit/1` row (`operation: session_end`).
 
-Refused requests and ended sessions are written as `papaia.audit/1` rows to the
-log `papaia.audit` of `assist-api`; they never contain a token.
+Refused requests and ended sessions are written as `papaia.audit/1` rows, see
+"Audit rows"; they never contain a token.
 
 ## Models
 
@@ -523,8 +550,10 @@ used). Both needs declare `max_class: confidential`, the highest value
   (`ASSIST_METRICS_TOKEN`). While the gateway does not answer, or when the token
   limit cut the answer to a probe off, the state stays open and the probe is
   repeated after a minute; the log names a cut-off probe.
-- **Time limit.** A model call that takes longer than `ASSIST_MODEL_TIMEOUT_S`
-  (default 30 s) counts as unavailable; functions without a model keep working.
+- **Time limit.** A model call that takes longer than 30 s is ended. The person
+  reads that the model did not answer, the log says `ASSIST-MODEL-TIMEOUT`, and
+  functions without a model keep working. The add-on has no setting for the limit
+  in this version (`ASSIST_MODEL_TIMEOUT_S` of the image is not passed on).
 
 ## Networks and ports
 

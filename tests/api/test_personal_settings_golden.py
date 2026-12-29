@@ -19,7 +19,9 @@ import pytest
 
 from app.api.app import create_app
 from app.api.auth import Caller
+from app.api.delegation_flow import DelegationFlow
 from app.api.state import Installation
+from app.auth.platform_catalog import CatalogFile
 
 from .asgi import Client
 from .signed_in import Aged, AgedVerifier
@@ -34,6 +36,29 @@ TOKENS: dict[str, Caller | Aged] = {
     "t-person-fresh": Aged(Caller(PERSON, USER)),
 }
 HEADERS = ("content-type", "cache-control", "etag")
+
+
+DELEGATION = "0d1e5a7c000040008000000000000001"
+
+
+class Gate:
+    """What assist-gate holds for the person: one delegation with two purposes."""
+
+    async def delegation_grant(self, *_: Any, **__: Any) -> dict[str, Any]:
+        raise PermissionError
+
+    async def delegation_list(self, person: str) -> list[dict[str, Any]]:
+        row = {
+            "id": DELEGATION,
+            "purposes": ["assist.event", "assist.tools"],
+            "granted_at": 1795514400.0,
+            "expires_at": 1811066400.0,
+            "last_redeemed_at": 1795600800.0,
+        }
+        return [row] if person == PERSON else []
+
+    async def delegation_revoke(self, person: str, delegation_id: str, purpose: str) -> bool:
+        return person == PERSON and delegation_id == DELEGATION
 
 
 async def _export(person: str) -> dict[str, Any]:
@@ -54,6 +79,7 @@ def _record(
     *,
     token: str = "t-person",
     if_match: str | None = None,
+    key: str | None = None,
     body: Any = None,
 ) -> dict[str, Any]:
     headers = {"Authorization": f"Bearer {token}"}
@@ -61,6 +87,9 @@ def _record(
     if if_match is not None:
         headers["If-Match"] = if_match
         request["headers"]["If-Match"] = if_match
+    if key is not None:
+        headers["Idempotency-Key"] = key
+        request["headers"]["Idempotency-Key"] = key
     kw: dict[str, Any] = {"headers": headers}
     if body is not None:
         kw["json"] = body
@@ -70,12 +99,20 @@ def _record(
         "request": request,
         "status": r.status_code,
         "headers": {k: r.headers[k] for k in HEADERS if k in r.headers},
-        "body": r.json(),
+        "body": r.json() if r.content else None,
     }
 
 
 def _answers() -> dict[str, dict[str, Any]]:
-    c = Client(create_app(Installation(exporter=_export), AgedVerifier(TOKENS)))
+    delegation = DelegationFlow(
+        Gate(),
+        issuer="https://auth.example.org/realms/papaia",
+        client_id="assist-gate",
+        public_url="https://assistant.example.org",
+        catalog=CatalogFile(Path("/none/services.json")),
+    )
+    state = Installation(exporter=_export, delegation=delegation)
+    c = Client(create_app(state, AgedVerifier(TOKENS)))
     get = _record(c, "GET", BASE)
     groups = get["body"]["groups"]
     assistant = groups["assistant"]
@@ -108,7 +145,17 @@ def _answers() -> dict[str, dict[str, Any]]:
     summary = _record(c, "GET", "/api/v1/me/data/summary")
     # Contract version 2, the one the area speaks: purpose and retention per category.
     summary_v2 = _record(c, "GET", "/api/v2/me/data/summary")
+    # Beside the contract's groups: the delegations "In my name" lists and withdraws (ADR 0039).
+    held = "/api/v1/me/delegations"
+    unknown = "0d1e5a7c00004000800000000000ffff"
     return {
+        "delegations.json": _record(c, "GET", held),
+        "delegation-revoke-204.json": _record(
+            c, "DELETE", f"{held}/{DELEGATION}/assist.tools", key="golden-1"
+        ),
+        "delegation-revoke-404.json": _record(
+            c, "DELETE", f"{held}/{unknown}/assist.tools", key="golden-2"
+        ),
         "get.json": get,
         "put-200.json": put_200,
         "put-412.json": put_412,
@@ -140,6 +187,9 @@ def test_the_recorded_answers_cover_every_contract_status() -> None:
     answers = _answers()
     statuses = {name: a["status"] for name, a in answers.items()}
     assert statuses == {
+        "delegations.json": 200,
+        "delegation-revoke-204.json": 204,
+        "delegation-revoke-404.json": 404,
         "get.json": 200,
         "put-200.json": 200,
         "put-412.json": 412,

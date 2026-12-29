@@ -798,3 +798,18 @@ def test_assist_api_reads_the_allow_list_the_core_writes_for_its_audience(
             assert env["ASSIST_AZP_ALLOWLIST"] == f"{folder['target']}/azp-allowlist.json"
         else:
             assert not seen and "ASSIST_AZP_ALLOWLIST" not in env, name
+
+
+@pytest.mark.req("SE-03", "SE-56", "OP-01")
+def test_the_core_mounts_the_revocation_list_into_the_one_service_that_checks_tokens(
+    manifest: dict[str, Any], compose: dict[str, Any]
+) -> None:
+    """ASS-03-A3: without the declaration the core mounts nothing and no list is checked."""
+    assert manifest["revocations"] == ["assist-api"]
+    # The core refuses a package that mounts the volume or names the folder itself.
+    assert "papaia-security-state" not in str(compose)
+    for name, service in compose["services"].items():
+        env = service.get("environment") or {}
+        assert not {"PAPAIA_REVOCATIONS_DIR", "ASSIST_REVOCATIONS_DIR"} & set(env), name
+        # Only assist-api knows an allow list of clients, so only it takes tokens of persons.
+        assert ("ASSIST_AZP_ALLOWLIST" in env) == (name == "assist-api"), name

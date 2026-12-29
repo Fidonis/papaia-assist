@@ -20,6 +20,7 @@ from unit.test_core_worker import ANNA, BOT, Reader, Sender, Workspace, ev
 from unit.test_core_worker import Planner as CoreWorkerPlanner
 
 from app.core.platform_tools import PlatformTool
+from app.core.turn_gate import LocalGate, Platform
 from app.errors import message
 from app.models.capability import RECHECK_S, CapabilityCheck
 from app.models.client import ModelClient
@@ -205,3 +206,42 @@ def test_ass_36_a5_a_model_swapped_behind_the_route_needs_no_change_of_the_assis
     now[0] = 2 * RECHECK_S + 2
     assert asyncio.run(check.current()).state == "fit"
     assert set(route.models) == {CHAT, STRUCTURED}
+
+
+@pytest.mark.req("SE-03", "FA-11")
+def test_the_planner_reads_at_the_tool_that_the_delegation_is_missing() -> None:
+    """Without the note a model says it has no such function, and no card comes."""
+    c = with_tools(UNGRANTED)
+    gate = LocalGate(c, Workspace(), platform=Platform((UNGRANTED,), Servers()))
+    offered = gate.tools_offered()[-1]["function"]
+    assert offered["name"] == "wiki__search_pages"
+    assert offered["description"].startswith(SEARCH.description)
+    assert "delegation for it is missing" in offered["description"]
+
+
+@pytest.mark.req("AR-05", "FA-11")
+@pytest.mark.parametrize(
+    ("code", "sentence"),
+    [
+        ("ASSIST-TOOLS-UNREACHABLE", "ASSIST-INTEGRATION-STOPPED"),
+        ("ASSIST-TOOLS-PROTOCOL", None),
+    ],
+)
+def test_a_tool_whose_server_is_away_is_not_called_and_the_person_reads_why(
+    code: str, sentence: str | None
+) -> None:
+    away = replace(
+        SEARCH, unavailable=code, titles={"de": "Seiten suchen"}, server_titles={"de": "Wiki"}
+    )
+    c = with_tools(away, disclosed=frozenset({DM}))
+    gate = LocalGate(c, Workspace(), platform=Platform((away,), Servers()))
+    assert "cannot be used at the moment" in gate.tools_offered()[-1]["function"]["description"]
+    servers, planner = Servers(), ask()
+    r, _, journal, records = run(event("Wie viel Urlaub habe ich?"), c, planner, servers, away)
+    assert servers.calls == [] and records == []
+    assert ("turn.refused", {"code": code}) in journal
+    [tool_msg] = [m for m in planner.seen[1] if m["role"] == "tool"]
+    assert json.loads(tool_msg["content"])["code"] == code
+    if sentence is not None:
+        shown = [o for o in r.outgoing if o.room == DM]
+        assert shown[-1].code == sentence and shown[-1].params == {"integration": "Wiki"}

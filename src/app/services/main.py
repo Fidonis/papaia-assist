@@ -29,6 +29,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from papaia_kit.authz import JwksCache, KeyProvider
 
+from app import logs
 from app.api.app import create_app
 from app.api.signin import WebSignIn
 from app.api.state import Installation
@@ -45,7 +46,7 @@ from app.auth.realm import (
     ReloadingChain,
     realm_chain,
 )
-from app.auth.revocations import PinnedSource
+from app.auth.revocations import loader_from_env
 from app.core.catch_up import EVENT_TYPE as CATCH_UP_TYPE
 from app.core.catch_up import CatchUpModel, CatchUpRequestError, request_of
 from app.core.gate import APPROVAL_LEVEL
@@ -646,7 +647,7 @@ def _worker(
             raise
 
     memory_policy, leaver_policy = retention_policies(os.environ)
-    core_audit = AuditLog(writer=CORE_WRITER)
+    core_audit = AuditLog(writer=CORE_WRITER, store=audit_store(os.environ))
     # assist-api writes the journal line of each deletion of the core (ADR 0048).
     erasure = erasure_lines_from_env(os.environ)
     planner = ModelPlanner(llm, model=planner_alias)
@@ -786,7 +787,7 @@ def _gate() -> FastAPI:
         from app.db.delegations import DbDelegationStore  # noqa: PLC0415
 
         # One writer for the whole gate: its rows are numbered without a gap.
-        audit = AuditLog(writer=GATE_WRITER)
+        audit = AuditLog(writer=GATE_WRITER, store=audit_store(os.environ))
         # One lock per person over both tables of grants, on connections in common.
         pools = Pools(_env("ASSIST_DB_DSN"))
         # Delegations with declared purposes, granted on the page `assistant:delegation`
@@ -1419,7 +1420,6 @@ def studio_notice_settings(env: Mapping[str, str], *, flow_key: bytes) -> dict[s
     return {"studio_notice_secret": secret, "studio_console": console}
 
 
-REVOCATIONS_DIR = "/run/papaia/security-state"
 ALLOWLIST_FILE = "/run/papaia/security/azp-allowlist.json"
 
 
@@ -1429,8 +1429,8 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
     Keys from the realm's JWKS, the allow list of the realm sync
     (`ASSIST_AZP_ALLOWLIST`, the module's own sign-in client always; read again
     when the core replaces it, a missing or invalid file releases the own client
-    alone), the signed revocation list of papaia-lifecycle
-    (`ASSIST_REVOCATIONS_DIR`, pinned key `ASSIST_REVOCATIONS_KEY_FILE`).
+    alone), the signed revocation list of papaia-lifecycle in the folder the core
+    mounts (`PAPAIA_REVOCATIONS_DIR`).
     """
     issuer = env.get("ASSIST_OIDC_ISSUER", "").rstrip("/")
     if not issuer:
@@ -1447,10 +1447,8 @@ def realm_from_env(env: Mapping[str, str]) -> tuple[RealmVerifier, KeyProvider, 
         env.get("ASSIST_AZP_ALLOWLIST") or ALLOWLIST_FILE,
         own_client=env.get("ASSIST_WEB_CLIENT_ID") or AUDIENCE,
     )
-    folder = env.get("ASSIST_REVOCATIONS_DIR") or REVOCATIONS_DIR
-    key_file = env.get("ASSIST_REVOCATIONS_KEY_FILE") or f"{folder}/revocations.pub.pem"
-    keys, audit = JwksCache(fetch), AuditLog()
-    revocations = PinnedSource(folder, key_file)
+    keys, audit = JwksCache(fetch), AuditLog(store=audit_store(env))
+    revocations = loader_from_env(env).current
     try:
         chain = ReloadingChain(
             lambda released: realm_chain(
@@ -1508,6 +1506,16 @@ def build(service: str) -> FastAPI:
     if service == "assist-gate":
         return _gate()
     raise SystemExit(f"unknown service {service}; one of {', '.join(SERVICES)}")
+
+
+def audit_store(env: Mapping[str, str]) -> Callable[[dict[str, Any]], None] | None:
+    """Where the rows outside a transaction go besides the log: the outbox, with a database."""
+    dsn = env.get("ASSIST_DB_DSN", "")
+    if not dsn:
+        return None
+    from app.db.audit_queue import AuditQueue  # noqa: PLC0415
+
+    return AuditQueue(dsn).put
 
 
 def with_audit_delivery(app: FastAPI, env: Mapping[str, str]) -> FastAPI:
@@ -1767,7 +1775,13 @@ def _use_pki(service: str) -> ServicePki | None:
     return pki
 
 
+# Processes that run on; every other name is a one-shot step.
+RUNNING = (*SERVICES, "assist-timer")
+
+
 def main() -> int:  # noqa: C901, PLR0911 - one branch per one-shot step
+    # A one-shot step prints its result, which the core or the operator reads.
+    logs.setup(audit_to_stdout=len(sys.argv) == 2 and sys.argv[1] in RUNNING)  # noqa: PLR2004
     if len(sys.argv) in (2, 3) and sys.argv[1] == "assist-erasure-replay":  # noqa: PLR2004
         # The module action of papaia-ctl, with the command that calls it (ADR 0048).
         trigger = erasure_trigger(sys.argv, os.environ)

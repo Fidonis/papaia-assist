@@ -20,6 +20,8 @@ def _read_by_code() -> set[str]:
         names |= set(re.findall(reads, text))
         names |= set(re.findall(r'SWITCH = "(ASSIST_[A-Z_]+)"', text))
         names |= set(re.findall(r'"(ASSIST_FLOW_PROVIDER)"', text))
+        # The folder of the revocation list, read by app.auth.revocations.
+        names |= set(re.findall(r'OWN_DIR = "(ASSIST_[A-Z_]+)"', text))
         # The key file of a client (ASS-39-A1), read by app.auth.client_key.
         names |= set(re.findall(r'client_auth_from_env\(\s*[\w.]+,\s*"(ASSIST_[A-Z_]+)"', text))
         # The state folder of the platform halt, read by the kit's guard (ADR 0068).

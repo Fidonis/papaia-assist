@@ -116,8 +116,10 @@ class ModelClient:
                 headers=headers,
                 json={"model": model, "messages": messages, **extra},
             )
+        except httpx.ReadTimeout as exc:
+            # The gateway may well answer later: the log then names the time limit.
+            raise ModelError("no answer within the time limit", "ASSIST-MODEL-TIMEOUT") from exc
         except httpx.HTTPError as exc:
-            # Refused connection and time limit alike: the gateway is not there in time.
             raise ModelError("model gateway unreachable", "ASSIST-MODEL-UNREACHABLE") from exc
         try:
             body = r.json()

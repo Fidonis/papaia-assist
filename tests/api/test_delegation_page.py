@@ -435,3 +435,54 @@ def test_a_new_grant_for_occasions_releases_her_held_reminders(
     validate_event(row)
     # The released rule is checked again one interval after the grant.
     assert held.due_at == NOW + timedelta(seconds=state.occasion_check_s)
+
+
+# -- the delegations on the transparency page -------------------------------------
+
+
+@pytest.mark.req("SE-03", "FA-76")
+def test_the_transparency_page_shows_the_delegations_the_gate_holds(setup: Any) -> None:
+    """The page says "none" only when the gate holds none, and never when it cannot tell."""
+    c, gate, *_ = setup
+    none = "Sie haben Ihrem Assistant keine Vollmacht erteilt."
+    assert none in c.get("/transparency", headers=session(**DE)).text
+    _, q, flow = start(c, "me:delegations:-")
+    assert back(c, q, flow).status_code == 303
+    page = c.get("/transparency", headers=session(**DE)).text
+    assert none not in page
+    assert 'data-delegation="assist.event"' in page and 'data-delegation="assist.tools"' in page
+    assert "Funktionen und Abläufe im Gespräch mit Ihren Rechten" in page
+    # Another person sees nothing of it.
+    other = c.get("/transparency", headers=session("bert", **DE)).text
+    assert none in other and "data-delegation" not in other
+
+    async def away(_person: str) -> list[dict[str, Any]]:
+        raise PermissionError("gate unreachable")
+
+    gate.delegation_list = away
+    page = c.get("/transparency", headers=session(**DE)).text
+    assert "Ihre Vollmachten können gerade nicht gelesen werden." in page and none not in page
+
+
+@pytest.mark.req("SE-03", "SE-56")
+def test_a_purpose_is_withdrawn_on_the_transparency_page(setup: Any) -> None:
+    c, gate, _, rows = setup
+    _, q, flow = start(c, "me:delegations:-")
+    back(c, q, flow)
+    url = f"/transparency?withdraw={did(1)}.assist.tools"
+    page = c.get(url, headers=session(**DE)).text
+    assert 'action="/transparency/withdraw"' in page
+    form = {"csrf": "c1", "delegation": did(1), "purpose": "assist.tools"}
+    for person, change, status in (
+        ("anna", {"csrf": "bad"}, 403),
+        ("bert", {}, 404),
+        ("anna", {"purpose": "assist.room-check"}, 404),
+    ):
+        data = {**form, **change}
+        r = c.post("/transparency/withdraw", headers=session(person), data=data)
+        assert r.status_code == status
+    assert gate.revoked == []
+    r = c.post("/transparency/withdraw", headers=session(), data=form)
+    assert r.status_code == 303 and r.headers["location"] == "/transparency"
+    assert gate.revoked == [("anna", did(1), "assist.tools")]
+    assert rows[-1]["event"] == "delegation_revoked" and rows[-1]["sub"] == "anna"

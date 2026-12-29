@@ -165,11 +165,6 @@
   "kind": "message"
  },
  {
-  "key": "text.07954665f48cd348",
-  "text": "Sie haben Ihrem Assistant keine Rechte geliehen.",
-  "kind": "text"
- },
- {
   "key": "text.07ad2f24943bf3c2",
   "text": "Ich bereite aus dieser Beschreibung einen privaten App-Entwurf vor: „{description}“. Angelegt oder veröffentlicht wird nichts, bevor Sie den Link öffnen und dort bestätigen. Stimmt das so? Antworten Sie mit „ja“ oder „nein“.",
   "kind": "text"
@@ -242,6 +237,11 @@
  {
   "key": "text.0c4fc549c2445ce2",
   "text": "Mit Ihrem Gedächtnis ist noch nichts geschehen.",
+  "kind": "text"
+ },
+ {
+  "key": "text.0d67c16593893184",
+  "text": "In dieser Version erreicht Assistant papaia Flow und, nach der Kopplung, die Dokumentensuche. Funktionen anderer Server lassen sich hier freigeben, aber noch kommt dort kein Aufruf an.",
   "kind": "text"
  },
  {
@@ -697,6 +697,11 @@
  {
   "key": "text.2ba01b86597c5ae4",
   "text": "Geprüft wird etwa alle {n} Minuten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.2ba36ed5052aa425",
+  "text": "Ihre Vollmachten können gerade nicht gelesen werden. Bitte versuchen Sie es später erneut.",
   "kind": "text"
  },
  {
@@ -1485,6 +1490,11 @@
   "kind": "text"
  },
  {
+  "key": "text.5e7358bdacf0b6d8",
+  "text": "Das Modell hat nicht rechtzeitig geantwortet.",
+  "kind": "message"
+ },
+ {
   "key": "text.5ebb8e4ccd446d1e",
   "text": "Zu Flow",
   "kind": "text"
@@ -2205,6 +2215,11 @@
   "kind": "text"
  },
  {
+  "key": "text.92cd054da773366b",
+  "text": "Gilt bis",
+  "kind": "text"
+ },
+ {
   "key": "text.92fa5608a54ab9fe",
   "text": "Gewerkschaftszugehörigkeit",
   "kind": "text"
@@ -2427,6 +2442,11 @@
  {
   "key": "text.a2e7ac3a87461c77",
   "text": "Mit Rückfrage: Ihr Assistant schlägt vor, was er sich merkt",
+  "kind": "text"
+ },
+ {
+  "key": "text.a2e8ede5bf961f29",
+  "text": "Erteilt am",
   "kind": "text"
  },
  {
@@ -2910,6 +2930,11 @@
   "kind": "text"
  },
  {
+  "key": "text.ca5787d2fcc46569",
+  "text": "Anmeldungen können gerade nicht geprüft werden. Bitte versuchen Sie es in einigen Minuten erneut.",
+  "kind": "message"
+ },
+ {
   "key": "text.ca7981b46ecf2c17",
   "text": "Aus",
   "kind": "text"
@@ -2952,6 +2977,11 @@
  {
   "key": "text.ccfd52fd282c8d99",
   "text": "Abläufe in Flow starten",
+  "kind": "text"
+ },
+ {
+  "key": "text.cd16bc158232e208",
+  "text": "Sie haben Ihrem Assistant keine Vollmacht erteilt.",
   "kind": "text"
  },
  {
@@ -3050,6 +3080,11 @@
   "kind": "text"
  },
  {
+  "key": "text.d4e8830a71c73edf",
+  "text": "Zweck",
+  "kind": "text"
+ },
+ {
   "key": "text.d5227982b4899041",
   "text": "Aktion ausgeführt durch {name}.",
   "kind": "text"
@@ -3077,6 +3112,11 @@
  {
   "key": "text.d701cfa573c91d87",
   "text": "Das betrifft {topic}, und dazu merkt sich Assistant nichts. Es wurde nichts gespeichert. Notieren Sie es außerhalb von Assistant, wenn Sie es festhalten möchten.",
+  "kind": "text"
+ },
+ {
+  "key": "text.d71e5fe8c2b92769",
+  "text": "Vollmachten",
   "kind": "text"
  },
  {

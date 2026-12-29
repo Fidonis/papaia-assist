@@ -86,3 +86,16 @@ der Eintrag sie nennt, und leitet nichts aus `PAPAIA_PKI_DIR` ab. Die CA der
 Plattform (`ASSIST_FLOW_CA_FILE`) prüft weiter jede https-Adresse. Unter
 `kritis` beendet eine Adresse ohne TLS weiterhin den Start, aus dem Katalog wie
 aus `ASSIST_FLOW_URL`.
+
+## Nachtrag 2026-12-29: Auch die Werkzeuge von Flow kommen über das Relais
+
+Der Eintrag `flow.use` nannte bis Flow 0.2 `flow-api` in Flows Anwendungsnetz, dem
+assist-gate nicht beitreten darf; kein Werkzeug von Flow war im Gespräch erreichbar.
+Flow 0.3.0 nennt das Relais (`flow-module-relay:8080/mcp/use`). Die Erteilung je
+Werkzeug hält die Adresse fest und ist deshalb nach dem Upgrade neu zu geben.
+
+`tests/repo/test_tool_server_reach.py` vergleicht ohne Docker, ob assist-gate mit dem
+Dienst jedes Eintrags ein Netz teilt und ob das Relais den Pfad weiterleitet. Die
+Werkzeugserver anderer Add-ons (Data, Studio, Paperless), die Websuche und die
+Wissenskarte teilen kein Netz mit assist-gate; das bleibt in 0.2.0 offen und steht
+unter „Known issues".

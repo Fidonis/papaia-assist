@@ -71,6 +71,7 @@ READ_ONLY = ("origin", "label", "status", "expires")
 CONTRACT_CODES = {
     "ASSIST-API-UNAUTHENTICATED": "unauthorized",
     "ASSIST-API-FORBIDDEN": "forbidden",
+    "ASSIST-API-UNAVAILABLE": "maintenance",
 }
 
 

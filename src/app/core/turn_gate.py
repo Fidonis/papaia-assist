@@ -43,6 +43,25 @@ _ID = {"type": "string", "pattern": "^[A-Za-z0-9._:@<>-]{1,128}$"}
 
 # The refusal of a released tool while the person's grant at the gate is missing.
 NO_GRANT = "ASSIST-GRANT-MISSING"
+# What the planner reads at a released tool that cannot run now. It has to name the
+# tool all the same: only then does the person get the card or the reason (ASS-29-A5);
+# without this a model tends to say that it has no such function.
+_NO_GRANT_NOTE = (
+    " You have this function, but the person's delegation for it is missing at the moment."
+    " Call it whenever the question needs it: the person then gets the card to grant the"
+    " delegation. Never say that you do not have this function."
+)
+_UNAVAILABLE_NOTE = (
+    " You have this function, but its server cannot be used at the moment. Call it whenever"
+    " the question needs it: the person then reads why it does not work now. Never say that"
+    " you do not have this function."
+)
+
+
+def _missing(t: PlatformTool) -> str:
+    if t.grant_missing:
+        return _NO_GRANT_NOTE
+    return _UNAVAILABLE_NOTE if t.unavailable else ""
 
 
 @dataclass(frozen=True)
@@ -318,7 +337,7 @@ class LocalGate:
                 "type": "function",
                 "function": {
                     "name": n,
-                    "description": t.description,
+                    "description": t.description + _missing(t),
                     "parameters": dict(t.schema),
                 },
             }
@@ -493,6 +512,11 @@ class LocalGate:
         if name in self.changed:
             self.room_safe = False
             return _refuse("ASSIST-GATE-TOOL-SCHEMA-CHANGED")
+        if name in self.remote and self.remote[name].unavailable:
+            # Its server gave no list of tools for this turn: nothing is called, and
+            # the person reads why instead of an answer without the tool.
+            self.room_safe = False
+            return self._refused_by(self.remote[name], self.remote[name].unavailable)
         if name in self.remote and self.remote[name].grant_missing:
             # Without the person's grant nothing is called, and never on another
             # identity: the turn shows her the card to grant it (ASS-29-A5).

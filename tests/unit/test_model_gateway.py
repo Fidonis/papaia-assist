@@ -93,14 +93,21 @@ def test_the_wording_of_an_error_text_decides_nothing() -> None:
 
 @pytest.mark.req("FA-75", "NF-10")
 @pytest.mark.parametrize(
-    "exc", [httpx.ConnectError("refused"), httpx.ReadTimeout("slow"), httpx.PoolTimeout("full")]
+    ("exc", "code"),
+    [
+        (httpx.ConnectError("refused"), "ASSIST-MODEL-UNREACHABLE"),
+        (httpx.ConnectTimeout("away"), "ASSIST-MODEL-UNREACHABLE"),
+        (httpx.PoolTimeout("full"), "ASSIST-MODEL-UNREACHABLE"),
+        # Reached, and still working when the time limit ended: another cause for the operator.
+        (httpx.ReadTimeout("slow"), "ASSIST-MODEL-TIMEOUT"),
+    ],
 )
-def test_an_unreachable_or_slow_gateway_is_upstream_unavailable(exc: Exception) -> None:
+def test_an_unreachable_or_slow_gateway_is_upstream_unavailable(exc: Exception, code: str) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         raise exc
 
     err = _error(handler)
-    assert (err.code, err.error_class) == ("ASSIST-MODEL-UNREACHABLE", "upstream_unavailable")
+    assert (err.code, err.error_class) == (code, "upstream_unavailable")
 
 
 @pytest.mark.req("AR-12")

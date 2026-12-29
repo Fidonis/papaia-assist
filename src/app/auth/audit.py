@@ -4,8 +4,10 @@ The kit's check chain hands one row to this sink for every refused request;
 assist-api adds one row when the identity provider ends a session, and
 assist-gate one row for every change of a release of a tool server. Each row
 gets the format, the time, the writer and a gapless `source_seq`, and goes to
-the logger `papaia.audit` as one JSON line. assist-gate also writes one row,
-as the caller, for every writing call of a tool server the person confirmed.
+the logger `papaia.audit` as one JSON line, which `app.logs` writes to the
+container log. The rows that `for_papaia_audit` names go to papaia-audit too,
+through the outbox (`store`, ADR 0051). assist-gate also writes one row, as the
+caller, for every writing call of a tool server the person confirmed.
 A row never holds a token or any part of one; allowed rows are checked
 against the schema before they leave.
 """
@@ -21,6 +23,7 @@ from typing import Any
 
 from papaia_kit.audit import AUDIT_FORMAT, AuditEventError, validate_event
 
+from app.core.memory_log import OPERATIONS as MEMORY_OPERATIONS
 from app.core.room_checks import LIMIT_CODE
 from app.models.routes import ROUTE_CLASS_CODE
 
@@ -41,6 +44,16 @@ def _now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
+def for_papaia_audit(row: Mapping[str, Any]) -> bool:
+    """Whether a row goes to papaia-audit through the outbox, besides the log.
+
+    Not a memory operation: its transaction wrote the row already. Not a request
+    the check chain refused (`operation: request`): anybody can cause those without
+    a sign-in and would fill the store.
+    """
+    return row.get("operation") not in {*MEMORY_OPERATIONS, "request"}
+
+
 class AuditLog:
     """Sink for `CheckChain(audit=...)` and the module's own rows."""
 
@@ -50,8 +63,9 @@ class AuditLog:
         writer: str = WRITER,
         emit: Callable[[dict[str, Any]], None] = _emit_json,
         now: Callable[[], str] = _now,
+        store: Callable[[dict[str, Any]], None] | None = None,
     ) -> None:
-        self._writer, self._emit, self._now = writer, emit, now
+        self._writer, self._emit, self._now, self._store = writer, emit, now, store
         self._seq = 0
         self._lock = threading.Lock()
 
@@ -68,6 +82,8 @@ class AuditLog:
             if full.get("result") == "allowed":
                 validate_event(full)
             self._emit(full)
+            if self._store is not None and for_papaia_audit(full):
+                self._store(full)
 
     def person_operation(  # noqa: PLR0913 - one row with its parts
         self,

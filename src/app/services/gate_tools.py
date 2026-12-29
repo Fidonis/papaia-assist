@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import secrets
 import time
 from collections.abc import Awaitable, Callable, Mapping
@@ -75,10 +76,14 @@ from app.core.room_checks import Question, RoomCheckLimit
 from app.core.usage import UsageCounter
 from app.services.gate_rooms import DelegatedCheck, Holder, room_result
 
+log = logging.getLogger("assist.tools")
+
 CACHE_S = 60
 RESULT_CHARS = 6000
 KEEP_DAYS = 90
 PER_DAY = 200
+# Failures of the server itself, not refusals of a tool or of the gate.
+SERVER_FAILED = frozenset({"ASSIST-TOOLS-UNREACHABLE", "ASSIST-TOOLS-PROTOCOL"})
 # Resources in one `check_access` call at most (contract V-05).
 CHECK_MAX = 100
 REQUESTED, GRANTED = "requested", "granted"
@@ -659,7 +664,12 @@ class ToolLink:
         return out
 
     async def offers(self, person: str, assistant: str = PAGES) -> list[dict[str, Any]]:
-        """The tools the person's assistant may use now; a server that fails offers none."""
+        """The tools the person's assistant may use now.
+
+        The released tools of a catalog server that gives no list now are named with
+        the reason, so that a question that needs one is answered truthfully; the log
+        names the server and the failure.
+        """
         releases, people = await self.store.releases(), await self.store.persons()
         off = await self.store.off(person)
         out: list[dict[str, Any]] = []
@@ -686,10 +696,15 @@ class ToolLink:
                     continue
                 # No grant of the person: nothing is asked; the planner may name the
                 # tool, so that she gets the card to grant it (ASS-29-A5).
-                out.extend(self._ungranted(server, mine))
+                out.extend(self._named(server, mine, grant_missing=True))
                 continue
-            except (ToolError, StepTokenError):
+            except ToolError as exc:
+                self._lost(server, exc)
+                out.extend(self._named(server, mine, unavailable=exc.code))
+                continue
+            except StepTokenError as exc:
                 # A token that breaks the rules is never sent: this server offers nothing.
+                self._lost(server, exc)
                 continue
             out.extend(await self._offered(person, server, mine, tools))
         if missing is not None and not any(o.get("grant") == "missing" for o in out):
@@ -697,14 +712,32 @@ class ToolLink:
         return out
 
     @staticmethod
-    def _ungranted(server: Server, mine: dict[tuple[str, str], Release]) -> list[dict[str, Any]]:
-        """The released, unchanged tools of a catalog server, marked: the grant is missing."""
+    def _lost(server: Server, exc: ToolError | StepTokenError) -> None:
+        """One line for the operator: server, code and class of the failure, no content."""
+        cause = getattr(exc, "cause", "") or type(exc).__name__
+        log.warning("tool server %s cannot be used now: %s (%s)", server.name, exc.code, cause)
+
+    def _failed_call(self, server: Server, exc: ToolError) -> None:
+        """The same line for a call, when the server failed and not the tool refused."""
+        if exc.cause or exc.code in SERVER_FAILED:
+            self._lost(server, exc)
+
+    @staticmethod
+    def _named(
+        server: Server,
+        mine: dict[tuple[str, str], Release],
+        *,
+        grant_missing: bool = False,
+        unavailable: str = "",
+    ) -> list[dict[str, Any]]:
+        """The released, unchanged tools of a catalog server, marked with what is missing."""
         out = []
         for op in server.operations:
             rel = mine.get((server.name, op.name))
             if rel is None or rel.pin != op.pin or not op.usable:
                 continue
-            out.append(_catalog_tool(server, op, grant_missing=True))
+            tool = _catalog_tool(server, op, grant_missing=grant_missing, unavailable=unavailable)
+            out.append(tool)
         return out
 
     async def call(  # noqa: PLR0913 - the call and where it is made
@@ -753,6 +786,7 @@ class ToolLink:
                     "checks": {"calls": shared.checked, "limited": shared.limited},
                 }
         except ToolError as exc:
+            self._failed_call(spec, exc)
             await self.store.count(person, day, server, tool, exc.code)
             raise
         await self.store.count(person, day, server, tool, "ok")
@@ -947,6 +981,8 @@ class ToolLink:
         except (ToolError, GrantMissingError) as exc:
             # Nothing was called: a stop, a withdrawn release or grant, a changed
             # tool or the limit ends the card, with its row.
+            if spec is not None and isinstance(exc, ToolError):
+                self._failed_call(spec, exc)
             self._write_audit(card, cid, effect, spec, exc.code)
             return {"outcome": "refused", "code": exc.code, "correlation_id": cid}
         except Exception:  # noqa: BLE001 - a broken store or listing still ends the card
@@ -960,6 +996,7 @@ class ToolLink:
             )
         except ToolError as exc:
             code = exc.code
+            self._failed_call(spec, exc)
         except Exception:  # noqa: BLE001 - whatever ends the call, the card keeps its outcome
             code = "ASSIST-TOOLS-FAILED"
         await self.store.count(card.person, day, card.server, card.tool, code or "ok")
@@ -1195,7 +1232,9 @@ class ToolLink:
             return True
 
 
-def _catalog_tool(server: Server, op: Operation, *, grant_missing: bool = False) -> dict[str, Any]:
+def _catalog_tool(
+    server: Server, op: Operation, *, grant_missing: bool = False, unavailable: str = ""
+) -> dict[str, Any]:
     """A released tool of a catalog server as the turn gets it: the catalog's texts only."""
     return PlatformTool(
         server=server.name,
@@ -1210,6 +1249,7 @@ def _catalog_tool(server: Server, op: Operation, *, grant_missing: bool = False)
         titles=dict(op.titles),
         server_titles=dict(server.titles),
         grant_missing=grant_missing,
+        unavailable=unavailable,
     ).to_json()
 
 

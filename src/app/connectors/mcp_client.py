@@ -92,9 +92,9 @@ class McpClient:
                 if r.status_code == httpx.codes.ACCEPTED and "id" not in message:
                     return None
                 if r.status_code >= httpx.codes.INTERNAL_SERVER_ERROR:
-                    raise ToolServerError("ASSIST-TOOLS-FAILED")
+                    raise ToolServerError("ASSIST-TOOLS-FAILED", cause=f"HTTP {r.status_code}")
                 if r.status_code != httpx.codes.OK:
-                    raise ToolServerError("ASSIST-TOOLS-PROTOCOL")
+                    raise ToolServerError("ASSIST-TOOLS-PROTOCOL", cause=f"HTTP {r.status_code}")
                 body = bytearray()
                 async for chunk in r.aiter_bytes():
                     body += chunk
@@ -102,8 +102,8 @@ class McpClient:
                         raise ToolServerError("ASSIST-TOOLS-TOO-LARGE")
                 kind = r.headers.get("content-type", "").split(";")[0].strip().lower()
                 sid = r.headers.get("mcp-session-id")
-        except httpx.HTTPError:
-            raise ToolServerError("ASSIST-TOOLS-UNREACHABLE") from None
+        except httpx.HTTPError as exc:
+            raise ToolServerError("ASSIST-TOOLS-UNREACHABLE", cause=type(exc).__name__) from None
         if sid:
             session["Mcp-Session-Id"] = sid
         if "id" not in message:

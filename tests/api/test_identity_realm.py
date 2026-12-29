@@ -18,10 +18,12 @@ from typing import Any
 import httpx
 import pytest
 from fastapi import FastAPI
+from papaia_kit.authz import RevocationLoader
 from standins.keycloak import client_auth
 from standins.realm import API, ISSUER, StandInLifecycle, StandInRealm
 
 from app.api.app import create_app
+from app.api.auth import AuthError
 from app.api.sessions import TokenSet
 from app.api.signin import WebSignIn
 from app.api.state import Installation
@@ -34,12 +36,13 @@ from app.auth.realm import (
     allowlist_with_own_client,
     realm_chain,
 )
-from app.auth.revocations import RELOAD_S, RevocationLoader, load_public_key
+from app.services.main import realm_from_env
 
 from .asgi import Client
 
 LOGOUT = "/signin/backchannel-logout"
 SETTINGS = "/api/v1/me/settings"
+RELOAD_S = 15.0
 
 
 class Clock:
@@ -57,10 +60,9 @@ class Stack:
         self.realm, self.life, self.clock = StandInRealm(), StandInLifecycle(), Clock()
         self.rows: list[dict[str, Any]] = []
         self.folder = tmp
-        key_file = tmp / "pinned.pem"
-        key_file.write_bytes(self.life.public_pem())
+        (tmp / "revocations.pub.pem").write_bytes(self.life.public_pem())
         self.publish([])
-        self.loader = RevocationLoader(tmp, load_public_key(key_file), clock=self.clock)
+        self.loader = RevocationLoader(tmp, clock=self.clock)
         audit = AuditLog(emit=self.rows.append)
         document = {"version": 1, "audiences": {API: allow}} if allow else None
         chain = realm_chain(
@@ -186,6 +188,53 @@ def test_a_revoked_person_is_refused_within_one_reload_of_the_list(tmp_path: Pat
     assert denied and denied[-1]["sub"] == "sub-ben"
     assert denied[-1]["error_code"] == "PK-IDENTITY-001"
     _no_token_in(s.rows, ben, anna)
+
+
+@pytest.mark.req("SE-56")
+def test_a_list_that_never_verified_answers_503_and_starts_no_sign_in(tmp_path: Path) -> None:
+    """A list is there and cannot be checked: refused, but not as signed out."""
+    s = Stack(tmp_path)
+    token = s.realm.token("sub-anna")
+    good = (tmp_path / "revocations.json.sig").read_bytes()
+    (tmp_path / "revocations.json.sig").write_bytes(b"0" * 64)
+    r = s.get(SETTINGS, token)
+    assert r.status_code == 503 and r.json()["code"] == "ASSIST-API-UNAVAILABLE"  # noqa: PLR2004
+    page = s.page("/settings", token)
+    assert page.status_code == 503 and "location" not in page.headers  # noqa: PLR2004
+    # The list verifies: the same token counts again, without a restart.
+    (tmp_path / "revocations.json.sig").write_bytes(good)
+    s.clock.now += RELOAD_S
+    assert s.get(SETTINGS, token).status_code == 200  # noqa: PLR2004
+
+
+@pytest.mark.req("SE-56")
+def test_a_stale_list_keeps_the_revoked_person_out(tmp_path: Path) -> None:
+    s = Stack(tmp_path)
+    issued = int(time.time()) - 5
+    ben, anna = (s.realm.token(sub, iat=issued) for sub in ("sub-ben", "sub-anna"))
+    s.publish([("sub-ben", issued + 1)])
+    assert s.get(SETTINGS, ben).status_code == 401  # noqa: PLR2004
+    (tmp_path / "revocations.json").unlink()
+    s.clock.now += 3600
+    assert s.get(SETTINGS, ben).status_code == 401  # noqa: PLR2004
+    assert s.get(SETTINGS, anna).status_code == 200  # noqa: PLR2004
+
+
+@pytest.mark.req("SE-56")
+def test_assist_api_reads_the_list_with_the_one_variable_the_core_sets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The start of assist-api with the environment of a real installation, no own variable."""
+    s = Stack(tmp_path)
+    issued = int(time.time()) - 5
+    s.publish([("sub-ben", issued + 1)])
+    monkeypatch.setattr("app.services.main.JwksCache", lambda _fetch: s.realm.keys())
+    env = {"ASSIST_OIDC_ISSUER": ISSUER, "PAPAIA_REVOCATIONS_DIR": str(tmp_path)}
+    verifier, _, _ = realm_from_env(env)
+    assert verifier.verify(s.realm.token("sub-anna", iat=issued)).subject == "sub-anna"
+    with pytest.raises(AuthError) as no:
+        verifier.verify(s.realm.token("sub-ben", iat=issued))
+    assert no.value.status == 401  # noqa: PLR2004
 
 
 @pytest.mark.req("SE-56")

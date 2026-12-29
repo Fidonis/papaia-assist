@@ -12,6 +12,26 @@
 {{ f.destructive(g.target, "/transparency/revoke", "/transparency", csrf, operation="transparency_revoke", fields=[("grant", g.id)]) }}
 {% endfor %}
 
+{#- "Withdraw" opens the same dialog for one purpose (`?withdraw=<delegation>.<purpose>`). -#}
+{% for d in delegations if d.key == withdraw %}
+{{ f.destructive(d.text, "/transparency/withdraw", "/transparency", csrf, operation="transparency_withdraw", fields=[("delegation", d.id), ("purpose", d.purpose)]) }}
+{% endfor %}
+
+{% if delegations_unread %}
+{{ ui.alert(_("Your delegations cannot be read right now. Please try again later."), tone="warning") }}
+{% endif %}
+{% if delegations %}
+{% call ui.table(_("Delegations"), columns=[{"label": _("Purpose")}, {"label": _("Granted on")}, {"label": _("Valid until")}], actions=true) %}
+  {% for d in delegations %}
+    <tr data-delegation="{{ d.purpose }}">
+      <td>{{ d.text }}</td>
+      <td>{{ d.granted }}</td>
+      <td>{{ d.until }}</td>
+      <td>{{ ui.button(_("Revoke"), variant="danger", size="sm", href="/transparency?withdraw=" ~ d.key ~ "#as-dialog") }}</td>
+    </tr>
+  {% endfor %}
+{% endcall %}
+{% endif %}
 {% if grants %}
 {% call ui.table(_("Standing grants"), columns=[{"label": _("Target")}, {"label": _("Grant")}, {"label": _("Used on")}], actions=true) %}
   {% for g in grants %}
@@ -23,8 +43,12 @@
     </tr>
   {% endfor %}
 {% endcall %}
-{% else %}
-{{ ui.empty(_("You have not lent your assistant any rights."), symbol="lock") }}
+{% endif %}
+{% if not grants and not delegations and not delegations_unread %}
+{{ ui.empty(_("You have given your assistant no delegation."), symbol="lock") }}
+{% endif %}
+{% if grant_url %}
+<p><a class="pk-link" href="{{ grant_url }}">{{ _("Grant delegation") }}</a></p>
 {% endif %}
 
 {% call ui.section(_("Sources read"), "reads") %}

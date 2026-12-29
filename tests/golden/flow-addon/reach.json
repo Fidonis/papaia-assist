@@ -1,0 +1,44 @@
+{
+  "addresses": {
+    "flow.runs": {
+      "port": 8080,
+      "service": "flow-module-relay"
+    },
+    "flow.use": {
+      "path": "/mcp/use",
+      "port": 8080,
+      "service": "flow-module-relay"
+    }
+  },
+  "audiences": {
+    "flow.runs": "flow",
+    "flow.use": "papaia-flow-use"
+  },
+  "networks": {
+    "flow-api": [
+      "<own>/flow-commands",
+      "<own>/flow-data",
+      "<own>/flow-m-api",
+      "<own>/flow-relay",
+      "papaia-papaia-flow-net"
+    ],
+    "flow-module-relay": [
+      "<own>/flow-relay",
+      "papaia-papaia-flow-modules",
+      "papaia-papaia-flow-net"
+    ]
+  },
+  "relay_routes": [
+    "GET /api/v1/me/tasks",
+    "GET /api/v1/me/tasks/summary",
+    "GET /api/v1/runs/{run_id}",
+    "GET /api/v1/tasks/{task}",
+    "GET /api/v1/workflows",
+    "GET /api/v1/workflows/{name}/input-schema",
+    "POST /api/v1/runs",
+    "POST /api/v1/tasks/{task}/decision",
+    "POST /api/v1/tasks/{task}/form",
+    "POST /api/v1/workflows/{name}/signals",
+    "POST /mcp/use"
+  ]
+}

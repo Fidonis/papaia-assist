@@ -53,8 +53,11 @@ def test_the_services_append_to_the_outbox_and_only_assist_api_delivers() -> Non
     outbox = [g for g in _grants(_sql()) if "audit_outbox" in g]
     assert sorted(outbox) == [
         "GRANT INSERT ON assist.audit_outbox TO assist_api, assist_core",
+        "GRANT INSERT ON assist.audit_outbox TO assist_gate",
         "GRANT SELECT (id, last_source_seq), UPDATE (last_source_seq)"
         " ON assist.audit_outbox_state TO assist_api, assist_core",
+        "GRANT SELECT (id, last_source_seq), UPDATE (last_source_seq)"
+        " ON assist.audit_outbox_state TO assist_gate",
         "GRANT SELECT, DELETE ON assist.audit_outbox TO assist_api",
     ]
 

@@ -41,6 +41,7 @@ from papaia_kit.authz import (
     KeyProvider,
     Request,
     RevocationSource,
+    RevocationsUnavailableError,
     ServerConfig,
     Trust,
 )
@@ -301,6 +302,9 @@ class RealmVerifier:
             principal = self.chain.check(token, request)
         except AuthzDenied as exc:
             raise AuthError(str(exc.reason), status=exc.status) from None
+        except RevocationsUnavailableError:
+            # A revocation list is there, but none verified yet: nobody can be checked.
+            raise AuthError("no revocation list verified", status=503) from None
         claims = _payload(token)
         sid = claims.get("sid") if isinstance(claims.get("sid"), str) else None
         if self.ended.ended(sub=principal.sub, sid=sid, issued_at=principal.issued_at):

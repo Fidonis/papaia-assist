@@ -16,7 +16,7 @@ version: 1
 lang: en
 codes:
   ASSIST-MODEL-UNAVAILABLE:
-    what: Assistant cannot answer right now because the model is not reachable.
+    what: Assistant cannot answer right now because the model did not answer.
     consequence: kept
     todo: Try again in a few minutes.
   ASSIST-BUDGET-EXHAUSTED:

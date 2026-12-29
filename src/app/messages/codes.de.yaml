@@ -16,7 +16,7 @@ version: 1
 lang: de
 codes:
   ASSIST-MODEL-UNAVAILABLE:
-    what: Assistant kann gerade nicht antworten, weil das Modell nicht erreichbar ist.
+    what: Assistant kann gerade nicht antworten, weil das Modell nicht geantwortet hat.
     consequence: kept
     todo: Versuchen Sie es in einigen Minuten erneut.
   ASSIST-BUDGET-EXHAUSTED:

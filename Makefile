@@ -207,7 +207,7 @@ test: ## Unit, contract and collection tests (no running stack needed; optional 
 
 .PHONY: test-core-render
 test-core-render: ## Join overrides rendered by a core checkout with Flow's bundle (PAPAIA_CORE_ROOT, PAPAIA_FLOW_ROOT)
-	$(UV_RUN) pytest -m core tests/repo/test_flow_relay_render.py tests/repo/test_install_without_assistant.py
+	$(UV_RUN) pytest -m core tests/repo/test_flow_relay_render.py tests/repo/test_tool_server_reach.py tests/repo/test_install_without_assistant.py
 
 .PHONY: test-live
 test-live: ## Tests against the local development stack (make dev-up first)

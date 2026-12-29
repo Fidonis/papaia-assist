@@ -159,3 +159,30 @@ Verworfene Alternativen:
 - **Ordner direkt in assist-api einbinden.** Ginge nur, wenn `papaia-ctl`
   stets als das Konto der Konfiguration liefe; als root ausgestellt bliebe
   der Ordner für assist-api unlesbar.
+
+## Nachtrag 2026-12-29: Auch die übrigen Zeilen erreichen Log und papaia-audit
+
+Bis dahin schrieb nur der Gedächtnisvorgang in den Ausgang. Alle anderen Zeilen
+(Vollmacht erteilt, eingelöst, verloren, entzogen; Freigabe eines Werkzeugs;
+bestätigter Aufruf; Halt; Sitzungsende) gingen mit INFO an den Logger
+`papaia.audit`, den kein Dienst eingerichtet hatte. Python verwirft solche Zeilen;
+im Lebendtest war keine zu finden.
+
+11. **Jeder Dienst richtet sein Log selbst ein** (`app.logs`), vor allem anderen:
+    `papaia.audit` als eine JSON-Zeile je Ereignis auf der Standardausgabe,
+    unabhängig von der Stufe, mit der uvicorn läuft, und nie doppelt. Eigene
+    Meldungen ab INFO gehen auf die Standardfehlerausgabe. Ein Einmalschritt, dessen
+    Ausgabe der Kern liest, schreibt auch die Audit-Zeilen dorthin.
+12. **Derselbe Ausgang für die übrigen Zeilen** (`app.db.audit_queue`). Sie gehören
+    zu keiner Transaktion von assist-db; ein Faden je Prozess hängt sie in ihrer
+    Reihenfolge an. Die Anfrage wartet nicht und scheitert nicht daran. Antwortet
+    assist-db nicht, warten höchstens 1000 Zeilen im Speicher; was darüber
+    hinausgeht oder beim Ende noch wartet, steht nur im Log, und das Log sagt es.
+    `assist_gate` darf dafür anhängen, nicht lesen oder löschen (Migration 0047).
+13. **Abgelehnte Anfragen bleiben im Log.** Die kann jeder ohne Anmeldung auslösen;
+    sie füllten sonst den Ausgang. Lesende Werkzeugaufrufe haben keine Zeile von
+    Assistant, der angefragte Server schreibt seine eigene.
+
+Verworfen: die Zeile vor der Antwort in einer eigenen Transaktion schreiben. Eine
+Störung von assist-db machte dann jede dieser Handlungen unmöglich, auch den Entzug
+einer Vollmacht.

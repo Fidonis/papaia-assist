@@ -89,6 +89,10 @@ _STATE_ASSET = re.compile(
 )
 
 
+# Why a sign-in does not count, besides 401: a new sign-in changes neither.
+REFUSED = {403: "ASSIST-API-FORBIDDEN", 503: "ASSIST-API-UNAVAILABLE"}
+
+
 def _error(request: Request, status: int, code: str) -> JSONResponse:
     # The module API of the personal area answers in the contract's error format.
     contract = me_v2.route_error(request.url.path, status, code)
@@ -376,9 +380,10 @@ def create_app(  # noqa: C901, PLR0915
         elif caller is None and refused == 403 and page and request.method == "GET":  # noqa: PLR2004
             # A page for a person signed in without a module role: the kit's state page.
             response = ui_kit.no_access_page(request, state, cid)
-        elif caller is None and refused == 403:  # noqa: PLR2004
-            # Signed in, but without a module role or an effect the allow list releases.
-            response = _error(request, 403, "ASSIST-API-FORBIDDEN")
+        elif caller is None and refused in REFUSED:
+            # Signed in, but without a module role or an effect the allow list releases;
+            # or sign-ins cannot be checked now, and a new one would not help.
+            response = _error(request, refused, REFUSED[refused])
         elif caller is None and signin is not None and page and request.method == "GET":
             target = request.url.path + (f"?{request.url.query}" if request.url.query else "")
             response = RedirectResponse(f"/signin?{urlencode({'next': target})}", 303)
