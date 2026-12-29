@@ -10,15 +10,19 @@ import asyncio
 import base64
 import json
 import os
+import ssl
+from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
+from cryptography import x509
 from fastapi import FastAPI
 from papaia_kit.catalog import parse_services
 from standins.catalog import document, entry, operation
 from standins.keycloak import GATE, ISSUER, StandInKeycloak
 from standins.mcp import EDIT, SEARCH, StandInToolServer
+from unit.test_audit_outbox import Ca
 
 from app.auth.registry_grant import (
     GateExchange,
@@ -31,6 +35,7 @@ from app.core.catalog_tools import servers_of
 from app.core.platform_tools import ALL, PERSONS, ToolError
 from app.services.gate_link import GateClient, add_gate_routes
 from app.services.gate_tools import MemoryToolStore, ToolLink
+from app.services.main import tool_server_tls
 
 STOCK: dict[str, Any] = {
     "name": "stock",
@@ -533,3 +538,24 @@ def test_without_a_grant_the_catalog_tools_stay_marked_beside_a_server_outside_t
     with pytest.raises(GrantMissingError) as no:
         run(link.offers("anna"))
     assert no.value.code == "ASSIST-GRANT-MISSING"
+
+
+@pytest.mark.req("OP-11")
+def test_the_gate_trusts_the_platform_ca_at_a_tool_server_without_a_ca_of_its_own(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The core names a CA in the catalog under kritis only (`ca`), its search needs one always."""
+    for name in ("local", "platform", "named"):
+        (tmp_path / name).write_bytes(Ca(name).pem)
+    monkeypatch.setenv("SSL_CERT_FILE", str(tmp_path / "local"))
+    env = {"ASSIST_FLOW_CA_FILE": str(tmp_path / "platform")}
+
+    def trusted(ca_file: str, env: dict[str, str]) -> set[str]:
+        context = tool_server_tls(ca_file, env)
+        assert context.verify_mode is ssl.CERT_REQUIRED and context.check_hostname
+        held = [x509.load_der_x509_certificate(d) for d in context.get_ca_certs(binary_form=True)]
+        return {c.subject.rfc4514_string().removeprefix("CN=") for c in held}
+
+    assert {"local", "platform"} <= trusted("", env)
+    assert "platform" not in trusted("", {})
+    assert trusted(str(tmp_path / "named"), env) == {"named"}

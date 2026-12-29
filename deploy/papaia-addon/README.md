@@ -204,8 +204,9 @@ wait for the outbox and does not fail with it: while assist-db does not answer,
 up to 1000 rows per service wait in memory; a row beyond that, or one that waits
 when the service ends, is in the container log only, and the log says so.
 
-Two kinds of rows are not in papaia-audit: a refused request, which anybody can
-cause without a sign-in, is in the container log only. A tool that only reads is
+Rows that are not in papaia-audit: a refused request, which anybody can cause
+without a sign-in, is in the container log only, and so are the rows of the two
+steps after a restore (`papaia-assist/assist-migrate`). A tool that only reads is
 called without a row of the assistant; the server that answers writes its own.
 
 - `assist-api` alone delivers the rows, in order, to

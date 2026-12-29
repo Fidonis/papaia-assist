@@ -63,9 +63,11 @@ sys.exit(entry.main())
 """
 
 
-def _start(tmp_path: Path, *args: str) -> subprocess.CompletedProcess[str]:
+def _start(
+    tmp_path: Path, *args: str, driver_text: str = DRIVER
+) -> subprocess.CompletedProcess[str]:
     driver = tmp_path / "driver.py"
-    driver.write_text(DRIVER, encoding="utf-8")
+    driver.write_text(driver_text, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("ASSIST_", "PAPAIA_"))} | {
         "PYTHONPATH": str(SRC),
         "PYTHONUTF8": "1",
@@ -132,3 +134,59 @@ def test_a_one_shot_step_keeps_its_result_alone_on_standard_output(tmp_path: Pat
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout) == {"done": True}
     assert r.stderr.count("papaia.audit/1") == 1
+
+
+# The real serving loop of uvicorn with its signal handling; only its inner loop is
+# replaced: it hands over a row and is told to stop at once, as by `docker stop`.
+STOPPED = """
+import asyncio, os, signal, sys
+import uvicorn
+from fastapi import FastAPI
+from app.auth.audit import AuditLog
+from app.db import audit_queue
+from app.services import main as entry
+
+class Con:
+    def transaction(self):
+        return self
+    async def __aenter__(self):
+        return self
+    async def __aexit__(self, *_):
+        return False
+    async def close(self, timeout=None):
+        return None
+
+async def connect():
+    await asyncio.sleep(0.5)
+    return Con()
+
+async def append(self, con, event):
+    print("STORED", event["operation"], flush=True)
+
+async def serve(self, sockets=None):
+    self.started = True
+    if not store:
+        store.append(audit_queue.AuditQueue("", connect=connect))
+        AuditLog(store=store[0].put).person_operation(
+            sub="sub-anna", correlation_id="c-1", client="assist-api",
+            operation="tool_release", effect="write", objects=["tools"], count=1,
+        )
+        os.kill(os.getpid(), signal.SIGTERM)
+    await asyncio.sleep(0.1)
+
+store = []
+audit_queue.Outbox.append = append
+uvicorn.Server._serve = serve
+entry.build = lambda service: FastAPI()
+sys.argv = ["app.services.main", *sys.argv[1:]]
+sys.exit(entry.main())
+"""
+
+
+@pytest.mark.req("SE-02")
+@pytest.mark.parametrize("service", ["assist-api", "assist-core", "assist-gate"])
+def test_a_stopped_service_still_writes_the_rows_that_wait(tmp_path: Path, service: str) -> None:
+    r = _start(tmp_path, service, driver_text=STOPPED)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.count("STORED tool_release") == 1
+    assert "in this log only" not in r.stderr

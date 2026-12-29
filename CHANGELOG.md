@@ -110,8 +110,8 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   lost or revoked, a release of a tool, a confirmed call, a stop, an ended session) was
   dropped, because no service had set up the log it went to. Each is one line of JSON in
   the container log now and goes to papaia-audit through the outbox, without making a
-  request wait. Refused requests are in the container log only (migration 0047,
-  ADR 0051).
+  request wait; a service that is stopped writes what waits first. Refused requests are
+  in the container log only (migration 0047, ADR 0051).
 - **A revoked person is refused before their token ends.** The manifest did not ask the
   core for the signed revocation list, so `assist-api` never had one. It does now, and a
   new key of the list after a restore is taken without a restart. A list that is there but

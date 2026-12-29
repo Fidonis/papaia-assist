@@ -852,7 +852,7 @@ def _gate() -> FastAPI:
                 grants,
                 DbToolStore(_env("ASSIST_DB_DSN")),
                 http=lambda server: httpx.AsyncClient(
-                    timeout=20, verify=ssl.create_default_context(cafile=server.ca_file or None)
+                    timeout=20, verify=tool_server_tls(server.ca_file, os.environ)
                 ),
                 per_day=int(os.environ.get("ASSIST_TOOL_CALLS_PER_DAY") or PER_DAY),
                 # The signed context for servers that take it (ADR 0036).
@@ -1518,6 +1518,20 @@ def audit_store(env: Mapping[str, str]) -> Callable[[dict[str, Any]], None] | No
     return AuditQueue(dsn).put
 
 
+def tool_server_tls(ca_file: str, env: Mapping[str, str]) -> ssl.SSLContext:
+    """What the gate trusts at a tool server: the CA its catalog entry names.
+
+    The catalog names one under `kritis` only. Otherwise the default trust store and the
+    CA of the platform PKI count, which issues the certificates of the core's own
+    servers (the document search answers with one in every profile).
+    """
+    context = ssl.create_default_context(cafile=ca_file or None)
+    platform = env.get("ASSIST_FLOW_CA_FILE", "")
+    if not ca_file and platform:
+        context.load_verify_locations(cafile=platform)
+    return context
+
+
 def with_audit_delivery(app: FastAPI, env: Mapping[str, str]) -> FastAPI:
     """assist-api delivers the module's audit outbox to papaia-audit (GV-01, ADR 0051).
 
@@ -1846,7 +1860,19 @@ def main() -> int:  # noqa: C901, PLR0911 - one branch per one-shot step
             raise SystemExit("ASSIST_CONTEXT_KEY_FILE must be set")
         print(json.dumps(signer.jwks(), indent=2))
         return 0
-    app = build(service)
+    # uvicorn raises SIGTERM once more after it has stopped. The default would end the
+    # process there; an exit runs what follows.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    try:
+        return serve_app(service, build(service), pki)
+    finally:
+        from app.db.audit_queue import close_all  # noqa: PLC0415
+
+        close_all()
+
+
+def serve_app(service: str, app: FastAPI, pki: ServicePki | None) -> int:
+    """Serve one service until the process is told to stop."""
     if service == "assist-api":
         return serve_api(app, pki, os.environ)
     if pki is None:

@@ -8,14 +8,14 @@ queue then appends it to the same outbox, from which assist-api delivers.
 
 A request never waits for the queue and never fails with it: `put` only hands the
 row over, and one thread of the process writes. While assist-db does not answer,
-the thread tries again; a row the full queue does not take, or one that is left
-when the process ends, stays in the container log only, and the log says how many.
+the thread tries again; a row the full queue does not take, one the database
+refuses, or one that is left when the process ends (`close_all`), stays in the
+container log only, and the log says so.
 """
 
 from __future__ import annotations
 
 import asyncio
-import atexit
 import logging
 import queue
 import threading
@@ -36,6 +36,15 @@ TIMEOUT_S = 10.0
 log = logging.getLogger("assist.audit")
 
 Connect = Callable[[], Awaitable[Any]]
+
+# The queues of this process that started to write.
+_open: list[AuditQueue] = []
+
+
+def close_all() -> None:
+    """Before the process ends: write what waits, or say that it did not arrive."""
+    while _open:
+        _open.pop().close()
 
 
 class AuditQueue:
@@ -78,7 +87,7 @@ class AuditQueue:
                     target=lambda: asyncio.run(self._write()), name="audit-queue", daemon=True
                 )
                 self._thread.start()
-                atexit.register(self.close)
+                _open.append(self)
 
     def close(self, timeout: float = CLOSE_S) -> None:
         """Write what waits, at most `timeout` seconds; the rest is in the log only."""
@@ -115,6 +124,9 @@ class AuditQueue:
                 except AuditEventError as exc:
                     # The kit's message names fields, never values.
                     log.warning("an audit row does not fit the format: %s", exc)
+                except (asyncpg.DataError, asyncpg.IntegrityConstraintViolationError) as exc:
+                    # Trying again cannot help, and the next rows would wait for ever.
+                    log.warning("assist-db refuses an audit row: %s", type(exc).__name__)
                 except Exception as exc:  # noqa: BLE001 - whatever fails, the thread goes on
                     if not waiting:
                         log.warning("audit rows wait for assist-db: %s", type(exc).__name__)

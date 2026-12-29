@@ -8,13 +8,14 @@ import time
 from collections.abc import Callable
 from typing import Any
 
+import asyncpg
 import pytest
 
 from app.auth.audit import AuditLog, for_papaia_audit
 from app.auth.delegations import audit_row
 from app.core.memory_log import OPERATIONS
 from app.db.audit_outbox import Outbox
-from app.db.audit_queue import AuditQueue
+from app.db.audit_queue import AuditQueue, close_all
 
 pytestmark = pytest.mark.req("SE-02")
 
@@ -137,12 +138,29 @@ def test_a_row_outside_the_format_does_not_hold_the_next(
     assert "does not fit the format" in caplog.text
 
 
+@pytest.mark.parametrize(
+    "refusal", [asyncpg.NotNullViolationError("body"), asyncpg.DataError("invalid json")]
+)
+def test_a_row_the_database_refuses_does_not_hold_the_next(
+    db: Db, caplog: pytest.LogCaptureFixture, refusal: Exception
+) -> None:
+    db.bad = refusal
+    q = AuditQueue("", connect=db.connect)
+    q.put(row(1))
+    q.put(row(2))
+    q.close()
+    assert [r["correlation_id"] for r in db.rows] == ["c-2"]
+    assert f"refuses an audit row: {type(refusal).__name__}" in caplog.text
+    assert "body" not in caplog.text and "invalid json" not in caplog.text
+
+
 def test_the_end_of_the_process_writes_what_waits(db: Db, caplog: pytest.LogCaptureFixture) -> None:
     caplog.set_level(logging.INFO)
     q = AuditQueue("", connect=db.connect)
     q.put(row(1))
     q.close()
-    q.close()  # atexit after an own close
+    q.close()
+    close_all()
     assert len(db.rows) == 1 and "in this log only" not in caplog.text
 
 

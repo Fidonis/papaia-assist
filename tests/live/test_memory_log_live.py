@@ -17,8 +17,11 @@ import asyncpg
 import pytest
 from guarantee.test_db_live import _drop
 
+from app.auth.audit import AuditLog
+from app.auth.delegations import audit_row
 from app.core import memory_log as ml
 from app.db.audit_outbox import Outbox
+from app.db.audit_queue import AuditQueue
 from app.db.shared import DbShared
 from live.test_memory_model_live import _dsn, _entry, _fresh_at, _owner
 
@@ -194,6 +197,50 @@ def test_assist_api_delivers_in_order_and_deletes_only_acknowledged_rows() -> No
             [batch] = ingest.batches
             assert [json.loads(x)["source_seq"] for x in batch.decode().splitlines()] == [1, 2]
             assert await _outbox(db) == []
+        finally:
+            await _drop(db)
+
+    asyncio.run(body())
+
+
+@pytest.mark.req("SE-02", "SE-41")
+def test_the_gate_appends_its_rows_through_the_queue_and_reads_none() -> None:
+    """The real outbox and the rights of migration 0047, not a stand-in."""
+
+    async def rows(db: str) -> list[dict[str, object]]:
+        queue = AuditQueue(_dsn(db, "assist_gate"))
+        gate = AuditLog(writer="papaia-assist/assist-gate", emit=lambda _: None, store=queue.put)
+        gate(audit_row("delegation_redeemed", "anna", "d1", "assist.tools"))
+        gate(audit_row("delegation_revoked", "anna", "d1"))
+        gate.person_operation(
+            sub="anna",
+            correlation_id="c-9",
+            client="assist-api",
+            operation="tool_release",
+            effect="write",
+            objects=["flow-use/find_workflows"],
+            count=1,
+        )
+        await asyncio.to_thread(queue.close)
+        con = await asyncpg.connect(_dsn(db, "assist_gate"))
+        try:
+            for statement in (
+                "SELECT * FROM assist.audit_outbox",
+                "DELETE FROM assist.audit_outbox",
+            ):
+                with pytest.raises(asyncpg.InsufficientPrivilegeError):
+                    await con.execute(statement)
+        finally:
+            await con.close()
+        return await _outbox(db)
+
+    async def body() -> None:
+        db = await _fresh_at(10_000)
+        try:
+            stored = await rows(db)
+            assert [r["_seq"] for r in stored] == [1, 2, 3]
+            assert [r["writer"] for r in stored] == ["papaia-assist/assist-gate"] * 3
+            assert stored[2]["operation"] == "tool_release"
         finally:
             await _drop(db)
 
