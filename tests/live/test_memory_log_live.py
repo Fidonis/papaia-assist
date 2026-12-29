@@ -212,14 +212,33 @@ def test_the_gate_appends_its_rows_through_the_queue_and_reads_none() -> None:
         gate = AuditLog(writer="papaia-assist/assist-gate", emit=lambda _: None, store=queue.put)
         gate(audit_row("delegation_redeemed", "anna", "d1", "assist.tools"))
         gate(audit_row("delegation_revoked", "anna", "d1"))
-        gate.person_operation(
+        # As `gate_tools` writes a release and a confirmed call: ids of the catalog.
+        gate.operation(
             sub="anna",
-            correlation_id="c-9",
-            client="assist-api",
             operation="tool_release",
             effect="write",
-            objects=["flow-use/find_workflows"],
-            count=1,
+            catalog_id="flow.use",
+            correlation_id="c-8",
+        )
+        gate.tool_write(
+            sub="anna",
+            correlation_id="c-9",
+            catalog_id="flow.use",
+            aud="papaia-flow-use",
+            operation="run_workflow",
+            effect="write",
+            object_ref={"type": "workflow", "id": "wf-1"},
+            refused=None,
+        )
+        gate.tool_write(
+            sub="anna",
+            correlation_id="c-10",
+            catalog_id="flow.use",
+            aud="papaia-flow-use",
+            operation="run_workflow",
+            effect="write",
+            object_ref=None,
+            refused="ASSIST-TOOLS-FAILED",
         )
         await asyncio.to_thread(queue.close)
         con = await asyncpg.connect(_dsn(db, "assist_gate"))
@@ -238,9 +257,16 @@ def test_the_gate_appends_its_rows_through_the_queue_and_reads_none() -> None:
         db = await _fresh_at(10_000)
         try:
             stored = await rows(db)
-            assert [r["_seq"] for r in stored] == [1, 2, 3]
-            assert [r["writer"] for r in stored] == ["papaia-assist/assist-gate"] * 3
-            assert stored[2]["operation"] == "tool_release"
+            assert [r["_seq"] for r in stored] == [1, 2, 3, 4, 5]
+            assert {r["writer"] for r in stored} == {"papaia-assist/assist-gate"}
+            assert [(r["operation"], r["result"]) for r in stored] == [
+                ("delegation.redeem", "allowed"),
+                ("delegation.lost", "allowed"),
+                ("tool_release", "allowed"),
+                ("run_workflow", "allowed"),
+                ("run_workflow", "denied"),
+            ]
+            assert stored[2]["catalog_id"] == "flow.use"
         finally:
             await _drop(db)
 
