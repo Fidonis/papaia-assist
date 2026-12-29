@@ -455,7 +455,8 @@ granted or withheld by the frame, every route checks the roles itself.
 (`papaia_kit.authz`) against the keys of the realm. `assist-api` and
 `assist-gate` fetch the keys from `OIDC_JWKS_URL` and send token requests to
 `OIDC_TOKEN_URL`, the endpoints on the internal network (both taken from the
-core's `.env` at install); the issuer stays `OIDC_ISSUER`.
+core's `.env` at install), and every other request (end of a session, approval on
+another device) to the endpoints beside it; the issuer stays `OIDC_ISSUER`.
 
 The bundled identity provider serves these endpoints with a certificate of the
 core's local CA, `<PAPAIA_CONFIG_DIR>/certs/local-ca.crt`. `assist-api` and
@@ -567,6 +568,8 @@ add-on network. Every network is internal:
 | Network | Members |
 | --- | --- |
 | `${PAPAIA_PROJECT}-papaia-assist-net` | `assist-api`, `assist-core`, `assist-gate`; attached by the core: `nginx-proxy-manager`, `keycloak`, `litellm`, `papaia-audit`, `smtp-relay`, `prefs`, `me-web` (My area calls the module API of the personal area at `assist-api`) |
+| `${PAPAIA_PROJECT}-papaia-assist-reader-net` | `assist-reader`; attached by the core: `litellm`, nothing else (`networks.isolated`, contract generation 16) |
+| `assist-reader-call` | `assist-reader`, `assist-core` |
 | `assist-int` | `assist-api`, `assist-core`, `assist-gate` |
 | `assist-db` | `assist-db`, `assist-migrate`, `assist-api`, `assist-core`, `assist-gate`, `assist-timer` |
 | `assist-timer-net` | `assist-timer`, `assist-api` |
@@ -576,11 +579,10 @@ add-on network. Every network is internal:
 `assist-writer-init` and `assist-audit-init` run without a network. `assist doctor --network
 deploy/papaia-addon/docker-compose.yml` checks these rules.
 
-`assist-reader` is not part of the package. Its rule is a network shared with
-nothing but the model gateway (OP-02); the core attaches the model gateway only
-to the one add-on network, which the other services and the attached core
-services share. The reader comes into the package once the core offers an
-isolated network for it (proposal papaia 0006 in `docs/upstream/`).
+`assist-reader` handles foreign content and shares a network with nothing but the
+model gateway (OP-02, ADR 0064); `assist-core` calls it over a network of these
+two alone. Neither network reaches the database, the core's proxy or the identity
+provider.
 
 ## Remembering in the conversation
 

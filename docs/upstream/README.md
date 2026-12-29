@@ -21,5 +21,5 @@ proposal.
 | [papaia 0003](papaia/0003-directory-of-tool-servers.md) | papaia `717dc5b` | no | – | not accepted |
 | [papaia 0004](papaia/0004-personal-settings-of-assist.md) | papaia `717dc5b` | no | – | taken up on the local core branch `feat/personal-settings` (`b24f31a`), not merged |
 | [papaia 0005](papaia/0005-pki-request-of-the-assist-profile.md) | papaia (after CORE-P02) | no | `PAPAIA_PKI_DIR` | taken up: `pki:` of the add-on manifest (generation 11) |
-| [papaia 0006](papaia/0006-isolated-reader-network-of-an-add-on.md) | papaia `releases/1.10.0` (generation 12) | no | – (`assist-reader` not in the add-on until accepted) | not accepted |
+| [papaia 0006](papaia/0006-isolated-reader-network-of-an-add-on.md) | papaia `releases/1.10.0` (generation 12) | no | – | taken up: `networks.isolated` of the add-on manifest (generation 16, ADR 0064) |
 | [knowledge-map 0001](papaia-knowledge-map/0001-assistant-entries-from-providers.md) | papaia-knowledge-map `f62ec8c` | no | `ASSIST_KM_PROVIDER` | not accepted |

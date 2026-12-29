@@ -29,6 +29,7 @@ docker volume ls --filter label=com.docker.compose.volume=assist-delegation-key 
 | `assist-key-init` | Einmaliger Schritt vor jedem Start: legt den Versiegelungsschlüssel der Vollmachten und den Schlüssel von `assist-gate` an, wenn keiner da ist |
 | `assist-writer-init` | Einmaliger Schritt vor jedem Start: übergibt die lokale Kopie des Löschjournals und den Schlüsselordner von `assist-api` an das Konto, dem die Konfiguration gehört |
 | `assist-api-key-init` | Einmaliger Schritt vor jedem Start: legt den Schlüssel von `assist-api` an, wenn keiner da ist, unter dem Konto von `assist-api` |
+| `assist-key-publish` | Einmaliger Schritt vor jedem Start: legt die öffentlichen Hälften der Schlüssel von `assist-api` und `assist-gate` im Konfigurationsordner des Add-ons ab, wo der Kern sie liest |
 | `assist-audit-init` | Einmaliger Schritt vor jedem Start: kopiert das Audit-Zertifikat der Quelle `papaia-assist` aus dem Ordner des Kerns für das Konto von `assist-api` (ADR 0051) |
 | `assist-api` | Seiten, Programmierschnittstelle und Mein Bereich |
 | `assist-core` | Gespräche und Planung |
