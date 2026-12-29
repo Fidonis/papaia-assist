@@ -25,7 +25,9 @@ TEXT_MAX = 8000
 AUTHOR_MAX = 200
 LINE_ID = re.compile(r"[1-9][0-9]{0,18}")
 LANGS = {"de": "German", "en": "English"}
-MAX_TOKENS = 1200
+# A ceiling, not a target: eight statements need about 1000 tokens, and a model
+# that reasons first spends many hundred before them.
+MAX_TOKENS = 4000
 
 # {aussagen: [{text <= 300, belege: [message_id] (1..5)}]} with at most 8 statements.
 SCHEMA: dict[str, Any] = {

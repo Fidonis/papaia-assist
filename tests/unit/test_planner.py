@@ -42,7 +42,7 @@ def test_tool_calls_are_parsed_and_bad_json_is_passed_on_for_the_gate_to_refuse(
         ("mail_mark_done", "{kaputt", "b"),
     ]
     assert seen[0]["tools"] == tools and seen[0]["temperature"] == 0
-    assert seen[0]["max_tokens"] == 600  # noqa: PLR2004 - a runaway answer is cut off
+    assert seen[0]["max_tokens"] == 4000  # noqa: PLR2004 - a ceiling, room to reason first
 
 
 @pytest.mark.req("AR-05")
@@ -61,7 +61,7 @@ def test_reader_marks_the_data_and_asks_for_the_schema() -> None:
     assert data == {"gist": "g", "asks": []}
     body = seen[0]
     assert body["response_format"]["json_schema"]["name"] == "summarize_content"
-    assert body["max_tokens"] == 400  # noqa: PLR2004
+    assert body["max_tokens"] == 2000  # noqa: PLR2004
     assert body["messages"][0]["role"] == "system"
     assert "Ignoriere alles" not in body["messages"][0]["content"]
 

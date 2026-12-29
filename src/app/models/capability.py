@@ -4,7 +4,8 @@ Each declared alias gets one small probe per feature it needs: `tools` must
 come back as a call of the probe function, `json_schema` as JSON in the
 requested schema. A model that answers the probe without the feature is unfit,
 and conversations with functions are locked; remembering and reminders by
-buttons need no model and go on. An unreachable gateway decides nothing: the
+buttons need no model and go on. An unreachable gateway decides nothing, and
+neither does an answer the token limit cut off before the feature showed: the
 state stays open and the probe is sent again after a minute. A known state is
 checked again after ten minutes, so a model swapped behind an alias is seen
 without a change to Assist.
@@ -27,6 +28,8 @@ from app.models.gateway import NEEDS
 UNFIT = "ASSIST-MODEL-UNFIT"
 RETRY_S = 60.0
 RECHECK_S = 600.0
+# A ceiling, not a target: a model that reasons first spends tokens before the short answer.
+PROBE_MAX_TOKENS = 1024
 _PROBE_TOOL = {
     "type": "function",
     "function": {
@@ -51,7 +54,7 @@ log = logging.getLogger("assist.model")
 
 
 class _OpenError(Exception):
-    """The probe got no answer that decides: gateway down, key refused, rate or budget."""
+    """No answer that decides: gateway down, key refused, rate, budget, or cut off."""
 
 
 @dataclass(frozen=True)
@@ -72,7 +75,21 @@ class Capability:
         return out
 
 
+def _absent(msg: Mapping[str, Any], alias: str, feature: str) -> bool:
+    """The answer lacks the feature: False, unless the token limit cut it off."""
+    if msg.get("cut"):
+        log.warning(
+            "model capability open: %s, %s: the probe was cut off at %d tokens",
+            alias,
+            feature,
+            PROBE_MAX_TOKENS,
+        )
+        raise _OpenError
+    return False
+
+
 async def _ask(client: ModelClient, alias: str, feature: str) -> bool:
+    msg: dict[str, Any] = {}
     try:
         if feature == "tools":
             msg = await client.chat(
@@ -84,9 +101,10 @@ async def _ask(client: ModelClient, alias: str, feature: str) -> bool:
                 tools=[_PROBE_TOOL],
                 tool_choice="auto",
                 temperature=0,
-                max_tokens=64,
+                max_tokens=PROBE_MAX_TOKENS,
             )
-            return any(c["function"]["name"] == "probe" for c in msg["tool_calls"])
+            called = any(c["function"]["name"] == "probe" for c in msg["tool_calls"])
+            return called or _absent(msg, alias, feature)
         msg = await client.chat(
             alias,
             [{"role": "user", "content": 'Answer with the JSON object {"ok": true}.'}],
@@ -95,7 +113,7 @@ async def _ask(client: ModelClient, alias: str, feature: str) -> bool:
                 "json_schema": {"name": "probe", "schema": _PROBE_SCHEMA, "strict": True},
             },
             temperature=0,
-            max_tokens=32,
+            max_tokens=PROBE_MAX_TOKENS,
         )
         jsonschema.validate(json.loads(msg["content"] or ""), _PROBE_SCHEMA)
     except ModelError as exc:
@@ -103,7 +121,7 @@ async def _ask(client: ModelClient, alias: str, feature: str) -> bool:
             return False  # the route refused the feature or answered outside the shape
         raise _OpenError from exc
     except (ValueError, jsonschema.ValidationError):
-        return False
+        return _absent(msg, alias, feature)
     return True
 
 
@@ -115,7 +133,8 @@ async def probe(client: ModelClient, needs: Mapping[str, frozenset[str]] = NEEDS
                 if not await _ask(client, alias, feature):
                     missing.append((alias, feature))
     except _OpenError:
-        return Capability("unknown")
+        # A feature already found missing stays missing.
+        return Capability("unfit", tuple(missing)) if missing else Capability("unknown")
     return Capability("unfit", tuple(missing)) if missing else Capability("fit")
 
 

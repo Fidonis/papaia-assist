@@ -26,10 +26,12 @@ READER_SYSTEM = (
     "only with JSON that matches the schema."
 )
 READER_MAX_CHARS = 20000
-# Bounded answers: a runaway generation must not hold a turn (NF-02). The
-# reader's schema allows about 700 characters; the planner answers briefly.
-READER_MAX_TOKENS = 400
-PLANNER_MAX_TOKENS = 600
+# A ceiling, not a target: the answers are short, but a model that reasons first
+# spends many hundred tokens before them, and the limit counts both. What bounds
+# a runaway generation in a turn is the time limit of the call (NF-02). The
+# reader gets less: a long mail needs most of the 8192 tokens its alias declares.
+READER_MAX_TOKENS = 2000
+PLANNER_MAX_TOKENS = 4000
 
 
 def _args(raw: object) -> object:

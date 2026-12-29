@@ -428,8 +428,9 @@ used). Both needs declare `max_class: confidential`, the highest value
   reminders by buttons go on. The state is in the log of `assist-core`
   (`Modell ungeeignet: <Merkmal>` with the operator text) and at
   `GET /status/model` of `assist-core` with the metrics token
-  (`ASSIST_METRICS_TOKEN`). While the gateway does not answer, the state stays
-  open and the probe is repeated after a minute.
+  (`ASSIST_METRICS_TOKEN`). While the gateway does not answer, or when the token
+  limit cut the answer to a probe off, the state stays open and the probe is
+  repeated after a minute; the log names a cut-off probe.
 - **Time limit.** A model call that takes longer than `ASSIST_MODEL_TIMEOUT_S`
   (default 30 s) counts as unavailable; functions without a model keep working.
 

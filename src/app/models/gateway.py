@@ -234,7 +234,10 @@ def _call(raw: object) -> dict[str, Any]:
 
 
 def message_of(body: object) -> dict[str, Any]:
-    """`choices[0].message` reduced to `content` and `tool_calls`, the unified fields."""
+    """`choices[0].message` reduced to `content` and `tool_calls`, the unified fields.
+
+    `cut` is there, and true, only when the token limit ended the answer.
+    """
     choices = body.get("choices") if isinstance(body, Mapping) else None
     first = choices[0] if isinstance(choices, list) and choices else None
     msg = first.get("message") if isinstance(first, Mapping) else None
@@ -246,7 +249,10 @@ def message_of(body: object) -> dict[str, Any]:
     calls = msg.get("tool_calls") or []
     if not isinstance(calls, list):
         raise _invalid("tool_calls is not a list")
-    return {"content": content, "tool_calls": [_call(c) for c in calls]}
+    out: dict[str, Any] = {"content": content, "tool_calls": [_call(c) for c in calls]}
+    if isinstance(first, Mapping) and first.get("finish_reason") == "length":
+        out["cut"] = True
+    return out
 
 
 def alias_from_env(given: str | None, name: str, default: str, feature: str) -> str:

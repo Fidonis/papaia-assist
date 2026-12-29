@@ -85,6 +85,12 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   from the catalog entry as it stands. Before, the assistant called it over https
   on every installation with a platform PKI, and the call failed where the relay
   speaks plain http, as in the profile `standard`.
+- **Models that reason before they answer.** The capability check allowed 32 and
+  64 tokens, the reader 400, the planner 600 and the summary of a room 1200. A
+  model that reasons first used them up before its answer: the check took it for
+  unfit and locked every conversation. The limits are now 1024 for the check, 2000
+  for the reader and 4000 for the other two, and a check that was cut off counts
+  as open, not as unfit.
 
 ### Security
 
