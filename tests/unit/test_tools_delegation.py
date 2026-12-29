@@ -192,6 +192,39 @@ def test_a_withdrawal_during_the_exchange_hands_out_nothing(
 
 
 @pytest.mark.req("SE-03")
+def test_a_token_in_memory_does_not_outlive_the_delegation_it_came_from() -> None:
+    g = Gate()
+    first, second = g.delegate(TOOLS), g.delegate(EVENT, TOOLS)
+    row = g.rows.rows[first]
+    g.rows.rows[first] = dataclasses.replace(row, purposes=frozenset({ROOMS, TOOLS}))
+    g.token()  # the first does not open any more, so the second was used
+    assert [r["object_ref"]["id"] for r in g.audit] == [second]
+    assert g.token() and len(g.kc.presented) == 1  # kept while the second stands
+    run(g.delegations.revoke("anna", second, TOOLS))
+    assert g.refused() == "ASSIST-GRANT-MISSING"  # though the first is still listed
+
+
+@pytest.mark.req("SE-03")
+def test_a_withdrawal_during_the_exchange_counts_also_beside_another_delegation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    g = Gate()
+    first, second = g.delegate(TOOLS), g.delegate(EVENT, TOOLS)
+    exchange = g.exchange._exchange
+
+    async def slow(subject: str, target: str) -> str:
+        raw = await exchange(subject, target)
+        await g.delegations.revoke("anna", first)
+        return raw
+
+    with monkeypatch.context() as m:
+        m.setattr(g.exchange, "_exchange", slow)
+        assert g.refused() == "ASSIST-GRANT-MISSING"
+    assert g.token()  # the next call uses the other one
+    assert [r["object_ref"]["id"] for r in g.audit] == [first, second]
+
+
+@pytest.mark.req("SE-03")
 def test_a_delegation_given_under_the_older_text_is_none_for_tools() -> None:
     g = Gate()
     did = g.delegate(EVENT, TOOLS)

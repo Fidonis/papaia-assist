@@ -305,3 +305,34 @@ def test_any_member_lifts_the_mute_of_a_group_room() -> None:
     muted, lifted = (text for _, text, _ in sender.sent)
     assert "Jede Person hier" in muted
     assert "wieder" in lifted
+
+
+@pytest.mark.req("DS-05")
+def test_a_person_whose_run_fails_does_not_hold_up_the_others() -> None:
+    journal: list[tuple[str, dict[str, object]]] = []
+    ran: list[str] = []
+
+    class Run:
+        def __init__(self, cfg: AssistantConfig) -> None:
+            self.person = cfg.person
+
+        async def retention(self) -> dict[str, int]:
+            ran.append(self.person)
+            if self.person == "ben":
+                raise ValueError("MARKE-G")
+            return {"memory_entries": 1}
+
+    build: Any = Run
+    persons = PersonRuntimes(
+        BASE, build, lambda k, f: journal.append((k, dict(f))), sources=frozenset({WEB})
+    )
+
+    async def go() -> dict[str, int]:
+        for name in ("anna", "ben", "carla"):
+            event = web_event(name, mid=name)
+            assert await persons.runtime_for(event, decode_event(event)[0]) is not None
+        return await persons.retention()
+
+    assert asyncio.run(go()) == {"memory_entries": 2}
+    assert ran == ["anna", "ben", "carla"]
+    assert journal == [("retention.failed", {"error": "ValueError"})]  # the class alone

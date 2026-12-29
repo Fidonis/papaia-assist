@@ -1215,6 +1215,11 @@
   "kind": "text"
  },
  {
+  "key": "text.4b5b383fddb5dbae",
+  "text": "To use the released functions for you, Assistant needs your delegation. Grant it on the page “Delegation for Assistant” and tick the functions and workflows in the chat there. If you granted it on the page Connections before, renew it there.",
+  "kind": "message"
+ },
+ {
   "key": "text.4be3f3d6da0d9981",
   "text": "{n} unread deliveries",
   "kind": "text"
@@ -1427,11 +1432,6 @@
  {
   "key": "text.58ff081765b15544",
   "text": "This recipient is not allowed for this step.",
-  "kind": "message"
- },
- {
-  "key": "text.592d9dbaf102b891",
-  "text": "To use the released functions for you, Assistant needs your delegation. Grant it on the page “Delegation for Assistant” and tick the functions and workflows in the chat there.",
   "kind": "message"
  },
  {

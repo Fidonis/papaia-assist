@@ -171,6 +171,7 @@ Funktionen eines Katalogservers bekommt der Planer trotzdem, gekennzeichnet mit
 `"grant": "missing"`. Nennt er eine davon, wird nichts aufgerufen; die Person
 bekommt nach der Antwort einmal in ihrem Direktgespräch die Karte
 `ASSIST-GRANT-TOOLS`, die die Seite „Vollmacht für Assistant“ und den Zweck
-nennt, den sie dort ankreuzt (ASS-29-A5, ADR 0039). Ein
+nennt, den sie dort ankreuzt, und für eine frühere Registerfreigabe die Seite
+„Verbindungen“ (ASS-29-A5, ADR 0039). Ein
 Token, das der Anmeldedienst gegen die Regeln ausstellt (zweite Zielgruppe,
 fremder Client), wird nie gesendet; der Server bietet dann nichts an.

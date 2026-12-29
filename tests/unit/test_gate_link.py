@@ -22,6 +22,7 @@ from app.auth.registry_grant import (
     RegistryGrants,
 )
 from app.auth.sealed import SealedStore
+from app.auth.transit import TransitError
 from app.connectors.connect import ConnectClient, ConnectError
 from app.services.gate_link import GateClient, PersonFirstToken, add_gate_routes
 
@@ -66,7 +67,7 @@ def test_the_api_hands_in_a_code_and_the_core_gets_the_persons_token() -> None:
 
 
 @pytest.mark.req("SE-03", "AR-08")
-def test_the_core_ends_the_sessions_of_a_person_who_left() -> None:
+def test_the_core_ends_the_sessions_of_a_person_who_left(monkeypatch: pytest.MonkeyPatch) -> None:
     app, kc, grants = gate()
     api, core = client(app, "assist-api", API), client(app, "assist-core", CORE)
     run(api.grant("anna", kc.code_for("anna"), "v", "http://a/cb"))
@@ -77,8 +78,29 @@ def test_the_core_ends_the_sessions_of_a_person_who_left() -> None:
         run(core.leave("anna"))
     assert exc.value.detail == "invalid_client" and kc.offline
     kc.client_keys = keys
+
+    async def sealed(_: Any) -> str:
+        raise TransitError("transit decrypt refused with 503")
+
+    with monkeypatch.context() as m:
+        m.setattr(grants.sessions, "open", sealed)
+        with pytest.raises(GrantMissingError) as exc:
+            run(core.leave("anna"))
+    assert exc.value.detail == "key_service" and kc.offline
     run(core.leave("anna"))
     assert not kc.offline and not run(grants.granted("anna"))
+
+
+@pytest.mark.req("SE-03")
+@pytest.mark.parametrize("body", [b"Internal Server Error", b"", b"[]"])
+def test_an_answer_that_is_no_json_object_holds_the_erasure_too(body: bytes) -> None:
+    http = httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda _: httpx.Response(500, content=body)),
+        base_url="http://assist-gate:8000",
+    )
+    with pytest.raises(GrantMissingError) as exc:
+        run(GateClient(http, caller="assist-core", secret=CORE).leave("anna"))
+    assert (exc.value.code, exc.value.detail) == ("ASSIST-GRANT-IDP", "http_500")
 
 
 @pytest.mark.req("AR-08")

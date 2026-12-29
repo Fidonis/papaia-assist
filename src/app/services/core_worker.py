@@ -387,10 +387,18 @@ class PersonRuntimes:
         return runtime
 
     async def retention(self) -> dict[str, int]:
-        """The run of ASS-11 for every person whose runtime this process holds."""
+        """The run of ASS-11 for every person whose runtime this process holds.
+
+        One person whose run fails is logged and does not hold up the others.
+        """
         total: dict[str, int] = {}
         for runtime in list(self._runtimes.values()):
-            for name, n in (await runtime.retention()).items():
+            try:
+                done = await runtime.retention()
+            except Exception as exc:  # noqa: BLE001 - the next run tries again
+                self.journal("retention.failed", {"error": type(exc).__name__})
+                continue
+            for name, n in done.items():
                 total[name] = total.get(name, 0) + n
         return total
 

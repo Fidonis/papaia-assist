@@ -80,7 +80,8 @@ def test_the_rights_check_in_shared_rooms_is_asked_for_in_a_box_of_its_own(
     assert 'value="room-check" checked' not in room
     assert "gemeinsamen Räumen" in room
     others = [f for f in fieldsets if f is not room]
-    assert any('value="event" checked' in f and 'value="tools" checked' in f for f in others)
+    # Only the reminders are ticked in advance (ADR 0039).
+    assert any('value="event" checked' in f and 'value="tools">' in f for f in others)
 
 
 @pytest.mark.req("FA-63", "AR-18")

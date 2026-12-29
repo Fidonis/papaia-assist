@@ -88,13 +88,13 @@ class GrantRows(HeldRows, Protocol):
 class Delegated(Protocol):
     """The person's delegations (`GateDelegations`)."""
 
-    async def holds(
-        self, person: str, purpose: str, max_age: float | None = None
-    ) -> str | None: ...
+    async def serves(
+        self, person: str, delegation_id: str, purpose: str, max_age: float | None = None
+    ) -> bool: ...
 
-    async def subject(
+    async def redeem(
         self, person: str, purpose: str, max_age: float | None = None
-    ) -> str | None: ...
+    ) -> tuple[str, str] | None: ...
 
     def lost(self, held: Held) -> None: ...
 
@@ -636,16 +636,17 @@ class RegistryGrants:
         await self.keep(person, offline)
         return True
 
-    async def _subject(self, person: str) -> str | None:
-        """The gate's access token from the person's grant; None: there is none, or it is lost."""
+    async def _subject(self, person: str) -> tuple[str, str] | None:
+        """The gate's access token and the grant it is from; None: there is none, or it is lost."""
         async with self.store.locked(person, renewal=True) as rows:
             held = self._mine(await rows.standing(person))
             if held is None or not held.running:
                 return None
             try:
-                return await self.sessions.renew(rows, held)
+                access = await self.sessions.renew(rows, held)
             except GrantEndedError:
                 return None
+            return None if access is None else (access, held.id)
 
     async def revoke(self, person: str) -> None:
         """The person ends the grant: the row goes, the session with its last grant."""
@@ -666,14 +667,14 @@ class RegistryGrants:
         await self.sessions.leave(self.store, person)
         self.forget(person)
 
-    async def _source(self, person: str, audience: str) -> str | None:
-        """The id of the grant a token for the audience comes from now; None: there is none."""
+    async def _stands(self, person: str, audience: str, source: str) -> bool:
+        """Whether the very grant a token came from still gives one for the audience."""
         entry = await self.store.get(person, self.target)
         if entry is not None:
-            return entry[0]
+            return entry[0] == source
         if not await self._delegable(person, audience) or self.delegations is None:
-            return None
-        return await self.delegations.holds(person, TOOLS, self.window_s)
+            return False
+        return await self.delegations.serves(person, source, TOOLS, self.window_s)
 
     async def _delegable(self, person: str, audience: str) -> bool:
         return audience != self.target and not await self.store.ever(person, self.target)
@@ -704,7 +705,7 @@ class RegistryGrants:
         if (
             cached is not None
             and cached.expires - MARGIN_S > self.clock()
-            and cached.source == await self._source(person, aud)
+            and await self._stands(person, aud, cached.source)
         ):
             return cached.raw
         # Only this token: one for another service may be in use by a call at the same time.
@@ -713,14 +714,14 @@ class RegistryGrants:
         if subject is None and await self.collect(person):
             subject = await uninterrupted(self._subject(person))
         if subject is None and self.delegations is not None and await self._delegable(person, aud):
-            subject = await self.delegations.subject(person, TOOLS, self.window_s)
+            subject = await self.delegations.redeem(person, TOOLS, self.window_s)
         if subject is None:
             raise GrantMissingError("no grant for this service")
+        access, source = subject
         raw, claims = await self.exchange.checked_step(
-            subject, person, aud, self._audiences.get(aud, "")
+            access, person, aud, self._audiences.get(aud, "")
         )
-        source = await self._source(person, aud)
-        if source is None:
+        if not await self._stands(person, aud, source):
             raise GrantMissingError("the grant was withdrawn")
         self._cache[(person, aud)] = _Kept(raw, float(claims["exp"]), claims, source)
         return raw

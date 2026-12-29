@@ -83,6 +83,7 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - **The sessions of a person who left are ended at the identity provider** before their
   data is erased. The rows were deleted without that. While the identity provider does
   not answer, the erasure of that person waits for the next run, for seven days at most.
+  A person whose erasure fails no longer stops the run for the others.
   "Person left" on the page of the tool servers ends all grants of the person now, not only
   the one for the connection registry.
 - **Tools and workflows in the chat work with the delegation.** They asked for the grant
@@ -91,7 +92,7 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   delegation for tools of a person who never gave a registry grant. The grant page says
   so: it names functions and workflows in the chat, used with the person's rights. The
   person ticks this purpose; it is no longer ticked in advance, and the card in the chat
-  names the page and the purpose instead of the page "Connections". A
+  names the page and the purpose; "Connections" only for a grant that was given there. A
   delegation given under the older text does not cover them; the person grants it again.
   Release per tool, confirmation of writing calls and limits are unchanged (migration
   0046, ADR 0039).

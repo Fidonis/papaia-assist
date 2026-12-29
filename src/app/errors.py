@@ -232,7 +232,7 @@ CATALOG = MappingProxyType(
         "ASSIST-GRANT-TOOLS": (
             "To use the released functions for you, Assistant needs your delegation. Grant it "
             "on the page “Delegation for Assistant” and tick the functions and workflows in "
-            "the chat there."
+            "the chat there. If you granted it on the page Connections before, renew it there."
         ),
         "ASSIST-WORKFLOW-CHANGED": "The workflow changed since it was offered.",
         "ASSIST-WORKFLOW-NOT-RELEASED": "The organisation has not released this workflow.",

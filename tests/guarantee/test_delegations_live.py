@@ -132,8 +132,8 @@ def test_two_processes_of_the_gate_renew_one_after_the_other() -> None:
             await grants[0].keep("anna", "offline-live-1")
             ends = "SELECT expires_at FROM assist.sealed_grants WHERE person = 'anna'"
             until = await con.fetchval(ends)
-            got = await asyncio.gather(*(grants[n % 2]._subject("anna") for n in range(8)))
-            assert got == ["access"] * 8
+            used = await asyncio.gather(*(grants[n % 2]._subject("anna") for n in range(8)))
+            assert [u and u[0] for u in used] == ["access"] * 8
             assert other.most == 1 and len(set(other.presented)) == 8  # noqa: PLR2004
             assert await con.fetchval(ends) == until
             with pytest.raises(asyncpg.InsufficientPrivilegeError):
@@ -257,21 +257,23 @@ def test_tools_take_the_delegation_only_of_a_person_without_a_registry_grant() -
             await _granted(delegations, "assist.tools")
             [row] = await delegations.list("anna")
             assert row.wording == WORDING
-            assert await grants._source("anna", "flow") == row.id
-            assert await grants._source("anna", REGISTRY) is None
-            assert await delegations.subject("anna", "assist.tools") == "access"
+            assert await grants._stands("anna", "flow", row.id)
+            assert not await grants._stands("anna", REGISTRY, row.id)
+            assert await delegations.redeem("anna", "assist.tools") == ("access", row.id)
 
             await grants.keep("anna", "offline-live-1")
-            assert await grants._source("anna", "flow") not in (row.id, None)
+            assert not await grants._stands("anna", "flow", row.id)
+            registry = await grants._subject("anna")
+            assert registry and await grants._stands("anna", "flow", registry[1])
             await grants.revoke("anna")  # the row goes, its end is noted
-            assert await grants._source("anna", "flow") is None
+            assert not await grants._stands("anna", "flow", row.id)
             noted = await con.fetch("SELECT person, revoked_by FROM assist.grant_revocations")
             assert [tuple(r) for r in noted] == [("anna", "anna")]
 
             # A row of 0.1.0 has the older text and is none for a tool.
-            assert await delegations.holds("anna", "assist.tools") == row.id
+            assert await delegations.serves("anna", row.id, "assist.tools")
             await con.execute("UPDATE assist.delegations SET wording = 1")
-            assert await delegations.holds("anna", "assist.tools") is None
+            assert not await delegations.serves("anna", row.id, "assist.tools")
         finally:
             await con.close()
             await pools.close()

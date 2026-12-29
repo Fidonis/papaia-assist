@@ -16,6 +16,7 @@ import json
 import re
 import time
 from collections.abc import Awaitable, Callable, Mapping
+from contextlib import suppress
 from typing import TYPE_CHECKING, Any
 
 import httpx
@@ -24,6 +25,7 @@ from fastapi.responses import JSONResponse, Response
 
 from app.auth.registry_grant import GrantMissingError, RegistryGrants
 from app.auth.step_token import StepTokenError
+from app.auth.transit import TransitError
 from app.channels.codec import signed
 from app.core.platform_tools import PAGES, RESOURCE_PART, RoomContext, ToolError
 from app.core.room_checks import Question
@@ -222,6 +224,8 @@ def _leave(grants: RegistryGrants) -> Callable[[dict[str, Any]], Awaitable[Respo
             await grants.leave(data["person"])
         except GrantMissingError as exc:
             return JSONResponse({"code": exc.code, "reason": exc.detail}, 502)
+        except TransitError:  # no token opens now, so no session can be ended
+            return JSONResponse({"code": "ASSIST-GRANT-IDP", "reason": "key_service"}, 502)
         return Response(status_code=204)
 
     return leave
@@ -490,7 +494,10 @@ class GateClient(DelegationCalls, OccasionCalls, PeopleCalls, RefCalls):
         """End every session of a person who left; raises when one may still live."""
         r = await self._call("/internal/registry/leave", {"person": person})
         if r.status_code != httpx.codes.NO_CONTENT:
-            why = str(r.json().get("reason", "")) if r.content else ""
+            why = ""
+            with suppress(ValueError, AttributeError):  # an error page is no JSON object
+                why = str(r.json().get("reason", ""))
+            why = why or f"http_{r.status_code}"
             raise GrantMissingError("the sessions were not ended", "ASSIST-GRANT-IDP", detail=why)
 
     async def granted(self, person: str) -> bool:

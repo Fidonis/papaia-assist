@@ -1215,6 +1215,11 @@
   "kind": "text"
  },
  {
+  "key": "text.4b5b383fddb5dbae",
+  "text": "Damit Assistant die freigegebenen Funktionen für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite „Vollmacht für Assistant“ und kreuzen Sie dort die Funktionen und Abläufe im Gespräch an. Haben Sie sie früher auf der Seite Verbindungen erteilt, erneuern Sie sie dort.",
+  "kind": "message"
+ },
+ {
   "key": "text.4be3f3d6da0d9981",
   "text": "{n} ungelesene Zustellungen",
   "kind": "text"
@@ -1427,11 +1432,6 @@
  {
   "key": "text.58ff081765b15544",
   "text": "Dieser Empfänger ist für diesen Schritt nicht zulässig.",
-  "kind": "message"
- },
- {
-  "key": "text.592d9dbaf102b891",
-  "text": "Damit Assistant die freigegebenen Funktionen für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite „Vollmacht für Assistant“ und kreuzen Sie dort die Funktionen und Abläufe im Gespräch an.",
   "kind": "message"
  },
  {

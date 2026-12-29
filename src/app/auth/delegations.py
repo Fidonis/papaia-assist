@@ -304,10 +304,12 @@ class GateDelegations:
             and (max_age is None or r.granted_at + max_age > now)
         ]
 
-    async def holds(self, person: str, purpose: str, max_age: float | None = None) -> str | None:
-        """The id of the delegation that serves `purpose`; nothing is redeemed."""
+    async def serves(
+        self, person: str, delegation_id: str, purpose: str, max_age: float | None = None
+    ) -> bool:
+        """Whether this very delegation serves `purpose` now; nothing is redeemed."""
         rows = self._serving(await self.store.of(person), purpose, max_age)
-        return rows[0].id if rows else None
+        return any(r.id == delegation_id for r in rows)
 
     async def subject(self, person: str, purpose: str, max_age: float | None = None) -> str | None:
         """The gate's access token from the person's delegation for `purpose`.
@@ -317,9 +319,18 @@ class GateDelegations:
         does not answer raises `GrantMissingError` (`ASSIST-GRANT-IDP`); the
         delegation stays then.
         """
-        return await uninterrupted(self._subject(person, purpose, max_age))
+        used = await self.redeem(person, purpose, max_age)
+        return None if used is None else used[0]
 
-    async def _subject(self, person: str, purpose: str, max_age: float | None) -> str | None:
+    async def redeem(
+        self, person: str, purpose: str, max_age: float | None = None
+    ) -> tuple[str, str] | None:
+        """As `subject`, with the id of the delegation that was used."""
+        return await uninterrupted(self._redeem(person, purpose, max_age))
+
+    async def _redeem(
+        self, person: str, purpose: str, max_age: float | None
+    ) -> tuple[str, str] | None:
         async with self.store.locked(person, renewal=True) as rows:
             for row in self._serving(await rows.of(person), purpose, max_age):
                 with suppress(GrantEndedError):
@@ -327,7 +338,7 @@ class GateDelegations:
                     if access is not None:
                         if self.audit is not None:
                             self.audit(audit_row("delegation_redeemed", person, row.id, purpose))
-                        return access
+                        return access, row.id
         return None
 
     async def revoke(self, person: str, delegation_id: str, purpose: str | None = None) -> bool:
