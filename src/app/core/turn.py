@@ -345,7 +345,7 @@ async def _extract(item: MailItem, ports: TurnPorts) -> dict[str, Any] | None:
         # assist-reader may drop the answer itself (ServiceReader); the turn checks again.
         raw = await ports.reader.read_text("summarize_content", f"{item.subject}\n\n{item.body}")
         fields = accept("summarize_content", raw).fields
-    except ReaderRejectedError:
+    except (ReaderRejectedError, ModelError):
         ports.journal("turn.reader_rejected", {"source": sid})
         return None
     return {"source": sid, "foreign": {k: _plain(v) for k, v in fields.items()}}

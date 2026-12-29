@@ -156,3 +156,18 @@ def test_a_mail_the_reader_drops_is_left_out_and_the_turn_goes_on() -> None:
     assert MARK in json.dumps(reader_model.requests)
     assert texts(r, DM) == ["Keine lesbare Mail."]
     assert any(kind == "turn.reader_rejected" for kind, _ in journal)
+
+
+@pytest.mark.req("AR-04", "NF-10")
+def test_a_mail_the_readers_model_does_not_answer_for_is_left_out_and_the_turn_goes_on() -> None:
+    class Late(ScriptModel):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            super().__call__(request)
+            raise httpx.ReadTimeout("time limit", request=request)
+
+    planner_model = ScriptModel(call("mail_unread", {}), {"content": "Keine lesbare Mail."})
+    reader_model = Late()
+    r, *_, journal = turn(planner_model, reader_model, Workspace([mail("a1", DOCUMENT)]))
+    assert len(reader_model.requests) == 1
+    assert texts(r, DM) == ["Keine lesbare Mail."]
+    assert any(kind == "turn.reader_rejected" for kind, _ in journal)

@@ -91,6 +91,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   unfit and locked every conversation. The limits are now 1024 for the check, 2000
   for the reader and 4000 for the other two, and a check that was cut off counts
   as open, not as unfit.
+- **A mail the reader cannot read in time no longer ends the turn.** When the model
+  call for a mail failed or ran into its time limit, the person got no answer at
+  all. The mail is now left out and the answer comes, as for the results of tools.
 
 ### Security
 
