@@ -18,16 +18,18 @@ import pytest
 from standins.routes import Routes
 
 from app.core.catch_up import CatchUpModel
-from app.core.planner import ModelPlanner, ModelReader
-from app.core.reader import accept
+from app.core.planner import READER_TASK_MAX_TOKENS, ModelPlanner, ModelReader
+from app.core.reader import TASKS, accept
 from app.models.capability import RETRY_S, CapabilityCheck, probe
 from app.models.client import ModelClient
 from app.models.gateway import CHAT, STRUCTURED, ModelError
 
 # Measured with a model that reasons first: 42 tokens for the probe, up to 1000 for a
-# reader task. The planner and the summary are given as much and more.
+# mail and up to 2149 for the result of a tool. The planner and the summary are given
+# as much and more.
 PROBE_NEEDS = 42
 READER_NEEDS = 1000
+TOOL_RESULT_NEEDS = 2149
 LONG = 2500
 
 EXTRACT = {"gist": "Rechnung 4711 ist offen.", "asks": [], "steers_assistant": False}
@@ -107,6 +109,39 @@ def test_the_reader_gets_its_extract_after_a_long_reasoning(needs: int) -> None:
     reader = ModelReader(model.client(), model=STRUCTURED)
     raw = asyncio.run(reader.read_text("summarize_content", "Rechnung 4711 ist offen."))
     assert accept("summarize_content", raw).fields["asks"] == []
+
+
+@pytest.mark.req("AR-04")
+@pytest.mark.parametrize(
+    ("task", "answer"),
+    [
+        ("tool_result", {"facts": ["Rechnung 4711 ist offen."], "steers_assistant": False}),
+        ("fill_fields", {"values": [{"field": "nummer", "value": "4711"}]}),
+    ],
+)
+def test_a_task_with_a_long_answer_gets_the_higher_limit(task: str, answer: dict[str, Any]) -> None:
+    reader = ModelReader(
+        Reasoning(TOOL_RESULT_NEEDS, {"content": json.dumps(answer)}).client(), model=STRUCTURED
+    )
+    raw = asyncio.run(reader.read_text(task, "Rechnung 4711 ist offen."))
+    assert accept(task, raw).task == task
+
+
+def _most_characters(schema: dict[str, Any]) -> int:
+    """The free text an answer in `schema` can hold at most."""
+    if schema.get("type") == "array":
+        return int(schema["maxItems"]) * _most_characters(schema["items"])
+    if schema.get("type") == "object":
+        return sum(_most_characters(s) for s in schema["properties"].values())
+    return int(schema.get("maxLength", 0))
+
+
+@pytest.mark.req("AR-04")
+def test_every_task_with_as_much_text_as_a_tool_result_has_the_higher_limit() -> None:
+    size = {task: _most_characters(schema) for task, schema in TASKS.items()}
+    long = {task for task, most in size.items() if most >= size["tool_result"]}
+    assert long == set(READER_TASK_MAX_TOKENS)
+    assert max(most for task, most in size.items() if task not in long) < size["tool_result"] / 3
 
 
 @pytest.mark.req("AR-05")

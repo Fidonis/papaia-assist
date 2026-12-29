@@ -26,12 +26,14 @@ READER_SYSTEM = (
     "only with JSON that matches the schema."
 )
 READER_MAX_CHARS = 20000
-# A ceiling, not a target: the answers are short, but a model that reasons first
-# spends many hundred tokens before them, and the limit counts both. What bounds
-# a runaway generation in a turn is the time limit of the call (NF-02). The
-# reader gets less: a long mail needs most of the 8192 tokens its alias declares.
-READER_MAX_TOKENS = 2000
+# Ceilings, not targets: a model that reasons first spends many hundred tokens
+# before its answer, and the limit counts both. An answer cut off costs the item
+# the reader read. What bounds a runaway generation in a turn is the time limit
+# of the call, 30 s by default (NF-02).
 PLANNER_MAX_TOKENS = 4000
+READER_MAX_TOKENS = 2000
+# The tasks whose schema allows a long answer: ten facts, twelve values.
+READER_TASK_MAX_TOKENS = {"tool_result": 4000, "fill_fields": 4000}
 
 
 def _args(raw: object) -> object:
@@ -93,7 +95,7 @@ class ModelReader:
             ],
             data_class=data_class,
             temperature=0,
-            max_tokens=READER_MAX_TOKENS,
+            max_tokens=READER_TASK_MAX_TOKENS.get(task, READER_MAX_TOKENS),
             response_format={
                 "type": "json_schema",
                 "json_schema": {"name": task, "schema": schema, "strict": True},

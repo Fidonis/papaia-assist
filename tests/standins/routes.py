@@ -21,7 +21,7 @@ class Routes:
             {
                 "alias": STRUCTURED,
                 "features": ["chat", "json_schema"],
-                "context": 8192,
+                "context": 16384,
                 "max_class": structured,
             },
         ]

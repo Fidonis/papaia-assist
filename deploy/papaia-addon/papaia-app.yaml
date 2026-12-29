@@ -303,7 +303,8 @@ exposes:
           max_class: confidential
         - alias: papaia-structured
           features: [chat, json_schema]
-          min_context: 8192
+          # 20000 characters of text (about 7000 tokens) and up to 4000 for the answer.
+          min_context: 16384
           max_class: confidential
     requires:
       addon_api: [12]

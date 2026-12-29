@@ -89,8 +89,11 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   64 tokens, the reader 400, the planner 600 and the summary of a room 1200. A
   model that reasons first used them up before its answer: the check took it for
   unfit and locked every conversation. The limits are now 1024 for the check, 2000
-  for the reader and 4000 for the other two, and a check that was cut off counts
-  as open, not as unfit.
+  for the reader (4000 for the results of tools and the values of a workflow
+  start) and 4000 for the other two, and a check that was cut off counts as open,
+  not as unfit. The manifest therefore names a context of 16384 tokens for
+  `papaia-structured`, before 8192, as for `papaia-chat`. The core does not compare
+  it with the model: check the context of a small model of your own.
 - **A mail the reader cannot read in time no longer ends the turn.** When the model
   call for a mail failed or ran into its time limit, the person got no answer at
   all. The mail is now left out and the answer comes, as for the results of tools.
