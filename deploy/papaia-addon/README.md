@@ -273,9 +273,22 @@ a new release.
   provider (RFC 7009); the consent of the client is never removed for this.
 - A revocation counts in Assistant at once; the session at the identity provider ends
   with the last grant given in the same browser session. When the identity provider ends
-  that session, all grants from it have to be given again.
+  that session, all grants from it have to be given again. A token a tool server has
+  already received is accepted there until it runs out, at most 240 s in the realm of
+  the core.
+- The purpose `assist.tools` lets the assistant use tools and workflows in the chat
+  with the person's own rights and check references in reminders; every call still
+  needs the release of the tool, and one that writes the person's confirmation. A
+  grant for the connection registry, where a person ever gave one, counts instead. A
+  delegation given with 0.1.0 does not cover tools: the person grants it again. With
+  `kritis` it covers them for the approval window only, 8 hours from the grant.
 - Grant and revocation each write one `papaia.audit/1` row
-  (`delegation_granted`, `delegation_revoked`).
+  (`delegation_granted`, `delegation_revoked`), and so do every redemption
+  (`delegation_redeemed`, the purpose as `catalog_id`) and a loss (`delegation_revoked`,
+  operation `delegation.lost`).
+- The identity provider accepts the token of a delegation once and answers with the
+  next. A delegation from a backup made before its last use is therefore lost, and the
+  person grants it again.
 
 ## Tool servers from the platform catalog
 

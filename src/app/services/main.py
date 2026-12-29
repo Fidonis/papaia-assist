@@ -781,21 +781,26 @@ def _gate() -> FastAPI:
             token_url=os.environ.get("ASSIST_OIDC_TOKEN_URL", ""),
             jwks_url=os.environ.get("ASSIST_OIDC_JWKS_URL", ""),
         )
-        # The persons' grants for the connection registry (ADR 0027).
+        from app.auth.audit import GATE_WRITER, AuditLog  # noqa: PLC0415
+        from app.auth.delegations import GateDelegations  # noqa: PLC0415
+        from app.db.delegations import DbDelegationStore  # noqa: PLC0415
+
+        # One writer for the whole gate: its rows are numbered without a gap.
+        audit = AuditLog(writer=GATE_WRITER)
         # One lock per person over both tables of grants, on connections in common.
         pools = Pools(_env("ASSIST_DB_DSN"))
+        # Delegations with declared purposes, granted on the page `assistant:delegation`
+        # (ADR 0039); same seal and client, own rows.
+        delegations = GateDelegations(DbDelegationStore(pools), sealer, exchange, audit=audit)
+        # The persons' grants for the connection registry (ADR 0027); tools, workflows and
+        # people take the delegation of a person who never gave one (ADR 0039).
         grants = RegistryGrants(
             DbGrantStore(pools),
             sealer,
             exchange,
             window_s=grant_window_s(os.environ),
+            delegations=delegations,
         )
-        from app.auth.delegations import GateDelegations  # noqa: PLC0415
-        from app.db.delegations import DbDelegationStore  # noqa: PLC0415
-
-        # Delegations with declared purposes, granted on the page `assistant:delegation`
-        # (ADR 0039); same seal and client, own rows.
-        delegations = GateDelegations(DbDelegationStore(pools), sealer, exchange)
         from app.services.gate_flow import FlowLink, NoFlow  # noqa: PLC0415
 
         # Without Flow the gate lists nothing and answers a start neutrally (ASS-31-A4).
@@ -824,7 +829,6 @@ def _gate() -> FastAPI:
         if catalog:
             from papaia_kit.catalog import ServicesReader  # noqa: PLC0415
 
-            from app.auth.audit import GATE_WRITER, AuditLog  # noqa: PLC0415
             from app.core.catalog_tools import CatalogDirectory  # noqa: PLC0415
             from app.core.room_checks import RoomCheckLimit, per_minute_from_env  # noqa: PLC0415
             from app.db.room_checks import DbRoomChecks  # noqa: PLC0415
@@ -852,7 +856,7 @@ def _gate() -> FastAPI:
                 per_day=int(os.environ.get("ASSIST_TOOL_CALLS_PER_DAY") or PER_DAY),
                 # The signed context for servers that take it (ADR 0036).
                 signer=context_signer(os.environ, ()),
-                audit=AuditLog(writer=GATE_WRITER),
+                audit=audit,
                 # Calls per catalog entry as sums without the person (ADR 0056).
                 usage=DbUsage(_env("ASSIST_DB_DSN")),
                 # The rights check per member of a group room (ADR 0054).

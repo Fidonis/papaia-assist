@@ -1430,8 +1430,8 @@ msgstr "Bitte beschreiben Sie die App in 10 bis 4000 Zeichen."
 msgid "Delegation for Assistant"
 msgstr "Vollmacht für Assistant"
 
-msgid "Assistant needs your delegation to check for you while you are not signed in, and checks only what you may see yourself."
-msgstr "Assistant braucht Ihre Vollmacht, um auch dann für Sie zu prüfen, wenn Sie nicht angemeldet sind, und prüft nur, was Sie selbst sehen dürfen."
+msgid "Assistant needs your delegation to act for you, also while you are not signed in, and only with your own rights."
+msgstr "Assistant braucht Ihre Vollmacht, um für Sie zu handeln, auch wenn Sie nicht angemeldet sind, und nur mit Ihren eigenen Rechten."
 
 msgid "You can revoke the delegation at any time in My area under “In my name”."
 msgstr "Sie können die Vollmacht jederzeit in Mein Bereich unter „In meinem Namen“ entziehen."
@@ -1442,8 +1442,8 @@ msgstr "Zwecke"
 msgid "Check reminders on arrival"
 msgstr "Erinnerungen bei Eingang prüfen"
 
-msgid "Check references in reminders"
-msgstr "Verweise in Erinnerungen prüfen"
+msgid "Use functions and workflows in the chat for you with your rights, and check references in reminders"
+msgstr "Funktionen und Abläufe im Gespräch mit Ihren Rechten für Sie nutzen und Verweise in Erinnerungen prüfen"
 
 msgid "Check in rooms what you may see"
 msgstr "In Räumen prüfen, was Sie sehen dürfen"

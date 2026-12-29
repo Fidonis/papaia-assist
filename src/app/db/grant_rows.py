@@ -57,7 +57,7 @@ class PersonRows:
                 DELEGATION,
                 str(r["id"]),
                 person,
-                binding(frozenset(r["purposes"])),
+                binding(frozenset(r["purposes"]), int(r["wording"])),
                 sealed_row(r),
                 bool(r["running"]),
             )
@@ -89,6 +89,14 @@ class PersonRows:
                 target,
             )
             if gid is not None:
+                # Its end is kept: a delegation never takes the place of a withdrawn grant.
+                await self.con.execute(
+                    "INSERT INTO assist.grant_revocations (grant_id, person, revoked_by)"
+                    " VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
+                    gid,
+                    person,
+                    "assist-gate" if lost else person,
+                )
                 await self.con.execute(
                     "SELECT assist.gov_append($1, $2, $3, $4::jsonb)",
                     "grant.lost" if lost else "grant.revoked",

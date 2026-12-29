@@ -16,9 +16,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 **Before the upgrade**
 
 - Upgrade the core to 1.16.0 first; an older core refuses this version.
-- Make a backup. `assist-migrate` applies the migrations 0042 to 0045 before the
-  start. They change functions of the database, drop one check and give the
-  gate one right on a table; no row is changed or removed.
+- Make a backup. `assist-migrate` applies the migrations 0042 to 0046 before the
+  start. They change functions of the database, drop one check, add one
+  column and give the gate rights on two tables; no row is changed or removed.
 - If a leaver was erased with 0.1.0, see "Fixed": group rooms that were muted
   then have to be muted again.
 - The upgrade asks for two persons, `PAPAIA_ASSIST_NOTIFY_OWNER` and
@@ -85,6 +85,17 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   not answer, the erasure of that person waits for the next run, for seven days at most.
   "Person left" on the page of the tool servers ends all grants of the person now, not only
   the one for the connection registry.
+- **Tools and workflows in the chat work with the delegation.** They asked for the grant
+  of the connection registry, which nobody can give in an installation without that
+  registry, so every tool server answered that the grant is missing. They now take the
+  delegation for tools of a person who never gave a registry grant. The grant page says
+  so: it names functions and workflows in the chat, used with the person's rights. A
+  delegation given under the older text does not cover them; the person grants it again.
+  Release per tool, confirmation of writing calls and limits are unchanged (migration
+  0046, ADR 0039).
+- **Every redemption and every loss of a delegation is in the audit log**, as
+  `delegation_redeemed` with its purpose and as `delegation_revoked` with the operation
+  `delegation.lost`; before, only grant and revocation by the person were.
 - **The service account of the reminders is declared** (#8). The manifest names
   `svc-assist-notify` with the right to read the notification preference and
   nothing else, an owner and a deputy; the realm sync of the core creates it and

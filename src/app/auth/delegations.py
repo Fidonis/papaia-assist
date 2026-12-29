@@ -12,6 +12,11 @@ revoked at the identity provider (RFC 7009) and the row deleted. The consent
 of the client is never removed for this, so other delegations of the person
 stay valid (ISB-S09).
 
+Each purpose serves its own use only: `assist.event` reminders on arrival,
+`assist.room-check` the rights check in rooms, `assist.tools` the tools and
+workflows of the chat and the check of references (through `RegistryGrants`,
+which takes it for a person who never gave a registry grant).
+
 Each use renews the token, which the identity provider accepts only once: the
 next one is stored before anything is done with the answer (`renewal`). A
 delegation that lost its token is taken out and has to be granted again.
@@ -28,6 +33,9 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager, suppres
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
+from papaia_kit.correlation import new_correlation_id
+
+from app.auth.audit import CATALOG_ID
 from app.auth.renewal import (
     DELEGATION,
     GrantEndedError,
@@ -41,7 +49,12 @@ from app.auth.renewal import (
 from app.auth.sealed import SealedRow, SealedStore
 from app.auth.transit import TransitSealer
 
-PURPOSES = ("assist.event", "assist.tools", "assist.room-check")
+TOOLS = "assist.tools"
+PURPOSES = ("assist.event", TOOLS, "assist.room-check")
+# The text of the grant page a delegation was given under. From 2 on the purpose
+# `assist.tools` names tools and workflows in the chat; an older one is none for them.
+WORDING = 2
+CLIENT = "assist-gate"
 FRESH_S = 300.0  # max_age of the grant's sign-in
 DAY_S = 86_400.0
 MAX_DAYS = 365
@@ -53,9 +66,13 @@ class DelegationError(PermissionError):
         self.code = code
 
 
-def binding(purposes: frozenset[str]) -> str:
-    """What the seal binds: the purposes, so nobody widens them in the database."""
-    return "delegation:" + ",".join(sorted(purposes))
+def binding(purposes: frozenset[str], wording: int) -> str:
+    """What the seal binds: the purposes and the text agreed to.
+
+    So nobody widens either in the database.
+    """
+    head = "delegation" if wording == 1 else f"delegation/{wording}"
+    return f"{head}:" + ",".join(sorted(purposes))
 
 
 @dataclass(frozen=True)
@@ -67,9 +84,11 @@ class Delegation:
     expires_at: float
     sealed: SealedRow
     last_redeemed_at: float | None = None
+    wording: int = 1
 
     def held(self) -> Held:
-        return Held(DELEGATION, self.id, self.person, binding(self.purposes), self.sealed)
+        bound = binding(self.purposes, self.wording)
+        return Held(DELEGATION, self.id, self.person, bound, self.sealed)
 
     def public(self) -> dict[str, Any]:
         """What the person and Mein Bereich see: no token, no sealed bytes."""
@@ -168,6 +187,29 @@ def check_purposes(purposes: frozenset[str]) -> None:
         raise DelegationError("only the purposes of assist-gate", "ASSIST-DELEGATION-PURPOSE")
 
 
+def audit_row(event: str, person: str, delegation_id: str, purpose: str = "") -> dict[str, Any]:
+    """The `papaia.audit/1` row of one redemption or of a loss; it never holds a token."""
+    lost = event == "delegation_revoked"
+    return {
+        "event": event,
+        "role": "server",
+        "correlation_id": new_correlation_id(),
+        "sub": person,
+        "identity_kind": "person",
+        "service_account": None,
+        "azp": CLIENT,
+        "aud": CLIENT,
+        "origin_azp": None,
+        "origin_source": None,
+        # A redemption names its purpose, as Flow's do.
+        "catalog_id": purpose or CATALOG_ID,
+        "operation": "delegation.lost" if lost else "delegation.redeem",
+        "effect": "delete" if lost else "read",
+        "object_ref": {"type": "delegation", "id": delegation_id},
+        "result": "allowed",
+    }
+
+
 class GateDelegations:
     def __init__(
         self,
@@ -176,9 +218,16 @@ class GateDelegations:
         provider: Provider,
         *,
         clock: Callable[[], float] = time.time,
+        audit: Callable[[dict[str, Any]], None] | None = None,
     ) -> None:
         self.store, self.provider, self.clock = store, provider, clock
-        self.sessions = GrantSessions(sealed, provider)
+        self.audit = audit
+        self.sessions = GrantSessions(sealed, provider, self.lost)
+
+    def lost(self, held: Held) -> None:
+        """The provider or a failure ended the delegation, not the person: one row says so."""
+        if self.audit is not None and held.table == DELEGATION:
+            self.audit(audit_row("delegation_revoked", held.person, held.id))
 
     async def grant(
         self,
@@ -214,7 +263,8 @@ class GateDelegations:
             purposes,
             now,
             now + max_days * DAY_S,
-            await self.sessions.seal(did, person, binding(purposes), offline),
+            await self.sessions.seal(did, person, binding(purposes, WORDING), offline),
+            wording=WORDING,
         )
         # A new grant of the same purposes replaces the old one. The old session ends,
         # unless it is the new one's too: both given in the same browser.
@@ -241,23 +291,42 @@ class GateDelegations:
         now = self.clock()
         return [r for r in rows if r.expires_at > now]
 
-    async def subject(self, person: str, purpose: str) -> str | None:
+    def _serving(
+        self, rows: Iterable[Delegation], purpose: str, max_age: float | None
+    ) -> Sequence[Delegation]:
+        """Those that serve exactly this purpose now, the oldest first."""
+        now = self.clock()
+        return [
+            r
+            for r in self._running(rows)
+            if purpose in r.purposes
+            and (purpose != TOOLS or r.wording >= WORDING)
+            and (max_age is None or r.granted_at + max_age > now)
+        ]
+
+    async def holds(self, person: str, purpose: str, max_age: float | None = None) -> str | None:
+        """The id of the delegation that serves `purpose`; nothing is redeemed."""
+        rows = self._serving(await self.store.of(person), purpose, max_age)
+        return rows[0].id if rows else None
+
+    async def subject(self, person: str, purpose: str, max_age: float | None = None) -> str | None:
         """The gate's access token from the person's delegation for `purpose`.
 
+        `max_age`: seconds since the grant, where the use allows less than its term.
         None: there is no such delegation, or it has just been lost. A provider that
         does not answer raises `GrantMissingError` (`ASSIST-GRANT-IDP`); the
         delegation stays then.
         """
-        return await uninterrupted(self._subject(person, purpose))
+        return await uninterrupted(self._subject(person, purpose, max_age))
 
-    async def _subject(self, person: str, purpose: str) -> str | None:
+    async def _subject(self, person: str, purpose: str, max_age: float | None) -> str | None:
         async with self.store.locked(person, renewal=True) as rows:
-            for row in self._running(await rows.of(person)):
-                if purpose not in row.purposes:
-                    continue
+            for row in self._serving(await rows.of(person), purpose, max_age):
                 with suppress(GrantEndedError):
                     access = await self.sessions.renew(rows, row.held())
                     if access is not None:
+                        if self.audit is not None:
+                            self.audit(audit_row("delegation_redeemed", person, row.id, purpose))
                         return access
         return None
 
@@ -272,7 +341,7 @@ class GateDelegations:
             token = await self.sessions.open(row.held())
             rest = row.purposes - {purpose} if purpose is not None else frozenset()
             if rest and token is not None:
-                sealed = await self.sessions.seal(row.id, person, binding(rest), token)
+                sealed = await self.sessions.seal(row.id, person, binding(rest, row.wording), token)
                 await rows.update(replace(row, purposes=rest, sealed=sealed))
                 return True
             await rows.drop(row.held(), lost=False)

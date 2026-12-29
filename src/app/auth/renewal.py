@@ -37,7 +37,7 @@ import base64
 import inspect
 import json
 import logging
-from collections.abc import AsyncIterator, Coroutine
+from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import AbstractAsyncContextManager, asynccontextmanager, suppress
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -175,8 +175,16 @@ class GrantSessions:
     grant given just now, which that could end as well.
     """
 
-    def __init__(self, sealed: Sealer, provider: Renewer) -> None:
+    def __init__(
+        self, sealed: Sealer, provider: Renewer, lost: Callable[[Held], None] | None = None
+    ) -> None:
         self.sealed, self.provider = sealed, provider
+        self.lost = lost  # told of every grant that ended without the person
+
+    async def _lose(self, rows: HeldRows, held: Held) -> None:
+        await rows.drop(held, lost=True)
+        if self.lost is not None:
+            self.lost(held)
 
     async def seal(self, grant_id: str, person: str, binding: str, token: str) -> SealedRow:
         row: SealedRow = await _maybe(
@@ -288,7 +296,7 @@ class GrantSessions:
             log.error("grant %s is lost: storing failed (%s)", held.id, type(exc).__name__)  # noqa: TRY400
             with suppress(Exception):  # otherwise the provider refuses the old token next time
                 async with asyncio.timeout(STORE_S):
-                    await rows.drop(held, lost=True)
+                    await self._lose(rows, held)
             await self._end_if_last(rows, held, new.offline)
             raise GrantEndedError("the renewed grant could not be stored") from None
         if not kept:  # erased meanwhile
@@ -315,4 +323,4 @@ class GrantSessions:
             lost += [h for h in await self._sharing(rows, held.person, session) if h.id != held.id]
         for h in lost:
             log.warning("grant %s is lost: the identity provider refused its session", h.id)
-            await rows.drop(h, lost=True)
+            await self._lose(rows, h)

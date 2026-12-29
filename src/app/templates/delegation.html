@@ -4,7 +4,7 @@
 {% block content %}
 {% set labels = {
   "event": _("Check reminders on arrival"),
-  "tools": _("Check references in reminders"),
+  "tools": _("Use functions and workflows in the chat for you with your rights, and check references in reminders"),
   "room-check": _("Check in rooms what you may see"),
 } %}
 <div class="pk-stack" data-pk-gap="lg">
@@ -12,7 +12,7 @@
   <div class="pk-stack">
   {% if error %}{{ ui.alert(error | shown, tone="error") }}{% endif %}
   {#- ASS-46-A2: at most three sentences: what it allows, where it is revoked, the password. -#}
-  <p>{{ _("Assistant needs your delegation to check for you while you are not signed in, and checks only what you may see yourself.") }}</p>
+  <p>{{ _("Assistant needs your delegation to act for you, also while you are not signed in, and only with your own rights.") }}</p>
   <p>{{ _("You can revoke the delegation at any time in My area under “In my name”.") }}</p>
   <form method="post" action="/delegation" class="pk-stack">
     {{ f.token(csrf) }}

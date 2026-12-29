@@ -74,6 +74,18 @@ class GrantRows(PersonRows):
             return None
         return str(r["grant_id"]), sealed_row(r)
 
+    async def ever(self, person: str, target: str) -> bool:
+        """Whether the person ever gave this grant: one is kept, or the end of one is."""
+        return bool(
+            await self.con.fetchval(
+                "SELECT EXISTS (SELECT 1 FROM assist.sealed_grants WHERE person = $1"
+                " AND target = $2) OR EXISTS (SELECT 1 FROM assist.grant_revocations"
+                " WHERE person = $1)",
+                person,
+                target,
+            )
+        )
+
     async def renewed(self, grant_id: str, row: SealedRow) -> bool:
         """The next token in the place of this one; False: the grant is gone.
 
@@ -95,6 +107,9 @@ class GrantRows(PersonRows):
 class DbGrantStore(PersonStore):
     async def get(self, person: str, target: str) -> tuple[str, SealedRow] | None:
         return await GrantRows(await self.pools.pool()).get(person, target)
+
+    async def ever(self, person: str, target: str) -> bool:
+        return await GrantRows(await self.pools.pool()).ever(person, target)
 
     @asynccontextmanager
     async def locked(self, person: str, *, renewal: bool = False) -> AsyncIterator[GrantRows]:

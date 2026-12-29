@@ -15,7 +15,7 @@ import pytest
 from standins.keycloak import offline_token
 
 from app.auth import renewal
-from app.auth.delegations import GateDelegations
+from app.auth.delegations import WORDING, GateDelegations
 from app.auth.registry_grant import REGISTRY, RegistryGrants
 from app.auth.renewal import GrantEndedError, GrantMissingError, Renewed
 from app.auth.sealed import SealedStore
@@ -95,13 +95,13 @@ def test_a_delegation_lives_in_the_gates_table_and_is_revoked_per_purpose() -> N
     run(body)
 
 
-async def _granted(gate: GateDelegations) -> str:
+async def _granted(gate: GateDelegations, purpose: str = "assist.event") -> str:
     d = await gate.grant(
         "anna",
         "c",
         "v",
         "https://a.example.org/cb",
-        purposes=frozenset({"assist.event"}),
+        purposes=frozenset({purpose}),
         max_days=180,
     )
     return d.id
@@ -240,6 +240,41 @@ def test_the_last_of_both_tables_ends_the_session_across_processes() -> None:
             assert await gate.list("anna") == [] and not await other.granted("anna")
             await here.close()
             await there.close()
+
+    run(body)
+
+
+@pytest.mark.req("SE-03", "NF-07")
+def test_tools_take_the_delegation_only_of_a_person_without_a_registry_grant() -> None:
+    async def body(db: str) -> None:
+        dsn = f"postgresql://assist_gate:dev-only-db@{HOST}:{PORT}/{db}"
+        pools, sealed = Pools(dsn), SealedStore.with_new_master_key()
+        delegations = GateDelegations(DbDelegationStore(pools), sealed, Provider())
+        other: Any = Provider()
+        grants = RegistryGrants(DbGrantStore(pools), sealed, other, delegations=delegations)
+        con = await _as(db, "assist_gate")
+        try:
+            await _granted(delegations, "assist.tools")
+            [row] = await delegations.list("anna")
+            assert row.wording == WORDING
+            assert await grants._source("anna", "flow") == row.id
+            assert await grants._source("anna", REGISTRY) is None
+            assert await delegations.subject("anna", "assist.tools") == "access"
+
+            await grants.keep("anna", "offline-live-1")
+            assert await grants._source("anna", "flow") not in (row.id, None)
+            await grants.revoke("anna")  # the row goes, its end is noted
+            assert await grants._source("anna", "flow") is None
+            noted = await con.fetch("SELECT person, revoked_by FROM assist.grant_revocations")
+            assert [tuple(r) for r in noted] == [("anna", "anna")]
+
+            # A row of 0.1.0 has the older text and is none for a tool.
+            assert await delegations.holds("anna", "assist.tools") == row.id
+            await con.execute("UPDATE assist.delegations SET wording = 1")
+            assert await delegations.holds("anna", "assist.tools") is None
+        finally:
+            await con.close()
+            await pools.close()
 
     run(body)
 

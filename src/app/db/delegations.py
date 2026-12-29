@@ -41,6 +41,7 @@ def _row(r: asyncpg.Record) -> Delegation:
         expires_at=r["expires_at"].timestamp(),
         sealed=sealed_row(r),
         last_redeemed_at=None if redeemed is None else redeemed.timestamp(),
+        wording=int(r["wording"]),
     )
 
 
@@ -57,14 +58,15 @@ class DelegationRows(PersonRows):
                 await self.con.execute(_REVOKE, replaces)
             await self.con.execute(
                 "INSERT INTO assist.delegations (id, person, purposes, ciphertext, nonce,"
-                " wrapped_key, key_nonce, key_version, granted_at, expires_at)"
-                " VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+                " wrapped_key, key_nonce, key_version, granted_at, expires_at,"
+                " wording) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
                 row.id,
                 row.person,
                 sorted(row.purposes),
                 *_sealed(row.sealed),
                 _at(row.granted_at),
                 _at(row.expires_at),
+                row.wording,
             )
 
     async def update(self, row: Delegation) -> None:

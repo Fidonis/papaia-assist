@@ -58,6 +58,7 @@ ALGORITHMS = ["RS256", "ES256", "PS256"]
 GRANT_SCOPE = "openid offline_access"
 # The token of a refresh is only the subject of the exchange, so it carries no more than this.
 REFRESH_SCOPE = "openid"
+TOOLS = "assist.tools"  # the purpose of a delegation for tools, workflows and people
 # Answers to a revocation that leave nothing to ask again: ended, or no such endpoint.
 ENDED = {httpx.codes.OK, httpx.codes.NOT_FOUND, httpx.codes.METHOD_NOT_ALLOWED}
 UNKNOWN_TOKEN = {"invalid_token", "invalid_grant"}
@@ -84,9 +85,27 @@ class GrantRows(HeldRows, Protocol):
         ...
 
 
+class Delegated(Protocol):
+    """The person's delegations (`GateDelegations`)."""
+
+    async def holds(
+        self, person: str, purpose: str, max_age: float | None = None
+    ) -> str | None: ...
+
+    async def subject(
+        self, person: str, purpose: str, max_age: float | None = None
+    ) -> str | None: ...
+
+    def lost(self, held: Held) -> None: ...
+
+
 class GrantStore(Protocol):
     async def get(self, person: str, target: str) -> tuple[str, SealedRow] | None:
         """As under the lock, to look only."""
+        ...
+
+    async def ever(self, person: str, target: str) -> bool:
+        """Whether the person ever gave this grant, whatever became of it."""
         ...
 
     def locked(
@@ -106,6 +125,7 @@ class MemoryGrantStore:
     events: list[tuple[str, str, dict[str, str]]] = field(default_factory=list)
     clock: Callable[[], float] = time.time
     ends: dict[str, float] = field(default_factory=dict)
+    ended: set[tuple[str, str]] = field(default_factory=set)
     beside: Any = None  # the delegations of the same gate (`share`)
     locks: Locks = field(default_factory=Locks)
 
@@ -163,9 +183,13 @@ class MemoryGrantStore:
         if held.table != REGISTRY_GRANT:
             await self.beside.drop(held, lost=lost)
         elif self.rows.pop((held.person, held.binding), None) is not None:
+            self.ended.add((held.person, held.binding))
             kind = "grant.lost" if lost else "grant.revoked"
             detail = {"grant": held.id, "target": held.binding}
             self.events.append((kind, held.person, detail))
+
+    async def ever(self, person: str, target: str) -> bool:
+        return (person, target) in self.ended or (person, target) in self.rows
 
     async def renewed(self, grant_id: str, row: SealedRow) -> bool:
         key = next((k for k, v in self.rows.items() if v[0] == grant_id), None)
@@ -488,8 +512,25 @@ class GateExchange:
         return why
 
 
+@dataclass(frozen=True)
+class _Kept:
+    """A token the gate keeps for its short lifetime, and the grant it came from."""
+
+    raw: str = field(repr=False)
+    expires: float
+    claims: dict[str, Any] = field(repr=False)
+    source: str
+
+
 class RegistryGrants:
-    """The gate's side: grants for the registry and tokens from them."""
+    """The gate's side: grants for the registry and tokens from them.
+
+    The further audiences (tool servers, Flow, people) take the person's registry
+    grant if there is one. Without one they take the delegation `assist.tools`, but
+    only for a person who never gave a registry grant: `store.ever` finds a grant
+    that is kept, also revoked or run out, or the end the gate or assist-api noted
+    of one. The registry itself is never reached with a delegation.
+    """
 
     def __init__(
         self,
@@ -500,15 +541,18 @@ class RegistryGrants:
         target: str = REGISTRY,
         clock: Callable[[], float] = time.time,
         window_s: float | None = None,
+        delegations: Delegated | None = None,
     ) -> None:
         self.store, self.exchange = store, exchange
-        self.sessions = GrantSessions(sealed, exchange)
+        self.sessions = GrantSessions(sealed, exchange, delegations.lost if delegations else None)
         self.target, self.clock = target, clock
         # With a window every grant ends by itself after it (profile kritis);
         # None: a standing grant that lasts while the provider keeps the session.
+        # A delegation taken in its place counts no longer than that either.
         self.window_s = window_s
-        # (person, audience) -> (token, expiry, its checked claims)
-        self._cache: dict[tuple[str, str], tuple[str, float, dict[str, Any]]] = {}
+        self.delegations = delegations
+        # (person, audience) -> the token
+        self._cache: dict[tuple[str, str], _Kept] = {}
         # Further audiences the same grant may be exchanged for: audience -> scope.
         self._audiences: dict[str, str] = {}
         # person -> (code shown, request id, monotonic end of the request)
@@ -622,6 +666,18 @@ class RegistryGrants:
         await self.sessions.leave(self.store, person)
         self.forget(person)
 
+    async def _source(self, person: str, audience: str) -> str | None:
+        """The id of the grant a token for the audience comes from now; None: there is none."""
+        entry = await self.store.get(person, self.target)
+        if entry is not None:
+            return entry[0]
+        if not await self._delegable(person, audience) or self.delegations is None:
+            return None
+        return await self.delegations.holds(person, TOOLS, self.window_s)
+
+    async def _delegable(self, person: str, audience: str) -> bool:
+        return audience != self.target and not await self.store.ever(person, self.target)
+
     async def granted(self, person: str) -> bool:
         return await self.store.get(person, self.target) is not None
 
@@ -644,21 +700,29 @@ class RegistryGrants:
         if aud != self.target and aud not in self._audiences:
             raise GrantMissingError("the grant is not for this service", "ASSIST-GRANT-EXCHANGE")
         cached = self._cache.get((person, aud))
-        # A revocation still counts: the grant must exist for every use.
-        fresh = cached is not None and cached[1] - MARGIN_S > self.clock()
-        if cached is not None and fresh and await self.store.get(person, self.target):
-            return cached[0]
+        # A withdrawal still counts: the grant of the token must exist for every use.
+        if (
+            cached is not None
+            and cached.expires - MARGIN_S > self.clock()
+            and cached.source == await self._source(person, aud)
+        ):
+            return cached.raw
         # Only this token: one for another service may be in use by a call at the same time.
         self._cache.pop((person, aud), None)
         subject = await uninterrupted(self._subject(person))
         if subject is None and await self.collect(person):
             subject = await uninterrupted(self._subject(person))
+        if subject is None and self.delegations is not None and await self._delegable(person, aud):
+            subject = await self.delegations.subject(person, TOOLS, self.window_s)
         if subject is None:
-            raise GrantMissingError("no grant for the registry")
+            raise GrantMissingError("no grant for this service")
         raw, claims = await self.exchange.checked_step(
             subject, person, aud, self._audiences.get(aud, "")
         )
-        self._cache[(person, aud)] = (raw, float(claims["exp"]), claims)
+        source = await self._source(person, aud)
+        if source is None:
+            raise GrantMissingError("the grant was withdrawn")
+        self._cache[(person, aud)] = _Kept(raw, float(claims["exp"]), claims, source)
         return raw
 
     def claims(self, token: str) -> dict[str, Any]:
@@ -667,7 +731,7 @@ class RegistryGrants:
         Only a token `token()` handed out and still keeps has claims here; any other
         is refused, so nothing is ever taken from a token whose signature was not checked.
         """
-        for raw, _, claims in self._cache.values():
-            if raw == token:
-                return dict(claims)
+        for kept in self._cache.values():
+            if kept.raw == token:
+                return dict(kept.claims)
         raise GrantMissingError("the token is not one the gate holds", "ASSIST-GRANT-EXCHANGE")

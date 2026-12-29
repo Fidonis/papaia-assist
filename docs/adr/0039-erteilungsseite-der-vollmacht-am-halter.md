@@ -94,6 +94,37 @@ Einwilligung des Clients.
    - Ende und Zwecke ändert eine Erneuerung nicht. Erinnerungen bei Eingang werden
      bei einem stummen Anmeldedienst nicht angehalten, sie warten.
 
+9. **Werkzeuge und Abläufe im Gespräch.** Der Zweck `assist.tools` gilt für
+   Werkzeuge und Abläufe im Gespräch, die Personensuche und die Prüfung von
+   Verweisen in Erinnerungen; der Text der Seite nennt Funktionen (so heißen
+   Werkzeuge in der Oberfläche), Abläufe und Verweise und sagt, dass Assistant mit den Rechten der Person handelt. Bis
+   0.1.0 nannte er nur die Verweise, und Werkzeuge verlangten die
+   Registerfreigabe (ADR 0027), die ohne Verbindungsregister niemand erteilen
+   kann. Es gilt:
+   - Jeder Zweck dient nur seiner Nutzung. Die Zielgruppen bleiben die der
+     freigegebenen Werkzeugserver, von Flow und der Personensuche, eine je
+     Tausch; das Register selbst erreicht eine Vollmacht nie. Freigabe je
+     Werkzeug, Bestätigung beim Schreiben, Grenzen und Raumregeln gelten
+     unverändert.
+   - Eine Registerfreigabe geht vor. Die Vollmacht tritt nur ein, wenn die Person
+     nie eine erteilt hat: Es gibt weder eine Zeile in `assist.sealed_grants`, auch
+     keine abgelaufene, noch ein vermerktes Ende in `assist.grant_revocations`. Das
+     Tor vermerkt dort seit Migration 0046 jedes Ende, auch einen Verlust.
+   - `wording` hält fest, unter welchem Text die Vollmacht erteilt wurde, und ist
+     mit versiegelt. Eine ältere gilt für Werkzeuge als nicht erteilt; ihre anderen
+     Zwecke bleiben.
+   - Wo eine Freigabe nur Stunden gilt (`kritis`, `ASSIST_APPROVAL_WINDOW_HOURS`),
+     gilt die Vollmacht für Werkzeuge ebenfalls nur so lange ab der Erteilung.
+   - Nach einem Entzug entsteht kein neues Token, und das Tor gibt auch das im
+     Speicher nicht mehr heraus. Ein Token, das ein Werkzeugserver schon hat,
+     gilt dort bis zu seinem Ende, im Realm des Kerns höchstens 240 s.
+10. **Audit der Einlösung.** Jede Erneuerung für einen Zweck schreibt eine Zeile
+    `delegation_redeemed` mit dem Zweck als `catalog_id` und der Kennung der
+    Vollmacht, ohne Token. Aufrufe, die das Token im Speicher nutzen, lösen nichts
+    ein und schreiben keine. Geht eine Vollmacht verloren, steht das als
+    `delegation_revoked` mit der Operation `delegation.lost` im Protokoll; ein
+    eigenes Ereignis kennt `papaia.audit/1` dafür nicht.
+
 ## Folgen
 
 - `assist-api` liest `services.json` schreibgeschützt
@@ -126,5 +157,3 @@ Einwilligung des Clients.
     oder lehnt er das Tor als Client ab, wartet die Löschung dieser Person auf den nächsten
     Lauf (`retention.held` mit dem Grund), höchstens sieben Tage; danach wird gelöscht und die
     Sitzung läuft von selbst aus (`retention.sessions_left`).
-- Die Einlösung je Schritt (Erneuerung, Tausch, Audit `delegation_redeemed`)
-  folgt mit den Anlassregeln.

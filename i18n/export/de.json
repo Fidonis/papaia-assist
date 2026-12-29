@@ -1100,11 +1100,6 @@
   "kind": "text"
  },
  {
-  "key": "text.42aa847d92cc7fa2",
-  "text": "Verweise in Erinnerungen prüfen",
-  "kind": "text"
- },
- {
   "key": "text.42e696a229ff2133",
   "text": "Selbstständig",
   "kind": "text"
@@ -1262,6 +1257,11 @@
  {
   "key": "text.50300785c17f7908",
   "text": "Mails in meine Ordner verschieben",
+  "kind": "text"
+ },
+ {
+  "key": "text.507b3d1a88ff976d",
+  "text": "Assistant braucht Ihre Vollmacht, um für Sie zu handeln, auch wenn Sie nicht angemeldet sind, und nur mit Ihren eigenen Rechten.",
   "kind": "text"
  },
  {
@@ -1547,6 +1547,11 @@
  {
   "key": "text.654fa74396b11cb3",
   "text": "Dieser Server ist für Sie nicht freigegeben.",
+  "kind": "text"
+ },
+ {
+  "key": "text.65d6b7c48531fbcc",
+  "text": "Funktionen und Abläufe im Gespräch mit Ihren Rechten für Sie nutzen und Verweise in Erinnerungen prüfen",
   "kind": "text"
  },
  {
@@ -2563,11 +2568,6 @@
   "key": "text.b0a7e96d544d7ff6",
   "text": "Eine Merkkarte je Nachricht.",
   "kind": "message"
- },
- {
-  "key": "text.b0c8b0f5ee1b9cd6",
-  "text": "Assistant braucht Ihre Vollmacht, um auch dann für Sie zu prüfen, wenn Sie nicht angemeldet sind, und prüft nur, was Sie selbst sehen dürfen.",
-  "kind": "text"
  },
  {
   "key": "text.b16bf21df63df8ba",

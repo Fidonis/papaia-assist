@@ -158,7 +158,8 @@ def test_the_card_shows_the_purposes_in_plain_words_and_no_line_for_flow(setup: 
     assert "Vollmacht für Assistant" in text
     for sentence in (
         "Erinnerungen bei Eingang prüfen",
-        "Verweise in Erinnerungen prüfen",
+        "Funktionen und Abläufe im Gespräch mit Ihren Rechten für Sie nutzen und"
+        " Verweise in Erinnerungen prüfen",
         "In Räumen prüfen, was Sie sehen dürfen",
         "Zur Bestätigung geben Sie Ihr Kennwort erneut ein.",
         "Die Vollmacht für Ihre Abläufe erteilen Sie in Flow.",
