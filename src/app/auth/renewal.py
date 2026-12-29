@@ -59,7 +59,8 @@ class GrantMissingError(PermissionError):
         self, message: str, code: str = "ASSIST-GRANT-MISSING", *, detail: str = ""
     ) -> None:
         super().__init__(message)
-        # detail: the code shown with an approval request, for the person only
+        # detail: the code shown with an approval request, for the person only, or why
+        # the provider ended no session
         self.code, self.detail = code, detail
 
 
@@ -78,8 +79,8 @@ class Renewed:
 class Renewer(Protocol):
     async def renew(self, offline: str) -> Renewed: ...
 
-    async def end(self, offline: str) -> bool:
-        """End the session of the token; False: it may still live."""
+    async def end(self, offline: str) -> str | None:
+        """End the session of the token. None: done; else why it may still live."""
         ...
 
 
@@ -241,11 +242,17 @@ class GrantSessions:
             ended: set[str] = set()
             for held in standing:
                 token = await self.open(held)
-                session = session_of(token) if token is not None else None
-                if token is None or session in ended:
+                if token is None:
+                    # Changed, or sealed under a key that is gone: nobody can end it here.
+                    log.warning("grant %s does not open: its session runs out", held.id)
                     continue
-                if not await self.provider.end(token):
-                    raise GrantMissingError("a session was not ended", "ASSIST-GRANT-IDP")
+                session = session_of(token)
+                if session in ended:
+                    continue
+                if (why := await self.provider.end(token)) is not None:
+                    raise GrantMissingError(
+                        "a session was not ended", "ASSIST-GRANT-IDP", detail=why
+                    )
                 if session is not None:
                     ended.add(session)
             for held in standing:

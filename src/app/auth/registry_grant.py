@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import secrets
 import time
 import uuid
@@ -57,6 +58,9 @@ ALGORITHMS = ["RS256", "ES256", "PS256"]
 GRANT_SCOPE = "openid offline_access"
 # The token of a refresh is only the subject of the exchange, so it carries no more than this.
 REFRESH_SCOPE = "openid"
+# Answers to a revocation that leave nothing to ask again: ended, or no such endpoint.
+ENDED = {httpx.codes.OK, httpx.codes.NOT_FOUND, httpx.codes.METHOD_NOT_ALLOWED}
+UNKNOWN_TOKEN = {"invalid_token", "invalid_grant"}
 # A cached token is not handed out in its last seconds.
 MARGIN_S = 30.0
 
@@ -455,10 +459,12 @@ class GateExchange:
             return "slow", "", ""
         return "denied", "", ""
 
-    async def end(self, offline: str) -> bool:
-        """End a session at the provider; False: no answer, or one that ends nothing.
+    async def end(self, offline: str) -> str | None:
+        """End a session at the provider. None: done; else why it may still live.
 
-        A token the provider does not know (400) has no session any more.
+        Done is also what asking again would not change: the provider does not know the
+        token (`UNKNOWN_TOKEN`), or it ends no sessions on request (404, 405). A refused
+        client, a failure or no answer says nothing of the session.
         """
         try:
             async with asyncio.timeout(PROVIDER_S):
@@ -467,11 +473,19 @@ class GateExchange:
                 )
         except (GrantMissingError, TimeoutError):
             log.warning("a session was not ended: no answer of the identity provider")
-            return False
-        if r.status_code in (httpx.codes.OK, httpx.codes.BAD_REQUEST):
-            return True
-        log.warning("a session was not ended: the identity provider said %s", r.status_code)
-        return False
+            return "no_answer"
+        if r.status_code in ENDED:
+            return None
+        try:
+            error = r.json()["error"]
+        except (ValueError, KeyError, TypeError):
+            error = ""
+        if r.status_code == httpx.codes.BAD_REQUEST and error in UNKNOWN_TOKEN:
+            return None
+        named = isinstance(error, str) and re.fullmatch(r"[a-z_]{1,64}", error)
+        why = str(error) if named else f"http_{r.status_code}"
+        log.warning("a session was not ended: the identity provider said %s", why)
+        return why
 
 
 class RegistryGrants:
@@ -517,18 +531,16 @@ class RegistryGrants:
         gid = uuid.uuid4().hex
         row = await self.sessions.seal(gid, person, self.target, offline)
         expires = None if self.window_s is None else self.clock() + self.window_s
-        ending = None
         try:
             async with self.store.locked(person) as rows:
                 old = self._mine(await rows.standing(person))
+                ending = None if old is None else await self.sessions.open(old)
                 await rows.put(person, self.target, gid, row, expires)
                 # The old session ends, unless the new grant or another one uses it.
-                if (
-                    old is not None
-                    and (token := await self.sessions.open(old)) is not None
-                    and await self.sessions.last(rows, person, token, for_new=True)
+                if ending is not None and not await self.sessions.last(
+                    rows, person, ending, for_new=True
                 ):
-                    ending = token
+                    ending = None
         except Exception:
             await self.sessions.discard(self.store, person, offline)  # nobody would hold it
             raise

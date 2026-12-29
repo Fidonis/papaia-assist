@@ -81,7 +81,10 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   one ended all of them; a delegation granted again was lost at once. A withdrawal still
   counts in Assistant at once; the session is now ended with the last grant that uses it.
 - **The sessions of a person who left are ended at the identity provider** before their
-  data is erased. The rows were deleted without that.
+  data is erased. The rows were deleted without that. While the identity provider does
+  not answer, the erasure of that person waits for the next run, for seven days at most.
+  "Person left" on the page of the tool servers ends all grants of the person now, not only
+  the one for the connection registry.
 - **The service account of the reminders is declared** (#8). The manifest names
   `svc-assist-notify` with the right to read the notification preference and
   nothing else, an owner and a deputy; the realm sync of the core creates it and

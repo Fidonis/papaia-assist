@@ -57,9 +57,8 @@ class Provider:
     async def renew(self, offline: str) -> Renewed:
         return Renewed(offline, None)  # named by its grant; the token stays as it is
 
-    async def end(self, offline: str) -> bool:
+    async def end(self, offline: str) -> None:
         self.ended.append(offline)
-        return True
 
 
 class LinkSource:

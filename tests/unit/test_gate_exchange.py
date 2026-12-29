@@ -203,3 +203,30 @@ def test_the_kits_transport_posts_only_to_the_token_endpoint() -> None:
     status, _ = run(both())
     assert status == 200  # noqa: PLR2004
     assert posted == [f"{internal}/token"]
+
+
+@pytest.mark.req("SE-03")
+@pytest.mark.parametrize(
+    ("status", "error", "why"),
+    [
+        (200, "", None),
+        (200, "invalid_token", None),
+        (400, "invalid_token", None),
+        (400, "invalid_grant", None),
+        (404, "", None),
+        (405, "", None),
+        (400, "invalid_client", "invalid_client"),
+        (400, "unauthorized_client", "unauthorized_client"),
+        (400, "", "http_400"),
+        (400, "eyJ.Secret", "http_400"),
+        (401, "invalid_client", "invalid_client"),
+        (429, "", "http_429"),
+        (503, "", "http_503"),
+    ],
+)
+def test_only_what_is_said_of_the_session_counts_as_its_end(
+    status: int, error: str, why: str | None
+) -> None:
+    answer = httpx.Response(status, json={"error": error} if error else None)
+    http = httpx.AsyncClient(transport=httpx.MockTransport(lambda _: answer))
+    assert run(GateExchange(http, ISSUER, *GATE).end("token")) == why

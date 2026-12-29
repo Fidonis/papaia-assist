@@ -72,7 +72,11 @@ def test_the_core_ends_the_sessions_of_a_person_who_left() -> None:
     run(api.grant("anna", kc.code_for("anna"), "v", "http://a/cb"))
     with pytest.raises(GrantMissingError):
         run(api.leave("anna"))  # not a call of assist-api
-    assert kc.offline
+    keys, kc.client_keys = kc.client_keys, {}
+    with pytest.raises(GrantMissingError) as exc:
+        run(core.leave("anna"))
+    assert exc.value.detail == "invalid_client" and kc.offline
+    kc.client_keys = keys
     run(core.leave("anna"))
     assert not kc.offline and not run(grants.granted("anna"))
 

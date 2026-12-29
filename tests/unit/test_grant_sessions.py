@@ -249,11 +249,59 @@ def test_whoever_left_has_no_session_at_the_provider() -> None:
         g.down = True
         with pytest.raises(GrantMissingError) as exc:
             await g.grants.leave("anna")
-        assert exc.value.code == "ASSIST-GRANT-IDP"
+        assert (exc.value.code, exc.value.detail) == ("ASSIST-GRANT-IDP", "no_answer")
         assert g.alive and g.delegated.rows and g.registered.rows  # to be tried again
         g.down = False
         await g.grants.leave("anna")
         assert not (g.kc.offline or g.delegated.rows or g.registered.rows)
         await g.grants.leave("anna")  # nothing left to do
+
+    run(go())
+
+
+@pytest.mark.req("SE-03")
+def test_with_a_wrong_key_of_the_gate_no_row_of_a_leaver_goes() -> None:
+    async def go() -> None:
+        g = Gate()
+        await g.delegate(EVENT)
+        keys, g.kc.client_keys = g.kc.client_keys, {}
+        with pytest.raises(GrantMissingError) as exc:
+            await g.grants.leave("anna")
+        assert exc.value.detail == "invalid_client" and g.alive and g.delegated.rows
+        g.kc.client_keys = keys
+        await g.grants.leave("anna")
+        assert not (g.kc.offline or g.delegated.rows)
+
+    run(go())
+
+
+@pytest.mark.req("SE-03")
+def test_a_row_that_does_not_open_is_named_and_goes(caplog: pytest.LogCaptureFixture) -> None:
+    async def go() -> None:
+        g = Gate()
+        did = await g.delegate(EVENT)
+        row = g.delegated.rows[did]
+        g.delegated.rows[did] = dataclasses.replace(row, purposes=frozenset({ROOMS}))
+        await g.grants.leave("anna")
+        assert not g.delegated.rows and g.revoked == [] and did in caplog.text
+
+    run(go())
+
+
+@pytest.mark.req("SE-03")
+def test_an_old_token_that_cannot_be_read_stops_the_new_grant_before_it_is_stored(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def fails(_: Any) -> str:
+        raise OSError
+
+    async def go() -> None:
+        g = Gate()
+        did = await g.delegate(EVENT)
+        with monkeypatch.context() as m:
+            m.setattr(g.delegations.sessions, "open", fails)
+            with pytest.raises(OSError):  # noqa: PT011 - the key service's own error
+                await g.delegate(EVENT)
+        assert list(g.delegated.rows) == [did]
 
     run(go())

@@ -89,6 +89,9 @@ from app.ops.erasure import LEAVER, PERSON_REQUEST
 
 Journal = Callable[[str, dict[str, Any]], None]
 
+# How long the erasure of a leaver waits for the end of the sessions at the provider.
+LEAVE_TRIES_S = 7 * 86_400.0
+
 
 class ErasureLines(Protocol):
     """The journal lines of the core's deletions, written by assist-api (ADR 0048).
@@ -933,9 +936,19 @@ class Runtime:
                 try:
                     await self.leave(person)
                 except PermissionError as exc:
-                    # Once the rows are gone nobody can end them: the next run tries again.
-                    self.journal("retention.held", {"code": str(getattr(exc, "code", ""))})
-                    return {}
+                    # Once the rows are gone nobody can end them: the next run tries again,
+                    # for a week. Then the sessions are left to run out by themselves.
+                    held = not self.leaver_policy.erase_due(left, now=now - LEAVE_TRIES_S)
+                    self.journal(
+                        "retention.held" if held else "retention.sessions_left",
+                        {
+                            "code": str(getattr(exc, "code", "")),
+                            # Why: no answer, or what the provider said (`invalid_client`).
+                            "reason": str(getattr(exc, "detail", "")),
+                        },
+                    )
+                    if held:
+                        return {}
             if self.erasure is not None:
                 await self.erasure.memory_all(person, reason=LEAVER)
                 await self.erasure.reminders_all(person, reason=LEAVER)

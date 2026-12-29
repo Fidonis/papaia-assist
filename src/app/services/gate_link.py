@@ -196,7 +196,7 @@ def add_gate_routes(
             return refused(exc.code, 502)
         return Response(status_code=204)
 
-    route("/internal/registry/leave", _leave(grants, refused))
+    route("/internal/registry/leave", _leave(grants))
     route("/internal/registry/token", token)
     route("/internal/registry/grant", grant)
     route("/internal/registry/status", status)
@@ -216,14 +216,12 @@ def add_gate_routes(
             route(path, handle)
 
 
-def _leave(
-    grants: RegistryGrants, refused: Callable[[str, int], Response]
-) -> Callable[[dict[str, Any]], Awaitable[Response]]:
+def _leave(grants: RegistryGrants) -> Callable[[dict[str, Any]], Awaitable[Response]]:
     async def leave(data: dict[str, Any]) -> Response:
         try:
             await grants.leave(data["person"])
         except GrantMissingError as exc:
-            return refused(exc.code, 502)
+            return JSONResponse({"code": exc.code, "reason": exc.detail}, 502)
         return Response(status_code=204)
 
     return leave
@@ -492,7 +490,8 @@ class GateClient(DelegationCalls, OccasionCalls, PeopleCalls, RefCalls):
         """End every session of a person who left; raises when one may still live."""
         r = await self._call("/internal/registry/leave", {"person": person})
         if r.status_code != httpx.codes.NO_CONTENT:
-            raise GrantMissingError("the sessions were not ended", "ASSIST-GRANT-IDP")
+            why = str(r.json().get("reason", "")) if r.content else ""
+            raise GrantMissingError("the sessions were not ended", "ASSIST-GRANT-IDP", detail=why)
 
     async def granted(self, person: str) -> bool:
         r = await self._call("/internal/registry/status", {"person": person})

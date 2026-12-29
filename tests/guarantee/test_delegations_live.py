@@ -56,9 +56,8 @@ class Provider:
         finally:
             self.at_once -= 1
 
-    async def end(self, offline: str) -> bool:
+    async def end(self, offline: str) -> None:
         self.ended.append(offline)
-        return True
 
 
 @pytest.mark.req("SE-03", "SE-04")

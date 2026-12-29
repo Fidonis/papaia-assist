@@ -117,8 +117,14 @@ Einwilligung des Clients.
   - Lehnt der Anmeldedienst ein Token ab (Punkt 8), ist die Sitzung für alle
     Erteilungen daraus vorbei. Das Tor entfernt sie sofort mit, damit die Person
     sieht, welche sie neu erteilen muss. Aus demselben Browser geht das sofort.
+  - Eine entzogene Erteilung, die eine Sicherung zurückbringt, fängt nicht das Tor ab,
+    sondern der Kern: Er macht nach jeder Wiederherstellung die älteren Sitzungen und
+    Zustimmungen ungültig.
   - Verlässt eine Person das Unternehmen, beendet das Tor erst jede ihrer Sitzungen
-    am Anmeldedienst, dann löscht es die Zeilen; antwortet der Anmeldedienst nicht,
-    wartet die Löschung auf den nächsten Lauf.
+    am Anmeldedienst, dann löscht es die Zeilen. Als erledigt zählt auch, dass er
+    das Token nicht kennt oder keinen Widerruf anbietet (404, 405). Antwortet er nicht
+    oder lehnt er das Tor als Client ab, wartet die Löschung dieser Person auf den nächsten
+    Lauf (`retention.held` mit dem Grund), höchstens sieben Tage; danach wird gelöscht und die
+    Sitzung läuft von selbst aus (`retention.sessions_left`).
 - Die Einlösung je Schritt (Erneuerung, Tausch, Audit `delegation_redeemed`)
   folgt mit den Anlassregeln.

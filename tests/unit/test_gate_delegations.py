@@ -50,9 +50,8 @@ class StandInProvider:
     async def renew(self, offline: str) -> Renewed:
         return Renewed(f"access of {offline}", f"{offline}+")
 
-    async def end(self, offline: str) -> bool:
+    async def end(self, offline: str) -> None:
         self.ended.append(offline)
-        return True
 
 
 def gate(provider: StandInProvider | None = None) -> tuple[GateDelegations, StandInProvider]:

@@ -218,17 +218,15 @@ class GateDelegations:
         )
         # A new grant of the same purposes replaces the old one. The old session ends,
         # unless it is the new one's too: both given in the same browser.
-        ending = None
         try:
             async with self.store.locked(person) as rows:
                 old = next((r for r in await rows.of(person) if r.purposes == purposes), None)
+                ending = None if old is None else await self.sessions.open(old.held())
                 await rows.put(row, replaces=None if old is None else old.id)
-                if (
-                    old is not None
-                    and (token := await self.sessions.open(old.held())) is not None
-                    and await self.sessions.last(rows, person, token, for_new=True)
+                if ending is not None and not await self.sessions.last(
+                    rows, person, ending, for_new=True
                 ):
-                    ending = token
+                    ending = None
         except Exception:
             await self.sessions.discard(self.store, person, offline)  # nobody would hold it
             raise

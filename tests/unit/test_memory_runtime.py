@@ -280,7 +280,8 @@ def test_the_run_deletes_an_expired_entry_with_reason_expiry() -> None:
 
 
 @pytest.mark.req("DS-05", "SE-03")
-def test_a_leaver_is_erased_only_once_their_sessions_are_ended() -> None:
+@pytest.mark.parametrize("answers", [True, False])
+def test_a_leaver_is_erased_once_their_sessions_are_ended_or_after_a_week(answers: bool) -> None:
     s = Setup(leaver_days=14)
     s.remember("Vera, merk dir: MARKE-G Kaffee schwarz.")
     asyncio.run(s.shared.deactivate("anna", AT, channel="anna", assistant="vera-anna"))
@@ -291,13 +292,18 @@ def test_a_leaver_is_erased_only_once_their_sessions_are_ended() -> None:
     async def leave(person: str) -> None:
         asked.append(person)
         if down[0]:
-            raise GrantMissingError("no answer", "ASSIST-GRANT-IDP")
+            raise GrantMissingError("no", "ASSIST-GRANT-IDP", detail="invalid_client")
 
     s.rt.leave = leave
     assert asyncio.run(s.rt.retention()) == {} and s.memory()  # held: the next run tries again
-    down[0] = False
+    s.clock.now += 6 * DAY
+    if answers:
+        down[0] = False
+    else:
+        assert asyncio.run(s.rt.retention()) == {} and s.memory()
+        s.clock.now += DAY  # a week: they are left to run out
     assert asyncio.run(s.rt.retention())["memory_entries"] == 1
-    assert asked == ["anna", "anna"] and s.memory() == []
+    assert set(asked) == {"anna"} and s.memory() == []
 
 
 @pytest.mark.req("DS-05", "FA-54")
