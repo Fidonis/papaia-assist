@@ -80,12 +80,16 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   Grants given in one browser session share a session at the identity provider, and ending
   one ended all of them; a delegation granted again was lost at once. A withdrawal still
   counts in Assistant at once; the session is now ended with the last grant that uses it.
-- **The sessions of a person who left are ended at the identity provider** before their
-  data is erased. The rows were deleted without that. While the identity provider does
-  not answer, the erasure of that person waits for the next run, for seven days at most.
-  A person whose erasure fails no longer stops the run for the others.
-  "Person left" on the page of the tool servers ends all grants of the person now, not only
-  the one for the connection registry.
+- **"Someone left" on the page of the tool servers ends all grants of the person** at the
+  identity provider now, not only the one for the connection registry. When the erasure
+  run reaches a person who left, it ends their sessions first; while the identity provider
+  does not answer, it tries again at the next run, for seven days at most, and a person
+  whose erasure fails no longer stops the run for the others. No run reaches them by
+  itself in this version, see "Known issues".
+- **My area no longer names a period for the data of a person who left.** It said 30 days
+  after the deactivation of the account, which nothing keeps. It says now that the data is
+  kept until the operator deletes it, and that a memory entry past its limit is no longer
+  used.
 - **Tools and workflows in the chat work with the delegation.** They asked for the grant
   of the connection registry, which nobody can give in an installation without that
   registry, so every tool server answered that the grant is missing. They now take the
@@ -154,6 +158,12 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 - A guest account of the realm counts as a person of the organisation for the
   memory of the company (#22). Leave `PAPAIA_ASSIST_COMPANY_MEMORY` off while
   guests use the assistant.
+- The data of a person who left is not erased by itself. No service marks a deactivated
+  account as left, and nothing starts the erasure run between restarts, so
+  `PAPAIA_ASSIST_LEAVER_DELETE_DAYS` has no effect by itself. `papaia-ctl person erase`
+  does not reach the assistant either. The operator erases the data by hand, see "Erase a
+  person who left" in the README of the add-on. Memory entries past their expiry are no
+  longer used, but stay in the database.
 - What "Not part of this release" and "Known issues" of 0.1.0 say still applies.
 
 ## [0.1.0] - 2026-12-05

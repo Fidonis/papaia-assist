@@ -79,7 +79,6 @@ class Periods:
     """The retention settings the installation runs with, as the summary names them."""
 
     memory_days: int
-    leaver_days: int
     reminders_keep_days: int
     chat_lines: int = CHAT_LINES_KEPT
 
@@ -87,21 +86,17 @@ class Periods:
     def of(cls, state: Installation) -> Periods:
         return cls(
             memory_days=state.memory.policy.max_days,
-            leaver_days=state.leaver_policy.delete_after_days,
             reminders_keep_days=state.reminders_keep_days,
         )
 
-    def leaver(self) -> dict[str, str]:
-        """What happens with the deactivation of the account (`ASSIST_LEAVER_DELETE_DAYS`)."""
-        if self.leaver_days == 0:
-            return {
-                "de": "mit der Deaktivierung Ihres Kontos sofort gelöscht",
-                "en": "deleted at once when your account is deactivated",
-            }
-        return {
-            "de": f"nach der Deaktivierung Ihres Kontos noch {_days_de(self.leaver_days)}",
-            "en": f"after your account is deactivated, {_days_en(self.leaver_days)} more",
-        }
+
+# After the end of the account. No run erases a leaver by itself (ADR 0042, "Folgen"),
+# so no period is named, whatever `ASSIST_LEAVER_DELETE_DAYS` says.
+LEFT = {
+    "de": "Nach dem Ende Ihres Kontos bleiben Ihre Daten gespeichert, "
+    "bis der Betreiber sie löscht.",
+    "en": "After your account ends, your data is kept until the operator deletes it.",
+}
 
 
 def _days_de(n: int) -> str:
@@ -113,49 +108,45 @@ def _days_en(n: int) -> str:
 
 
 def _memory_kept(p: Periods) -> dict[str, str]:
-    left = p.leaver()
+    # The limit holds at reading; the row itself stays until the run deletes it.
     return {
-        "de": "Bis Sie den Eintrag löschen, höchstens "
-        f"{_days_de(p.memory_days)} ab dem Anlegen; {left['de']}.",
-        "en": "Until you delete the entry, at most "
-        f"{_days_en(p.memory_days)} from its creation; {left['en']}.",
+        "de": "Bis Sie den Eintrag löschen; verwendet wird er höchstens "
+        f"{_days_de(p.memory_days)} ab dem Anlegen. {LEFT['de']}",
+        "en": "Until you delete the entry; it is used for at most "
+        f"{_days_en(p.memory_days)} from its creation. {LEFT['en']}",
     }
 
 
 def _reminders_kept(p: Periods) -> dict[str, str]:
-    left = p.leaver()
     return {
         "de": "Bis Sie die Erinnerung löschen; erledigte und abgesagte noch "
-        f"{_days_de(p.reminders_keep_days)}; {left['de']}.",
+        f"{_days_de(p.reminders_keep_days)}. {LEFT['de']}",
         "en": "Until you delete the reminder; done and cancelled ones "
-        f"{_days_en(p.reminders_keep_days)} more; {left['en']}.",
+        f"{_days_en(p.reminders_keep_days)} more. {LEFT['en']}",
     }
 
 
 def _conversations_kept(p: Periods) -> dict[str, str]:
-    left = p.leaver()
     return {
-        "de": f"Die letzten {p.chat_lines} Nachrichten, bis Sie den Verlauf löschen; {left['de']}.",
-        "en": f"The latest {p.chat_lines} messages, until you delete the conversation; "
-        f"{left['en']}.",
+        "de": f"Die letzten {p.chat_lines} Nachrichten, bis Sie den Verlauf löschen. {LEFT['de']}",
+        "en": f"The latest {p.chat_lines} messages, until you delete the conversation. "
+        f"{LEFT['en']}",
     }
 
 
-def _settings_kept(p: Periods) -> dict[str, str]:
-    left = p.leaver()
+def _settings_kept(_: Periods) -> dict[str, str]:
     return {
-        "de": f"Solange Ihr Konto besteht, {left['de']}. Sie ändern sie unter Assistant.",
-        "en": f"As long as your account exists, {left['en']}. You change them under Assistant.",
+        "de": f"Solange Ihr Konto besteht; Sie ändern sie unter Assistant. {LEFT['de']}",
+        "en": f"As long as your account exists; you change them under Assistant. {LEFT['en']}",
     }
 
 
-def _journal_kept(p: Periods) -> dict[str, str]:
-    left = p.leaver()
+def _journal_kept(_: Periods) -> dict[str, str]:
     return {
-        "de": f"Ihr Protokoll bis zum Ende Ihres Kontos, {left['de']}; "
+        "de": f"Ihr Protokoll, solange Ihr Konto besteht. {LEFT['de']} "
         "Nachweise über Löschungen bleiben ohne Inhalt unveränderlich bestehen.",
-        "en": f"Your log until your account ends, {left['en']}; "
-        "proof of deletions stays unchangeable, without content.",
+        "en": f"Your log, as long as your account exists. {LEFT['en']} "
+        "Proof of deletions stays unchangeable, without content.",
     }
 
 

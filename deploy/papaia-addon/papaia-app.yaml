@@ -204,7 +204,7 @@ env_prompts:
 
   PAPAIA_ASSIST_LEAVER_DELETE_DAYS:
     label: "Days until the data of a deactivated account is erased"
-    hint: "0 to 90; until then nothing of the person is used or sent"
+    hint: "0 to 90; no run erases by itself in this version, see 'Erase a person who left' in the README"
     type: text
     default: "30"
     pattern: "^([0-9]|[1-8][0-9]|90)$"

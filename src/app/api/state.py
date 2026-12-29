@@ -171,9 +171,9 @@ class Installation:
     # one person from assist-db: async (person) -> {"person", "tables"}.
     me_url: str = ""
     exporter: Any = None
-    # Days from the deactivation of an account to the erasure of its data
-    # (`ASSIST_LEAVER_DELETE_DAYS`, the setting of assist-core's run): the
-    # summary of the area names it with the ceiling of `memory.policy`.
+    # Days from the mark of a person who left to the erasure of their data
+    # (`ASSIST_LEAVER_DELETE_DAYS`, the setting of assist-core's run). The
+    # summary of the area names no period: no run erases by itself (ADR 0042).
     leaver_policy: LeaverPolicy = field(default_factory=LeaverPolicy)
     # Entries of the settings page that wait for a new sign-in of their
     # person: person -> (until, entries). Only in this process (ADR 0035).

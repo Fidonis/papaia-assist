@@ -45,7 +45,7 @@ braucht.
 | ASS-08 Einsehen, Berichtigen, Löschen | geliefert | Bereich „Mein Bereich“ des Kerns |
 | ASS-09 Auskunft und Export | geliefert | – |
 | ASS-10 Kein stiller Admin-Einblick, Protokoll der Gedächtnisvorgänge | geliefert | Zustellung an `papaia-audit` mit dem Audit-Zertifikat, das der Kern für `papaia-assist` ausstellt (`papaia-ctl audit cert papaia-assist`, bis er es bei Installation und Start ausstellt); ohne es warten die Zeilen im Ausgang |
-| ASS-11 Zweckbindung, „nicht merken“, Aufbewahrung, Ausscheiden | geliefert | – |
+| ASS-11 Zweckbindung, „nicht merken“, Aufbewahrung, Ausscheiden | teilweise | Zweckbindung und „nicht merken“ geliefert; ein abgelaufener Eintrag wird nicht mehr verwendet. Offen: Kein Dienst trägt ein deaktiviertes Konto als ausgeschieden ein, nichts startet den Löschlauf im Betrieb, und nach einem Neustart erreicht er niemanden. Daten Ausgeschiedener und abgelaufene Einträge bleiben gespeichert, bis der Betreiber sie löscht (`deploy/papaia-addon/README.md`, „Erase a person who left“) |
 | ASS-12 Vorschlag zu merken (KANN) | geliefert, abgeschaltet | `PAPAIA_ASSIST_MEMORY_SUGGESTIONS=on`, Lernmodus `ask` |
 
 ### C Erinnerungen
@@ -99,7 +99,7 @@ braucht.
 | ASS-42 Kanäle: Chatfenster und Mail-Ausgang | geliefert | Mail wie ASS-16 |
 | ASS-43 Matrix als erster Messenger (SOLL) | offen | Kanal gebaut, aber ausgeschaltet: In Räumen mit sichtbarem Verlauf sähe eine Person, die während einer Antwort beitritt, diese Antwort; die Beschränkung solcher Räume auf öffentliche Inhalte fehlt (`docs/operations.md`, „Kanal Matrix“) |
 | ASS-44 Navigation, Gestaltung, Begriffe, Sprache | geliefert | – |
-| ASS-45 Übergabe an die Nachfolge beim Ausscheiden (KANN) | offen | nicht gebaut; Ausscheiden löscht nach Frist (ASS-11) |
+| ASS-45 Übergabe an die Nachfolge beim Ausscheiden (KANN) | offen | nicht gebaut |
 | ASS-46 Erst-, Leer- und Fehlerzustände | geliefert | – |
 | ASS-47 Merken und Erinnern ohne Sprachverständnis des Modells | geliefert | – |
 

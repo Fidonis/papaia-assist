@@ -132,9 +132,10 @@ deleting everything, the export and every write of a sensitive group need a
 sign-in of at most five minutes (ADR 0043). Every memory operation writes one
 line into the person's own log and one `papaia.audit/1` row without content.
 No route gives the administration an entry; a request for one is refused and
-recorded in the person's log (ADR 0051). An account the operator marks as
-deactivated is erased after `PAPAIA_ASSIST_LEAVER_DELETE_DAYS` days (default 30), with
-a proof of counts per table and no content (ADR 0042).
+recorded in the person's log (ADR 0051). The operator erases the data of a person
+who left by hand, with a proof of counts per table and no content; no service does it
+by itself in this version ("Erase a person who left" in
+`deploy/papaia-addon/README.md`, ADR 0042).
 
 **Reminders.** In her own conversation a person asks in her own words to be
 reminded, to see her reminders or to move one; the code's time reader, never

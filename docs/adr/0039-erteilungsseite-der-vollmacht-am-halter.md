@@ -151,7 +151,8 @@ Einwilligung des Clients.
   - Eine entzogene Erteilung, die eine Sicherung zurückbringt, fängt nicht das Tor ab,
     sondern der Kern: Er macht nach jeder Wiederherstellung die älteren Sitzungen und
     Zustimmungen ungültig.
-  - Verlässt eine Person das Unternehmen, beendet das Tor erst jede ihrer Sitzungen
+  - Wird eine ausgeschiedene Person gelöscht oder auf der Seite „Werkzeugserver“
+    entfernt, beendet das Tor erst jede ihrer Sitzungen
     am Anmeldedienst, dann löscht es die Zeilen. Als erledigt zählt auch, dass er
     das Token nicht kennt oder keinen Widerruf anbietet (404, 405). Antwortet er nicht
     oder lehnt er das Tor als Client ab, wartet die Löschung dieser Person auf den nächsten

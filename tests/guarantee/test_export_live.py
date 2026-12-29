@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
 import time
+from pathlib import Path
 
 import asyncpg
 import pytest
@@ -13,6 +15,7 @@ from app.core.group_rooms import channel_room
 from app.core.workflow_start import Draft
 from app.db.export import export_person
 from app.db.mutes import DbMutes
+from app.db.persons import DbPersons
 from app.db.stops import DbStopRegistry
 from app.db.tools import DbToolStore
 from app.db.workflows import DbDrafts
@@ -314,5 +317,68 @@ def test_erasure_of_a_leaver_keeps_what_others_hold_with_the_same_assistant() ->
         assert sorted(r["room"] for r in muted) == [channel_room(shared), room_of("ben")]
         assert [r["room"] for r in drafts] == [room_of("ben")]
         assert [counts[t] for t in ("rooms", "room_mutes", "workflow_drafts")] == [1, 2, 1]
+
+    run(body)
+
+
+def _readme_erasure() -> list[str]:
+    """The SQL statements of the add-on's README, section "Erase a person who left"."""
+    readme = Path(__file__).resolve().parents[2] / "deploy" / "papaia-addon" / "README.md"
+    section = readme.read_text(encoding="utf-8").split("## Erase a person who left", 1)[1]
+    blocks = re.findall(r"```sql\n(.*?)```", section.split("\n## ", 1)[0], re.S)
+    sql = "\n".join(line for b in blocks for line in b.splitlines() if "\\set" not in line)
+    return [s.strip() for s in sql.split(";") if s.strip()]
+
+
+@pytest.mark.req("DS-03", "DS-05")
+def test_the_statements_of_the_readme_erase_one_person_and_nobody_else() -> None:
+    anna, ben = "a4a1e0d2-9b7f-4f3e-8a55-6d2b1c0e9f10", "b9e8f7a6-1b2c-4d3e-8f90-a1b2c3d4e5f6"
+
+    async def tables(owner: asyncpg.Connection, person: str) -> set[str]:
+        names = await owner.fetch("SELECT tablename FROM pg_tables WHERE schemaname = 'assist'")
+        return {
+            str(n["tablename"])
+            for n in names
+            if await owner.fetchval(
+                f'SELECT count(*) FROM assist."{n["tablename"]}" t'  # noqa: S608 - own tables
+                " WHERE strpos(t::text, $1) > 0",
+                person,
+            )
+        }
+
+    async def body(db: str) -> None:
+        owner, api = await _as(db, OWNER[0]), await _as(db, "assist_api")
+        try:
+            for person in (anna, ben):
+                await DbPersons(_dsn(db, "assist_api")).register(person)
+                await DbStopRegistry(api).set("person", person, by="erik")
+                await _keep_direct_chat(db, person)
+                await _keep_room(owner, person[0] * 32, person)
+                await owner.execute(
+                    "INSERT INTO assist.delegations (id, person, purposes, ciphertext, nonce,"
+                    " wrapped_key, key_nonce, key_version, granted_at, expires_at)"
+                    " VALUES ($1, $1, ARRAY['assist.event'], '\\x00', '\\x00', '\\x00', '\\x00',"
+                    " 1, now(), now() + interval '1 day')",
+                    person,
+                )
+                await owner.execute(
+                    "INSERT INTO assist.cases (id, principal, channel, data_class)"
+                    " VALUES ($1, $1, 'web', 'internal')",
+                    person,
+                )
+            before = await tables(owner, ben)
+            assert len(before) >= 7 and before == await tables(owner, anna)  # noqa: PLR2004
+            answers = [
+                await owner.fetch(s.replace(":'person'", f"'{anna}'")) for s in _readme_erasure()
+            ]
+            # First the person is found, last the proof is.
+            assert [len(a) for a in (answers[0], answers[-1])] == [1, 1]
+            assert json.loads(answers[4][0][0])["persons"] == 1
+            # The mark, and the append-only chain (ids and days, no content).
+            assert await tables(owner, anna) == {"person_leavers", "governance"}
+            assert await tables(owner, ben) == before
+        finally:
+            await owner.close()
+            await api.close()
 
     run(body)

@@ -144,9 +144,12 @@ Spezifikation verlangt beides (ASS-06, ASS-11, Wortlaut ISB-B06, ISB-B07).
 - Das Signal der Plattform zum Ausscheiden ist noch nicht angebunden; bis
   dahin trägt der Betrieb ein deaktiviertes Konto mit der Eigentümerrolle ein.
 - Der Takt aus dem Fälligkeitsdienst `assist-timer` (ADR 0041, Auftragsart
-  `retention`) ist noch nicht angebunden. Bis dahin läuft die Löschung beim Start und bei jedem Ereignis
-  `papaia.assist.retention.tick.v1`; die Löschfrist eines Ausscheidens
-  (ASS-11-A3) hält nur, wenn eines davon rechtzeitig kommt. Die Anbindung ist
+  `retention`) ist noch nicht angebunden. Der Lauf erreicht außerdem nur
+  Personen, deren Laufzeit `assist-core` gerade im Speicher hält, nach einem Start
+  also niemanden. Bis beides steht, wird die Löschfrist eines Ausscheidens
+  (ASS-11-A3) nicht von selbst eingehalten, und abgelaufene Einträge bleiben
+  ungenutzt in der Tabelle. Der Betrieb löscht von Hand (`deploy/papaia-addon/README.md`,
+  „Erase a person who left“), und Mein Bereich nennt keine Frist. Die Anbindung ist
   ein eigenes Folgeticket.
 
 ## Verworfene Alternativen

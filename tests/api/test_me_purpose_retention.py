@@ -3,8 +3,8 @@
 The summary of the module API (contract version 2) names, per category, why
 the data is kept and how long. The periods come from the retention settings
 the installation runs with (`ASSIST_MEMORY_MAX_DAYS`,
-`ASSIST_LEAVER_DELETE_DAYS`, `ASSIST_REMINDERS_KEEP_DAYS`), so the area never
-states a period the deletion runs do not keep.
+`ASSIST_REMINDERS_KEEP_DAYS`), so the area never states a period nothing keeps.
+For the time after the account it names the operator, not a period.
 """
 
 from __future__ import annotations
@@ -75,7 +75,6 @@ def test_the_retention_states_the_periods_the_installation_keeps() -> None:
     rows = _by_id(
         _summary(
             memory=MemoryStore(policy=MemoryPolicy(max_days=90)),
-            leaver_policy=LeaverPolicy(delete_after_days=14),
             reminders_keep_days=7,
         )
     )
@@ -85,25 +84,26 @@ def test_the_retention_states_the_periods_the_installation_keeps() -> None:
     assert "7 days" in rows["reminders"]["retention"]["en"]
     assert f"{CHAT_LINES_KEPT} Nachrichten" in rows["conversations"]["retention"]["de"]
     assert f"{CHAT_LINES_KEPT} messages" in rows["conversations"]["retention"]["en"]
-    for cid in ("memory", "reminders", "conversations", "settings", "journal"):
-        assert "14 Tage" in rows[cid]["retention"]["de"], cid
-        assert "14 days" in rows[cid]["retention"]["en"], cid
     defaults = _by_id(_summary())
     assert "1095 Tage" in defaults["memory"]["retention"]["de"]
-    assert "30 Tage" in defaults["settings"]["retention"]["de"]
 
 
 @pytest.mark.req("DS-05")
-def test_a_leaver_period_of_zero_days_is_stated_as_at_once() -> None:
-    rows = _by_id(_summary(leaver_policy=LeaverPolicy(delete_after_days=0)))
-    assert "0 Tage" not in rows["settings"]["retention"]["de"]
-    assert "sofort" in rows["settings"]["retention"]["de"]
-    assert "at once" in rows["settings"]["retention"]["en"]
+@pytest.mark.parametrize("days", [0, 30])
+def test_no_period_is_promised_for_the_time_after_the_account(days: int) -> None:
+    """No run erases a leaver by itself (ADR 0042), so the text names the operator."""
+    for c in _summary(leaver_policy=LeaverPolicy(delete_after_days=days)):
+        text = c["retention"]
+        assert "bis der Betreiber sie löscht" in text["de"], c["id"]
+        assert "until the operator deletes it" in text["en"], c["id"]
+        assert "Deaktivierung" not in text["de"] and "deactivated" not in text["en"], c["id"]
+    settings = _by_id(_summary(leaver_policy=LeaverPolicy(delete_after_days=days)))["settings"]
+    assert not any(ch.isdigit() for ch in settings["retention"]["de"])
 
 
 @pytest.mark.req("DS-05", "OP-09")
 def test_assist_api_reads_the_same_retention_settings_as_assist_core() -> None:
-    """The area names what the deletion run of assist-core keeps (one setting, two services)."""
+    """Both services check the retention settings the same way at their start."""
     from app.services.main import retention_settings  # noqa: PLC0415
 
     got = retention_settings({"ASSIST_MEMORY_MAX_DAYS": "60", "ASSIST_LEAVER_DELETE_DAYS": "5"})

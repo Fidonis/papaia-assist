@@ -242,8 +242,8 @@ delivery logs `audit delivery failed: tls (... audit_client_missing)` or
 - `assist.me` (kind `me`, audience `assist-api`): the module API of the
   personal area, contract version 2, at `/api/v2/me`, with the data summary
   (count, purpose and retention per category; the retention follows
-  `PAPAIA_ASSIST_MEMORY_MAX_DAYS`, `PAPAIA_ASSIST_LEAVER_DELETE_DAYS` and
-  `PAPAIA_ASSIST_REMINDERS_KEEP_DAYS`),
+  `PAPAIA_ASSIST_MEMORY_MAX_DAYS` and `PAPAIA_ASSIST_REMINDERS_KEEP_DAYS`, and
+  for the time after the account it names the operator),
   the export and the deletion of the categories `memory`, `reminders` and
   `conversations`. `personal_settings:` (`api: 2`) declares the settings groups
   `assistant`, `channels`, `approvals`, `memory` and `sharing` and the
@@ -289,6 +289,82 @@ a new release.
 - The identity provider accepts the token of a delegation once and answers with the
   next. A delegation from a backup made before its last use is therefore lost, and the
   person grants it again.
+
+## Erase a person who left
+
+No service erases the data of a person who left by itself in this version, and
+`papaia-ctl person erase` does not reach the assistant. The operator erases it by
+hand. **This cannot be undone**, and the wrong id erases another person. It needs
+access to the host of the containers.
+
+1. Find the id of the person (`sub`, the Keycloak user id):
+   `papaia-ctl person find` ([person requests](https://github.com/Fidonis/papaia/blob/main/docs/person-requests.md) of the core).
+2. Disable the account in Keycloak, sign out its sessions and revoke its consent for
+   `assist-gate`. With the core profile `lifecycle` the last two happen by themselves.
+   Then wait five minutes, until the last token has run out.
+3. As `assist-admin`, open the page of the tool servers in the assistant, section
+   "Someone left" ("Ausgeschieden"), and remove the person. This ends their grants at
+   the identity provider. On an error, repeat it. The page lists only persons who
+   asked for a tool or were given one; for anybody else step 2 has ended the grants.
+4. Open the database. Its container is `papaia-assist-assist-db-1`, or
+   `papaia-addon-assist-db-1` where an older core installed the add-on:
+
+   ```bash
+   db=$(docker ps -q --filter label=com.docker.compose.service=assist-db)
+   docker exec -it "$db" psql -v ON_ERROR_STOP=1 -U assist_owner -d assist
+   ```
+
+   Set the id, and check that exactly one row answers:
+
+   ```sql
+   \set person '<id of the person>'
+   SELECT person, first_seen FROM assist.persons WHERE person = :'person';
+   ```
+
+   Erase in one transaction:
+
+   ```sql
+   BEGIN;
+   SELECT assist.person_deactivate(:'person', now(), :'person', 'fido');
+   SELECT set_config('assist.principal', :'person', true);
+   SELECT jsonb_pretty(assist.person_erase(now(), 0));
+   ```
+
+   The last statement prints the number of erased rows per table; an empty answer
+   means that the person was erased before. If anything looks wrong, `ROLLBACK;` keeps
+   everything as it was. Otherwise:
+
+   ```sql
+   COMMIT;
+   ```
+
+5. Check. The proof holds the time and the counts, no content:
+
+   ```sql
+   SELECT at, counts FROM assist.erasure_proofs
+    WHERE subject_ref = encode(sha256(convert_to(:'person', 'UTF8')), 'hex');
+   ```
+
+   Then leave `psql` with `\q` and search all tables for the id:
+
+   ```bash
+   docker exec "$db" pg_dump -U assist_owner -d assist --data-only --inserts \
+     | grep -F '<id of the person>' | cut -d ' ' -f 3 | sort | uniq -c
+   ```
+
+   Only these tables may answer, and none of them holds content:
+   `assist.person_leavers` (the mark), `assist.memory_deletions` (numbers of the
+   erased entries), `assist.governance` (the append-only chain) and, for some seconds,
+   `assist.audit_outbox`. If the person administered the assistant, the tables of
+   releases and halts also keep who set them.
+
+From the mark on, the assistant answers the person nothing. If somebody comes back, the
+owner role removes the mark (`DELETE FROM assist.person_leavers WHERE person = …`); the
+erased data stays gone.
+
+This way writes no line into the erasure journal. After a restore of a backup made before
+the erasure the data is back: do steps 2 to 5 again. Audit rows at `papaia-audit`, the
+logs of the containers and existing backups keep their own periods.
 
 ## Tool servers from the platform catalog
 
