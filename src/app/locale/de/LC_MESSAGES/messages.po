@@ -953,8 +953,8 @@ msgid "Please confirm on the page Connections that Assist may use your accounts.
 msgstr "Bitte bestätigen Sie auf der Seite Verbindungen, dass Assistant Ihre Konten nutzen darf."
 
 #. ASSIST-GRANT-TOOLS
-msgid "To use the released systems for you, Assistant needs your grant. Grant it on the page Connections."
-msgstr "Damit Assistant die freigegebenen Systeme für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite Verbindungen."
+msgid "To use the released functions for you, Assistant needs your delegation. Grant it on the page “Delegation for Assistant” and tick the functions and workflows in the chat there."
+msgstr "Damit Assistant die freigegebenen Funktionen für Sie nutzen kann, braucht es Ihre Vollmacht. Erteilen Sie sie auf der Seite „Vollmacht für Assistant“ und kreuzen Sie dort die Funktionen und Abläufe im Gespräch an."
 
 msgid "Assist asks for your approval"
 msgstr "Assistant bittet um Ihre Bestätigung"

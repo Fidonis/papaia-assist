@@ -28,7 +28,7 @@ Einwilligung des Clients.
 ## Entscheidung
 
 1. **Seite in assist-api, Einlösung in assist-gate.** `GET /delegation` zeigt
-   die Karte (drei Zwecke im Klartext, der dritte nicht vorbelegt, keine
+   die Karte (drei Zwecke im Klartext, nur der erste vorbelegt, keine
    Zeile für Flow, Hinweis „Die Vollmacht für Ihre Abläufe erteilen Sie in
    Flow.“ mit Verweis auf `flow:delegation`). `POST /delegation` startet den
    Code-Fluss mit PKCE am Client `assist-gate` mit `prompt=login` und

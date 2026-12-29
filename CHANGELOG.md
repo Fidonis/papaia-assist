@@ -89,7 +89,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   of the connection registry, which nobody can give in an installation without that
   registry, so every tool server answered that the grant is missing. They now take the
   delegation for tools of a person who never gave a registry grant. The grant page says
-  so: it names functions and workflows in the chat, used with the person's rights. A
+  so: it names functions and workflows in the chat, used with the person's rights. The
+  person ticks this purpose; it is no longer ticked in advance, and the card in the chat
+  names the page and the purpose instead of the page "Connections". A
   delegation given under the older text does not cover them; the person grants it again.
   Release per tool, confirmation of writing calls and limits are unchanged (migration
   0046, ADR 0039).

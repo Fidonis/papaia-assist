@@ -230,8 +230,9 @@ CATALOG = MappingProxyType(
             "Please confirm on the page Connections that Assist may use your accounts."
         ),
         "ASSIST-GRANT-TOOLS": (
-            "To use the released systems for you, Assistant needs your grant. Grant it on the "
-            "page Connections."
+            "To use the released functions for you, Assistant needs your delegation. Grant it "
+            "on the page “Delegation for Assistant” and tick the functions and workflows in "
+            "the chat there."
         ),
         "ASSIST-WORKFLOW-CHANGED": "The workflow changed since it was offered.",
         "ASSIST-WORKFLOW-NOT-RELEASED": "The organisation has not released this workflow.",

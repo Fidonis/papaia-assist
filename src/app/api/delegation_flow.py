@@ -42,13 +42,14 @@ FRESH_S = 300
 RECEIPT = "delegation_until"
 HOLDER = "assist-gate"
 # Purposes on the card: form value -> purpose of the gate. The order is the
-# card's; only the third is not preset (F-ASS-07, MF-17).
+# card's; only the first is preset (F-ASS-07, MF-17): the other two reach further, so
+# the person ticks them.
 PURPOSES = {
     "event": "assist.event",
     "tools": "assist.tools",
     "room-check": "assist.room-check",
 }
-PRESET = ("event", "tools")
+PRESET = ("event",)
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _AUDIT_CID = re.compile(r"[A-Za-z0-9-]{1,64}")
 

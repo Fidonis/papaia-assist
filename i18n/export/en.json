@@ -1430,6 +1430,11 @@
   "kind": "message"
  },
  {
+  "key": "text.592d9dbaf102b891",
+  "text": "To use the released functions for you, Assistant needs your delegation. Grant it on the page “Delegation for Assistant” and tick the functions and workflows in the chat there.",
+  "kind": "message"
+ },
+ {
   "key": "text.595d4276312633db",
   "text": "Please choose once or every time.",
   "kind": "text"
@@ -2233,11 +2238,6 @@
   "key": "text.9458c150744226ee",
   "text": "Delete this entry?",
   "kind": "text"
- },
- {
-  "key": "text.949536ff473d5fb0",
-  "text": "To use the released systems for you, Assistant needs your grant. Grant it on the page Connections.",
-  "kind": "message"
  },
  {
   "key": "text.94c4f1512170402f",

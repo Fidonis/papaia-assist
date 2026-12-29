@@ -51,7 +51,7 @@ def test_ass_29_a5_without_a_grant_no_call_and_a_card_to_grant_it() -> None:
     shown = texts(r, DM)
     assert shown[-1] == message("ASSIST-GRANT-TOOLS", "de")
     assert shown.count(message("ASSIST-GRANT-TOOLS", "de")) == 1
-    assert "Verbindungen" in shown[-1]
+    assert "„Vollmacht für Assistant“" in shown[-1] and "kreuzen Sie" in shown[-1]
 
 
 @pytest.mark.req("SE-03", "SE-10")

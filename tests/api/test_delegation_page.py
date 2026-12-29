@@ -165,8 +165,9 @@ def test_the_card_shows_the_purposes_in_plain_words_and_no_line_for_flow(setup: 
         "Die Vollmacht für Ihre Abläufe erteilen Sie in Flow.",
     ):
         assert sentence in text
-    assert 'value="event" checked' in text and 'value="tools" checked' in text
-    assert 'value="room-check">' in text  # never preset
+    assert 'value="event" checked' in text
+    # Never preset: they reach further, so the person ticks them.
+    assert 'value="tools">' in text and 'value="room-check">' in text
     for technical in ("flow.run", "assist.event", "assist.tools", "assist.room-check"):
         assert technical not in text
     assert "https://flow.example.org/delegation?return_to=me:reminders:-" in text
