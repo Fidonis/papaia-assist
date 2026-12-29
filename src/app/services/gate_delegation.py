@@ -64,7 +64,11 @@ def delegation_routes(
     async def revoke(d: dict[str, Any]) -> Response:
         if set(d) != _REVOKE or not _text(d, "id") or d["purpose"] not in PURPOSES:
             return refused("ASSIST-GATE-REQUEST", 400)
-        if not await delegations.revoke(d["person"], d["id"], d["purpose"]):
+        try:
+            found = await delegations.revoke(d["person"], d["id"], d["purpose"])
+        except GrantMissingError as exc:  # in use for longer than anybody waits
+            return refused(exc.code, 502)
+        if not found:
             return refused("ASSIST-DELEGATION-UNKNOWN", 404)
         return Response(status_code=204)
 

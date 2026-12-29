@@ -23,6 +23,7 @@ from unit.test_delivery import EVENING, Stage
 from unit.test_gate_occasions import ARCHIVE, Archive, Exchange, _doc
 
 from app.auth.delegations import GateDelegations, MemoryDelegationStore
+from app.auth.renewal import Renewed
 from app.auth.sealed import SealedStore
 from app.channels.web import MemoryWebChat
 from app.core import occasions as occ
@@ -53,8 +54,12 @@ class Provider:
         del verifier, redirect_uri
         return {"sub": "anna", "auth_time": self.now}, f"offline-{code}"
 
-    async def end(self, offline: str) -> None:
+    async def renew(self, offline: str) -> Renewed:
+        return Renewed(offline, None)  # named by its grant; the token stays as it is
+
+    async def end(self, offline: str) -> bool:
         self.ended.append(offline)
+        return True
 
 
 class LinkSource:
@@ -136,7 +141,7 @@ def test_with_new_delegation_keys_occasions_are_held_until_she_grants_again() ->
 
     # She signs in: the rule stands on "angehalten"; nothing asks the archive.
     assert _run(store.get("anna", rid)).state == "angehalten"  # type: ignore[union-attr]
-    assert _run(gate.offline("anna", occ.PURPOSE)) is None
+    assert _run(gate.subject("anna", occ.PURPOSE)) is None
     assert _check(store, link, chat, START + timedelta(hours=1, minutes=30)) == []
     assert archive.calls == [] and exchange.steps == []
     # Reminders by time work: delivered at their time.

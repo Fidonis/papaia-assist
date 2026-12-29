@@ -40,7 +40,7 @@ class Delegations:
     def __init__(self) -> None:
         self.asked: list[str] = []
 
-    async def offline(self, person: str, purpose: str) -> str | None:
+    async def subject(self, person: str, purpose: str) -> str | None:
         self.asked.append(person)
         return f"off-{person}"
 
@@ -50,7 +50,7 @@ class Exchange:
         self.steps: list[str] = []
 
     async def step(
-        self, offline: str, person: str, target: str, scope: str = ""
+        self, subject: str, person: str, target: str, scope: str = ""
     ) -> tuple[str, float]:
         self.steps.append(person)
         return f"tok-{person}", 0.0

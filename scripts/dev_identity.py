@@ -60,10 +60,10 @@ class GrantError(RuntimeError):
         self.code = code
 
 
-@dataclass(frozen=True)
+@dataclass
 class StandingGrant:
     person: str  # Keycloak subject
-    offline_token: str = field(repr=False)
+    offline_token: str = field(repr=False)  # good for one use: each renewal puts in the next
 
 
 @dataclass(frozen=True)
@@ -152,7 +152,7 @@ class KeycloakExchange:
         )
         if r.status_code != httpx.codes.OK:
             raise GrantError("standing grant is missing or revoked", "ASSIST-GRANT-MISSING")
-        subject = r.json()["access_token"]
+        subject, grant.offline_token = r.json()["access_token"], r.json()["refresh_token"]
         try:
             # The kit builds the one exchange pattern: one audience per token.
             raw = self._kit.exchange(subject, target).access_token

@@ -16,9 +16,9 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 **Before the upgrade**
 
 - Upgrade the core to 1.16.0 first; an older core refuses this version.
-- Make a backup. `assist-migrate` applies the migrations 0042 to 0044 before the
-  start. They change functions of the database and drop one check; no row is
-  changed or removed.
+- Make a backup. `assist-migrate` applies the migrations 0042 to 0045 before the
+  start. They change functions of the database, drop one check and give the
+  gate one right on a table; no row is changed or removed.
 - If a leaver was erased with 0.1.0, see "Fixed": group rooms that were muted
   then have to be muted again.
 - The upgrade asks for two persons, `PAPAIA_ASSIST_NOTIFY_OWNER` and
@@ -69,6 +69,19 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
   for `openid offline_access` now and checks that a renewed token was issued to itself for
   the person of the grant. When the identity provider refuses the sign-in, the page says
   that nothing was granted. The development realm no longer has the scope (ADR 0039).
+- **A delegation survives its first use.** The realm of the core accepts an offline token
+  once and answers with the next one; the gate kept the first, so the second use would
+  have ended the delegation. Every renewal now stores the next token before the answer is
+  used, one at a time per person across all processes. A delegation the identity provider
+  refuses, also one from an older backup, counts as lost and has to be granted again. While
+  the identity provider does not answer, delegations stay, and reminders on arrival wait
+  instead of being held (migration 0045, ADR 0039).
+- **Granting again, or withdrawing one of two delegations, no longer ends the other one.**
+  Grants given in one browser session share a session at the identity provider, and ending
+  one ended all of them; a delegation granted again was lost at once. A withdrawal still
+  counts in Assistant at once; the session is now ended with the last grant that uses it.
+- **The sessions of a person who left are ended at the identity provider** before their
+  data is erased. The rows were deleted without that.
 - **The service account of the reminders is declared** (#8). The manifest names
   `svc-assist-notify` with the right to read the notification preference and
   nothing else, an owner and a deputy; the realm sync of the core creates it and

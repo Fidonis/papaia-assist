@@ -17,6 +17,7 @@ import pytest
 from fastapi.responses import JSONResponse, Response
 
 from app.auth.registry_grant import GrantMissingError
+from app.auth.step_token import StepTokenError
 from app.connectors.mcp_client import ToolServerError
 from app.core.content import DataClass
 from app.core.occasions import Condition, Occasion, OccasionGoneError, OccasionHeldError
@@ -106,9 +107,12 @@ class Archive:
 class Delegations:
     held: dict[str, str] = field(default_factory=lambda: {"anna": "offline-anna"})
     asked: list[tuple[str, str]] = field(default_factory=list)
+    silent: bool = False  # the identity provider does not answer
 
-    async def offline(self, person: str, purpose: str) -> str | None:
+    async def subject(self, person: str, purpose: str) -> str | None:
         self.asked.append((person, purpose))
+        if self.silent:
+            raise GrantMissingError("identity provider unreachable", "ASSIST-GRANT-IDP")
         return self.held.get(person)
 
 
@@ -116,13 +120,16 @@ class Delegations:
 class Exchange:
     steps: list[tuple[str, str, str, str]] = field(default_factory=list)
     ended: bool = False
+    broken: bool = False  # the token breaks the rules
 
     async def step(
-        self, offline: str, person: str, target: str, scope: str = ""
+        self, subject: str, person: str, target: str, scope: str = ""
     ) -> tuple[str, float]:
         if self.ended:
             raise GrantMissingError("ended")
-        self.steps.append((offline, person, target, scope))
+        if self.broken:
+            raise StepTokenError("two audiences", "ASSIST-TOKEN-AUDIENCE")
+        self.steps.append((subject, person, target, scope))
         return f"token-of-{person}", 0.0
 
 
@@ -132,6 +139,24 @@ def _link() -> tuple[OccasionLink, Archive, Delegations, Exchange]:
 
 
 OCC = Occasion(ARCHIVE, Condition(17, tag_id=9), "einmalig", START)
+
+
+@pytest.mark.req("FA-61", "SE-03")
+def test_a_silent_identity_provider_keeps_the_rule_and_asks_the_archive_nothing() -> None:
+    link, archive, delegations, _ = _link()
+    delegations.silent = True
+    with pytest.raises(ToolError) as exc:  # not OccasionHeldError: the job stays
+        _run(link.search("anna", OCC))
+    assert exc.value.code == "ASSIST-TOOLS-UNREACHABLE" and archive.calls == []
+
+
+@pytest.mark.req("FA-61", "SE-02")
+def test_a_token_that_breaks_the_rules_holds_the_rule_and_is_never_sent() -> None:
+    link, archive, _, exchange = _link()
+    exchange.broken = True
+    with pytest.raises(OccasionHeldError):
+        _run(link.search("anna", OCC))
+    assert archive.calls == []
 
 
 @pytest.mark.req("FA-61")

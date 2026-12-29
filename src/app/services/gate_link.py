@@ -56,6 +56,8 @@ ALLOWED = {
     "/internal/registry/grant": "assist-api",
     "/internal/registry/status": "assist-api",
     "/internal/registry/revoke": "assist-api",
+    # A person who left: every session of theirs ends, delegations included.
+    "/internal/registry/leave": "assist-core",
     "/internal/registry/ask": "assist-core",
     "/internal/registry/collect": "assist-api",
     "/internal/flow/offers": "assist-core",
@@ -188,9 +190,13 @@ def add_gate_routes(
         return JSONResponse({"granted": await grants.granted(data["person"])})
 
     async def revoke(data: dict[str, Any]) -> Response:
-        await grants.revoke(data["person"])
+        try:
+            await grants.revoke(data["person"])
+        except GrantMissingError as exc:  # in use for longer than anybody waits
+            return refused(exc.code, 502)
         return Response(status_code=204)
 
+    route("/internal/registry/leave", _leave(grants, refused))
     route("/internal/registry/token", token)
     route("/internal/registry/grant", grant)
     route("/internal/registry/status", status)
@@ -208,6 +214,19 @@ def add_gate_routes(
     for group in groups:
         for path, handle in group.items():
             route(path, handle)
+
+
+def _leave(
+    grants: RegistryGrants, refused: Callable[[str, int], Response]
+) -> Callable[[dict[str, Any]], Awaitable[Response]]:
+    async def leave(data: dict[str, Any]) -> Response:
+        try:
+            await grants.leave(data["person"])
+        except GrantMissingError as exc:
+            return refused(exc.code, 502)
+        return Response(status_code=204)
+
+    return leave
 
 
 def _approval_routes(
@@ -394,7 +413,10 @@ def _tool_routes(
         return done
 
     async def forget(d: dict[str, Any]) -> Response:
-        await tools.forget(d["person"], d["for"])
+        try:
+            await tools.forget(d["person"], d["for"])
+        except GrantMissingError as exc:  # a session was not ended: to be asked again
+            return refused(exc.code, 502)
         return done
 
     return {
@@ -465,6 +487,12 @@ class GateClient(DelegationCalls, OccasionCalls, PeopleCalls, RefCalls):
         if r.status_code != httpx.codes.NO_CONTENT:
             code_ = r.json().get("code", "ASSIST-GRANT-CODE") if r.content else "ASSIST-GRANT-CODE"
             raise GrantMissingError("the gate kept no grant", code_)
+
+    async def leave(self, person: str) -> None:
+        """End every session of a person who left; raises when one may still live."""
+        r = await self._call("/internal/registry/leave", {"person": person})
+        if r.status_code != httpx.codes.NO_CONTENT:
+            raise GrantMissingError("the sessions were not ended", "ASSIST-GRANT-IDP")
 
     async def granted(self, person: str) -> bool:
         r = await self._call("/internal/registry/status", {"person": person})

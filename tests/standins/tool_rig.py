@@ -78,11 +78,17 @@ def run(coro: Any) -> Any:
 class Delegations:
     """The gate's store of delegations: an offline token per person and purpose."""
 
-    def __init__(self) -> None:
+    def __init__(self, exchange: GateExchange) -> None:
+        self.exchange = exchange
         self.held: dict[tuple[str, str], str] = {}
 
-    async def offline(self, person: str, purpose: str) -> str | None:
-        return self.held.get((person, purpose))
+    async def subject(self, person: str, purpose: str) -> str | None:
+        token = self.held.get((person, purpose))
+        if token is None:
+            return None
+        new = await self.exchange.renew(token)
+        self.held = {k: new.offline or t if t == token else t for k, t in self.held.items()}
+        return new.access
 
 
 class Rig:
@@ -108,7 +114,7 @@ class Rig:
             GateExchange(self.kc.client(), ISSUER, *GATE),
         )
         self.store = MemoryToolStore()
-        self.delegations = Delegations()
+        self.delegations = Delegations(self.grants.exchange)
         # The tally of rights checks per room and minute the gate's workers share.
         self.tallies = SharedTallies()
         servers = {

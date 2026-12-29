@@ -110,6 +110,7 @@ def test_a_new_grant_replaces_the_old_one_and_ends_it_at_the_identity_provider()
     kc = StandInKeycloak()
     g = grants(kc)
     run(g.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
+    kc.browsers.clear()  # the second one in another browser
     run(g.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
     assert len(kc.offline) == 1
 

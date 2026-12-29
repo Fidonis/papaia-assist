@@ -283,7 +283,7 @@ def setup(base: str, env: dict[str, str]) -> None:
         {
             "realm": REALM,
             "enabled": True,
-            "accessTokenLifespan": 300,
+            "accessTokenLifespan": 240,
             "ssoSessionIdleTimeout": 1800,
             "ssoSessionMaxLifespan": 36000,
             "offlineSessionIdleTimeout": 2592000,
@@ -293,8 +293,12 @@ def setup(base: str, env: dict[str, str]) -> None:
         f"/{REALM}",
         {
             "realm": REALM,
-            "accessTokenLifespan": 300,
             "enabled": True,
+            # As the core sets its realm: short tokens, and a refresh token is good for
+            # one use, so every renewal of a grant answers with the next one.
+            "accessTokenLifespan": 240,
+            "revokeRefreshToken": True,
+            "refreshTokenMaxReuse": 0,
             # Approval by a tap (CIBA, ADR 0027): the gate polls; a request
             # lives two minutes; the person is named by user name.
             "attributes": {

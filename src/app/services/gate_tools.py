@@ -579,10 +579,10 @@ class ToolLink:
         self._audit(person, "tool_switch", "write", server)
 
     async def forget(self, admin: str, person: str) -> None:
-        """A person left: what the tables hold about them goes, and their grant too."""
+        """A person left: what the tables hold about them goes, and every session of theirs."""
         await self.store.forget(person, admin)
         self._cache = {k: v for k, v in self._cache.items() if k[0] != person}
-        await self.grants.revoke(person)
+        await self.grants.leave(person)
         self._audit(admin, "tool_person_remove", "delete", "")
 
     async def _halted(self, server: str, *, write: bool = False) -> bool:

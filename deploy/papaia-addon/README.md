@@ -271,6 +271,9 @@ a new release.
   revokes one purpose with `DELETE /api/v1/me/delegations/{id}/{purpose}`; no
   fresh sign-in is needed. The last purpose revokes the token at the identity
   provider (RFC 7009); the consent of the client is never removed for this.
+- A revocation counts in Assistant at once; the session at the identity provider ends
+  with the last grant given in the same browser session. When the identity provider ends
+  that session, all grants from it have to be given again.
 - Grant and revocation each write one `papaia.audit/1` row
   (`delegation_granted`, `delegation_revoked`).
 

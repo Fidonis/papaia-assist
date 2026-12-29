@@ -13,12 +13,14 @@ import dataclasses
 from typing import Any
 
 import pytest
+from standins.keycloak import offline_token
 
 from app.auth.delegations import (
     DelegationError,
     GateDelegations,
     MemoryDelegationStore,
 )
+from app.auth.renewal import Renewed
 from app.auth.sealed import SealedStore
 
 NOW = 1_800_000_000.0
@@ -32,19 +34,25 @@ class StandInProvider:
         self.sub, self.auth_time = sub, auth_time
         self.issued: list[str] = []
         self.ended: list[str] = []
+        self.tokens: list[str] = []  # to be issued in this order; else opaque ones
 
     async def redeem_claims(
         self, code: str, verifier: str, redirect_uri: str
     ) -> tuple[dict[str, Any], str]:
-        token = f"offline-{len(self.issued) + 1}"
+        n = len(self.issued)
+        token = self.tokens[n] if self.tokens else f"offline-{n + 1}"
         self.issued.append(token)
         claims: dict[str, Any] = {"sub": self.sub}
         if self.auth_time is not None:
             claims["auth_time"] = self.auth_time
         return claims, token
 
-    async def end(self, offline: str) -> None:
+    async def renew(self, offline: str) -> Renewed:
+        return Renewed(f"access of {offline}", f"{offline}+")
+
+    async def end(self, offline: str) -> bool:
         self.ended.append(offline)
+        return True
 
 
 def gate(provider: StandInProvider | None = None) -> tuple[GateDelegations, StandInProvider]:
@@ -59,6 +67,12 @@ def gate(provider: StandInProvider | None = None) -> tuple[GateDelegations, Stan
 
 def run(coro: Any) -> Any:
     return asyncio.run(coro)
+
+
+def stored(g: GateDelegations, purpose: str, person: str = "anna") -> str | None:
+    """The offline token as the gate keeps it for a purpose; nothing is renewed."""
+    row = next((r for r in run(g.list(person)) if purpose in r.purposes), None)
+    return None if row is None else run(g.sessions.open(row.held()))
 
 
 def grant(g: GateDelegations, purposes: set[str], *, person: str = "anna", days: int = 180) -> Any:
@@ -82,8 +96,8 @@ def test_a_grant_keeps_the_token_sealed_with_its_purposes_until_the_published_ma
     assert (d.granted_at, d.expires_at) == (NOW, NOW + 365 * DAY)
     [row] = run(g.store.of("anna"))
     assert b"offline-1" not in row.sealed.ciphertext
-    assert run(g.offline("anna", "assist.event")) == "offline-1"
-    assert run(g.offline("anna", "assist.room-check")) is None
+    assert stored(g, "assist.event") == "offline-1"
+    assert stored(g, "assist.room-check") is None
 
 
 @pytest.mark.req("SE-04")
@@ -96,8 +110,8 @@ def test_purposes_widened_in_the_database_do_not_open() -> None:
     store.rows[row.id] = dataclasses.replace(
         row, purposes=frozenset({"assist.event", "assist.room-check"})
     )
-    assert run(g.offline("anna", "assist.room-check")) is None
-    assert run(g.offline("anna", "assist.event")) is None
+    assert stored(g, "assist.room-check") is None
+    assert stored(g, "assist.event") is None
 
 
 @pytest.mark.req("SE-03")
@@ -105,8 +119,8 @@ def test_revoking_one_purpose_keeps_the_other_and_the_last_ends_the_token() -> N
     g, p = gate()
     d = grant(g, {"assist.event", "assist.tools"})
     assert run(g.revoke("anna", d.id, "assist.tools")) is True
-    assert run(g.offline("anna", "assist.tools")) is None
-    assert run(g.offline("anna", "assist.event")) == "offline-1"
+    assert stored(g, "assist.tools") is None
+    assert stored(g, "assist.event") == "offline-1"
     assert p.ended == []  # the token stays valid for the remaining purpose
     assert run(g.revoke("anna", d.id, "assist.event")) is True
     assert p.ended == ["offline-1"] and run(g.store.of("anna")) == []
@@ -119,16 +133,26 @@ def test_a_separate_room_check_is_revoked_alone() -> None:
     room = grant(g, {"assist.room-check"})
     assert run(g.revoke("anna", room.id)) is True
     assert p.ended == ["offline-2"]
-    assert run(g.offline("anna", "assist.event")) == "offline-1"
+    assert stored(g, "assist.event") == "offline-1"
 
 
 @pytest.mark.req("SE-03")
 def test_a_new_grant_of_the_same_purposes_replaces_and_ends_the_old_token() -> None:
-    g, p = gate()
+    p = StandInProvider()
+    p.tokens = [offline_token("one browser"), offline_token("another")]
+    g, _ = gate(p)
     grant(g, {"assist.event"})
     grant(g, {"assist.event"})
-    assert p.ended == ["offline-1"]
-    assert run(g.offline("anna", "assist.event")) == "offline-2"
+    assert p.ended == [p.tokens[0]]
+    assert stored(g, "assist.event") == p.tokens[1]
+
+
+@pytest.mark.req("SE-03")
+def test_a_replaced_token_that_names_no_session_is_left_to_run_out() -> None:
+    g, p = gate()  # ending it could end the new grant: nobody can tell
+    grant(g, {"assist.event"})
+    grant(g, {"assist.event"})
+    assert p.ended == [] and stored(g, "assist.event") == "offline-2"
 
 
 @pytest.mark.req("SE-03", "SE-56")
@@ -138,7 +162,7 @@ def test_only_the_person_revokes_and_an_unknown_purpose_is_refused() -> None:
     assert run(g.revoke("bert", d.id)) is False
     with pytest.raises(DelegationError):
         run(g.revoke("anna", d.id, "flow.run"))
-    assert run(g.offline("anna", "assist.event")) == "offline-1" and p.ended == []
+    assert stored(g, "assist.event") == "offline-1" and p.ended == []
 
 
 @pytest.mark.req("SE-03")
@@ -182,4 +206,4 @@ def test_an_expired_delegation_is_not_handed_out() -> None:
         )
     )
     clock[0] = NOW + DAY + 1
-    assert run(g.offline("anna", "assist.event")) is None
+    assert stored(g, "assist.event") is None

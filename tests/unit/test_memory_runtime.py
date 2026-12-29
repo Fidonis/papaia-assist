@@ -19,6 +19,7 @@ import pytest
 from standins.routes import Routes
 
 from app.auth.audit import AuditLog
+from app.auth.registry_grant import GrantMissingError
 from app.channels.codec import DirectRoom, decode_event, encode_event
 from app.channels.contract import ChannelEvent
 from app.channels.web import MemoryWebChat, room_of
@@ -276,6 +277,27 @@ def test_the_run_deletes_an_expired_entry_with_reason_expiry() -> None:
         "count": 2,
     }
     assert "MARKE" not in json.dumps(s.audit)
+
+
+@pytest.mark.req("DS-05", "SE-03")
+def test_a_leaver_is_erased_only_once_their_sessions_are_ended() -> None:
+    s = Setup(leaver_days=14)
+    s.remember("Vera, merk dir: MARKE-G Kaffee schwarz.")
+    asyncio.run(s.shared.deactivate("anna", AT, channel="anna", assistant="vera-anna"))
+    s.clock.now = AT + 14 * DAY
+    asked: list[str] = []
+    down = [True]
+
+    async def leave(person: str) -> None:
+        asked.append(person)
+        if down[0]:
+            raise GrantMissingError("no answer", "ASSIST-GRANT-IDP")
+
+    s.rt.leave = leave
+    assert asyncio.run(s.rt.retention()) == {} and s.memory()  # held: the next run tries again
+    down[0] = False
+    assert asyncio.run(s.rt.retention())["memory_entries"] == 1
+    assert asked == ["anna", "anna"] and s.memory() == []
 
 
 @pytest.mark.req("DS-05", "FA-54")

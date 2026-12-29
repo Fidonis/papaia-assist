@@ -2,9 +2,10 @@
 
 The person grants an offline session to `assist-gate` once, in a signed-in
 session of their own (authorization code with PKCE). The gate keeps it sealed
-in assist-db. For each use it refreshes that grant and exchanges it for a
-token whose only audience is the registry; the registry then sees the person
-in the token and does not have to trust the service for who it acts for.
+in assist-db. For each use it renews that grant (`renewal`: the next token is
+stored before this one's access token is used) and exchanges it for a token
+whose only audience is the registry; the registry then sees the person in the
+token and does not have to trust the service for who it acts for.
 
 The input channels (web chat, mail, messengers) never see a token: they name
 the linked person, and the gate holds the grant. A revoked grant, an ended
@@ -14,11 +15,12 @@ session at the identity provider or a new grant ends every further token.
 from __future__ import annotations
 
 import asyncio
-import inspect
+import logging
 import secrets
 import time
 import uuid
-from collections.abc import Callable, Mapping
+from collections.abc import AsyncIterator, Callable, Mapping
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -29,9 +31,23 @@ from papaia_kit.exchange import ExchangeClient, ExchangeError, PrivateKeyJwt
 from papaia_kit.names import InvalidName, exchange_scope
 
 from app.auth.client_key import assertion
-from app.auth.sealed import SealedRow, SealedStore, SealError
+from app.auth.renewal import (
+    PROVIDER_S,
+    REGISTRY_GRANT,
+    GrantEndedError,
+    GrantSessions,
+    Held,
+    HeldRows,
+    Locks,
+    Renewed,
+    uninterrupted,
+)
+from app.auth.renewal import GrantMissingError as GrantMissingError  # noqa: PLC0414 - callers take it from here
+from app.auth.sealed import SealedRow, SealedStore
 from app.auth.step_token import StepTokenError, check_step_token
 from app.auth.transit import TransitSealer
+
+log = logging.getLogger(__name__)
 
 REGISTRY = "papaia-connect"
 ALGORITHMS = ["RS256", "ES256", "PS256"]
@@ -45,21 +61,9 @@ REFRESH_SCOPE = "openid"
 MARGIN_S = 30.0
 
 
-async def _maybe(value: Any) -> Any:
-    """The key file seals in place; Transit seals over the network."""
-    return await value if inspect.isawaitable(value) else value
+class GrantRows(HeldRows, Protocol):
+    """The person's grants under her lock."""
 
-
-class GrantMissingError(PermissionError):
-    def __init__(
-        self, message: str, code: str = "ASSIST-GRANT-MISSING", *, detail: str = ""
-    ) -> None:
-        super().__init__(message)
-        # detail: the code shown with an approval request, for the person only
-        self.code, self.detail = code, detail
-
-
-class GrantStore(Protocol):
     async def put(
         self,
         person: str,
@@ -75,8 +79,19 @@ class GrantStore(Protocol):
         """The person's grant for the target unless revoked or ended."""
         ...
 
-    async def delete(self, person: str, target: str) -> str | None:
-        """Remove the grant; returns its id, if there was one."""
+
+class GrantStore(Protocol):
+    async def get(self, person: str, target: str) -> tuple[str, SealedRow] | None:
+        """As under the lock, to look only."""
+        ...
+
+    def locked(
+        self, person: str, *, renewal: bool = False
+    ) -> AbstractAsyncContextManager[GrantRows]:
+        """The person's rows; whoever else wants them, in any process, waits.
+
+        `renewal`: the provider is asked under the lock.
+        """
         ...
 
 
@@ -87,6 +102,16 @@ class MemoryGrantStore:
     events: list[tuple[str, str, dict[str, str]]] = field(default_factory=list)
     clock: Callable[[], float] = time.time
     ends: dict[str, float] = field(default_factory=dict)
+    beside: Any = None  # the delegations of the same gate (`share`)
+    locks: Locks = field(default_factory=Locks)
+
+    @asynccontextmanager
+    async def locked(
+        self, person: str, *, renewal: bool = False
+    ) -> AsyncIterator[MemoryGrantStore]:
+        del renewal
+        async with self.locks.held(person):
+            yield self
 
     async def put(
         self,
@@ -113,12 +138,36 @@ class MemoryGrantStore:
     def revoke(self, person: str, target: str) -> None:
         self.revoked.add(self.rows[(person, target)][0])
 
-    async def delete(self, person: str, target: str) -> str | None:
-        old = self.rows.pop((person, target), None)
-        if old is None:
-            return None
-        self.events.append(("grant.revoked", person, {"grant": old[0], "target": target}))
-        return old[0]
+    def share(self, delegations: Any) -> MemoryGrantStore:
+        """The delegations of the same gate: one lock per person, sessions in common."""
+        self.beside, delegations.beside, delegations.locks = delegations, self, self.locks
+        return self
+
+    def own(self, person: str) -> list[Held]:
+        out = []
+        for (who, target), (gid, row) in self.rows.items():
+            if who == person:
+                end = self.ends.get(gid)
+                running = gid not in self.revoked and (end is None or end > self.clock())
+                out.append(Held(REGISTRY_GRANT, gid, who, target, row, running))
+        return out
+
+    async def standing(self, person: str) -> list[Held]:
+        return self.own(person) + (self.beside.own(person) if self.beside else [])
+
+    async def drop(self, held: Held, *, lost: bool) -> None:
+        if held.table != REGISTRY_GRANT:
+            await self.beside.drop(held, lost=lost)
+        elif self.rows.pop((held.person, held.binding), None) is not None:
+            kind = "grant.lost" if lost else "grant.revoked"
+            detail = {"grant": held.id, "target": held.binding}
+            self.events.append((kind, held.person, detail))
+
+    async def renewed(self, grant_id: str, row: SealedRow) -> bool:
+        key = next((k for k, v in self.rows.items() if v[0] == grant_id), None)
+        if key is not None:
+            self.rows[key] = (grant_id, row)
+        return key is not None
 
 
 class _LoopTransport:
@@ -231,7 +280,7 @@ class GateExchange:
         try:
             url = self._token_url if path == "token" else f"{self._endpoint}/{path}"
             return await self.http.post(url, data={**data, **client})
-        except httpx.HTTPError:
+        except (httpx.HTTPError, httpx.InvalidURL):
             raise GrantMissingError("identity provider unreachable", "ASSIST-GRANT-IDP") from None
 
     async def _key(self, kid: str) -> Any:
@@ -293,27 +342,47 @@ class GateExchange:
                 "token not issued by the provider", "ASSIST-GRANT-IDP"
             ) from None
 
-    async def step(
-        self, offline: str, person: str, target: str, scope: str = ""
-    ) -> tuple[str, float]:
-        """A token for exactly `target`, for the grant's person; (token, expiry)."""
-        raw, claims = await self.checked_step(offline, person, target, scope)
-        return raw, float(claims["exp"])
+    async def renew(self, offline: str) -> Renewed:
+        """The gate's access token from an offline token, and the token that follows it.
 
-    async def checked_step(
-        self, offline: str, person: str, target: str, scope: str = ""
-    ) -> tuple[str, dict[str, Any]]:
-        """As `step`, with the claims of the token as checked against the provider's keys."""
-        if scope and scope != _own_scope(target):
-            # The kit asks for `aud-<audience>` alone; nothing else is requested.
-            raise GrantMissingError("only the audience's own scope", "ASSIST-GRANT-EXCHANGE")
+        Only `invalid_grant` says something of the grant itself: `GrantEndedError`.
+        Whatever else the provider answers, or no answer at all, is
+        `ASSIST-GRANT-IDP`. The caller stores the new token first (`renewal`).
+        """
         r = await self._post(
             "token",
             {"grant_type": "refresh_token", "refresh_token": offline, "scope": REFRESH_SCOPE},
         )
-        if r.status_code != httpx.codes.OK:
-            raise GrantMissingError("standing grant is missing or ended")
-        subject = str(r.json()["access_token"])
+        try:
+            body = r.json()
+        except ValueError:
+            body = {}
+        if not isinstance(body, dict):
+            body = {}
+        if r.status_code == httpx.codes.OK and body.get("access_token"):
+            new = body.get("refresh_token")
+            return Renewed(str(body["access_token"]), str(new) if new else None)
+        if body.get("error") == "invalid_grant":
+            raise GrantEndedError("standing grant is missing or ended")
+        raise GrantMissingError("the grant was not renewed", "ASSIST-GRANT-IDP")
+
+    async def step(
+        self, subject: str, person: str, target: str, scope: str = ""
+    ) -> tuple[str, float]:
+        """A token for exactly `target`, for the grant's person; (token, expiry)."""
+        raw, claims = await self.checked_step(subject, person, target, scope)
+        return raw, float(claims["exp"])
+
+    async def checked_step(
+        self, subject: str, person: str, target: str, scope: str = ""
+    ) -> tuple[str, dict[str, Any]]:
+        """As `step`, with the claims of the token as checked against the provider's keys.
+
+        `subject` is the gate's own access token from a renewal of the person's grant.
+        """
+        if scope and scope != _own_scope(target):
+            # The kit asks for `aud-<audience>` alone; nothing else is requested.
+            raise GrantMissingError("only the audience's own scope", "ASSIST-GRANT-EXCHANGE")
         own = await self._verified(subject, audience=None)
         # Issued to the gate itself, for the person the grant belongs to: this is what
         # makes it the gate's own token, as it names no audience.
@@ -386,12 +455,23 @@ class GateExchange:
             return "slow", "", ""
         return "denied", "", ""
 
-    async def end(self, offline: str) -> None:
-        """End an offline session at the provider; a failure leaves it to run out."""
+    async def end(self, offline: str) -> bool:
+        """End a session at the provider; False: no answer, or one that ends nothing.
+
+        A token the provider does not know (400) has no session any more.
+        """
         try:
-            await self._post("revoke", {"token": offline, "token_type_hint": "refresh_token"})
-        except GrantMissingError:
-            return
+            async with asyncio.timeout(PROVIDER_S):
+                r = await self._post(
+                    "revoke", {"token": offline, "token_type_hint": "refresh_token"}
+                )
+        except (GrantMissingError, TimeoutError):
+            log.warning("a session was not ended: no answer of the identity provider")
+            return False
+        if r.status_code in (httpx.codes.OK, httpx.codes.BAD_REQUEST):
+            return True
+        log.warning("a session was not ended: the identity provider said %s", r.status_code)
+        return False
 
 
 class RegistryGrants:
@@ -407,7 +487,8 @@ class RegistryGrants:
         clock: Callable[[], float] = time.time,
         window_s: float | None = None,
     ) -> None:
-        self.store, self.sealed, self.exchange = store, sealed, exchange
+        self.store, self.exchange = store, exchange
+        self.sessions = GrantSessions(sealed, exchange)
         self.target, self.clock = target, clock
         # With a window every grant ends by itself after it (profile kritis);
         # None: a standing grant that lasts while the provider keeps the session.
@@ -423,7 +504,7 @@ class RegistryGrants:
         """Keep the grant of a code, only if the code belongs to `person`."""
         subject, offline = await self.exchange.redeem(code, verifier, redirect_uri)
         if subject != person:
-            await self.exchange.end(offline)
+            await self.sessions.discard(self.store, subject, offline)
             raise GrantMissingError("the code is another person's", "ASSIST-GRANT-PERSON")
         await self.keep(person, offline)
 
@@ -433,18 +514,33 @@ class RegistryGrants:
         Called after the provider confirmed the person (code flow above); the
         development harness calls it with a token of a password sign-in.
         """
-        old = await self._offline(person)
         gid = uuid.uuid4().hex
-        row = await _maybe(
-            self.sealed.seal(
-                grant_id=gid, person=person, target=self.target, secret=offline.encode()
-            )
-        )
+        row = await self.sessions.seal(gid, person, self.target, offline)
         expires = None if self.window_s is None else self.clock() + self.window_s
-        await self.store.put(person, self.target, gid, row, expires)
+        ending = None
+        try:
+            async with self.store.locked(person) as rows:
+                old = self._mine(await rows.standing(person))
+                await rows.put(person, self.target, gid, row, expires)
+                # The old session ends, unless the new grant or another one uses it.
+                if (
+                    old is not None
+                    and (token := await self.sessions.open(old)) is not None
+                    and await self.sessions.last(rows, person, token, for_new=True)
+                ):
+                    ending = token
+        except Exception:
+            await self.sessions.discard(self.store, person, offline)  # nobody would hold it
+            raise
         self.forget(person)
-        if old is not None:
-            await self.exchange.end(old)
+        if ending is not None:
+            await self.exchange.end(ending)
+
+    def _mine(self, standing: list[Held]) -> Held | None:
+        """The registry grant among the person's tokens, one that no longer runs too."""
+        return next(
+            (h for h in standing if (h.table, h.binding) == (REGISTRY_GRANT, self.target)), None
+        )
 
     async def ask(self, person: str, login_hint: str) -> str:
         """Ask the person for a tap; returns the code shown with the request.
@@ -479,29 +575,40 @@ class RegistryGrants:
         if state != "ok":
             return False
         if subject != person:
-            await self.exchange.end(offline)
+            await self.sessions.discard(self.store, subject, offline)
             return False
         await self.keep(person, offline)
         return True
 
-    async def _offline(self, person: str) -> str | None:
-        entry = await self.store.get(person, self.target)
-        if entry is None:
-            return None
-        gid, row = entry
-        try:
-            opened = self.sealed.open(row, grant_id=gid, person=person, target=self.target)
-            return bytes(await _maybe(opened)).decode()
-        except SealError:
-            return None
+    async def _subject(self, person: str) -> str | None:
+        """The gate's access token from the person's grant; None: there is none, or it is lost."""
+        async with self.store.locked(person, renewal=True) as rows:
+            held = self._mine(await rows.standing(person))
+            if held is None or not held.running:
+                return None
+            try:
+                return await self.sessions.renew(rows, held)
+            except GrantEndedError:
+                return None
 
     async def revoke(self, person: str) -> None:
-        """The person ends the grant: the sealed row goes, and the session too."""
-        offline = await self._offline(person)
-        await self.store.delete(person, self.target)
+        """The person ends the grant: the row goes, the session with its last grant."""
+        token = None
+        async with self.store.locked(person) as rows:
+            held = self._mine(await rows.standing(person))
+            if held is not None:
+                token = await self.sessions.open(held)
+                await rows.drop(held, lost=False)
+                if token is not None and not await self.sessions.last(rows, person, token):
+                    token = None
         self.forget(person)
-        if offline is not None:
-            await self.exchange.end(offline)
+        if token is not None:
+            await self.exchange.end(token)
+
+    async def leave(self, person: str) -> None:
+        """The person left: every session of theirs ends, delegations included."""
+        await self.sessions.leave(self.store, person)
+        self.forget(person)
 
     async def granted(self, person: str) -> bool:
         return await self.store.get(person, self.target) is not None
@@ -529,14 +636,15 @@ class RegistryGrants:
         fresh = cached is not None and cached[1] - MARGIN_S > self.clock()
         if cached is not None and fresh and await self.store.get(person, self.target):
             return cached[0]
-        self.forget(person)
-        offline = await self._offline(person)
-        if offline is None and await self.collect(person):
-            offline = await self._offline(person)
-        if offline is None:
+        # Only this token: one for another service may be in use by a call at the same time.
+        self._cache.pop((person, aud), None)
+        subject = await uninterrupted(self._subject(person))
+        if subject is None and await self.collect(person):
+            subject = await uninterrupted(self._subject(person))
+        if subject is None:
             raise GrantMissingError("no grant for the registry")
         raw, claims = await self.exchange.checked_step(
-            offline, person, aud, self._audiences.get(aud, "")
+            subject, person, aud, self._audiences.get(aud, "")
         )
         self._cache[(person, aud)] = (raw, float(claims["exp"]), claims)
         return raw

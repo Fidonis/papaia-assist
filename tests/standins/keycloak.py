@@ -2,7 +2,10 @@
 
 As the core's realm: no scope and no audience for the gate itself, so a scope other
 than `openid` and `offline_access` is refused (`invalid_scope`) and the gate's own
-tokens name no `aud`; a token issued to another client is not exchanged.
+tokens name no `aud`; a token issued to another client is not exchanged. An offline
+token is good for one use (`revokeRefreshToken`, reuse 0): each renewal answers with
+the next one, and a token presented twice ends the session with its newest token.
+Grants of a person from one browser share their session: ending one ends all of them.
 
 Only what the gate uses: the authorization code of a signed-in person (with
 `offline_access`), refreshing that offline token, Standard Token Exchange V2
@@ -18,9 +21,11 @@ request arrived at: an audience on the internal network is `invalid_client`.
 
 from __future__ import annotations
 
+import base64
 import json
 import time
 import uuid
+from collections.abc import Callable
 from typing import Any
 from urllib.parse import parse_qs
 
@@ -49,11 +54,24 @@ GATE_KEY = KeyFileSigner(ec.generate_private_key(ec.SECP256R1()))
 GATE = ("assist-gate", PrivateKeyJwt(GATE_KEY))
 
 
+def offline_token(session: str) -> str:
+    """A JWT that names its session, as the provider's; nobody checks its signature."""
+    body = json.dumps({"typ": "Offline", "sid": session, "jti": uuid.uuid4().hex}).encode()
+    return f"off.{base64.urlsafe_b64encode(body).rstrip(b'=').decode()}.sig"
+
+
 class StandInKeycloak:
     def __init__(self) -> None:
         self.key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         self.codes: dict[str, str] = {}  # code -> person
-        self.offline: dict[str, str] = {}  # offline token -> person
+        self.offline: dict[str, str] = {}  # offline token -> person, the newest of each session
+        self.sessions: dict[str, str] = {}  # every offline token ever issued -> its session
+        # person -> the session of her browser; every grant given in it belongs to it
+        self.browsers: dict[str, str] = {}
+        self.presented: list[str] = []  # offline tokens presented for a renewal, in order
+        self.before: Callable[[], None] | None = None  # runs before a renewal, may raise
+        self.after: Callable[[], None] | None = None  # runs once it is done, before the answer
+        self.fresh: set[str] = set()  # persons whose code carries `auth_time`
         self.exchanges = 0
         self.extra_audience: str | None = None  # misbehaving exchange
         self.lifetime = 300
@@ -73,6 +91,38 @@ class StandInKeycloak:
         code = uuid.uuid4().hex
         self.codes[code] = person
         return code
+
+    def fresh_code(self, person: str) -> str:
+        """A code of a sign-in of this moment, as a delegation needs it (`auth_time`)."""
+        self.fresh.add(person)
+        return self.code_for(person)
+
+    def _issue(self, person: str, session: str = "") -> str:
+        session = session or uuid.uuid4().hex
+        token = offline_token(session)
+        self.offline[token] = person
+        self.sessions[token] = session
+        return token
+
+    def _end(self, token: str) -> None:
+        """End the session of a token, whichever of its tokens it is."""
+        session = self.sessions.get(token)
+        for t in [t for t in self.offline if self.sessions.get(t) == session]:
+            del self.offline[t]
+
+    def _renew(self, token: str) -> httpx.Response:
+        if self.before is not None:
+            self.before()
+        self.presented.append(token)
+        person = self.offline.pop(token, None)
+        if person is None:
+            self._end(token)  # presented twice: the newest token goes too
+            return httpx.Response(400, json={"error": "invalid_grant"})
+        new = self._issue(person, self.sessions.setdefault(token, token))
+        if self.after is not None:
+            self.after()
+        access = self._jwt(sub=person, azp="assist-gate")
+        return httpx.Response(200, json={"access_token": access, "refresh_token": new})
 
     def _jwt(self, **claims: Any) -> str:
         now = int(time.time())
@@ -135,7 +185,7 @@ class StandInKeycloak:
             self.notified.append({"token": channel, "message": form.get("binding_message", "")})
             return httpx.Response(200, json={"auth_req_id": rid, "expires_in": 120, "interval": 0})
         if path.endswith("/revoke"):
-            self.offline.pop(form.get("token", ""), None)
+            self._end(form.get("token", ""))
             return httpx.Response(200)
         grant = form.get("grant_type")
         if grant != EXCHANGE and not set(form.get("scope", "").split()) <= OWN_SCOPES:
@@ -144,16 +194,12 @@ class StandInKeycloak:
             person = self.codes.pop(form.get("code", ""), None)
             if person is None or "code_verifier" not in form:
                 return httpx.Response(400, json={"error": "invalid_grant"})
-            offline = f"off-{uuid.uuid4().hex}"
-            self.offline[offline] = person
-            access = self._jwt(sub=person, azp="assist-gate")
+            offline = self._issue(person, self.browsers.setdefault(person, uuid.uuid4().hex))
+            at = {"auth_time": int(time.time())} if person in self.fresh else {}
+            access = self._jwt(sub=person, azp="assist-gate", **at)
             return httpx.Response(200, json={"access_token": access, "refresh_token": offline})
         if grant == "refresh_token":
-            person = self.offline.get(form.get("refresh_token", ""))
-            if person is None:
-                return httpx.Response(400, json={"error": "invalid_grant"})
-            access = self._jwt(sub=person, azp="assist-gate")
-            return httpx.Response(200, json={"access_token": access})
+            return self._renew(form.get("refresh_token", ""))
         if grant == EXCHANGE:
             self.exchanges += 1
             subject = jwt.decode(form["subject_token"], options={"verify_signature": False})
@@ -185,8 +231,7 @@ class StandInKeycloak:
             if entry[2] == "pending":
                 return httpx.Response(400, json={"error": "authorization_pending"})
             person = f"sub-{entry[0]}"
-            offline = f"off-{uuid.uuid4().hex}"
-            self.offline[offline] = person
+            offline = self._issue(person)
             access = self._jwt(sub=person, azp="assist-gate")
             return httpx.Response(200, json={"access_token": access, "refresh_token": offline})
         return httpx.Response(400, json={"error": "unsupported_grant_type"})

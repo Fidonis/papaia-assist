@@ -696,6 +696,8 @@ def _worker(
             leaver_policy=leaver_policy,
             audit=core_audit,
             erasure=erasure,
+            # A leaver's sessions at the identity provider end before the rows go.
+            leave=gate.tools.leave if gate else None,
             # The sources of memory entries are checked through the gate (ADR 0046).
             source_check=platform,
             # Answered steps of the person as sums without the person (ADR 0056).
@@ -764,7 +766,8 @@ def _gate() -> FastAPI:
     if os.environ.get("ASSIST_GRANT_KEY_DIR"):
         from app.auth.registry_grant import GateExchange, RegistryGrants  # noqa: PLC0415
         from app.auth.transit import sealer_from_env  # noqa: PLC0415
-        from app.db.registry_grants import LazyGrantStore  # noqa: PLC0415
+        from app.db.grant_lock import Pools  # noqa: PLC0415
+        from app.db.registry_grants import DbGrantStore  # noqa: PLC0415
         from app.security_profile import grant_window_s  # noqa: PLC0415
         from app.services.gate_link import add_gate_routes  # noqa: PLC0415
 
@@ -779,8 +782,10 @@ def _gate() -> FastAPI:
             jwks_url=os.environ.get("ASSIST_OIDC_JWKS_URL", ""),
         )
         # The persons' grants for the connection registry (ADR 0027).
+        # One lock per person over both tables of grants, on connections in common.
+        pools = Pools(_env("ASSIST_DB_DSN"))
         grants = RegistryGrants(
-            LazyGrantStore(_env("ASSIST_DB_DSN")),
+            DbGrantStore(pools),
             sealer,
             exchange,
             window_s=grant_window_s(os.environ),
@@ -790,7 +795,7 @@ def _gate() -> FastAPI:
 
         # Delegations with declared purposes, granted on the page `assistant:delegation`
         # (ADR 0039); same seal and client, own rows.
-        delegations = GateDelegations(DbDelegationStore(_env("ASSIST_DB_DSN")), sealer, exchange)
+        delegations = GateDelegations(DbDelegationStore(pools), sealer, exchange)
         from app.services.gate_flow import FlowLink, NoFlow  # noqa: PLC0415
 
         # Without Flow the gate lists nothing and answers a start neutrally (ASS-31-A4).

@@ -56,15 +56,16 @@ def granted(kc: StandInKeycloak) -> tuple[GateExchange, str]:
     grants = RegistryGrants(MemoryGrantStore(), SealedStore.with_new_master_key(), exchange)
     run(grants.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
     [offline] = kc.offline
-    return exchange, offline
+    subject = run(exchange.renew(offline)).access
+    return exchange, subject
 
 
 @pytest.mark.req("SE-02")
 @pytest.mark.parametrize("target", [REGISTRY, "flow", "mcp-wiki"])
 def test_an_exchange_asks_for_one_audience_and_yields_a_token_for_it_alone(target: str) -> None:
     kc = Recording()
-    exchange, offline = granted(kc)
-    raw, expires = run(exchange.step(offline, "anna", target))
+    exchange, subject = granted(kc)
+    raw, expires = run(exchange.step(subject, "anna", target))
     [form] = kc.sent
     assert form["audience"] == [target] and form["scope"] == [f"aud-{target}"]
     assert form["subject_token_type"] == form["requested_token_type"]
@@ -78,9 +79,9 @@ def test_an_exchange_asks_for_one_audience_and_yields_a_token_for_it_alone(targe
 @pytest.mark.parametrize("target", ["mcp-wiki mcp-docs", "wiki-mcp", ""])
 def test_two_audiences_or_a_bad_name_are_refused_before_any_request(target: str) -> None:
     kc = Recording()
-    exchange, offline = granted(kc)
+    exchange, subject = granted(kc)
     with pytest.raises(GrantMissingError) as exc:
-        run(exchange.step(offline, "anna", target))
+        run(exchange.step(subject, "anna", target))
     assert exc.value.code == "ASSIST-GRANT-EXCHANGE"
     assert kc.sent == []
 
@@ -88,9 +89,9 @@ def test_two_audiences_or_a_bad_name_are_refused_before_any_request(target: str)
 @pytest.mark.req("SE-02")
 def test_a_scope_beyond_the_audience_is_not_accepted() -> None:
     kc = Recording()
-    exchange, offline = granted(kc)
+    exchange, subject = granted(kc)
     with pytest.raises(GrantMissingError) as exc:
-        run(exchange.step(offline, "anna", "flow", "flow"))
+        run(exchange.step(subject, "anna", "flow", "flow"))
     assert exc.value.code == "ASSIST-GRANT-EXCHANGE"
     assert kc.sent == []
     grants = RegistryGrants(MemoryGrantStore(), SealedStore.with_new_master_key(), exchange)
@@ -103,20 +104,20 @@ def test_a_scope_beyond_the_audience_is_not_accepted() -> None:
 @pytest.mark.parametrize("error", ["invalid_grant", "invalid_token"])
 def test_a_subject_the_provider_no_longer_accepts_ends_the_grant(error: str) -> None:
     kc = Recording()
-    exchange, offline = granted(kc)
+    exchange, subject = granted(kc)
     kc.refuse = error
     with pytest.raises(GrantMissingError) as exc:
-        run(exchange.step(offline, "anna", REGISTRY))
+        run(exchange.step(subject, "anna", REGISTRY))
     assert exc.value.code == "ASSIST-GRANT-MISSING"
 
 
 @pytest.mark.req("SE-02")
 def test_a_refused_exchange_names_no_provider_text() -> None:
     kc = Recording()
-    exchange, offline = granted(kc)
+    exchange, subject = granted(kc)
     kc.refuse = "access_denied"
     with pytest.raises(GrantMissingError) as exc:
-        run(exchange.step(offline, "anna", REGISTRY))
+        run(exchange.step(subject, "anna", REGISTRY))
     assert exc.value.code == "ASSIST-GRANT-EXCHANGE"
     assert "access_denied" not in str(exc.value)
 
@@ -141,7 +142,8 @@ def test_the_gate_uses_the_internal_endpoints_of_the_provider() -> None:
     grants = RegistryGrants(MemoryGrantStore(), SealedStore.with_new_master_key(), exchange)
     run(grants.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
     [offline] = kc.offline
-    run(exchange.step(offline, "anna", REGISTRY))
+    subject = run(exchange.renew(offline)).access
+    run(exchange.step(subject, "anna", REGISTRY))
     assert hosts and set(hosts) == {"keycloak"}
 
 
@@ -170,7 +172,8 @@ def test_every_assertion_of_the_gate_names_the_issuer_on_the_internal_endpoints(
     grants = RegistryGrants(MemoryGrantStore(), SealedStore.with_new_master_key(), exchange)
     run(grants.grant("anna", kc.code_for("anna"), "verifier", "http://a/cb"))
     [offline] = kc.offline
-    assert run(exchange.step(offline, "anna", REGISTRY))
+    subject = run(exchange.renew(offline)).access
+    assert run(exchange.step(subject, "anna", REGISTRY))
     # Code (the gate's own request) and exchange (through the kit) both went out.
     assert len(seen) >= 2 and len(kc.sent) == 1  # noqa: PLR2004
     for url, audience in seen:

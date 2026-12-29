@@ -51,12 +51,12 @@ _ID = re.compile(r"[!-~]{1,200}")
 
 
 class Holder(Protocol):
-    async def offline(self, person: str, purpose: str) -> str | None: ...
+    async def subject(self, person: str, purpose: str) -> str | None: ...
 
 
 class Stepper(Protocol):
     async def step(
-        self, offline: str, person: str, target: str, scope: str = ""
+        self, subject: str, person: str, target: str, scope: str = ""
     ) -> tuple[str, float]: ...
 
 
@@ -96,11 +96,11 @@ class DelegatedCheck:
     async def __call__(
         self, member: str, resources: tuple[Resource, ...]
     ) -> frozenset[Resource] | None:
-        offline = await self.delegations.offline(member, ROOM_CHECK)
-        if offline is None:
-            return None  # no consent: the member is not checked at all
         try:
-            token, _ = await self.exchange.step(offline, member, self.audience, self.scope)
+            subject = await self.delegations.subject(member, ROOM_CHECK)
+            if subject is None:
+                return None  # no consent: the member is not checked at all
+            token, _ = await self.exchange.step(subject, member, self.audience, self.scope)
             result = await self.client.call_tool(
                 token,
                 "check_access",

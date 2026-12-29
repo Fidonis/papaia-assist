@@ -60,6 +60,40 @@ Einwilligung des Clients.
    `delegation_granted` bzw. `delegation_revoked` (`papaia.audit/1`) mit der
    Korrelationskennung, Kennung der Vollmacht, ohne Token und ohne Code.
 
+7. **Was die Anmeldung verlangt.** Nur `openid offline_access`. Der Realm des
+   Kerns gibt keinem Client, der Token tauscht, eine eigene Zielgruppe
+   (`aud-assist-gate` gibt es dort nicht). Keycloak tauscht ein Token für den
+   Client, dem es ausgestellt wurde. Das Tor prüft deshalb nach jeder Erneuerung
+   `azp` (es selbst) und `sub` (die Person der Vollmacht), bevor es tauscht.
+   Lehnt der Anmeldedienst die Anmeldung ab, sagt die Seite, dass nichts erteilt
+   wurde; nur der Abbruch durch die Person führt ohne Meldung zurück.
+8. **Erneuerung.** Der Realm des Kerns nimmt ein Offline-Token nur einmal an
+   (`revokeRefreshToken`, Wiederverwendung 0): Jede Erneuerung bringt das nächste,
+   ein zweimal vorgelegtes Token beendet die Sitzung. Für Vollmacht und
+   Registerfreigabe gilt deshalb (`app.auth.renewal`):
+   - Eine Sperre je Person in der Datenbank ordnet alle Prozesse des Tors. Unter
+     ihr laufen auch Erteilung, Ersatz und Entzug. Erneuerungen haben eigene
+     Verbindungen: Hängt der Anmeldedienst, sehen, erteilen und entziehen andere
+     Personen weiter. Anfrage, Ablage und Warten auf die Sperre haben je eine
+     Frist; wer zu lange wartet, bekommt `ASSIST-GRANT-IDP`, die Vollmacht bleibt.
+   - Das neue Token ersetzt das alte, bevor das Zugriffstoken verwendet wird.
+   - Nach `invalid_grant` gilt die Vollmacht als verloren, auch nach dem Einspielen
+     einer Sicherung von vor der letzten Erneuerung, ebenso wenn das neue Token
+     nicht abgelegt werden kann. Eine
+     verlorene Vollmacht wird sofort entfernt, die Person sieht
+     `ASSIST-GRANT-MISSING` mit dem Weg zur neuen Erteilung.
+   - Kommt keine Antwort oder sagt sie nichts über die Vollmacht (Zeitablauf,
+     Serverfehler, abgelehnter Client, falsche Adresse), bleibt sie bestehen, ebenso
+     wenn der Prozess mitten in der Erneuerung stirbt. Jede weitere Nutzung legt das
+     gespeicherte Token erneut vor, bis eine Antwort ankommt; danach nie wieder.
+     Hatte der Anmeldedienst es für eine verlorene Antwort schon verbraucht, lehnt er
+     ab, und die Vollmacht ist verloren, wie sie es bei sofortiger Aufgabe auch wäre.
+     Hatte er nicht, bleibt sie erhalten; ein Neustart des Anmeldedienstes oder des
+     Tors kostet so niemanden die Vollmacht. Ein Vermerk „wird erneuert“ in der
+     Datenbank schützt nichts darüber hinaus und entfällt deshalb.
+   - Ende und Zwecke ändert eine Erneuerung nicht. Erinnerungen bei Eingang werden
+     bei einem stummen Anmeldedienst nicht angehalten, sie warten.
+
 ## Folgen
 
 - `assist-api` liest `services.json` schreibgeschützt
@@ -69,8 +103,22 @@ Einwilligung des Clients.
   Felder selbst unter denselben Grenzen. Mit dem Kit, das `resolve_from`,
   `delegation_url` und die Lebensdauer liefert, wird `app.auth.platform_catalog`
   durch dessen Funktionen ersetzt.
-- Ob der Widerruf eines Offline-Tokens am Anmeldedienst andere Vollmachten
-  derselben Person am selben Client unberührt lässt, ist live nachzuweisen
-  (sicherheit 1.10, vor Stufe 2).
+- Vollmachten und Registerfreigaben aus derselben Browser-Sitzung teilen am
+  Anmeldedienst eine Offline-Sitzung (`sid`), nachgewiesen am 29.12.2026 an
+  Keycloak 26.7.0 mit dem Realm des Kerns 1.16.0 (sicherheit 1.10). Sie erneuern
+  unabhängig voneinander, aber das Ende eines ihrer Tokens beendet alle.
+  - Ein Entzug wirkt in Assistant sofort (Zeile und Token sind weg), am
+    Anmeldedienst mit der letzten Erteilung dieser Sitzung. Sonst nähme ein Ersatz
+    oder Entzug die anderen mit. Prüfung und Entfernen laufen unter einer Sperre je
+    Person über beide Tabellen.
+  - Lässt sich nicht feststellen, ob noch jemand die Sitzung braucht, wird sie
+    beendet. Ausnahme ist der Ersatz durch eine neue Erteilung, die das träfe: Dann
+    läuft die alte Sitzung aus, das Tor protokolliert es.
+  - Lehnt der Anmeldedienst ein Token ab (Punkt 8), ist die Sitzung für alle
+    Erteilungen daraus vorbei. Das Tor entfernt sie sofort mit, damit die Person
+    sieht, welche sie neu erteilen muss. Aus demselben Browser geht das sofort.
+  - Verlässt eine Person das Unternehmen, beendet das Tor erst jede ihrer Sitzungen
+    am Anmeldedienst, dann löscht es die Zeilen; antwortet der Anmeldedienst nicht,
+    wartet die Löschung auf den nächsten Lauf.
 - Die Einlösung je Schritt (Erneuerung, Tausch, Audit `delegation_redeemed`)
   folgt mit den Anlassregeln.

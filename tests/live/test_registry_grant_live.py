@@ -22,6 +22,7 @@ from app.auth.sealed import SealedStore
 from app.connectors.connect import ConnectClient, ServiceToken
 from app.connectors.registry_workspace import RegistryWorkspace
 from app.core.turn_gate import SourceUnavailableError
+from app.db.grant_lock import Pools
 from app.db.registry_grants import DbGrantStore
 
 from .test_connect_live import IMAP, ISSUER, MAIL, MAIL_PW, REGISTRY, _call, _person, _values
@@ -76,11 +77,11 @@ def test_fido_reads_the_mailbox_with_the_persons_token_through_the_gate() -> Non
         offline = dev.grant_for_dev_user("anna").offline_token
 
     async def go() -> None:
-        pool = await asyncpg.create_pool(GATE_DSN, min_size=1, max_size=2)
+        store = DbGrantStore(Pools(GATE_DSN))
         try:
             async with httpx.AsyncClient() as kc, httpx.AsyncClient(base_url=REGISTRY) as reg:
                 grants = RegistryGrants(
-                    DbGrantStore(pool),
+                    store,
                     SealedStore.with_new_master_key(),
                     GateExchange(kc, ISSUER, "assist-gate", dev_auth("assist-gate")),
                 )
@@ -135,9 +136,9 @@ def test_fido_reads_the_mailbox_with_the_persons_token_through_the_gate() -> Non
                 await grants.revoke(anna_id)
                 assert not await grants.granted(anna_id)
                 with pytest.raises(GrantMissingError):
-                    await grants.exchange.step(again, anna_id, "papaia-connect")
+                    await grants.exchange.renew(again)
         finally:
-            await pool.close()
+            await store.pools.close()
 
     try:
         asyncio.run(go())
@@ -152,16 +153,17 @@ def test_a_grant_past_its_window_is_gone_in_the_database() -> None:
     import uuid  # noqa: PLC0415
 
     async def go() -> None:
-        store = await DbGrantStore.connect(GATE_DSN)
+        store = DbGrantStore(Pools(GATE_DSN))
         person = f"window-{uuid.uuid4().hex[:8]}"
         row = SealedStore.with_new_master_key().seal(
             grant_id="g", person=person, target="papaia-connect", secret=b"offline"
         )
-        await store.put(person, "papaia-connect", uuid.uuid4().hex, row, time.time() + 60)
-        assert await store.get(person, "papaia-connect") is not None
-        await store.put(person, "papaia-connect", uuid.uuid4().hex, row, time.time() - 1)
-        assert await store.get(person, "papaia-connect") is None
-        await store.delete(person, "papaia-connect")
-        await store.pool.close()
+        async with store.locked(person) as rows:
+            await rows.put(person, "papaia-connect", uuid.uuid4().hex, row, time.time() + 60)
+            assert await store.get(person, "papaia-connect") is not None
+            await rows.put(person, "papaia-connect", uuid.uuid4().hex, row, time.time() - 1)
+            assert await store.get(person, "papaia-connect") is None
+            await rows.drop_grant(person, "papaia-connect", lost=False)
+        await store.pools.close()
 
     asyncio.run(go())

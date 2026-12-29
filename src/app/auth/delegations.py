@@ -2,8 +2,8 @@
 
 A delegation is the offline token of one person at the client `assist-gate`
 with declared purposes. The gate alone redeems the code of the grant (with
-its client secret) and so alone ever holds the token in plain text. It keeps
-it sealed; the associated data binds the delegation, the person and the
+its own key) and so alone ever holds the token in plain text. It keeps it
+sealed; the associated data binds the delegation, the person and the
 sorted purposes, so a database writer cannot widen the purposes of a row.
 
 Revocation goes per purpose through the holder: a purpose is taken out and
@@ -12,19 +12,33 @@ revoked at the identity provider (RFC 7009) and the row deleted. The consent
 of the client is never removed for this, so other delegations of the person
 stay valid (ISB-S09).
 
+Each use renews the token, which the identity provider accepts only once: the
+next one is stored before anything is done with the answer (`renewal`). A
+delegation that lost its token is taken out and has to be granted again.
+
 `flow.run` is held by Flow, never here.
 """
 
 from __future__ import annotations
 
-import inspect
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable, Iterable, Sequence
+from contextlib import AbstractAsyncContextManager, asynccontextmanager, suppress
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
-from app.auth.sealed import SealedRow, SealedStore, SealError
+from app.auth.renewal import (
+    DELEGATION,
+    GrantEndedError,
+    GrantSessions,
+    Held,
+    HeldRows,
+    Locks,
+    Renewer,
+    uninterrupted,
+)
+from app.auth.sealed import SealedRow, SealedStore
 from app.auth.transit import TransitSealer
 
 PURPOSES = ("assist.event", "assist.tools", "assist.room-check")
@@ -39,6 +53,11 @@ class DelegationError(PermissionError):
         self.code = code
 
 
+def binding(purposes: frozenset[str]) -> str:
+    """What the seal binds: the purposes, so nobody widens them in the database."""
+    return "delegation:" + ",".join(sorted(purposes))
+
+
 @dataclass(frozen=True)
 class Delegation:
     id: str
@@ -48,6 +67,9 @@ class Delegation:
     expires_at: float
     sealed: SealedRow
     last_redeemed_at: float | None = None
+
+    def held(self) -> Held:
+        return Held(DELEGATION, self.id, self.person, binding(self.purposes), self.sealed)
 
     def public(self) -> dict[str, Any]:
         """What the person and Mein Bereich see: no token, no sealed bytes."""
@@ -60,19 +82,43 @@ class Delegation:
         }
 
 
-class DelegationStore(Protocol):
+class DelegationRows(HeldRows, Protocol):
+    """The person's delegations under her lock."""
+
     async def put(self, row: Delegation, *, replaces: str | None) -> None: ...
 
     async def of(self, person: str) -> list[Delegation]: ...
 
     async def update(self, row: Delegation) -> None: ...
 
-    async def delete(self, delegation_id: str) -> None: ...
+
+class DelegationStore(Protocol):
+    async def of(self, person: str) -> list[Delegation]: ...
+
+    def locked(
+        self, person: str, *, renewal: bool = False
+    ) -> AbstractAsyncContextManager[DelegationRows]:
+        """The person's rows; whoever else wants them, in any process, waits.
+
+        `renewal`: the provider is asked under the lock.
+        """
+        ...
 
 
 @dataclass
 class MemoryDelegationStore:
     rows: dict[str, Delegation] = field(default_factory=dict)
+    locks: Locks = field(default_factory=Locks)
+    clock: Callable[[], float] = time.time
+    beside: Any = None  # the registry grants of the same gate (`MemoryGrantStore.share`)
+
+    @asynccontextmanager
+    async def locked(
+        self, person: str, *, renewal: bool = False
+    ) -> AsyncIterator[MemoryDelegationStore]:
+        del renewal
+        async with self.locks.held(person):
+            yield self
 
     async def put(self, row: Delegation, *, replaces: str | None) -> None:
         if replaces is not None:
@@ -87,24 +133,34 @@ class MemoryDelegationStore:
     async def update(self, row: Delegation) -> None:
         self.rows[row.id] = row
 
-    async def delete(self, delegation_id: str) -> None:
-        self.rows.pop(delegation_id, None)
+    def own(self, person: str) -> list[Held]:
+        return [
+            replace(r.held(), running=r.expires_at > self.clock())
+            for r in self.rows.values()
+            if r.person == person
+        ]
+
+    async def standing(self, person: str) -> list[Held]:
+        return self.own(person) + (self.beside.own(person) if self.beside else [])
+
+    async def drop(self, held: Held, *, lost: bool) -> None:
+        if held.table == DELEGATION:
+            self.rows.pop(held.id, None)
+        else:
+            await self.beside.drop(held, lost=lost)
+
+    async def renewed(self, delegation_id: str, sealed: SealedRow) -> bool:
+        held = self.rows.get(delegation_id)
+        if held is None:
+            return False
+        self.rows[delegation_id] = replace(held, sealed=sealed, last_redeemed_at=time.time())
+        return True
 
 
-class Provider(Protocol):
+class Provider(Renewer, Protocol):
     async def redeem_claims(
         self, code: str, verifier: str, redirect_uri: str
     ) -> tuple[dict[str, Any], str]: ...
-
-    async def end(self, offline: str) -> None: ...
-
-
-def _binding(purposes: frozenset[str]) -> str:
-    return "delegation:" + ",".join(sorted(purposes))
-
-
-async def _maybe(value: Any) -> Any:
-    return await value if inspect.isawaitable(value) else value
 
 
 def check_purposes(purposes: frozenset[str]) -> None:
@@ -121,23 +177,8 @@ class GateDelegations:
         *,
         clock: Callable[[], float] = time.time,
     ) -> None:
-        self.store, self.sealed, self.provider, self.clock = store, sealed, provider, clock
-
-    async def _seal(self, did: str, person: str, purposes: frozenset[str], token: str) -> Any:
-        return await _maybe(
-            self.sealed.seal(
-                grant_id=did, person=person, target=_binding(purposes), secret=token.encode()
-            )
-        )
-
-    async def _open(self, row: Delegation) -> str | None:
-        try:
-            opened = self.sealed.open(
-                row.sealed, grant_id=row.id, person=row.person, target=_binding(row.purposes)
-            )
-            return bytes(await _maybe(opened)).decode()
-        except SealError:
-            return None
+        self.store, self.provider, self.clock = store, provider, clock
+        self.sessions = GrantSessions(sealed, provider)
 
     async def grant(
         self,
@@ -164,7 +205,7 @@ class GateDelegations:
             if not isinstance(auth_time, int | float) or not now - FRESH_S <= auth_time <= now + 5:
                 raise DelegationError("the sign-in is not fresh", "ASSIST-DELEGATION-FRESH")
         except DelegationError:
-            await self.provider.end(offline)
+            await self.sessions.discard(self.store, str(claims.get("sub", "")), offline)
             raise
         did = uuid.uuid4().hex
         row = Delegation(
@@ -173,41 +214,76 @@ class GateDelegations:
             purposes,
             now,
             now + max_days * DAY_S,
-            await self._seal(did, person, purposes, offline),
+            await self.sessions.seal(did, person, binding(purposes), offline),
         )
-        # A new grant of the same purposes replaces the old one and ends its token.
-        old = next((r for r in await self.store.of(person) if r.purposes == purposes), None)
-        await self.store.put(row, replaces=None if old is None else old.id)
-        if old is not None and (token := await self._open(old)) is not None:
-            await self.provider.end(token)
+        # A new grant of the same purposes replaces the old one. The old session ends,
+        # unless it is the new one's too: both given in the same browser.
+        ending = None
+        try:
+            async with self.store.locked(person) as rows:
+                old = next((r for r in await rows.of(person) if r.purposes == purposes), None)
+                await rows.put(row, replaces=None if old is None else old.id)
+                if (
+                    old is not None
+                    and (token := await self.sessions.open(old.held())) is not None
+                    and await self.sessions.last(rows, person, token, for_new=True)
+                ):
+                    ending = token
+        except Exception:
+            await self.sessions.discard(self.store, person, offline)  # nobody would hold it
+            raise
+        if ending is not None:
+            await self.provider.end(ending)
         return row
 
     async def list(self, person: str) -> list[Delegation]:
-        now = self.clock()
-        return [r for r in await self.store.of(person) if r.expires_at > now]
+        return [*self._running(await self.store.of(person))]
 
-    async def offline(self, person: str, purpose: str) -> str | None:
-        """The token of the person's delegation for `purpose`, unless revoked or ended."""
-        for row in await self.list(person):
-            if purpose in row.purposes:
-                return await self._open(row)
+    def _running(self, rows: Iterable[Delegation]) -> Sequence[Delegation]:
+        now = self.clock()
+        return [r for r in rows if r.expires_at > now]
+
+    async def subject(self, person: str, purpose: str) -> str | None:
+        """The gate's access token from the person's delegation for `purpose`.
+
+        None: there is no such delegation, or it has just been lost. A provider that
+        does not answer raises `GrantMissingError` (`ASSIST-GRANT-IDP`); the
+        delegation stays then.
+        """
+        return await uninterrupted(self._subject(person, purpose))
+
+    async def _subject(self, person: str, purpose: str) -> str | None:
+        async with self.store.locked(person, renewal=True) as rows:
+            for row in self._running(await rows.of(person)):
+                if purpose not in row.purposes:
+                    continue
+                with suppress(GrantEndedError):
+                    access = await self.sessions.renew(rows, row.held())
+                    if access is not None:
+                        return access
         return None
 
     async def revoke(self, person: str, delegation_id: str, purpose: str | None = None) -> bool:
         """Take one purpose (or all) out of the person's own delegation; False: not theirs."""
         if purpose is not None:
             check_purposes(frozenset({purpose}))
-        row = next((r for r in await self.store.of(person) if r.id == delegation_id), None)
-        if row is None or (purpose is not None and purpose not in row.purposes):
-            return False
-        token = await self._open(row)
-        rest = row.purposes - {purpose} if purpose is not None else frozenset()
-        if rest and token is not None:
-            await self.store.update(
-                replace(row, purposes=rest, sealed=await self._seal(row.id, person, rest, token))
-            )
-            return True
-        await self.store.delete(row.id)
-        if token is not None:
+        async with self.store.locked(person) as rows:
+            row = next((r for r in await rows.of(person) if r.id == delegation_id), None)
+            if row is None or (purpose is not None and purpose not in row.purposes):
+                return False
+            token = await self.sessions.open(row.held())
+            rest = row.purposes - {purpose} if purpose is not None else frozenset()
+            if rest and token is not None:
+                sealed = await self.sessions.seal(row.id, person, binding(rest), token)
+                await rows.update(replace(row, purposes=rest, sealed=sealed))
+                return True
+            await rows.drop(row.held(), lost=False)
+            # The provider follows with the last grant of the session.
+            last = token is not None and await self.sessions.last(rows, person, token)
+        if token is not None and last:
             await self.provider.end(token)
         return True
+
+    async def leave(self, person: str) -> None:
+        """The person left: every session of theirs ends, registry grants included."""
+        await self.sessions.leave(self.store, person)

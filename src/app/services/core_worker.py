@@ -565,6 +565,7 @@ class Runtime:
         leaver_policy: LeaverPolicy | None = None,
         audit: AuditLog | None = None,
         erasure: ErasureLines | None = None,
+        leave: Callable[[str], Awaitable[None]] | None = None,
         clock: Callable[[], float] = time.time,
         source_check: SourceCheckPort | None = None,
         usage: UsageCounter | None = None,
@@ -581,6 +582,8 @@ class Runtime:
         # Deletions asked for in the chat and of leavers go to the erasure
         # journal before they commit; assist-api writes the line (ADR 0048).
         self.erasure = erasure
+        # Ends a leaver's sessions at the identity provider; the gate holds them.
+        self.leave = leave
         # Expiry of memory entries and erasure of leavers (ASS-11, ADR 0042).
         self.memory_policy = memory_policy or MemoryPolicy()
         self.leaver_policy = leaver_policy or LeaverPolicy()
@@ -926,6 +929,13 @@ class Runtime:
         if left is not None:
             if not self.leaver_policy.erase_due(left, now=now):
                 return {}
+            if self.leave is not None:
+                try:
+                    await self.leave(person)
+                except PermissionError as exc:
+                    # Once the rows are gone nobody can end them: the next run tries again.
+                    self.journal("retention.held", {"code": str(getattr(exc, "code", ""))})
+                    return {}
             if self.erasure is not None:
                 await self.erasure.memory_all(person, reason=LEAVER)
                 await self.erasure.reminders_all(person, reason=LEAVER)

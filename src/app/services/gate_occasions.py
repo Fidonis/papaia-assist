@@ -27,6 +27,7 @@ import jsonschema
 from fastapi.responses import JSONResponse, Response
 
 from app.auth.registry_grant import GrantMissingError
+from app.auth.step_token import StepTokenError
 from app.connectors.mcp_client import ToolServerError
 from app.core.occasions import (
     CATALOG_ID,
@@ -73,12 +74,12 @@ class Delegated(Protocol):
 
 
 class Offline(Protocol):
-    async def offline(self, person: str, purpose: str) -> str | None: ...
+    async def subject(self, person: str, purpose: str) -> str | None: ...
 
 
 class Stepper(Protocol):
     async def step(
-        self, offline: str, person: str, target: str, scope: str = ""
+        self, subject: str, person: str, target: str, scope: str = ""
     ) -> tuple[str, float]: ...
 
 
@@ -136,14 +137,22 @@ class OccasionLink:
         return spec
 
     async def _token(self, person: str, spec: Server) -> str:
-        """The person's own token for this one server, from her delegation only."""
-        offline = await self.delegations.offline(person, PURPOSE)
-        if offline is None:
-            raise OccasionHeldError
+        """The person's own token for this one server, from her delegation only.
+
+        An identity provider that does not answer takes nothing from the delegation:
+        the job stays, as with a server that is not reached.
+        """
         try:
-            raw, _ = await self.exchange.step(offline, person, spec.audience, spec.scope)
-        except GrantMissingError:
+            subject = await self.delegations.subject(person, PURPOSE)
+            if subject is None:
+                raise OccasionHeldError
+            raw, _ = await self.exchange.step(subject, person, spec.audience, spec.scope)
+        except GrantMissingError as exc:
+            if exc.code == "ASSIST-GRANT-IDP":
+                raise ToolError("ASSIST-TOOLS-UNREACHABLE") from None
             raise OccasionHeldError from None
+        except StepTokenError:
+            raise OccasionHeldError from None  # a token that breaks the rules is never sent
         return raw
 
     async def _call(

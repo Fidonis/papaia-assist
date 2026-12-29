@@ -65,6 +65,18 @@ def test_the_api_hands_in_a_code_and_the_core_gets_the_persons_token() -> None:
     assert (claims["sub"], claims["aud"]) == ("anna", "papaia-connect")
 
 
+@pytest.mark.req("SE-03", "AR-08")
+def test_the_core_ends_the_sessions_of_a_person_who_left() -> None:
+    app, kc, grants = gate()
+    api, core = client(app, "assist-api", API), client(app, "assist-core", CORE)
+    run(api.grant("anna", kc.code_for("anna"), "v", "http://a/cb"))
+    with pytest.raises(GrantMissingError):
+        run(api.leave("anna"))  # not a call of assist-api
+    assert kc.offline
+    run(core.leave("anna"))
+    assert not kc.offline and not run(grants.granted("anna"))
+
+
 @pytest.mark.req("AR-08")
 def test_each_service_may_only_make_its_own_calls() -> None:
     app, kc, _ = gate()
