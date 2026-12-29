@@ -18,6 +18,7 @@ import jwt
 from papaia_kit.exchange import ExchangeClient, ExchangeError, PrivateKeyJwt
 
 from app.auth.client_key import KEY_FILE, assertion, client_auth, create_client_key
+from app.auth.registry_grant import GRANT_SCOPE, REFRESH_SCOPE
 from app.auth.step_token import check_step_token
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,7 +131,7 @@ class KeycloakExchange:
                 "grant_type": "password",
                 "username": username,
                 "password": dev_values()["ASSIST_DEV_USER_PASSWORD"],
-                "scope": "openid offline_access aud-assist-gate",
+                "scope": GRANT_SCOPE,
                 **self._client(),
             },
         )
@@ -145,7 +146,7 @@ class KeycloakExchange:
             data={
                 "grant_type": "refresh_token",
                 "refresh_token": grant.offline_token,
-                "scope": "aud-assist-gate",
+                "scope": REFRESH_SCOPE,
                 **self._client(),
             },
         )

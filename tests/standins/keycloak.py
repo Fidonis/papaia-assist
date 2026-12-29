@@ -1,5 +1,9 @@
 """Stand-in of the identity provider for the gate: code, refresh, exchange, keys.
 
+As the core's realm: no scope and no audience for the gate itself, so a scope other
+than `openid` and `offline_access` is refused (`invalid_scope`) and the gate's own
+tokens name no `aud`; a token issued to another client is not exchanged.
+
 Only what the gate uses: the authorization code of a signed-in person (with
 `offline_access`), refreshing that offline token, Standard Token Exchange V2
 to one audience, revocation, and the key set. Tokens are RS256 JWTs.
@@ -29,6 +33,9 @@ from app.auth.client_key import KeyFileSigner
 
 ISSUER = "http://kc.test/realms/papaia"
 TOKEN_URL = f"{ISSUER}/protocol/openid-connect/token"
+EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange"
+# The scopes the core gives `assist-gate` for its own sign-in and refresh.
+OWN_SCOPES = {"openid", "offline_access"}
 ASSERTION_TYPE = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
 
 
@@ -120,6 +127,8 @@ class StandInKeycloak:
         if self.authenticated(request, form) != GATE[0]:
             return httpx.Response(401, json={"error": "invalid_client"})
         if path.endswith("/ext/ciba/auth"):
+            if not set(form.get("scope", "").split()) <= OWN_SCOPES:
+                return httpx.Response(400, json={"error": "invalid_scope"})
             rid = uuid.uuid4().hex
             self.ciba[rid] = [form["login_hint"], form.get("binding_message", ""), "pending"]
             channel = self._jwt(sub=f"sub-{form['login_hint']}", aud=ISSUER, azp="assist-gate")
@@ -129,23 +138,27 @@ class StandInKeycloak:
             self.offline.pop(form.get("token", ""), None)
             return httpx.Response(200)
         grant = form.get("grant_type")
+        if grant != EXCHANGE and not set(form.get("scope", "").split()) <= OWN_SCOPES:
+            return httpx.Response(400, json={"error": "invalid_scope"})
         if grant == "authorization_code":
             person = self.codes.pop(form.get("code", ""), None)
             if person is None or "code_verifier" not in form:
                 return httpx.Response(400, json={"error": "invalid_grant"})
             offline = f"off-{uuid.uuid4().hex}"
             self.offline[offline] = person
-            access = self._jwt(sub=person, aud="assist-gate", azp="assist-gate")
+            access = self._jwt(sub=person, azp="assist-gate")
             return httpx.Response(200, json={"access_token": access, "refresh_token": offline})
         if grant == "refresh_token":
             person = self.offline.get(form.get("refresh_token", ""))
             if person is None:
                 return httpx.Response(400, json={"error": "invalid_grant"})
-            access = self._jwt(sub=person, aud="assist-gate", azp="assist-gate")
+            access = self._jwt(sub=person, azp="assist-gate")
             return httpx.Response(200, json={"access_token": access})
-        if grant == "urn:ietf:params:oauth:grant-type:token-exchange":
+        if grant == EXCHANGE:
             self.exchanges += 1
             subject = jwt.decode(form["subject_token"], options={"verify_signature": False})
+            if subject.get("azp") != GATE[0]:
+                return httpx.Response(403, json={"error": "access_denied"})
             aud: Any = form["audience"]
             if self.extra_audience:
                 aud = [aud, self.extra_audience]
@@ -174,7 +187,7 @@ class StandInKeycloak:
             person = f"sub-{entry[0]}"
             offline = f"off-{uuid.uuid4().hex}"
             self.offline[offline] = person
-            access = self._jwt(sub=person, aud="assist-gate", azp="assist-gate")
+            access = self._jwt(sub=person, azp="assist-gate")
             return httpx.Response(200, json={"access_token": access, "refresh_token": offline})
         return httpx.Response(400, json={"error": "unsupported_grant_type"})
 

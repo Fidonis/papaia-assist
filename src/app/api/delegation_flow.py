@@ -32,6 +32,7 @@ from urllib.parse import urlencode
 
 from app.auth.audit import CATALOG_ID
 from app.auth.platform_catalog import DelegationLifetime, PlatformCatalog
+from app.auth.registry_grant import GRANT_SCOPE
 
 COOKIE = "assist_delegation"
 PATH = "/delegation"
@@ -166,8 +167,7 @@ class DelegationFlow:
             {
                 "client_id": self.client_id,
                 "response_type": "code",
-                # aud-assist-gate: the gate refreshes the token for itself only.
-                "scope": "openid offline_access aud-assist-gate",
+                "scope": GRANT_SCOPE,
                 "redirect_uri": self.redirect_uri,
                 "state": state,
                 "code_challenge": _b64(hashlib.sha256(verifier.encode()).digest()),

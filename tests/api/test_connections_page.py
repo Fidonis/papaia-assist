@@ -183,7 +183,7 @@ def test_the_person_grants_assist_to_work_with_their_own_sign_in() -> None:
     q = {k: v[0] for k, v in parse_qs(url.query).items()}
     assert url.path == "/realms/papaia/protocol/openid-connect/auth"
     assert q["client_id"] == "assist-gate" and q["code_challenge_method"] == "S256"
-    assert set(q["scope"].split()) == {"openid", "offline_access", "aud-assist-gate"}
+    assert set(q["scope"].split()) == {"openid", "offline_access"}
     assert q["redirect_uri"] == "http://assist.test/connections/grant/callback"
     flow = r.headers["set-cookie"].split("assist_grant=", 1)[1].split(";", 1)[0]
     back = c.get(

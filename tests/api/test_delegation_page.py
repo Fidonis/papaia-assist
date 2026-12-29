@@ -183,7 +183,7 @@ def test_the_grant_asks_for_a_fresh_sign_in_with_pkce_at_the_gate(setup: Any) ->
     assert q["client_id"] == "assist-gate" and q["response_type"] == "code"
     assert q["prompt"] == "login" and q["max_age"] == "300"
     assert q["code_challenge_method"] == "S256" and len(q["code_challenge"]) == 43
-    assert set(q["scope"].split()) == {"openid", "offline_access", "aud-assist-gate"}
+    assert set(q["scope"].split()) == {"openid", "offline_access"}
     assert q["redirect_uri"] == "https://assistant.example.org/delegation/callback"
     cookie = r.headers["set-cookie"]
     assert "HttpOnly" in cookie and "Path=/delegation" in cookie and "Secure" in cookie
@@ -253,6 +253,22 @@ def test_cancel_and_refusal_return_without_a_receipt(setup: Any) -> None:
     )
     assert refused.status_code == 303
     assert refused.headers["location"] == "https://portal.example.org/me/delegations"
+    assert gate.granted == []
+
+
+@pytest.mark.req("SE-03")
+def test_a_refused_sign_in_says_that_nothing_was_granted(setup: Any) -> None:
+    c, gate, _, _ = setup
+    _, q, flow = start(c, "me:delegations:-")
+    r = c.get(
+        f"/delegation/callback?state={q['state']}&error=invalid_scope"
+        "&error_description=Invalid+scopes%3A+<b>x</b>",
+        headers=session(flow=flow, **DE),
+    )
+    assert r.status_code == 403 and "location" not in r.headers
+    assert "Die Vollmacht konnte nicht erteilt werden." in r.text
+    assert "Invalid scopes" not in r.text  # nothing of the provider's text
+    assert "assist_delegation=" in r.headers["set-cookie"]  # the flow is over
     assert gate.granted == []
 
 

@@ -10,9 +10,8 @@ Realm ``papaia`` (as in the core), access tokens 300 s:
   (ignored by git) and their public sets registered here; neither has a secret.
 * ``assist-gate`` — confidential client of the gate. It is the only client
   that holds standing grants (offline sessions) and exchanges tokens per step
-  (Standard Token Exchange V2). Its own audience is added only through the
-  optional scope ``aud-assist-gate``, so that exchanged tokens carry exactly
-  one audience (SE-02).
+  (Standard Token Exchange V2). It is no audience itself: as in the core's
+  realm there is no scope ``aud-assist-gate``, and the sync there removes one.
 * ``assist-web`` — sign-in of the web workspace. Its tokens carry the
   audience ``assist-api`` and the client roles of ``assist-api``
   (``assist-user``, ``assist-admin``) through the default scope
@@ -323,7 +322,10 @@ def setup(base: str, env: dict[str, str]) -> None:
             },
         )
         admin.post(f"/{REALM}/client-scopes", audience_scope(target))
-    admin.post(f"/{REALM}/client-scopes", audience_scope("assist-gate"))
+    # A realm set up before: the core gives no exchange client an audience of its own.
+    for scope in admin.get(f"/{REALM}/client-scopes"):
+        if scope["name"] == "aud-assist-gate":
+            admin.client.delete(f"/{REALM}/client-scopes/{scope['id']}").raise_for_status()
     # The connection registry as a target of the gate: the gate exchanges the
     # person's standing grant for a token with the registry as only audience
     # (ADR 0027), so the registry sees the person, not only the service.
@@ -371,7 +373,6 @@ def setup(base: str, env: dict[str, str]) -> None:
         default=["basic", "acr", "person-id"],
         optional=[
             "offline_access",
-            "aud-assist-gate",
             "aud-papaia-connect",
             *(f"aud-{t}" for t in TARGETS),
         ],

@@ -62,6 +62,13 @@ needs core 1.16.0 (contract generation 32); 0.1.0 needed core 1.10.1.
 
 ### Fixed
 
+- **A delegation can be granted in an installation.** The sign-in asked for the scope
+  `aud-assist-gate`, which only the development realm had; the core creates none, because
+  its realm gives no client that exchanges tokens an audience of its own. Keycloak refused
+  the sign-in, the page returned without a word and no delegation existed. The gate asks
+  for `openid offline_access` now and checks that a renewed token was issued to itself for
+  the person of the grant. When the identity provider refuses the sign-in, the page says
+  that nothing was granted. The development realm no longer has the scope (ADR 0039).
 - **The service account of the reminders is declared** (#8). The manifest names
   `svc-assist-notify` with the right to read the notification preference and
   nothing else, an owner and a deputy; the realm sync of the core creates it and

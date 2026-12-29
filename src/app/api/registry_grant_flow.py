@@ -18,6 +18,8 @@ from dataclasses import dataclass, field
 from typing import Protocol
 from urllib.parse import urlencode
 
+from app.auth.registry_grant import GRANT_SCOPE
+
 COOKIE = "assist_grant"
 MAX_AGE = 600
 CALLBACK = "/connections/grant/callback"
@@ -65,7 +67,7 @@ class GrantFlow:
             {
                 "client_id": self.client_id,
                 "response_type": "code",
-                "scope": "openid offline_access aud-assist-gate",
+                "scope": GRANT_SCOPE,
                 "redirect_uri": self.redirect_uri,
                 "state": state,
                 "code_challenge": _b64(hashlib.sha256(verifier.encode()).digest()),

@@ -35,6 +35,12 @@ from app.auth.transit import TransitSealer
 
 REGISTRY = "papaia-connect"
 ALGORITHMS = ["RS256", "ES256", "PS256"]
+# What a grant asks for at the sign-in: an offline session of assist-gate and nothing else.
+# The gate is no audience: the core's realm has no scope `aud-assist-gate` and refuses one.
+# Keycloak exchanges a token for the client it was issued to, whether or not `aud` names it.
+GRANT_SCOPE = "openid offline_access"
+# The token of a refresh is only the subject of the exchange, so it carries no more than this.
+REFRESH_SCOPE = "openid"
 # A cached token is not handed out in its last seconds.
 MARGIN_S = 30.0
 
@@ -303,11 +309,19 @@ class GateExchange:
             raise GrantMissingError("only the audience's own scope", "ASSIST-GRANT-EXCHANGE")
         r = await self._post(
             "token",
-            {"grant_type": "refresh_token", "refresh_token": offline, "scope": "aud-assist-gate"},
+            {"grant_type": "refresh_token", "refresh_token": offline, "scope": REFRESH_SCOPE},
         )
         if r.status_code != httpx.codes.OK:
             raise GrantMissingError("standing grant is missing or ended")
-        raw = await self._exchange(str(r.json()["access_token"]), target)
+        subject = str(r.json()["access_token"])
+        own = await self._verified(subject, audience=None)
+        # Issued to the gate itself, for the person the grant belongs to: this is what
+        # makes it the gate's own token, as it names no audience.
+        if own.get("azp") != self.client_id:
+            raise StepTokenError("token was not issued to the gate", "ASSIST-TOKEN-PARTY")
+        if own.get("sub") != person:
+            raise StepTokenError("token is not for the grant's person", "ASSIST-TOKEN-SUBJECT")
+        raw = await self._exchange(subject, target)
         claims = await self._verified(raw, audience=None)
         check_step_token(
             claims,
@@ -342,7 +356,7 @@ class GateExchange:
         r = await self._post(
             "ext/ciba/auth",
             {
-                "scope": "openid offline_access aud-assist-gate",
+                "scope": GRANT_SCOPE,
                 "login_hint": login_hint,
                 "binding_message": message,
             },

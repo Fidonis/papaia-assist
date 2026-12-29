@@ -12,6 +12,8 @@ on, with one audit row (ASS-19-A4). Only her own reminders are touched.
 
 from __future__ import annotations
 
+import logging
+import re
 from datetime import timedelta
 from typing import Any
 
@@ -40,6 +42,10 @@ _FORM = {"csrf", "return_to", "purpose", "action"}
 _CALLBACK = {"state", "code", "error", "error_description", "error_uri", "session_state", "iss"}
 _UNAVAILABLE = {"", "ASSIST-GATE-UNREACHABLE", "ASSIST-GRANT-IDP"}
 EVENT = PURPOSES["event"]
+# An error code of the provider as it goes into the log; anything else stays out.
+_ERROR = re.compile(r"[a-z_]{1,64}")
+
+log = logging.getLogger(__name__)
 
 
 def register(app: FastAPI, state: Installation) -> None:  # noqa: C901, PLR0915
@@ -132,12 +138,18 @@ def register(app: FastAPI, state: Installation) -> None:  # noqa: C901, PLR0915
             return refused(request, "ASSIST-DELEGATION-FLOW", 400)
         if pending.person != request.state.caller.subject:
             return refused(request, "ASSIST-DELEGATION-FLOW", 403)
-        if q.get("error"):
+        if q.get("error") == "access_denied":
             # Cancelled at the identity provider: the same return, without a receipt.
             return _done(RedirectResponse(flow.back(pending.return_to), 303))
         life = flow.lifetime()
         lang = _lang(request)
         keep: dict[str, Any] = {"return_to": pending.return_to, "chosen": pending.chosen}
+        if q.get("error"):
+            # The provider refused the sign-in: the page says that nothing was granted.
+            code = q["error"] if _ERROR.fullmatch(q["error"]) else "unknown"
+            log.warning("sign-in for a delegation refused: %s", code)
+            error = message("ASSIST-DELEGATION-FLOW", lang)
+            return _done(render(request, flow, **keep, error=error, status=403))
         if not q.get("code"):
             return refused(request, "ASSIST-DELEGATION-FLOW", 400)
         if life is None:
